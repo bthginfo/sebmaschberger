@@ -27,3 +27,69 @@ test('the tool list is read only after origin, key and rate limit; a failing rea
  assert.equal(agentPresentationCreateSchema.safeParse({operationId,title:'X',script:'ä'.repeat(MAX_SCRIPT_BYTES/2+1)}).success,false,'bytes, not characters');
  assert.equal(agentPresentationUpdateSchema.safeParse({operationId,id:crypto.randomUUID(),baseRevision:1,replace:Array.from({length:20},(_,i)=>({id:'s'+i,script:'x'.repeat(40000)}))}).success,false,'slide scripts together within the script limit');
 });
+
+test('every tool call counts, also inside a JSON-RPC batch; malformed keys stop before any rate-limit write',async()=>{
+ const f=fixture();await f.access.admin({action:'settings',baseRevision:0,enabled:true},'owner');const {key}=await f.access.admin({action:'create',baseRevision:1,operationId:crypto.randomUUID(),label:'Batch',lifetime:'30',scopes:['cms:read']},'owner');
+ const adapter:AgentToolAdapter={workspace:async()=>({revision:1,pages:[]}),page:async()=>({}),help:async()=>({}),updateText:async()=>({}),createPage:async()=>({}),createSocial:async()=>({}),analytics:async()=>({})};
+ let requests=0,calls=0;const tools:string[]=[];
+ const batch=Array.from({length:5},(_,index)=>({jsonrpc:'2.0',id:index+1,method:'tools/call',params:{name:'cms_workspace',arguments:{}}}));
+ const send=(authorization:string|null,limitCall:(grant:unknown,tool:string)=>Promise<void>)=>agentHttp(new Request('https://cms.test/api/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream','mcp-protocol-version':'2025-03-26',...(authorization?{authorization}:{})},body:JSON.stringify(batch)}),{access:f.access,adapter,origin:async()=>'https://cms.test',limit:async()=>{requests++;},limitCall,safeError:e=>e instanceof Error?e.message:'Rejected'});
+ const answers=async(response:Response)=>(await response.text()).split('\n').filter(line=>line.startsWith('data: ')).map(line=>JSON.parse(line.slice(6))).flat();
+ const all=await answers(await send('Bearer '+key,async(_grant,tool)=>{calls++;tools.push(tool);}));
+ assert.equal(requests,2,'one HTTP request: the network and the key limit once each');
+ assert.equal(calls,5,'five tool calls in one batch count five times');
+ assert.deepEqual([...new Set(tools)],['cms_workspace']);
+ assert.equal(all.filter(answer=>answer.result&&!answer.result.isError).length,5);
+ // Over the per-call limit: the call is refused with the rate-limit code, the tool does not run.
+ const {AgentAccessError}=await import('../src/lib/server/agents/access');
+ let limitedCalls=0;
+ const refused=await answers(await send('Bearer '+key,async()=>{if(++limitedCalls>3)throw new AgentAccessError('Zu viele Anfragen.',429,'AGENT_RATE_LIMIT');}));
+ assert.equal(refused.filter(answer=>answer.result&&!answer.result.isError).length,3);
+ assert.equal(refused.filter(answer=>answer.result?.isError&&/AGENT_RATE_LIMIT/.test(answer.result.content[0].text)).length,2);
+ // No key, a malformed key, another scheme: 401 without touching the rate limit (no database write for probes).
+ requests=0;
+ assert.equal((await send(null,async()=>{})).status,401);
+ assert.equal((await send('Bearer nonsense',async()=>{})).status,401);
+ assert.equal((await send('Bearer cmsmcp_'+'0'.repeat(32)+'.short',async()=>{})).status,401);
+ assert.equal((await send('Basic '+Buffer.from('a:b').toString('base64'),async()=>{})).status,401);
+ assert.equal(requests,0);
+});
+
+test('a new password ends the keys and OAuth connections of that account only, kept in the history',async()=>{
+ const f=fixture();await f.access.admin({action:'settings',baseRevision:0,enabled:true},'admin');
+ const first=await f.access.admin({action:'create',baseRevision:1,operationId:crypto.randomUUID(),label:'Eins',lifetime:'30',scopes:['cms:read']},'admin');
+ await f.access.admin({action:'create',baseRevision:2,operationId:crypto.randomUUID(),label:'Zwei',lifetime:'endless',scopes:['cms:read']},'admin');
+ const connection=await f.access.connect({label:'Claude',scopes:['cms:read'],lifetime:'30',owner:'admin',oauth:{client:'Claude',host:'claude.ai',kind:'metadata'},reference:'ref'});
+ const grant=await f.access.authenticate('Bearer '+first.key);
+ assert.equal(await f.access.revokeAll('redaktion.beispiel'),0,'a team account issues no keys');
+ const revision=f.get().revision;
+ assert.equal(await f.access.revokeAll('admin'),3);
+ assert.equal(f.get().enabled,true,'the switch stays as it was');
+ assert.equal(f.get().revision,revision+1);
+ assert.ok(f.get().keys.every(entry=>entry.revokedAt),'revoked, still listed');
+ assert.ok(f.get().keys.some(entry=>entry.id===connection.id));
+ await assert.rejects(()=>f.access.check(grant));
+ await assert.rejects(()=>f.access.authenticate('Bearer '+first.key));
+ assert.equal(await f.access.revokeAll('admin'),0,'nothing left to end');
+ assert.equal(f.get().revision,revision+1,'no write without an active key');
+});
+
+test('agent writes count against a daily quota and stop at 150 presentations; a new password ends the agent keys',async()=>{
+ const {readFileSync}=await import('node:fs');const source=(file:string)=>readFileSync(file,'utf8');
+ const store=source('src/lib/server/agents/store.ts');
+ assert.match(store,/export const AGENT_WRITE_KB_PER_DAY=20\*1024;/);
+ assert.match(store,/export const AGENT_MAX_PRESENTATIONS=150;/);
+ assert.match(store,/consumeQuota\('mcp-write-kb:'\+g\.keyId,Buffer\.byteLength\(JSON\.stringify\(input\)\)\/1024,AGENT_WRITE_KB_PER_DAY,86400\)/);
+ assert.match(store,/create:async\(g,input\)=>\{await agentWriteQuota\(g,input\);/);
+ assert.match(store,/update:async\(g,input\)=>\{await agentWriteQuota\(g,input\);/);
+ assert.match(store,/if\(await countRecords\('presentations'\)>=AGENT_MAX_PRESENTATIONS\)throw new AppError/);
+ const db=source('src/lib/db.ts');
+ assert.match(db,/export async function rateLimit\(key:string,max:number,windowSeconds:number\):Promise<void>\{return consumeQuota\(key,1,max,windowSeconds\);\}/);
+ assert.match(db,/export async function countRecords\(collection:string\):Promise<number>/);
+ const route=source('src/app/api/admin/[...action]/route.ts');
+ assert.match(route,/await changePassword\(verified,await hashPassword\(values\.newPassword\),session\.accountId\);\n(?:[^\n]*\/\/[^\n]*\n)+\s*const agentKeysEnded=await \(await import\('@\/lib\/server\/agents\/access-store'\)\)\.agentAccess\.revokeAll\(session\.accountId\?\?'admin'\);\n\s*return json\(\{ok:true,agentKeysEnded\}\);/);
+ assert.match(source('src/components/admin/site-settings.tsx'),/agentKeysEnded > 0 \? " " \+ t\("Alle KI-Verbindungen und API-Schlüssel wurden getrennt\./);
+ assert.match(source('src/lib/server/agents/oauth.ts'),/if\(process\.env\.VERCEL\)throw new Error\('AUTH_SECRET fehlt oder ist zu kurz/);
+ const mcp=source('src/app/api/mcp/route.ts');
+ assert.match(mcp,/limitCall:grant=>limited\(async\(\)=>\{await rateLimit\('mcp-call:'\+grant\.keyId,60,60\);await rateLimit\('mcp-day:'\+grant\.keyId,2000,86400\);\}\)/);
+});

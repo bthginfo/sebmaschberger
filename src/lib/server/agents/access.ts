@@ -82,7 +82,22 @@ export function createAgentAccess(repo:AgentAccessRepository,now=()=>new Date().
  }
  /** Revokes a key or connection at once (reused authorization code or refresh token, token revocation by its client). */
  async function revoke(id:string){await repo.mutateControl(previous=>{const current=mcpControlSchema.parse(previous??defaultMcpControl()),at=now();if(!current.keys.some(k=>k.id===id&&!k.revokedAt))return current;return{...current,revision:current.revision+1,keys:current.keys.map(k=>k.id===id?{...k,revokedAt:at}:k)};});}
+ /**
+  * After a password change: every active API key and OAuth connection of that account ends (revoked, kept in the history).
+  * The switch stays as it was; the account connects its AI again. Returns how many were active.
+  */
+ async function revokeAll(owner:string){
+  const activeOf=(control:McpControl,at:string)=>control.keys.filter(k=>k.createdBy===owner&&!k.revokedAt&&!expired(k,at));
+  if(!activeOf(await read(),now()).length)return 0;
+  let ended=0;
+  await repo.mutateControl(previous=>{
+   const current=mcpControlSchema.parse(previous??defaultMcpControl()),at=now(),active=activeOf(current,at);
+   ended=active.length;if(!ended)return current;
+   return{...current,revision:current.revision+1,keys:current.keys.map(k=>active.includes(k)?{...k,revokedAt:at}:k)};
+  });
+  return ended;
+ }
  async function check(grant:AgentGrant,scope?:McpScope){if(repo.ownerActive&&!await repo.ownerActive(grant.owner))throw new AgentAccessError('Der zugehörige Administrationszugang ist nicht mehr freigegeben.',401,'AGENT_OWNER');return assertAgentGrant(await read(),grant,scope,now());}
  async function audit(grant:AgentGrant,tool:string,outcome:AgentAudit['outcome'],code=''){try{await repo.audit({id:randomUUID(),keyId:grant.keyId,tool,at:now(),outcome,code:code.slice(0,80)});}catch{/* Audit failure never repeats an already committed CMS change. */}}
- return{workspace,admin,authenticate,check,audit,connect,revoke,control:read};
+ return{workspace,admin,authenticate,check,audit,connect,revoke,revokeAll,control:read};
 }

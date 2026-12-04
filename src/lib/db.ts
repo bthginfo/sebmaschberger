@@ -237,13 +237,18 @@ export async function recordParts<T extends Record<string,unknown>>(collection:s
   const rows=await query(`SELECT id,jsonb_build_object(${fields}) AS part FROM ws_records WHERE collection=$1${range} ORDER BY created_at DESC LIMIT 3000`,[collection,...values,...(ids?[ids.from,ids.to]:[])],'records.parts');
   return rows.map(row=>({id:String(row.id),...Object.fromEntries(Object.entries(row.part as Record<string,unknown>).filter(([,value])=>value!==null))}) as Partial<T>&{id:string});
 }
+/** Number of records in a collection (without reading them). */
+export async function countRecords(collection:string):Promise<number>{await initialize();if(!sql)return Object.keys((await readLocal()).records).filter(k=>k.startsWith(collection+':')).length;const rows=await query(`SELECT count(*)::int AS n FROM ws_records WHERE collection=$1`,[collection]);return Number(rows[0]?.n??0);}
 export async function deleteCollection(collection:string):Promise<void>{await initialize();if(!sql){await withLocal(store=>{for(const k of Object.keys(store.records))if(k.startsWith(collection+':'))delete store.records[k];});return;}await query(`DELETE FROM ws_records WHERE collection=$1`,[collection]);}
-export async function rateLimit(key:string,max:number,windowSeconds:number):Promise<void>{
+export async function rateLimit(key:string,max:number,windowSeconds:number):Promise<void>{return consumeQuota(key,1,max,windowSeconds);}
+/** Like rateLimit, but one call may use up more than one unit (e.g. kilobytes an agent writes in a day). */
+export async function consumeQuota(key:string,amount:number,max:number,windowSeconds:number):Promise<void>{
+  const units=Math.max(1,Math.ceil(amount));
   const blocked=blockedUntil.get(key);if(blocked&&blocked>Date.now())throw new AppError('Bitte versuchen Sie es in einigen Minuten erneut.',429);
   if(blocked)blockedUntil.delete(key);
   await initialize();
-  if(!sql){await withLocal(store=>{const entry=store.records['limit:'+key] as {count:number;reset:number}|undefined;const now=Date.now();if(!entry||entry.reset<now)store.records['limit:'+key]={count:1,reset:now+windowSeconds*1000};else {entry.count++;if(entry.count>max)throw new AppError('Bitte versuchen Sie es in einigen Minuten erneut.',429);}});return;}
-  const rows=await query(`INSERT INTO ws_limits(key,count,reset_at) VALUES($1,1,now()+$2*interval '1 second') ON CONFLICT(key) DO UPDATE SET count=CASE WHEN ws_limits.reset_at<now() THEN 1 ELSE ws_limits.count+1 END, reset_at=CASE WHEN ws_limits.reset_at<now() THEN now()+$2*interval '1 second' ELSE ws_limits.reset_at END RETURNING count,reset_at`,[key,windowSeconds]);
+  if(!sql){await withLocal(store=>{const entry=store.records['limit:'+key] as {count:number;reset:number}|undefined;const now=Date.now();if(!entry||entry.reset<now){store.records['limit:'+key]={count:units,reset:now+windowSeconds*1000};if(units>max)throw new AppError('Bitte versuchen Sie es in einigen Minuten erneut.',429);}else {entry.count+=units;if(entry.count>max)throw new AppError('Bitte versuchen Sie es in einigen Minuten erneut.',429);}});return;}
+  const rows=await query(`INSERT INTO ws_limits(key,count,reset_at) VALUES($1,$3::int,now()+$2*interval '1 second') ON CONFLICT(key) DO UPDATE SET count=CASE WHEN ws_limits.reset_at<now() THEN $3::int ELSE ws_limits.count+$3::int END, reset_at=CASE WHEN ws_limits.reset_at<now() THEN now()+$2*interval '1 second' ELSE ws_limits.reset_at END RETURNING count,reset_at`,[key,windowSeconds,units]);
   if(Number(rows[0].count)>max){if(blockedUntil.size>=2048)blockedUntil.delete(blockedUntil.keys().next().value!);blockedUntil.set(key,new Date(rows[0].reset_at as string).getTime());throw new AppError('Bitte versuchen Sie es in einigen Minuten erneut.',429);}
 }
 /**

@@ -226,6 +226,7 @@ export const adminModuleEnglish: Readonly<Record<string, string>> = {
   "Passwörter verbergen": "Hide passwords",
   "Passwörter anzeigen": "Show passwords",
   "Das Passwort wurde geändert.": "Password changed.",
+  "Alle KI-Verbindungen und API-Schlüssel wurden getrennt. Verbinden Sie Ihre KI bei Bedarf unter „KI & Agenten“ neu.": "All AI connections and API keys were disconnected. Connect your AI again under “AI & agents” when needed.",
   "Gestaltung der Website": "Website design",
   "Standard-Entwurf": "Default design",
   "Diese Gestaltung wird für Besucher vorausgewählt. Während der Entwurfsphase kann sie über den Umschalter gewechselt werden.": "Visitors see this design by default. You can switch designs during the draft stage.",

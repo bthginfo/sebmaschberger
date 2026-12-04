@@ -159,3 +159,14 @@ Prüfung für 1.58.4 am 4. Dezember 2026 (Präsentationsübersicht auf Smartphon
 | Scrollen bis zum Ende auf iPhone 13 und bei 320 × 568 | letzte Karte endet über der Tab-Leiste (563 < 592 px, 467 < 496 px) |
 | Geöffnete Präsentation | füllt weiter den Bildschirm (Höhe = Fensterhöhe, `overflow: hidden`) |
 | `npm run typecheck`, `npm test` (760 Tests), `npm run build` | bestanden |
+
+Prüfung für 1.58.5 am 4. Dezember 2026 (Grenzen des KI-Zugangs nach der Sicherheitsprüfung eines anderen CMS derselben Linie), lokaler Produktions-Build auf Port 3112 mit Sandbox-Daten (`scripts/help-guides/sandbox.mjs`), Präsentations-Studio an, SMTP aus:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| KI-Zugang aus: `GET`/`POST /api/mcp` (ohne, mit Schlüssel) und Freigabeseite | 404; keine neue Zeile in der Ratenbegrenzung |
+| KI-Zugang an: ohne Schlüssel, `Bearer cmsmcp_nope`, `Basic` | 401 mit `resource_metadata`; keine neue Zeile in der Ratenbegrenzung |
+| Eine Anfrage mit einem JSON-RPC-Stapel aus 70 `cms_workspace`-Aufrufen | 60 ausgeführt, 10 mit `AGENT_RATE_LIMIT` abgewiesen; Tageszähler 60 |
+| `presentation_create` aus einer Gliederung | angelegt; Eingabe zählt gegen das Tageskontingent (`mcp-write-kb`) |
+| Passwort der Inhaberin geändert | Antwort `agentKeysEnded: 2`; der Schlüssel antwortet danach mit 401; Schalter bleibt an, beide Schlüssel widerrufen im Verlauf |
+| `npm run typecheck`, `npm test` (764 Tests), `npm run build` | bestanden |

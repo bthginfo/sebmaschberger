@@ -143,7 +143,11 @@ const route=handler(async(request:Request)=>{
     const values=z.object({currentPassword:z.string().max(1000),newPassword:z.string().min(12,'Bitte verwenden Sie mindestens 12 Zeichen.').max(200)}).parse(await readJson(request,5000));
     const verified=await checkPassword(values.currentPassword,session.accountId);
     if(!verified)throw new AppError('Das bisherige Passwort ist nicht korrekt.',400);
-    await changePassword(verified,await hashPassword(values.newPassword),session.accountId);return json({ok:true});
+    await changePassword(verified,await hashPassword(values.newPassword),session.accountId);
+    // A new password also ends the agent keys and AI connections this account issued (only the owner, 'admin', issues any):
+    // a stolen session must not leave a working key behind.
+    const agentKeysEnded=await (await import('@/lib/server/agents/access-store')).agentAccess.revokeAll(session.accountId??'admin');
+    return json({ok:true,agentKeysEnded});
   }
   if(action==='media'&&method==='GET')return json({media:await listMedia()});
   if(action==='media'&&method==='POST'){

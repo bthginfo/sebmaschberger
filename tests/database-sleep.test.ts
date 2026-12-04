@@ -66,3 +66,20 @@ test('public widgets read cached lists; the writes that change them expire the c
  assert.match(publishing,/revalidateTag\('ws-consultations-public',\{expire:0\}\);revalidateTag\('ws-commerce-catalog',\{expire:0\}\);/);
  assert.match(read('src/lib/server/public-widgets.ts'),/consultationsTag = 'ws-consultations-public';\nexport const catalogTag = 'ws-commerce-catalog';/);
 });
+
+test('probes of the agent endpoints read on/off from the cached discovery, not from Postgres',()=>{
+ // /api/mcp answers 404 while agent access is off and takes the origin from the cached discovery; the consent page too.
+ const mcp=read('src/app/api/mcp/route.ts');
+ const gate=mcp.indexOf('await agentDiscovery()'),off=mcp.indexOf('if(!discovery.enabled)return Response.json'),handler=mcp.indexOf('return agentHttp(');
+ assert.ok(gate>0&&off>gate&&handler>off,'on/off is checked before the MCP handler runs');
+ assert.match(mcp,/origin:async\(\)=>discovery\.origin/);
+ assert.doesNotMatch(mcp,/getSettings\(/);
+ const consent=read('src/lib/server/agents/consent.ts');
+ assert.match(consent,/const discovery=await agentDiscovery\(\),origin=discovery\.origin;\n if\(!discovery\.enabled\|\|[^\n]*\n const session=await request\.session\(\);/);
+ assert.doesNotMatch(consent,/getSettings\(|agentAccess\.control\(\)/);
+ assert.match(read('src/app/admin/agents/authorize/page.tsx'),/\{session:getSession,host:/,'the session is read only after the gate');
+ // Requests without a well-formed key or token stop before the Postgres rate limit.
+ const transport=read('src/lib/server/agents/transport.ts');
+ assert.ok(transport.indexOf('if(!BEARER.test(')>0&&transport.indexOf('if(!BEARER.test(')<transport.indexOf("await deps.limit('request')"));
+ assert.match(transport,/try\{await access\.check\(grant,scope\);await limitCall\?\.\(grant,name\);const value=await run\(/);
+});

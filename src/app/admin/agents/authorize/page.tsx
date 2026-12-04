@@ -15,7 +15,7 @@ export function generateMetadata(){return adminMetadata('/admin/agents/authorize
 
 export default async function AgentAuthorizePage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
  const request=await headers(),query=await searchParams;
- const page=await agentConsentPage(pickAuthorizationParams(query),{session:await getSession(),host:request.get('host'),fetchSite:request.get('sec-fetch-site'),hop:query.ws_hop==='1'});
+ const page=await agentConsentPage(pickAuthorizationParams(query),{session:getSession,host:request.get('host'),fetchSite:request.get('sec-fetch-site'),hop:query.ws_hop==='1'});
  if(page.kind==='not-found')notFound();
  if(page.kind==='login'||page.kind==='redirect')redirect(page.url);
  const config=await publishedContent().then(content=>content.config).catch(()=>undefined);
