@@ -1,6 +1,6 @@
 {
   "id": "website-starter",
-  "version": "1.58.3",
+  "version": "1.58.4",
   "repository": "https://github.com/bthginfo/website-starter",
   "stack": "nextjs-react-typescript",
   "runtime": "node-24",

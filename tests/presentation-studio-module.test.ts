@@ -721,3 +721,13 @@ test('the offline studio download: CMS session with rights, 404 while off, a pri
   assert.deepEqual(AGENT_PROVIDERS.map(entry => entry.id), ['claude', 'chatgpt', 'gemini', 'copilot', 'entwickler'], 'the anchors of the guide card exist on the agents page');
   assert.match(source('src/lib/workspace/agents-panel.ts'), /card\.id='verbunden'/);
 });
+
+test('the presentation overview fits a 320 px phone and scrolls with the window', () => {
+  // One column that never grows past the screen: the filter chips scroll sideways instead of widening the page.
+  assert.match(source('src/components/admin/presentations/presentations.module.css'), /^\.page \{ display: grid; grid-template-columns: minmax\(0, 1fr\);/m);
+  assert.match(source('src/components/admin/presentations/presentations.module.css'), /^\.chips \{[^}]*overflow-x: auto;/m);
+  // The overview leaves the full-screen editor shell; an open presentation keeps it.
+  const admin = source('src/styles/admin.css');
+  assert.match(admin, /\.cms-app--editor:has\(:is\(\[data-presentation-studio\], \.cms-blog-view > \.cms-page\)\) \{ height: auto; min-height: 100dvh; overflow: visible; \}/);
+  assert.match(admin, /\.cms-main--editor:has\(:is\(\[data-presentation-studio\], \.cms-blog-view > \.cms-page\)\) \{ display: block; \}/);
+});

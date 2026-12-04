@@ -150,3 +150,12 @@ Prüfung für 1.58.3 am 4. Dezember 2026 (Abgleich mit den Fehlerbehebungen der 
 | Einstellungen | Suchfeld 42 px (Handy 44 px), Eingabe in voller Höhe; 10 px zwischen Standard-Vorschaubild und Hinweis |
 | `npm run verify:local -- http://localhost:3102` | Login, Herkunftsschutz, Entwurf, Konfliktschutz, Veröffentlichung/Cache, Kontaktpostfach und Export erfolgreich |
 | `npm run typecheck`, `npm test` (759 Tests), `npm run build` | bestanden |
+
+Prüfung für 1.58.4 am 4. Dezember 2026 (Präsentationsübersicht auf Smartphones), lokaler Produktions-Build auf Port 3109 mit Sandbox-Daten, Präsentations-Studio an, 18 Präsentationen, Chromium über Playwright bei iPhone 13, 320 × 568 (Touch) und 1440 × 900:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Breite der Übersicht bei 320, 360 und 390 px | Seite so breit wie der Bildschirm (vorher 371 px bei 320 und 360 px, weil die Filterzeile „Alle · Von mir · Erwähnungen · Archiv“ die Spalte verbreiterte); die Filterzeile scrollt seitlich |
+| Scrollen bis zum Ende auf iPhone 13 und bei 320 × 568 | letzte Karte endet über der Tab-Leiste (563 < 592 px, 467 < 496 px) |
+| Geöffnete Präsentation | füllt weiter den Bildschirm (Höhe = Fensterhöhe, `overflow: hidden`) |
+| `npm run typecheck`, `npm test` (760 Tests), `npm run build` | bestanden |
