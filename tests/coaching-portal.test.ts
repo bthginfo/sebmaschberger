@@ -86,3 +86,23 @@ test('ads and keywords only promise what the landing pages offer and link to pub
   assert.ok(campaign.setup.includes('Displaynetzwerk und Suchnetzwerk-Partner ausschalten'));
   assert.ok(campaign.setup.includes('utm_source=google&utm_medium=cpc'));
 });
+
+test('every ad and sitelink points to sebmaschberger.com, and drafts saved with the Vercel address move there', () => {
+  const campaign=seedCampaign();
+  const landings=[...campaign.groups.map(group=>group.landing),...campaign.sitelinks.map(link=>link.landing)];
+  assert.ok(landings.every(landing=>new URL(landing).origin==='https://sebmaschberger.com'),landings.join(' '));
+  assert.doesNotMatch(JSON.stringify(campaign),/vercel\.app/u);
+  const old=structuredClone(campaign);
+  old.groups[0].landing='https://sebmaschberger-coaching.vercel.app/coaching';
+  old.sitelinks[0].landing='https://sebmaschberger-coaching.vercel.app/kontakt';
+  old.setup=old.setup.replace(/Zielseiten und Sitelinks verweisen auf sebmaschberger\.com\. Aktiviere die Anzeigen erst, wenn dort diese Website erscheint\./u,
+    'Wird eine eigene Domain verbunden, alle Zielseiten und Sitelinks auf sie umstellen.');
+  const saved={campaign:old,revision:4,status:'approved' as const,approvedAt:'2026-12-04T10:00:00Z'};
+  const loaded=updateEarlierDraft(saved);
+  assert.equal(loaded.campaign.groups[0].landing,'https://sebmaschberger.com/coaching');
+  assert.equal(loaded.campaign.sitelinks[0].landing,'https://sebmaschberger.com/kontakt');
+  assert.match(loaded.campaign.setup,/Aktiviere die Anzeigen erst, wenn dort diese Website erscheint/u);
+  assert.equal(loaded.revision,4);
+  assert.equal(updateEarlierDraft(loaded),loaded);
+  assert.equal(campaignSchema.safeParse(loaded.campaign).success,true);
+});

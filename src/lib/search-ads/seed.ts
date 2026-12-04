@@ -1,7 +1,9 @@
 import { additionalKeywords } from './keywords';
 import { campaignSchema, launchPlan } from './model';
 import type { Campaign, CampaignGroup, CampaignRecord } from './model';
-const origin = 'https://sebmaschberger-coaching.vercel.app';
+// Ads link to Sebastian's own domain. Drafts saved with the earlier Vercel address move to it when they load.
+const origin = 'https://sebmaschberger.com';
+const previousOrigin = 'https://sebmaschberger-coaching.vercel.app';
 // Every promise in these ads is on the landing pages: 1:1 online coaching for men from 30, short check-ins, training at home,
 // outdoors or in the gym, nutrition without counting calories, German and English, a free first call and the verified IFBB title.
 const shared = ['Kostenloses Erstgespräch','IFBB Elite Pro als Coach','Für Männer ab 30','Zu Hause, draußen, im Studio','Online auf Deutsch & Englisch','Fit für deinen Alltag'];
@@ -36,6 +38,8 @@ group('personal-training','06 | Personal Training online','Suchende nach einem P
 ['Personal Training online','Online Personal Trainer','Dein Trainer, online 1:1','Persönlicher Trainingsplan','Feedback zu deinem Training','Training ohne Anfahrt','Übungen passend für dich','Feste Ansprechperson','Trainer mit Profi-Erfahrung'],
 ['Ich begleite dich online beim Training zu Hause, draußen oder im Studio, mit Feedback.','Wir sprechen über dein Ziel, deine Zeit und Erfahrung. Das Erstgespräch ist kostenlos.','Du bekommst eine feste Ansprechperson für Training, Ernährung und Erholung.','IFBB Elite Pro seit 2018. Heute begleite ich Einsteiger und Wiedereinsteiger ab 30.'])
 ];
+const previousDomainNote = 'Wird eine eigene Domain verbunden, alle Zielseiten und Sitelinks auf sie umstellen.';
+const domainNote = 'Zielseiten und Sitelinks verweisen auf sebmaschberger.com. Aktiviere die Anzeigen erst, wenn dort diese Website erscheint.';
 const previousStart = '25 € pro Tag als editierbarer Vorschlag. Zuerst die Gruppen mit der stärksten Buchungsabsicht beobachten. Kampagne in Google Ads pausiert importieren.';
 const start = '10 € pro Tag zum Start. Die Startauswahl enthält Online Fitness-Coaching und Personal Training online mit je acht genau passenden Keywords. Lade Keywords und Anzeigen der Startauswahl als CSV, importiere sie pausiert und aktiviere sie nach deiner Prüfung.';
 export const urlSuffix = 'utm_source=google&utm_medium=cpc&utm_campaign=suche-erstgespraech';
@@ -49,7 +53,7 @@ const draft: Campaign = {
     'Unter Termine echte freie Zeitfenster für das Erstgespräch eintragen und abgelaufene Beispieltermine löschen. Ohne freie Termine sehen Besucher auf /kontakt nur das Nachrichtenformular.',
     'Finales URL-Suffix auf Kampagnenebene: ' + urlSuffix + '. Damit zeigt die Statistik im CMS Besuche und Anfragen aus der Kampagne, wenn Besucher der Statistik zustimmen.',
     'Die Website sendet keine Conversions an Google Ads. Bewerte die Kampagne deshalb zuerst über Anfragen und Termine im CMS. Für Gebote auf Conversions braucht es ein Google-Ads-Conversion-Tag mit eigener Einwilligung im Cookie-Banner.',
-    'Zielseiten öffnen und jede Anzeige auf dem Smartphone gegenlesen. Budget, Standort und Sprache in Google Ads bestätigen. Wird eine eigene Domain verbunden, alle Zielseiten und Sitelinks auf sie umstellen.',
+    'Zielseiten öffnen und jede Anzeige auf dem Smartphone gegenlesen. Budget, Standort und Sprache in Google Ads bestätigen. ' + domainNote,
     'Nach dem Start einmal pro Woche den Bericht „Suchbegriffe“ prüfen und unpassende Begriffe als Ausschlüsse ergänzen. Weitere Gruppen aus dem Pool erst aktivieren, wenn die Anfragen passen. Suchvolumen und Gebote vorher im Keyword-Planer prüfen.'
   ].join('\n\n'),
   groups,
@@ -75,7 +79,20 @@ export function seedCampaign() {
   })) });
 }
 
-export function updateEarlierDraft(record: CampaignRecord): CampaignRecord {
+function onOwnDomain(record: CampaignRecord): CampaignRecord {
+  const move = (url: string) => url === previousOrigin || url.startsWith(previousOrigin + '/') ? origin + url.slice(previousOrigin.length) : url;
+  const {campaign} = record;
+  const moved = campaign.groups.some(group=>move(group.landing)!==group.landing) || campaign.sitelinks.some(link=>move(link.landing)!==link.landing)
+    || campaign.setup.includes(previousDomainNote);
+  if (!moved) return record;
+  return { ...record, campaign:{ ...campaign,
+    groups:campaign.groups.map(group=>({...group,landing:move(group.landing)})),
+    sitelinks:campaign.sitelinks.map(link=>({...link,landing:move(link.landing)})),
+    setup:campaign.setup.replace(previousDomainNote,domainNote) } };
+}
+
+export function updateEarlierDraft(saved: CampaignRecord): CampaignRecord {
+  const record = onOwnDomain(saved);
   const {campaign} = record;
   if (campaign.launch) return record;
   const key = (term:string)=>term.trim().toLowerCase().replace(/\s+/gu,' ');
