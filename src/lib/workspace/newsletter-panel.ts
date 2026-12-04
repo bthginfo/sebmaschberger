@@ -130,7 +130,7 @@ export function mountNewsletterPanel(root:HTMLElement, initialCopy: WorkspaceCop
   container.append(row);return container;
  }
  function composer(current?:CampaignView){
-  const editor=node('section','','nl-editor'),actions=node('div','','nl-row');
+  const editor=node('section','','nl-editor'),actions=node('div','','nl-row');editor.dataset.help='newsletter-editor';
   const saved=current?.status??'draft',editable=saved==='draft';
   const title=node('div','','nl-row nl-between');
   title.append(node('h2',draft!.subject||t("Neue Ausgabe")),badge(t(campaignLabels[saved])));
@@ -192,9 +192,10 @@ export function mountNewsletterPanel(root:HTMLElement, initialCopy: WorkspaceCop
  }
  function campaigns(){
   const wrapper=node('div','','nl-compose'),list=node('aside','','nl-list');
-  list.append(node('h2',t("Ausgaben")),button(t("Neue Ausgabe"),()=>{
+  const create=button(t("Neue Ausgabe"),()=>{
    if(!discard())return;choose();draft=newDraft();dirty=true;render();
-  },true));
+  },true);create.dataset.help='newsletter-new';
+  list.dataset.help='newsletter-list';list.append(node('h2',t("Ausgaben")),create);
   if(!data!.campaigns.length)list.append(node('p',t("Ihre Entwürfe und versendeten Ausgaben erscheinen hier."),'nl-muted'));
   for(const item of data!.campaigns){
    const link=button(item.subject,()=>{if(!discard())return;choose(item.id);render();});
@@ -238,7 +239,7 @@ export function mountNewsletterPanel(root:HTMLElement, initialCopy: WorkspaceCop
   return row;
  }
  function audience(){
-  const layout=node('div','','nl-audience'),people=node('section','','nl-editor'),groups=node('section','','nl-editor');
+  const layout=node('div','','nl-audience'),people=node('section','','nl-editor'),groups=node('section','','nl-editor');layout.dataset.help='newsletter-audience';
   const search=input(query,'search'),list=node('div','','nl-person-list');
   const fill=()=>{
    const filtered=data!.subscribers.filter(person=>person.email.toLowerCase().includes(query.toLowerCase()));
@@ -263,7 +264,7 @@ export function mountNewsletterPanel(root:HTMLElement, initialCopy: WorkspaceCop
   layout.append(people,groups);return layout;
  }
  function settings(){
-  const card=node('section','','nl-editor nl-setup');
+  const card=node('section','','nl-editor nl-setup');card.dataset.help='newsletter-setup';
   card.append(node('h2',t("Newsletter einrichten")),
    badge(data!.mailReady?t("Mailversand und Absender bereit"):t("Mailversand oder Absender fehlen")),
    node('p',t("Absenderangaben: {0}", { 0: [data!.brand.legalName,data!.brand.email].filter(Boolean).join(' · ') }),'nl-muted'),
@@ -276,9 +277,9 @@ export function mountNewsletterPanel(root:HTMLElement, initialCopy: WorkspaceCop
  function render(){
   if(disposed||!data)return;
   const heading=node('header','','nl-header'),tabs=node('nav','','nl-row nl-tabs');
-  tabs.setAttribute('aria-label',t("Newsletter-Bereiche"));
+  tabs.setAttribute('aria-label',t("Newsletter-Bereiche"));tabs.dataset.help='newsletter-tabs';
   for(const [id,label] of [['campaigns','Ausgaben'],['audience','Empfänger & Gruppen'],['settings','Einrichtung']] as const){
-   const tab=button(t(label),()=>changeView(id));tab.setAttribute('aria-current',view===id?'page':'false');tabs.append(tab);
+   const tab=button(t(label),()=>changeView(id));tab.setAttribute('aria-current',view===id?'page':'false');tab.dataset.tab=id;tabs.append(tab);
   }
   heading.append(node('p',t("E-MAIL · CMS"),'nl-overline'),node('h1','Newsletter'),
    node('p',t("Ausgaben gestalten, Empfänger verwalten und bestätigte Kontakte erreichen."),'nl-muted'),tabs);

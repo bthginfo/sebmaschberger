@@ -156,7 +156,11 @@ export function mountAnalyticsPanel(root:HTMLElement, initialCopy: WorkspaceCopy
  let data:Workspace|null=null,filters=defaultAnalyticsFilters(),view:View='overview',kind:Breakdown='pages',series:Series='views';
  let disposed=false,reportAbort:AbortController|undefined,liveAbort:AbortController|undefined,timer:ReturnType<typeof setTimeout>|undefined;
  let live:LiveReport|null=null,liveError='',liveBody:HTMLElement|undefined;
- const refresh=()=>{if(view==='live')void loadLive();else void load();};
+ // Every live poll queries Postgres; an unattended Live tab kept the database awake. Poll once a minute and pause
+ // after ten minutes until the owner resumes (or returns to the tab).
+ const livePollMs=60_000,liveWatchMs=10*60_000;let liveSince=0,livePaused=false;
+ const resumeLive=()=>{liveSince=Date.now();livePaused=false;void loadLive();};
+ const refresh=()=>{if(view==='live')resumeLive();else void load();};
  function stopLive(){clearTimeout(timer);liveAbort?.abort();}
  async function load(){
   reportAbort?.abort();const controller=reportAbort=new AbortController();
@@ -180,17 +184,17 @@ export function mountAnalyticsPanel(root:HTMLElement, initialCopy: WorkspaceCopy
   }catch(error){
    if(!controller.signal.aborted&&!disposed){liveError=(error as Error).message;drawLive();}
   }finally{
-   if(!controller.signal.aborted&&!disposed&&view==='live'&&document.visibilityState==='visible')timer=setTimeout(()=>void loadLive(),20_000);
+   if(!controller.signal.aborted&&!disposed&&view==='live'&&document.visibilityState==='visible'){if(Date.now()-liveSince<liveWatchMs)timer=setTimeout(()=>void loadLive(),livePollMs);else if(!livePaused){livePaused=true;drawLive();}}
   }
  }
  function visibility(){
   if(document.visibilityState==='hidden')stopLive();
-  else if(view==='live')void loadLive();
+  else if(view==='live')resumeLive();
  }
  function chooseView(next:View){
   if(view===next)return;
   stopLive();view=next;render();
-  if(next==='live')void loadLive();
+  if(next==='live')resumeLive();
  }
  function changeFilter(key:keyof AnalyticsFilters,value:string){
   filters={...filters,[key]:value};void load();
@@ -336,7 +340,9 @@ export function mountAnalyticsPanel(root:HTMLElement, initialCopy: WorkspaceCopy
    column.append(node('strong',number(item.visitors)));bar.style.setProperty('--fill',item.visitors/max*100+'%');
    column.append(bar,node('small',item.minutesAgo?'−'+item.minutesAgo+' min':t("Jetzt")));bars.append(column);
   }
-  activity.append(bars,node('p',liveError?t("Letzter Stand · {0}", { 0: clock(live.observedAt) }):t("Stand {0} · aktualisiert alle 20 s", { 0: clock(live.observedAt) }),'an-live-explain'));
+  const explain=node('p',liveError?t("Letzter Stand · {0}", { 0: clock(live.observedAt) }):livePaused?t("Stand {0} · pausiert nach 10 Minuten", { 0: clock(live.observedAt) }):t("Stand {0} · aktualisiert jede Minute", { 0: clock(live.observedAt) }),'an-live-explain');
+  activity.append(bars,explain);
+  if(livePaused&&!liveError){const resume=node('button',t("Live-Ansicht fortsetzen"),'cm-button an-live-resume');resume.setAttribute('type','button');resume.addEventListener('click',resumeLive);activity.append(resume);}
   hero.append(left,activity);liveBody.append(hero);
   if(liveError)liveBody.append(node('p',t(liveError),'an-note an-error'));
   if(!live.enabled){liveBody.append(node('p',t("Sobald die freiwillige Webstatistik aktiv ist, zeigt die Live-Ansicht aktuelle Signale."),'an-note'));return;}

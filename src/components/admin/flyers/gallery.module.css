@@ -1,0 +1,51 @@
+/* Template gallery of the "Neuer Flyer" dialog: format chips and cards with a printed-look preview. */
+
+.gallery { display: grid; gap: 14px; min-width: 0; }
+
+/* Chips: one row that scrolls sideways where it does not fit, with a soft fade at the end. */
+.filters {
+  display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 -2px; padding: 2px 2px 4px;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  padding-right: 24px;
+}
+.filters::-webkit-scrollbar { display: none; }
+.chip {
+  all: unset; box-sizing: border-box; flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px 0 14px;
+  border-radius: 999px; font-size: 13.5px; font-weight: 560; color: var(--cms-ink-2); background: var(--cms-fill); cursor: pointer; white-space: nowrap;
+  transition: background-color var(--cms-fast, 160ms), color var(--cms-fast, 160ms);
+}
+.chip:hover { color: var(--cms-ink); }
+.chip:focus-visible { outline: 2px solid var(--cms-ring); outline-offset: 2px; }
+.chip[aria-checked="true"] { background: var(--cms-ink); color: var(--cms-surface); }
+.count { min-width: 18px; padding: 1px 6px; border-radius: 999px; font-size: 11.5px; font-weight: 600; line-height: 16px; text-align: center; background: color-mix(in oklab, currentColor 14%, transparent); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 272px), 1fr)); gap: 14px; }
+.card {
+  all: unset; box-sizing: border-box; display: grid; grid-template-rows: auto 1fr; min-width: 0; border-radius: var(--cms-r-md);
+  background: var(--cms-surface-2); box-shadow: inset 0 0 0 1px var(--cms-line); cursor: pointer; overflow: hidden;
+}
+.card:hover { box-shadow: inset 0 0 0 1px var(--cms-line-strong); }
+.card:focus-visible { outline: 2px solid var(--cms-ring); outline-offset: 2px; }
+.card[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--cms-accent); background: var(--cms-accent-tint); }
+.stage {
+  display: grid; place-items: center; height: 178px; margin: 8px 8px 0; border-radius: var(--cms-r-sm); overflow: hidden;
+  background: color-mix(in oklab, var(--cms-canvas) 86%, var(--cms-ink) 14%);
+}
+.text { display: grid; gap: 3px; align-content: start; padding: 10px 12px 13px; }
+.text strong { font-size: 14px; font-weight: 620; line-height: 1.3; }
+.format { font-size: 12px; font-weight: 560; color: var(--cms-ink-2); }
+.description { font-size: 12.5px; line-height: 1.42; color: var(--cms-muted); }
+
+/* Preview: every printed part as a sheet of paper; folded insides show their folds. */
+.preview { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.sheet { position: relative; flex: none; background: #fff; overflow: hidden; box-shadow: 0 1px 2px rgba(10, 16, 28, .2), 0 8px 20px -8px rgba(10, 16, 28, .4); }
+.panel { position: absolute; top: 0; }
+.fold { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed rgba(10, 16, 28, .28); }
+
+@media (pointer: coarse) {
+  .chip { min-height: 44px; padding: 0 14px 0 16px; font-size: 14px; }
+}
+@media (max-width: 759px) {
+  .grid { gap: 12px; }
+  .stage { height: 168px; }
+}

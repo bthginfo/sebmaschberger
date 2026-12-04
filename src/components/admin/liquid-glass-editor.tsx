@@ -7,14 +7,16 @@ import { Button, Field, Select, Toggle } from "./admin-ui";
 
 export function LiquidGlassEditor({ config, onChange }: { config: SiteConfig; onChange: (config: SiteConfig) => void }) {
   const { t } = useAdminLanguage();
-  const selected = config.theme.aesthetic === "liquid-glass" && (config.designVariant ?? 1) === 1;
+  const activeAesthetic = (config.designVariant ?? 1) === 1 ? config.theme.aesthetic ?? "standard" : "standard";
+  const selected = activeAesthetic === "liquid-glass";
   const settings = liquidGlassSettings(config.theme.glass);
   const update = (patch: Partial<LiquidGlassSettings>) => onChange({ ...config, theme: { ...config.theme, glass: { ...settings, ...patch } } });
   const range = (label: string, key: "intensity" | "speed" | "depth" | "revealDuration", min = 0, max = 100, step = 1) => <Field label={t(label)} hint={`${settings[key]}${key === "revealDuration" ? " ms" : " %"}`}><input type="range" min={min} max={max} step={step} value={settings[key]} onChange={event => update({ [key]: Number(event.target.value) })} style={{ width: "100%" }} /></Field>;
   return <div className="cms-form-section" data-liquid-glass-editor="">
     <h3>{t("Look & räumliche Tiefe")}</h3>
     <Field label={t("Visueller Stil")} hint={t("Liquid Glass ergänzt Panorama. Inhalte und Profil bleiben erhalten; Speichern und Veröffentlichen geben den Entwurf frei.")}>
-      <Select value={selected ? "liquid-glass" : "standard"} onChange={event => onChange(event.target.value === "liquid-glass" ? applyLiquidGlass(config) : { ...config, theme: { ...config.theme, aesthetic: "standard" } })}>
+      <Select value={activeAesthetic} onChange={event => onChange(event.target.value === "liquid-glass" ? applyLiquidGlass(config) : { ...config, theme: { ...config.theme, aesthetic: "standard" } })}>
+        {activeAesthetic === "photo-atlas" && <option value="photo-atlas">Photo Atlas</option>}
         <option value="standard">{t("Stil des gewählten Entwurfs")}</option><option value="liquid-glass">Liquid Glass · iOS</option>
       </Select>
     </Field>

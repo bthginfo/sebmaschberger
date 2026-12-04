@@ -15,6 +15,8 @@ Lokal `npm ci`, `npm run setup`, `npm run dev`. Lokale Tests nutzen `.data`. Ser
 
 ## Freigabe
 
+Vor der Abnahme `npm run help:capture` ausführen, damit die Hilfe die Website des Kunden zeigt. Danach `npm run build` und `npm test`; Inhalte der Live-Website lassen sich mit `--content=<Sicherung>` aus „Inhalte sichern“ verwenden ([Bebilderte Anleitungen](../../../docs/help-guides.md)).
+
 Vor Produktion echten Namen, Domain, Kontakt, Medienrechte und auf das Projekt abgestimmte Rechtstexte prüfen. Platzhalter nur bei gewünschter Demo. Bei beauftragter Veröffentlichung das konkrete Ziel überprüfen, ausliefern und die echte Domain testen. Anbieterzugänge nur für das beauftragte Projekt verwenden.
 
 Die Live-Prüfung aus [Texte, SEO und KI-Suchen](search-and-copy.md) gehört zur Abnahme. Änderungen an Text, URLs, Indexregeln oder strukturierten Daten vor und nach dem Ausrollen prüfen.

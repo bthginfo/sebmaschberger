@@ -1,0 +1,133 @@
+{
+  "theme": "numbers",
+  "category": "Zahlen & Diagramme",
+  "categoryEn": "Numbers & charts",
+  "templates": [
+    {
+      "id": "kennzahlen",
+      "layout": "stats",
+      "title": "Schneller, genauer, einfacher.",
+      "titleEn": "Faster, more accurate, simpler.",
+      "usage": "WANN: 2–4 große Zahlen, die hochzählen. Immer eine Quelle angeben.",
+      "usageEn": "WHEN: 2–4 big numbers that count up. Always give a source.",
+      "script": "layout: stats\neyebrow: Der Pilot in Zahlen\neyebrow@en: The pilot in numbers\ntitle: Schneller, genauer, einfacher.\ntitle@en: Faster, more accurate, simpler.\nitems:\n  - value: 38 %\n    label: weniger Zeit\n    label@en: less time\n    text: pro Bericht im Pilot\n    text@en: per report in the pilot\n  - value: 0\n    label: Doppelerfassungen\n    label@en: duplicate entries\n    text: Daten werden einmal aufgenommen\n    text@en: data is captured once\n  - value: 4,6\n    value@en: 4.6\n    label: Zufriedenheit\n    label@en: satisfaction\n    text: von 5 Punkten im Team\n    text@en: out of 5 in the team\nsource: Beispieldaten\nsource@en: Sample data"
+    },
+    {
+      "id": "kpi-dashboard",
+      "layout": "kpi",
+      "title": "Das Quartal auf einen Blick.",
+      "titleEn": "The quarter at a glance.",
+      "usage": "WANN: Status-Updates – mehrere Kennzahlen mit Entwicklung. delta zeigt die Veränderung, trend eine Mini-Kurve. Daten über „Daten“ bearbeiten.",
+      "usageEn": "WHEN: Status updates – several KPIs with their trend. delta shows the change, trend a mini curve. Edit via “Data”.",
+      "script": "layout: kpi\neyebrow: Dashboard\ntitle: Das Quartal auf einen Blick.\ntitle@en: The quarter at a glance.\nitems:\n  - label: Umsatz\n    label@en: Revenue\n    value: 4,2 Mio. €\n    value@en: €4.2m\n    delta: +12 %\n    note: vs. Vorjahr\n    note@en: vs. last year\n    trend: 3 | 3,4 | 3,2 | 3,8 | 4 | 4,2\n  - label: Neukunden\n    label@en: New customers\n    value: 38\n    delta: +6\n    note: vs. Vorquartal\n    note@en: vs. last quarter\n    trend: 20 | 24 | 29 | 27 | 33 | 38\n  - label: Durchlaufzeit\n    label@en: Lead time\n    value: 9 Tage\n    value@en: 9 days\n    delta: −3 Tage\n    delta@en: −3 days\n    tone: up\n    note: schneller\n    note@en: faster\n    trend: 14 | 13 | 12 | 11 | 10 | 9\n  - label: Zufriedenheit\n    label@en: Satisfaction\n    value: 4,6\n    value@en: 4.6\n    delta: +0,2\n    delta@en: +0.2\n    note: von 5\n    note@en: out of 5\n    trend: 4,1 | 4,2 | 4,4 | 4,3 | 4,5 | 4,6\nsource: Beispieldaten\nsource@en: Sample data"
+    },
+    {
+      "id": "saeulendiagramm",
+      "layout": "columns",
+      "title": "Stetiges Wachstum.",
+      "titleEn": "Steady growth.",
+      "usage": "WANN: Entwicklung über Jahre oder wenige Kategorien (3–12 Säulen). highlight hebt eine Säule hervor, target zeichnet eine Ziellinie.",
+      "usageEn": "WHEN: Development over years or a few categories (3–12 columns). highlight emphasises one column, target draws a goal line.",
+      "script": "layout: columns\neyebrow: Entwicklung\neyebrow@en: Development\ntitle: Stetiges Wachstum.\ntitle@en: Steady growth.\nsubtitle: Fünf Jahre im Überblick.\nsubtitle@en: Five years at a glance.\nunit: Aufträge in Tausend\nunit@en: Orders in thousands\nitems:\n  - label: 2021\n    value: 12\n  - label: 2022\n    value: 15\n  - label: 2023\n    value: 19\n  - label: 2024\n    value: 24\n  - label: 2025\n    value: 31\nhighlight: 5\ntarget: 28\ntargetlabel: Ziel 2025\ntargetlabel@en: Target 2025\nsource: Beispieldaten\nsource@en: Sample data"
+    },
+    {
+      "id": "balkendiagramm",
+      "layout": "chart",
+      "title": "Eine 20-Minuten-Keynote.",
+      "titleEn": "A 20-minute keynote.",
+      "usage": "WANN: Ranglisten und Kategorien mit langen Namen (3–7 Balken).",
+      "usageEn": "WHEN: Rankings and categories with long names (3–7 bars).",
+      "script": "layout: chart\neyebrow: Zeit richtig verteilen\neyebrow@en: Spend time wisely\ntitle: Eine 20-Minuten-Keynote.\ntitle@en: A 20-minute keynote.\nsubtitle: Empfehlung in Minuten.\nsubtitle@en: Recommendation in minutes.\nitems:\n  - label: Einstieg und Haken\n    label@en: Opening and hook\n    value: 3 min\n  - label: Problem und Spannung\n    label@en: Problem and tension\n    value: 4 min\n  - label: Lösung und Demo\n    label@en: Solution and demo\n    value: 7 min\n  - label: Beweis und Ergebnisse\n    label@en: Proof and results\n    value: 4 min\n  - label: Aufruf und Abschluss\n    label@en: Call to action\n    value: 2 min\nhighlight: 3\nsource: Faustregel – kein Messwert\nsource@en: Rule of thumb – not a measurement"
+    },
+    {
+      "id": "liniendiagramm",
+      "layout": "line",
+      "title": "Die Kurve zeigt nach oben.",
+      "titleEn": "The curve points up.",
+      "usage": "WANN: Entwicklungen über Zeit, bis 4 Reihen, eine pro Klick. labels sind die Zeitpunkte, values gleich viele Werte.",
+      "usageEn": "WHEN: Trends over time, up to 4 series, one per click. labels are the points in time, values the same number of values.",
+      "script": "layout: line\neyebrow: Verlauf\neyebrow@en: Trend\ntitle: Die Kurve zeigt nach oben.\ntitle@en: The curve points up.\nsubtitle: Und die Kosten bleiben flach.\nsubtitle@en: And costs stay flat.\nlabels: Q1 | Q2 | Q3 | Q4 | Q1 | Q2\nunit: Mio. €\nunit@en: € m\nitems:\n  - label: Umsatz\n    label@en: Revenue\n    values: 12 | 15 | 19 | 24 | 28 | 34\n  - label: Kosten\n    label@en: Costs\n    values: 10 | 11 | 12 | 13 | 13 | 14\nsource: Beispieldaten\nsource@en: Sample data"
+    },
+    {
+      "id": "ringdiagramm",
+      "layout": "donut",
+      "title": "Woher die Aufträge kommen.",
+      "titleEn": "Where the orders come from.",
+      "usage": "WANN: Anteile an einem Ganzen, 2–6 Segmente. Prozente rechnet die Folie selbst aus.",
+      "usageEn": "WHEN: Shares of a whole, 2–6 segments. The slide computes percentages itself.",
+      "script": "layout: donut\neyebrow: Verteilung\neyebrow@en: Distribution\ntitle: Woher die Aufträge kommen.\ntitle@en: Where the orders come from.\nsubtitle: Drei Branchen tragen 80 Prozent.\nsubtitle@en: Three industries carry 80 percent.\nitems:\n  - label: Handel\n    label@en: Retail\n    value: 42\n  - label: Industrie\n    label@en: Industry\n    value: 24\n  - label: Öffentliche Hand\n    label@en: Public sector\n    value: 14\n  - label: Sonstige\n    label@en: Other\n    value: 20\nhighlight: 1\ncenter: 100 %\ncenterlabel: Aufträge 2025\ncenterlabel@en: Orders 2025\nsource: Beispieldaten\nsource@en: Sample data"
+    },
+    {
+      "id": "trichter",
+      "layout": "funnel",
+      "title": "Vom Interesse zum Auftrag.",
+      "titleEn": "From interest to order.",
+      "usage": "WANN: Stufen, die sich verengen – Vertrieb, Bewerbungen, Ideen. Umwandlungsraten rechnet die Folie selbst aus.",
+      "usageEn": "WHEN: Narrowing stages – sales, hiring, ideas. The slide computes conversion rates itself.",
+      "script": "layout: funnel\neyebrow: Vertrieb\neyebrow@en: Sales\ntitle: Vom Interesse zum Auftrag.\ntitle@en: From interest to order.\nsubtitle: Wo wir Kunden verlieren.\nsubtitle@en: Where we lose customers.\nitems:\n  - label: Anfragen\n    label@en: Enquiries\n    value: 1.200\n    value@en: 1,200\n    text: Web, Messen, Empfehlungen\n    text@en: Web, fairs, referrals\n  - label: Erstgespräche\n    label@en: First meetings\n    value: 480\n  - label: Angebote\n    label@en: Proposals\n    value: 210\n  - label: Aufträge\n    label@en: Orders\n    value: 96\nsource: Beispieldaten\nsource@en: Sample data"
+    },
+    {
+      "id": "ringe-fortschritt",
+      "layout": "custom",
+      "title": "Vier Ziele.",
+      "titleEn": "Four goals.",
+      "usage": "WANN: Fortschritt mehrerer Ziele in Prozent (2–5 Ringe), ein Ring pro Klick. --v ist der Füllgrad (0–1).",
+      "usageEn": "WHEN: Progress of several goals in percent (2–5 rings), one ring per click. --v is the fill level (0–1).",
+      "script": "layout: custom\neyebrow: Fortschritt\neyebrow@en: Progress\ntitle: Vier Ziele.\ntitle@en: Four goals.\nsubtitle: Drei fast erreicht.\nsubtitle@en: Three almost reached.\nhtml: |\n  <div class=\"x-rings\">\n    <svg viewBox=\"0 0 500 500\" aria-hidden=\"true\">\n      <g class=\"x-ring\" style=\"--c:var(--kn-accent-pale);--v:0.92\" data-at=\"0\" data-fx=\"none\"><circle class=\"x-track\" cx=\"250\" cy=\"250\" r=\"230\"/><circle class=\"x-fill\" cx=\"250\" cy=\"250\" r=\"230\" pathLength=\"1\"/></g>\n      <g class=\"x-ring\" style=\"--c:var(--kn-accent);--v:0.8\" data-at=\"1\" data-fx=\"none\"><circle class=\"x-track\" cx=\"250\" cy=\"250\" r=\"188\"/><circle class=\"x-fill\" cx=\"250\" cy=\"250\" r=\"188\" pathLength=\"1\"/></g>\n      <g class=\"x-ring\" style=\"--c:var(--kn-accent-strong);--v:0.68\" data-at=\"2\" data-fx=\"none\"><circle class=\"x-track\" cx=\"250\" cy=\"250\" r=\"146\"/><circle class=\"x-fill\" cx=\"250\" cy=\"250\" r=\"146\" pathLength=\"1\"/></g>\n      <g class=\"x-ring\" style=\"--c:var(--kn-blue);--v:0.45\" data-at=\"3\" data-fx=\"none\"><circle class=\"x-track\" cx=\"250\" cy=\"250\" r=\"104\"/><circle class=\"x-fill\" cx=\"250\" cy=\"250\" r=\"104\" pathLength=\"1\"/></g>\n    </svg>\n    <div class=\"x-core\"><b><span data-lang=\"de\">Ziele 2026</span><span data-lang=\"en\">Goals 2026</span></b></div>\n  </div>\n  <ol class=\"x-legend\">\n    <li data-at=\"0\" style=\"--c:var(--kn-accent-pale)\"><b><span data-lang=\"de\">92 % Digitalisierung</span><span data-lang=\"en\">92 % digitalisation</span></b><span><span data-lang=\"de\">Anteil digital erfasster Aufträge</span><span data-lang=\"en\">Share of digitally captured orders</span></span></li>\n    <li data-at=\"1\" style=\"--c:var(--kn-accent)\"><b><span data-lang=\"de\">80 % Schulung</span><span data-lang=\"en\">80 % training</span></b><span><span data-lang=\"de\">Teams mit abgeschlossenem Training</span><span data-lang=\"en\">Teams that completed training</span></span></li>\n    <li data-at=\"2\" style=\"--c:var(--kn-accent-strong)\"><b><span data-lang=\"de\">68 % Standorte</span><span data-lang=\"en\">68 % sites</span></b><span><span data-lang=\"de\">Standorte auf der neuen Plattform</span><span data-lang=\"en\">Sites on the new platform</span></span></li>\n    <li data-at=\"3\" style=\"--c:var(--kn-blue)\"><b><span data-lang=\"de\">45 % Automatisierung</span><span data-lang=\"en\">45 % automation</span></b><span><span data-lang=\"de\">Berichte ohne manuelle Nacharbeit</span><span data-lang=\"en\">Reports without manual rework</span></span></li>\n  </ol>\n  <p class=\"kn-footnote x-src\"><span data-lang=\"de\">Beispieldaten</span><span data-lang=\"en\">Sample data</span></p>\ncss: |\n  .x-rings { position: absolute; top: 10px; left: 120px; width: 500px; height: 500px; }\n  .x-rings > svg { width: 100%; height: 100%; transform: rotate(-90deg); }\n  .x-ring circle { fill: none; stroke-width: 26; }\n  .x-track { stroke: var(--kn-glass-strong); }\n  .x-fill { stroke: var(--c); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease) 0.15s; filter: drop-shadow(0 0 10px rgba(var(--kn-accent-rgb), 0.35)); }\n  .x-ring.is-in .x-fill { stroke-dashoffset: calc(1 - var(--v)); }\n  .x-core { position: absolute; inset: 0; display: grid; place-content: center; }\n  .x-core b { font-size: 26px; }\n  .x-legend { position: absolute; top: 40px; left: 820px; display: grid; gap: 30px; margin: 0; padding: 0; list-style: none; }\n  .x-legend li { display: grid; grid-template-columns: 22px auto; column-gap: 18px; align-items: baseline; }\n  .x-legend li::before { content: ''; grid-row: span 2; width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: 0 0 14px var(--c); }\n  .x-legend b { font-size: 32px; }\n  .x-legend li > span { grid-column: 2; color: var(--kn-soft); font-size: 21px; }\n  .x-src { bottom: -40px; }"
+    },
+    {
+      "id": "kpi-ringe",
+      "layout": "rings",
+      "title": "Drei von vier Zielen erreicht.",
+      "titleEn": "Three of four targets met.",
+      "usage": "WANN: Zielerreichung in Prozent auf einen Blick. 1–4 Ringe; max setzt den Vollwert (Standard 100). Daten mit „Daten bearbeiten“ direkt auf der Folie.",
+      "usageEn": "WHEN: Target achievement in percent at a glance. 1–4 rings; max sets the full value (default 100). Edit data with “Edit data” right on the slide.",
+      "script": "layout: rings\neyebrow: Zielerreichung\neyebrow@en: Target achievement\ntitle: Drei von vier Zielen erreicht.\ntitle@en: Three of four targets met.\nitems:\n  - value: 96 %\n    label: Termintreue\n    label@en: On-time rate\n    text: Ziel 90 %\n    text@en: Target 90 %\n  - value: 81 %\n    label: Digitale Berichte\n    label@en: Digital reports\n    text: Ziel 75 %\n    text@en: Target 75 %\n  - value: 92 %\n    label: Kundenzufriedenheit\n    label@en: Customer satisfaction\n    text: Ziel 90 %\n    text@en: Target 90 %\n  - value: 64 %\n    label: Erstlösungsquote\n    label@en: First-time fix rate\n    text: Ziel 70 %\n    text@en: Target 70 %\nsource: Beispieldaten\nsource@en: Sample data"
+    },
+    {
+      "id": "wasserfall",
+      "layout": "waterfall",
+      "title": "Wie wir auf 14,2 Mio. kamen.",
+      "titleEn": "How we got to 14.2 million.",
+      "usage": "WANN: Erklären, wie aus einem Startwert ein Endwert wird (Budget, Ergebnis, Zeit). Der erste Balken und alle mit tone: total stehen auf null, dazwischen Plus (grün) und Minus (rot).",
+      "usageEn": "WHEN: Explain how a start value becomes an end value (budget, earnings, time). The first bar and all with tone: total start at zero, in between plus (green) and minus (red).",
+      "script": "layout: waterfall\neyebrow: Ergebnisbrücke\neyebrow@en: Earnings bridge\ntitle: Wie wir auf 14,2 Mio. kamen.\ntitle@en: How we got to 14.2 million.\nunit: EBIT in Mio. €\nunit@en: EBIT in € million\nitems:\n  - label: 2024\n    value: 11,5\n    tone: total\n  - label: Preise\n    label@en: Prices\n    value: +2,1\n  - label: Volumen\n    label@en: Volume\n    value: +1,8\n  - label: Personal\n    label@en: Personnel\n    value: −0,9\n  - label: Energie\n    label@en: Energy\n    value: −0,3\n  - label: 2025\n    value: 14,2\n    tone: total\nsource: Beispieldaten\nsource@en: Sample data"
+    },
+    {
+      "id": "zahlen-vergleich",
+      "layout": "versus",
+      "title": "Von drei Wochen auf neun Tage.",
+      "titleEn": "From three weeks to nine days.",
+      "usage": "WANN: Zwei Zahlen gegenüberstellen – vorher/nachher, wir/Markt, Plan/Ist. Bis zu drei Seiten; highlight hebt eine hervor.",
+      "usageEn": "WHEN: Put two numbers face to face – before/after, us/market, plan/actual. Up to three sides; highlight emphasises one.",
+      "script": "layout: versus\neyebrow: Vorher – nachher\neyebrow@en: Before – after\ntitle: Von drei Wochen auf neun Tage.\ntitle@en: From three weeks to nine days.\nhighlight: 2\nitems:\n  - label: Heute\n    label@en: Today\n    value: 21 Tage\n    value@en: 21 days\n    text: von der Anfrage bis zum Angebot\n    text@en: from enquiry to offer\n  - label: Mit der Plattform\n    label@en: With the platform\n    value: 9 Tage\n    value@en: 9 days\n    text: Angebot direkt nach dem Gespräch\n    text@en: offer right after the meeting\nsource: Beispieldaten aus dem Pilot\nsource@en: Sample data from the pilot"
+    },
+    {
+      "id": "umfrage-ergebnis",
+      "layout": "chart",
+      "title": "Was Kunden am meisten wollen.",
+      "titleEn": "What customers want most.",
+      "usage": "WANN: Rangliste aus einer Umfrage oder einem Benchmark. Längster Balken oben, highlight markiert die Kernaussage.",
+      "usageEn": "WHEN: A ranking from a survey or benchmark. Longest bar on top, highlight marks the key message.",
+      "script": "layout: chart\neyebrow: Umfrage unter 420 Kunden\neyebrow@en: Survey of 420 customers\ntitle: Was Kunden am meisten wollen.\ntitle@en: What customers want most.\nhighlight: 1\nitems:\n  - label: Bericht am selben Tag\n    label@en: Same-day report\n    value: 78 %\n  - label: Online-Terminbuchung\n    label@en: Online booking\n    value: 64 %\n  - label: Alle Nachweise digital\n    label@en: All evidence digital\n    value: 59 %\n  - label: Feste Ansprechperson\n    label@en: A fixed contact person\n    value: 41 %\n  - label: Persönliches Gespräch\n    label@en: Personal meeting\n    value: 22 %\nsource: Beispieldaten, Mehrfachnennung möglich\nsource@en: Sample data, multiple answers possible"
+    },
+    {
+      "id": "zielerreichung-regionen",
+      "layout": "progress",
+      "title": "Mitte liegt vorn, Nord holt auf.",
+      "titleEn": "Centre leads, north is catching up.",
+      "usage": "WANN: Mehrere Bereiche gegen ein Ziel vergleichen. value in Prozent füllt den Balken, state (grün/gelb/rot) setzt die Ampel.",
+      "usageEn": "WHEN: Compare several areas against a target. value in percent fills the bar, state (green/amber/red) sets the traffic light.",
+      "script": "layout: progress\neyebrow: Zielerreichung nach Region\neyebrow@en: Target achievement by region\ntitle: Mitte liegt vorn, Nord holt auf.\ntitle@en: Centre leads, north is catching up.\nitems:\n  - title: Mitte\n    title@en: Centre\n    text: 1.240 Aufträge\n    text@en: 1,240 orders\n    value: 104 %\n    state: grün\n  - title: West\n    title@en: West\n    text: 980 Aufträge\n    text@en: 980 orders\n    value: 96 %\n    state: grün\n  - title: Ost\n    title@en: East\n    text: 760 Aufträge\n    text@en: 760 orders\n    value: 88 %\n    state: gelb\n  - title: Nord\n    title@en: North\n    text: 610 Aufträge\n    text@en: 610 orders\n    value: 79 %\n    state: gelb\nsource: Beispieldaten\nsource@en: Sample data"
+    },
+    {
+      "id": "zahl-im-kontext",
+      "layout": "prose",
+      "title": "Was hinter der Zahl steckt.",
+      "titleEn": "What is behind the number.",
+      "usage": "WANN: Eine Zahl erklären statt nur zeigen – Text links, die Zahl im Kasten rechts.",
+      "usageEn": "WHEN: Explain a number instead of just showing it – text on the left, the number in the box on the right.",
+      "script": "layout: prose\neyebrow: Einordnung\neyebrow@en: In context\ntitle: Was hinter der Zahl steckt.\ntitle@en: What is behind the number.\ncolumns: 1\nbody: |\n  Die Durchlaufzeit ist um ein Drittel gesunken. Das liegt nicht an schnellerer Arbeit, sondern daran, dass Berichte nicht mehr auf Abtippen und Freigabe per E-Mail warten.\n  Der größte Hebel war die Freigabe direkt in der Plattform: Sie dauert heute Minuten statt Tage.\nasidetitle: Kennzahl\nasidetitle@en: Key figure\naside: |\n  **−37 %** Durchlaufzeit\n  vom Termin bis zum versendeten Bericht, Mittelwert aller Pilotstandorte\naside@en: |\n  **−37 %** lead time\n  from appointment to report sent, average of all pilot sites"
+    }
+  ]
+}

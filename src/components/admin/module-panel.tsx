@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAdminLanguage } from "./admin-language";
 import type { WorkspaceCopy, WorkspacePanel } from "@/lib/workspace/panel";
 import "@/lib/workspace/newsletter.css";
+import "@/lib/workspace/agents.css";
 
 const panels = {
   analytics: { label: "Webanalyse", load: () => import("@/lib/workspace/analytics-panel").then(module => module.mountAnalyticsPanel) },

@@ -1,6 +1,6 @@
 .cms-canvas-editor { position: relative; min-width: 0; width: 100%; container: cms-canvas / inline-size; }
 .cms-canvas-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 90; }
-.cms-canvas-section-toolbar, .cms-canvas-item-toolbar { position: absolute; display: flex; align-items: center; gap: 1px; padding: 4px; max-width: calc(100% - 16px); border-radius: 8px; background: #fff; color: #1b3b2b; box-shadow: 0 6px 24px #102d272b; pointer-events: auto; font: 11px/1.4 var(--font-body),"DM Sans Variable",sans-serif; flex-wrap: wrap; }
+.cms-canvas-section-toolbar, .cms-canvas-item-toolbar { position: absolute; display: flex; align-items: center; gap: 1px; padding: 4px; max-width: calc(100% - 16px); border-radius: 8px; background: #fff; color: #1b3b2b; box-shadow: 0 6px 24px #102d272b; pointer-events: auto; font: 12px/1.4 var(--font-body),"DM Sans Variable",sans-serif; flex-wrap: wrap; }
 .cms-canvas-section-toolbar { border-top: 2px solid #142b27; }
 
 /* On a touch screen, use the persistent Aufbau and Bearbeiten controls. */
@@ -8,8 +8,8 @@
   .cms-canvas-section-toolbar, .cms-canvas-item-toolbar { display: none; }
 }
 .cms-canvas-item-toolbar { border-top: 2px solid #90a946; }
-.cms-canvas-section-label { display: block; font-size: 10px; font-weight: 550; max-width: 140px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding: 5px 11px 5px 7px; color: #506b42; }
-.cms-canvas-text-button { display: inline-flex; gap: 5px; align-items: center; padding: 7px 9px; min-height: 31px; border: 0; border-radius: 4px; color: #294d30; background: transparent; font-size: 10px; line-height: 1.3; white-space: nowrap; }
+.cms-canvas-section-label { display: block; font-size: 12px; font-weight: 550; max-width: 140px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding: 5px 11px 5px 7px; color: #506b42; }
+.cms-canvas-text-button { display: inline-flex; gap: 5px; align-items: center; padding: 7px 9px; min-height: 31px; border: 0; border-radius: 4px; color: #294d30; background: transparent; font-size: 12px; line-height: 1.3; white-space: nowrap; }
 .cms-canvas-text-button:hover { background: #eaf2dc; }
 .cms-canvas-section-toolbar > i, .cms-canvas-item-toolbar > i { width: 1px; height: 18px; margin: 0 4px; background: #dae3d2; }
 .cms-canvas-section-toolbar .cms-icon-button, .cms-canvas-item-toolbar .cms-icon-button { width: 31px; height: 31px; color: #4f6c41; }
@@ -21,58 +21,86 @@
 .cms-canvas-editor .ws-site [data-icon-item-id][data-icon-section-id]:focus-visible { outline: 2px solid #6f913a; outline-offset: 5px; }
 .cms-inspector-canvas-hint { padding: 15px; margin: 0 0 23px; background: #eff5e5; border-radius: 7px; color: #567242; }
 .cms-inspector-canvas-hint > svg { margin-bottom: 9px; }
-.cms-inspector-canvas-hint p { margin: 0; font-size: 11px; line-height: 1.75; color: #587346; }
-.cms-inspector-canvas-hint > .cms-button { font-size: 10px; min-height: 33px; padding: 8px 9px; margin-top: 14px; white-space: normal; text-align: left; justify-content: flex-start; }
-.cms-inspector-canvas-link { padding-left: 0 !important; font-size: 10px !important; min-height: 30px !important; margin-bottom: 4px; color: #54733c; }
+.cms-inspector-canvas-hint p { margin: 0; font-size: 12px; line-height: 1.75; color: #587346; }
+.cms-inspector-canvas-hint > .cms-button { font-size: 12px; min-height: 33px; padding: 8px 9px; margin-top: 14px; white-space: normal; text-align: left; justify-content: flex-start; }
+.cms-inspector-canvas-link { padding-left: 0 !important; font-size: 12px !important; min-height: 30px !important; margin-bottom: 4px; color: #54733c; }
 .cms-inspector-text-fields > .cms-hint { margin-bottom: 15px; }
 .cms-repeater-item--selected { border-color: #90aa6f; }
 .cms-repeater-item--selected .cms-repeater-heading { background: #eaf3dc; }
 .cms-repeater-actions { display: flex; justify-content: space-between; gap: 10px; padding-top: 5px; }
-.cms-repeater-actions > .cms-button { font-size: 10px; padding-inline: 9px; }
+.cms-repeater-actions > .cms-button { font-size: 12px; padding-inline: 9px; }
 .cms-string-list { padding-top: 17px; border-top: 1px solid #e0e8d7; margin: 20px 0; }
-.cms-string-list-count { font-size: 9px; color: #6f845e; }
+.cms-string-list-count { font-size: 12px; color: #6f845e; }
 .cms-string-list-row { padding: 4px 0 9px; }
 .cms-string-list-row .cms-field { gap: 5px; margin-bottom: 4px; }
-.cms-string-list-row .cms-label { font-size: 9px; color: #698154; }
+.cms-string-list-row .cms-label { font-size: 12px; color: #698154; }
 .cms-string-list-row > div:last-child { display: flex; justify-content: flex-end; gap: 2px; }
 .cms-string-list-row .cms-icon-button { width: 27px; height: 27px; }
-.cms-string-list > .cms-button { font-size: 10px; min-height: 33px; }
+.cms-string-list > .cms-button { font-size: 12px; min-height: 33px; }
 .cms-icon-picker-field { width: 100%; justify-content: flex-start; gap: 12px; font-size: 12px; min-height: 44px !important; }
 .cms-icon-picker-field > span { flex: 1; text-align: left; }
 .cms-icon-picker-categories { display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0; }
-.cms-icon-picker-categories > button { border: 1px solid #d9e3ce; border-radius: 5px; background: #fff; color: #637f50; font-size: 10px; line-height: 1.4; padding: 7px 10px; min-height: 32px; }
+.cms-icon-picker-categories > button { border: 1px solid #d9e3ce; border-radius: 5px; background: #fff; color: #637f50; font-size: 12px; line-height: 1.4; padding: 7px 10px; min-height: 32px; }
 .cms-icon-picker-categories > button:hover { border-color: #9ebc7b; background: #f6faee; }
 .cms-icon-picker-categories > button[aria-pressed="true"] { background: #142b27; border-color: transparent; color: #fff; }
-.cms-icon-picker-count { font-size: 10px; color: #6a8357; margin-bottom: 16px; }
+.cms-icon-picker-count { font-size: 12px; color: #6a8357; margin-bottom: 16px; }
 .cms-icon-picker-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 9px; }
 .cms-icon-picker-grid > button { position: relative; min-height: 93px; padding: 16px 6px 10px; border: 1px solid #e1e8d8; border-radius: 6px; background: #fff; color: #4d6d3c; display: flex; align-items: center; justify-content: flex-start; flex-direction: column; gap: 12px; }
 .cms-icon-picker-grid > button:hover { background: #f4f9ea; border-color: #a3bd85; }
 .cms-icon-picker-grid > button[aria-pressed="true"] { border-color: #7f9e5d; background: #ebf4dc; color: #234726; }
-.cms-icon-picker-grid > button > span { font-size: 9px; line-height: 1.4; max-width: 13ch; }
+.cms-icon-picker-grid > button > span { font-size: 12px; line-height: 1.4; max-width: 13ch; }
 .cms-icon-picker-check { position: absolute; top: 5px; right: 5px; }
-.cms-icon-picker-current { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; color: #607b4a; }
+.cms-icon-picker-current { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #607b4a; }
 .cms-icon-none { width: 20px; height: 20px; display: inline-flex; border: 1px dashed #a9b99d; border-radius: 4px; }
 @container cms-canvas (max-width: 800px) {
   .cms-canvas-section-label { display: none; }
 }
 @container cms-canvas (max-width: 450px) {
   .cms-canvas-section-toolbar, .cms-canvas-item-toolbar { max-width: calc(100% - 12px); padding: 4px; gap: 1px; }
-  .cms-canvas-text-button { font-size: 9px; min-height: 35px; padding: 7px 6px; gap: 4px; }
+  .cms-canvas-text-button { font-size: 12px; min-height: 35px; padding: 7px 6px; gap: 4px; }
   .cms-canvas-section-toolbar .cms-icon-button, .cms-canvas-item-toolbar .cms-icon-button { width: 33px; height: 35px; }
   .cms-canvas-section-toolbar > i, .cms-canvas-item-toolbar > i { margin-inline: 2px; }
 }
 @media (max-width: 760px) {
   .cms-icon-picker-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
   .cms-icon-picker-grid > button { min-height: 92px; padding-top: 16px; }
-  .cms-icon-picker-grid > button > span { font-size: 9px; }
+  .cms-icon-picker-grid > button > span { font-size: 12px; }
   .cms-icon-picker-categories { gap: 5px; }
-  .cms-icon-picker-categories > button { font-size: 9px; padding: 8px; }
-  .cms-icon-picker-current { font-size: 10px; }
+  .cms-icon-picker-categories > button { font-size: 12px; padding: 8px; }
+  .cms-icon-picker-current { font-size: 12px; }
   .cms-inspector-canvas-hint p { font-size: 12px; }
-  .cms-inspector-canvas-hint > .cms-button { font-size: 11px; min-height: 39px; }
-  .cms-string-list-row .cms-label { font-size: 10px; }
+  .cms-inspector-canvas-hint > .cms-button { font-size: 12px; min-height: 39px; }
+  .cms-string-list-row .cms-label { font-size: 12px; }
   .cms-string-list-row .cms-icon-button { width: 35px; height: 33px; }
-  .cms-string-list > .cms-button { font-size: 11px; min-height: 39px; }
-  .cms-repeater-actions > .cms-button { min-height: 38px; font-size: 11px; }
+  .cms-string-list > .cms-button { font-size: 12px; min-height: 39px; }
+  .cms-repeater-actions > .cms-button { min-height: 38px; font-size: 12px; }
   .cms-icon-picker-field { min-height: 46px !important; }
 }
+/* Empty optional fields (a second button, a line above the heading, a caption, a picture a section can show) are not on
+   the website. The canvas shows them only in the selected section, where they can be filled in; elsewhere it looks like
+   the site. */
+.ws-site.ws-site-editable .ws-editable-section:not(.ws-section-selected) :is(.ws-editable-text[data-placeholder]:not(:focus), [data-content-link]:has(> .ws-editable-text[data-placeholder]:not(:focus)), .ws-image-editable:has(> .ws-image-empty)) { display: none !important; }
+/* Header and footer come from the settings: their toolbar names where they are edited (CanvasEditorTools). */
+.cms-canvas-chrome-toolbar { border-top: 2px solid var(--cms-accent, #2b64c3); }
+.cms-canvas-chrome-toolbar .cms-canvas-section-label { max-width: none; }
+/* Note on a part the design derives from other content or the settings (data-cms-source, src/components/site/derived.ts). */
+/* Its own width (not shrink-to-fit against the left edge), so the position measured once keeps it inside the canvas. */
+.cms-canvas-derived { position: absolute; pointer-events: auto; display: flex; width: max-content; flex-wrap: wrap; align-items: center; gap: 4px 8px; max-width: min(460px, calc(100% - 16px)); padding: 6px 6px 6px 10px; border-radius: 8px; border-top: 2px solid var(--cms-accent, #2b64c3); background: var(--cms-surface, #fff); color: var(--cms-ink, #1d1d1f); font-size: 12px; line-height: 1.4; box-shadow: 0 4px 18px #0000002e; }
+.cms-canvas-derived > svg { flex: none; color: var(--cms-accent-text, var(--cms-accent, #2b64c3)); }
+.cms-canvas-derived > span { flex: 1 1 180px; min-width: 0; }
+.cms-canvas-derived > .cms-canvas-text-button { color: var(--cms-accent-text, var(--cms-accent, #2b64c3)); font-weight: 600; }
+.cms-canvas-editor .ws-site [data-cms-source]:hover { outline: 1px dashed var(--cms-accent, #2b64c3); outline-offset: 3px; }
+/* The header, footer and derived notes have no persistent control on touch screens, so they stay available there. */
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  .cms-canvas-section-toolbar.cms-canvas-chrome-toolbar { display: flex; flex-wrap: wrap; }
+}
+@container cms-canvas (max-width: 800px) {
+  .cms-canvas-chrome-toolbar .cms-canvas-section-label { display: block; flex: 1 0 100%; padding-bottom: 2px; }
+}
+/* Inspector: a hidden section says so in words and offers to show it again (section-inspector-controls.tsx). */
+.cms-app--glass .cms-inspector-canvas-hint.cms-inspector-canvas-hint--hidden { background: var(--cms-warning-tint, #fff4dc); }
+.cms-app--glass .cms-inspector-canvas-hint.cms-inspector-canvas-hint--hidden svg { color: var(--cms-warning, #8a5a00); }
+/* Symbols read like the website outside the selected section; the dashed frame shows where they can be changed
+   (selected section, pointer, focus). An empty symbol slot ("Symbol hinzufügen") is not on the website. */
+.ws-site.ws-site-editable .ws-editable-section:not(.ws-section-selected):not(:hover) .ws-icon-edit-trigger:not(:focus-visible) { border-color: transparent; background: transparent; }
+.ws-site.ws-site-editable .ws-editable-section:not(.ws-section-selected) .ws-icon-edit-empty:not(:focus) { display: none !important; }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, CalendarDays, Check, LoaderCircle } from "lucide-react";
 import { validReservationDate, type ReservationLayout } from "@/lib/reservations/model";
 import type { SiteLanguage } from "@/lib/types";
@@ -270,4 +270,17 @@ export function ReservationWidget({ layout, language, editable = false }: {
       {error && <p className={styles.error} role="alert">{error}</p>}
     </fieldset>
   </form>;
+}
+
+/** Section frame around the widget. Lives here so the reservation stylesheet loads with the widget. */
+export function ReservationPlacement({ layout, hasImage, intro, image, language, editable = false }: {
+  layout: ReservationLayout; hasImage: boolean; intro: ReactNode; image: (className: string) => ReactNode; language: SiteLanguage; editable?: boolean;
+}) {
+  return <div className={`ws-reservation-placement ${styles.placement}`} data-layout={layout} data-has-image={hasImage ? "" : undefined}>
+    <div className={styles.placementIntro}>
+      {intro}
+      {hasImage && image(styles.placementImage)}
+    </div>
+    <ReservationWidget layout={layout} language={language} editable={editable} />
+  </div>;
 }

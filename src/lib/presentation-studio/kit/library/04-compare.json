@@ -1,0 +1,169 @@
+{
+  "theme": "compare",
+  "category": "Tabellen & Vergleiche",
+  "categoryEn": "Tables & comparisons",
+  "templates": [
+    {
+      "id": "vergleichstabelle",
+      "layout": "table",
+      "title": "Eine Option erfüllt alles.",
+      "titleEn": "One option ticks every box.",
+      "usage": "WANN: Mehrere Optionen nach mehreren Kriterien. ja/nein/teilweise werden zu Symbolen. highlight ist die Spaltennummer (ohne Kriterium-Spalte).",
+      "usageEn": "WHEN: Several options by several criteria. yes/no/partly become symbols. highlight is the column number (without the criterion column).",
+      "script": "layout: table\neyebrow: Optionen im Vergleich\neyebrow@en: Options compared\ntitle: Eine Option erfüllt alles.\ntitle@en: One option ticks every box.\nlabels: Kriterium | Heute | Option A | Option B\nlabels@en: Criterion | Today | Option A | Option B\nhighlight: 2\nbadge: Empfehlung\nbadge@en: Recommended\nitems:\n  - title: Einheitliche Daten\n    title@en: Consistent data\n    values: nein | ja | teilweise\n    values@en: no | yes | partly\n  - title: Offline nutzbar\n    title@en: Works offline\n    values: teilweise | ja | ja\n    values@en: partly | yes | yes\n  - title: Ohne neue Hardware\n    title@en: No new hardware\n    values: ja | ja | nein\n    values@en: yes | yes | no\n  - title: Aufwand Einführung\n    title@en: Rollout effort\n    values: – | mittel | hoch\n    values@en: – | medium | high\n  - title: Kosten pro Jahr\n    title@en: Cost per year\n    values: 0 € | ca. 80 T€ | ca. 140 T€\n    values@en: €0 | approx. €80k | approx. €140k"
+    },
+    {
+      "id": "paketvergleich",
+      "layout": "table",
+      "title": "Für jeden Bedarf das passende Paket.",
+      "titleEn": "The right package for every need.",
+      "usage": "WANN: Pakete, Tarife oder Ausbaustufen nebeneinander, ein Paket als Empfehlung markiert. Beispieldaten.",
+      "usageEn": "WHEN: Packages, plans or stages side by side, one marked as recommended. Sample data.",
+      "script": "layout: table\neyebrow: Pakete\neyebrow@en: Packages\ntitle: Für jeden Bedarf das passende Paket.\ntitle@en: The right package for every need.\nlabels: Leistung | Basis | Plus | Premium\nlabels@en: Service | Basic | Plus | Premium\nhighlight: 2\nbadge: Beliebt\nbadge@en: Popular\nitems:\n  - title: Digitale Kundenakte\n    title@en: Digital customer file\n    values: ja | ja | ja\n    values@en: yes | yes | yes\n  - title: Mobile App\n    title@en: Mobile app\n    values: nein | ja | ja\n    values@en: no | yes | yes\n  - title: Automatische Berichte\n    title@en: Automatic reports\n    values: nein | teilweise | ja\n    values@en: no | partly | yes\n  - title: Schnittstellen\n    title@en: Interfaces\n    values: – | 2 | unbegrenzt\n    values@en: – | 2 | unlimited\n  - title: Preis pro Monat\n    title@en: Price per month\n    values: 490 € | 990 € | auf Anfrage\n    values@en: €490 | €990 | on request"
+    },
+    {
+      "id": "ampel-status",
+      "layout": "table",
+      "title": "Zwei Ampeln stehen auf Gelb.",
+      "titleEn": "Two lights are on amber.",
+      "usage": "WANN: Statusbericht mit Ampeln. grün, gelb und rot (green, amber, red) werden zu Ampelpunkten. Beispieldaten.",
+      "usageEn": "WHEN: Status report with traffic lights. green, amber and red become coloured dots. Sample data.",
+      "script": "layout: table\neyebrow: Projektstatus\neyebrow@en: Project status\ntitle: Zwei Ampeln stehen auf Gelb.\ntitle@en: Two lights are on amber.\nlabels: Arbeitspaket | Zeit | Budget | Qualität\nlabels@en: Work package | Time | Budget | Quality\nitems:\n  - title: Plattform\n    title@en: Platform\n    values: grün | grün | grün\n    values@en: green | green | green\n  - title: Mobile App\n    title@en: Mobile app\n    values: gelb | grün | grün\n    values@en: amber | green | green\n  - title: Schnittstellen\n    title@en: Interfaces\n    values: rot | gelb | grün\n    values@en: red | amber | green\n  - title: Schulung\n    title@en: Training\n    values: grün | grün | gelb\n    values@en: green | green | amber"
+    },
+    {
+      "id": "raci-matrix",
+      "layout": "table",
+      "title": "Wer was verantwortet.",
+      "titleEn": "Who is responsible for what.",
+      "usage": "WANN: Rollen und Verantwortungen (R = verantwortlich, A = rechenschaftspflichtig, C = beraten, I = informiert).",
+      "usageEn": "WHEN: Roles and responsibilities (R = responsible, A = accountable, C = consulted, I = informed).",
+      "script": "layout: table\neyebrow: Zuständigkeiten\neyebrow@en: Responsibilities\ntitle: Wer was verantwortet.\ntitle@en: Who is responsible for what.\nlabels: Aufgabe | Projektleitung | Fachbereich | IT | Einkauf\nlabels@en: Task | Project lead | Business | IT | Procurement\nitems:\n  - title: Anforderungen\n    title@en: Requirements\n    values: A | R | C | I\n  - title: Ausschreibung\n    title@en: Tender\n    values: A | C | C | R\n  - title: Umsetzung\n    title@en: Implementation\n    values: A | C | R | I\n  - title: Schulung\n    title@en: Training\n    values: A | R | C | –"
+    },
+    {
+      "id": "zeitplan-tabelle",
+      "layout": "table",
+      "title": "Vier Phasen bis zum Rollout.",
+      "titleEn": "Four phases to rollout.",
+      "usage": "WANN: Ablauf mit Zeiträumen und Verantwortlichen als Tabelle – nüchterner als eine Roadmap. Beispieldaten.",
+      "usageEn": "WHEN: Phases with periods and owners as a table – plainer than a roadmap. Sample data.",
+      "script": "layout: table\neyebrow: Zeitplan\neyebrow@en: Schedule\ntitle: Vier Phasen bis zum Rollout.\ntitle@en: Four phases to rollout.\nlabels: Phase | Zeitraum | Verantwortlich | Ergebnis\nlabels@en: Phase | Period | Owner | Outcome\nitems:\n  - title: Analyse\n    title@en: Analysis\n    values: Jan – Feb | Projektteam | Anforderungen\n    values@en: Jan – Feb | Project team | Requirements\n  - title: Pilot\n    title@en: Pilot\n    values: Mär – Jun | Standorte A–C | Erprobte Lösung\n    values@en: Mar – Jun | Sites A–C | Proven solution\n  - title: Vorbereitung\n    title@en: Preparation\n    values: Jul – Aug | IT und Einkauf | Verträge, Technik\n    values@en: Jul – Aug | IT and procurement | Contracts, tech\n  - title: Rollout\n    title@en: Rollout\n    values: ab Sep | alle Standorte | Standard\n    values@en: from Sep | all sites | Standard"
+    },
+    {
+      "id": "risiko-tabelle",
+      "layout": "table",
+      "title": "Drei Risiken, drei Antworten.",
+      "titleEn": "Three risks, three answers.",
+      "usage": "WANN: Risikoregister mit Ampeln und Maßnahmen. Beispieldaten.",
+      "usageEn": "WHEN: Risk register with traffic lights and mitigations. Sample data.",
+      "script": "layout: table\neyebrow: Risiken\neyebrow@en: Risks\ntitle: Drei Risiken, drei Antworten.\ntitle@en: Three risks, three answers.\nlabels: Risiko | Wahrscheinlichkeit | Auswirkung | Maßnahme\nlabels@en: Risk | Likelihood | Impact | Mitigation\nitems:\n  - title: Fachkräftemangel\n    title@en: Skills shortage\n    values: gelb | rot | Champions je Standort\n    values@en: amber | red | Champions per site\n  - title: Schnittstellen verzögert\n    title@en: Interfaces delayed\n    values: gelb | gelb | Frühe Tests mit Partnern\n    values@en: amber | amber | Early tests with partners\n  - title: Akzeptanz im Team\n    title@en: Team acceptance\n    values: grün | gelb | Gemeinsames Design\n    values@en: green | amber | Shared design"
+    },
+    {
+      "id": "budget-tabelle",
+      "layout": "table",
+      "title": "Mehr Wirkung bei gleichem Budget.",
+      "titleEn": "More impact on the same budget.",
+      "usage": "WANN: Zahlen in Spalten vergleichen (Budget, Vorjahr, Plan). Daten über „Daten“ bearbeiten oder aus Excel einfügen. Beispieldaten.",
+      "usageEn": "WHEN: Compare figures in columns (budget, last year, plan). Edit via “Data” or paste from Excel. Sample data.",
+      "script": "layout: table\neyebrow: Budget\ntitle: Mehr Wirkung bei gleichem Budget.\ntitle@en: More impact on the same budget.\nlabels: Posten | 2025 | 2026 | Veränderung\nlabels@en: Item | 2025 | 2026 | Change\nhighlight: 2\nitems:\n  - title: Lizenzen\n    title@en: Licences\n    values: 120 T€ | 95 T€ | −21 %\n    values@en: €120k | €95k | −21 %\n  - title: Betrieb\n    title@en: Operations\n    values: 80 T€ | 60 T€ | −25 %\n    values@en: €80k | €60k | −25 %\n  - title: Schulung\n    title@en: Training\n    values: 20 T€ | 45 T€ | +125 %\n    values@en: €20k | €45k | +125 %\n  - title: Summe\n    title@en: Total\n    values: 220 T€ | 200 T€ | −9 %\n    values@en: €220k | €200k | −9 %"
+    },
+    {
+      "id": "vorher-nachher",
+      "layout": "compare",
+      "title": "Weniger Abtippen.",
+      "titleEn": "Less retyping.",
+      "usage": "WANN: Vorher/nachher, Problem/Lösung – zwei Spalten mit je 2–5 Punkten. Rechts steht die bessere Seite.",
+      "usageEn": "WHEN: Before/after, problem/solution – two columns with 2–5 points each. The better side is on the right.",
+      "script": "layout: compare\neyebrow: Der Unterschied\neyebrow@en: The difference\ntitle: Weniger Abtippen.\ntitle@en: Less retyping.\nsubtitle: Mehr Beraten.\nsubtitle@en: More advising.\nleft: Heute\nleft@en: Today\nleftitems:\n  - title: Daten auf Papier, später ins System übertragen\n    title@en: Data on paper, typed into the system later\n  - title: Bericht wird von Hand zusammengestellt\n    title@en: Report assembled by hand\n  - title: Rückfragen per Telefon und E-Mail\n    title@en: Questions by phone and e-mail\nright: Mit der Plattform\nright@en: With the platform\nrightitems:\n  - title: Erfassung direkt vor Ort\n    title@en: Captured right on site\n  - title: Bericht entsteht automatisch\n    title@en: Report is generated automatically\n  - title: Status für alle jederzeit sichtbar\n    title@en: Status visible to everyone, any time"
+    },
+    {
+      "id": "optionen",
+      "layout": "options",
+      "title": "Drei Wege.",
+      "titleEn": "Three ways.",
+      "usage": "WANN: 2–4 Varianten zur Auswahl, eine davon empfohlen.",
+      "usageEn": "WHEN: 2–4 variants to choose from, one recommended.",
+      "script": "layout: options\neyebrow: Entscheidung\neyebrow@en: Decision\ntitle: Drei Wege.\ntitle@en: Three ways.\nsubtitle: Einer passt am besten.\nsubtitle@en: One fits best.\nhighlight: 2\nitems:\n  - title: Minimal\n    title@en: Minimal\n    value: ca. 3 Monate\n    value@en: approx. 3 months\n    text: Nur das Nötigste.\n    text@en: Only the essentials.\n    features: Ein Standort | Bestehende Tools\n    features@en: One site | Existing tools\n  - title: Ausgewogen\n    title@en: Balanced\n    value: ca. 6 Monate\n    value@en: approx. 6 months\n    text: Schnell sichtbarer Nutzen.\n    text@en: Benefits visible quickly.\n    features: Drei Standorte | Neue Plattform | Schulung\n    features@en: Three sites | New platform | Training\n  - title: Umfassend\n    title@en: Comprehensive\n    value: ca. 12 Monate\n    value@en: approx. 12 months\n    text: Alles auf einmal.\n    text@en: Everything at once.\n    features: Alle Standorte | Neue Plattform | Neue Prozesse\n    features@en: All sites | New platform | New processes"
+    },
+    {
+      "id": "matrix-2x2",
+      "layout": "matrix",
+      "title": "Wo wir anfangen.",
+      "titleEn": "Where we start.",
+      "usage": "WANN: Einordnen nach zwei Dimensionen. dots setzen Punkte (x/y in Prozent von links unten).",
+      "usageEn": "WHEN: Classify along two dimensions. dots place points (x/y in percent from bottom left).",
+      "script": "layout: matrix\neyebrow: Priorisierung\neyebrow@en: Prioritisation\ntitle: Wo wir anfangen.\ntitle@en: Where we start.\nsubtitle: Wirkung vor Aufwand.\nsubtitle@en: Impact over effort.\nyaxis: Wirkung\nyaxis@en: Impact\nxaxis: Aufwand\nxaxis@en: Effort\nitems:\n  - title: Quick Wins\n    text: Hohe Wirkung, wenig Aufwand – sofort starten.\n    text@en: High impact, low effort – start now.\n  - title: Große Vorhaben\n    title@en: Major projects\n    text: Hohe Wirkung, hoher Aufwand – gut planen.\n    text@en: High impact, high effort – plan well.\n  - title: Nebenbei\n    title@en: Fill-ins\n    text: Wenig Wirkung, wenig Aufwand.\n    text@en: Low impact, low effort.\n  - title: Vermeiden\n    title@en: Avoid\n    text: Wenig Wirkung, hoher Aufwand.\n    text@en: Low impact, high effort.\nhighlight: 1\ndots:\n  - label: Mobile Erfassung\n    label@en: Mobile capture\n    x: 22\n    y: 82\n  - label: Neue Plattform\n    label@en: New platform\n    x: 72\n    y: 74\n  - label: Papierarchiv\n    label@en: Paper archive\n    x: 80\n    y: 18"
+    },
+    {
+      "id": "swot",
+      "layout": "swot",
+      "title": "Stark im Kern.",
+      "titleEn": "Strong at the core.",
+      "usage": "WANN: Strategische Analyse, je Feld 2–5 kurze Punkte.",
+      "usageEn": "WHEN: Strategic analysis, 2–5 short points per field.",
+      "script": "layout: swot\neyebrow: Standortbestimmung\neyebrow@en: Where we stand\ntitle: Stark im Kern.\ntitle@en: Strong at the core.\nsubtitle: Verwundbar am Rand.\nsubtitle@en: Vulnerable at the edges.\nstrengths:\n  - title: Marke und Vertrauen\n    title@en: Brand and trust\n  - title: Fachliche Tiefe\n    title@en: Deep expertise\n  - title: Nähe zu Kunden\n    title@en: Close to customers\nweaknesses:\n  - title: Langsame Prozesse\n    title@en: Slow processes\n  - title: Wenig Daten-Know-how\n    title@en: Little data know-how\nopportunities:\n  - title: Neue Regulierung\n    title@en: New regulation\n  - title: Digitale Services\n    title@en: Digital services\nthreats:\n  - title: Neue Wettbewerber\n    title@en: New competitors\n  - title: Fachkräftemangel\n    title@en: Skills shortage"
+    },
+    {
+      "id": "waage",
+      "layout": "custom",
+      "title": "Tempo braucht Sorgfalt.",
+      "titleEn": "Speed needs care.",
+      "usage": "WANN: Abwägen zweier Pole – die Waage kippt auf Klick zur einen, dann zur anderen Seite und kommt ins Gleichgewicht.",
+      "usageEn": "WHEN: Weighing two poles – the scale tips one way, then the other on click and settles in balance.",
+      "script": "layout: custom\neyebrow: Die Balance\neyebrow@en: The balance\ntitle: Tempo braucht Sorgfalt.\ntitle@en: Speed needs care.\nsubtitle: Und Sorgfalt braucht Tempo.\nsubtitle@en: And care needs speed.\nbuilds: 3\nhtml: |\n  <div class=\"x-scale\">\n    <p class=\"x-verdict\" data-at=\"0\" data-until=\"1\" data-fx=\"fade\"><span data-lang=\"de\">Nur Tempo: <b>schnell</b> – aber fehleranfällig.</span><span data-lang=\"en\">Speed only: <b>fast</b> – but error-prone.</span></p>\n    <p class=\"x-verdict\" data-at=\"1\" data-until=\"2\" data-fx=\"fade\"><span data-lang=\"de\">Nur Sorgfalt: <b>gründlich</b> – aber zu spät.</span><span data-lang=\"en\">Care only: <b>thorough</b> – but too late.</span></p>\n    <p class=\"x-verdict\" data-at=\"2\" data-fx=\"fade\"><span data-lang=\"de\">Unser Weg: <b>beides im Gleichgewicht.</b></span><span data-lang=\"en\">Our way: <b>both in balance.</b></span></p>\n    <div class=\"x-post\"></div>\n    <div class=\"x-foot\"></div>\n    <div class=\"x-beam\"><i></i></div>\n    <div class=\"x-pan x-left\">\n      <i class=\"x-rope\"></i>\n      <div class=\"kn-card is-solid\">\n        <span class=\"kn-badge is-muted\"><span data-lang=\"de\">Sorgfalt</span><span data-lang=\"en\">Care</span></span>\n        <ul class=\"kn-checklist\"><li><i data-icon=\"verified\"></i><span><span data-lang=\"de\">Klare Regeln</span><span data-lang=\"en\">Clear rules</span></span></li><li><i data-icon=\"audit\"></i><span><span data-lang=\"de\">Vier-Augen-Prinzip</span><span data-lang=\"en\">Four-eyes principle</span></span></li><li><i data-icon=\"doc\"></i><span><span data-lang=\"de\">Dokumentation</span><span data-lang=\"en\">Documentation</span></span></li></ul>\n      </div>\n    </div>\n    <div class=\"x-pan x-right\">\n      <i class=\"x-rope\"></i>\n      <div class=\"kn-card is-solid\">\n        <span class=\"kn-badge\"><span data-lang=\"de\">Tempo</span><span data-lang=\"en\">Speed</span></span>\n        <ul class=\"kn-checklist\"><li><i data-icon=\"bolt\"></i><span><span data-lang=\"de\">Kurze Wege</span><span data-lang=\"en\">Short paths</span></span></li><li><i data-icon=\"loop\"></i><span><span data-lang=\"de\">Automatisierung</span><span data-lang=\"en\">Automation</span></span></li><li><i data-icon=\"rocket\"></i><span><span data-lang=\"de\">Schnelle Freigabe</span><span data-lang=\"en\">Fast approval</span></span></li></ul>\n      </div>\n    </div>\n  </div>\ncss: |\n  .x-scale { position: relative; width: 1630px; height: 520px; }\n  .x-verdict { position: absolute; top: 0; left: 0; right: 0; margin: 0; color: var(--kn-soft); font-size: 26px; text-align: center; }\n  .x-post { position: absolute; top: 96px; left: 812px; width: 6px; height: 380px; border-radius: 3px; background: linear-gradient(180deg, var(--kn-accent), rgba(var(--kn-accent-rgb), 0.15)); }\n  .x-foot { position: absolute; top: 470px; left: 705px; width: 220px; height: 16px; border-radius: 8px; background: var(--kn-surface); box-shadow: 0 0 0 1px var(--kn-line-strong); }\n  .x-beam { position: absolute; top: 92px; left: 295px; width: 1040px; height: 8px; border-radius: 4px; background: var(--kn-accent); box-shadow: 0 0 24px rgba(var(--kn-accent-rgb), 0.5); transform: rotate(-7deg); transition: transform 1.3s var(--ease-spring); }\n  .x-beam i { position: absolute; top: 50%; left: 50%; width: 26px; height: 26px; margin: -13px; border: 4px solid var(--kn-accent); border-radius: 50%; background: var(--kn-bg); }\n  .x-pan { position: absolute; top: 96px; width: 400px; transition: transform 1.3s var(--ease-spring); }\n  .x-left { left: 95px; transform: translateY(64px); }\n  .x-right { left: 1135px; transform: translateY(-64px); }\n  .x-rope { display: block; width: 2px; height: 56px; margin: 0 auto; background: rgba(var(--kn-accent-rgb), 0.5); }\n  .x-pan .kn-card { gap: 18px; padding: 24px 28px; }\n  .x-pan .kn-checklist { gap: 10px; }\n  .x-pan .kn-checklist > li { font-size: 21px; }\n  &[data-build=\"1\"] .x-beam { transform: rotate(7deg); }\n  &[data-build=\"1\"] .x-left { transform: translateY(-64px); }\n  &[data-build=\"1\"] .x-right { transform: translateY(64px); }\n  &[data-build=\"2\"] .x-beam { transform: rotate(0deg); }\n  &[data-build=\"2\"] .x-left, &[data-build=\"2\"] .x-right { transform: none; }\n  &[data-build=\"2\"] .x-pan .kn-card { border-color: rgba(var(--kn-accent-rgb), 0.45); }"
+    },
+    {
+      "id": "text-zu-szene",
+      "layout": "custom",
+      "title": "Aus Text wird eine Szene.",
+      "titleEn": "Text turns into a scene.",
+      "usage": "WANN: Ein alter Zustand wird auf Klick vom neuen „überwischt“ – etwa Textwüste gegen klare Aussage.",
+      "usageEn": "WHEN: An old state is “wiped” by the new one on click – for example a wall of text against a clear message.",
+      "script": "layout: custom\neyebrow: Vorher und nachher\neyebrow@en: Before and after\ntitle: Aus Text wird eine Szene.\ntitle@en: Text turns into a scene.\nsubtitle: Gleicher Inhalt. Andere Wirkung.\nsubtitle@en: Same content. Different impact.\nbuilds: 2\nhtml: |\n  <div class=\"x-frame\" data-overlap>\n    <div class=\"x-before\">\n      <span class=\"kn-badge is-muted x-label\"><span data-lang=\"de\">Vorher</span><span data-lang=\"en\">Before</span></span>\n      <div class=\"x-paper\">\n        <b><span data-lang=\"de\">Ergebnisse des Pilotprojekts</span><span data-lang=\"en\">Results of the pilot project</span></b>\n        <ul><li><span data-lang=\"de\">Prozess wurde analysiert und in drei Schritte gegliedert</span><span data-lang=\"en\">Process was analysed and split into three steps</span></li><li><span data-lang=\"de\">Daten werden einmal erfasst und mehrfach genutzt</span><span data-lang=\"en\">Data is captured once and used many times</span></li><li><span data-lang=\"de\">Berichte entstehen schneller und einheitlicher</span><span data-lang=\"en\">Reports are produced faster and more consistently</span></li><li><span data-lang=\"de\">Nächster Schritt: Ausrollen in weitere Standorte</span><span data-lang=\"en\">Next step: roll out to further sites</span></li></ul>\n      </div>\n    </div>\n    <div class=\"x-after\">\n      <span class=\"kn-badge x-label\"><span data-lang=\"de\">Nachher</span><span data-lang=\"en\">After</span></span>\n      <p class=\"kn-statement x-claim\"><span data-lang=\"de\">Einmal erfassen.</span><span data-lang=\"en\">Capture once.</span><span class=\"kn-accent\"><span data-lang=\"de\">Überall nutzen.</span><span data-lang=\"en\">Use everywhere.</span></span></p>\n      <div class=\"x-flow\">\n        <div><span class=\"kn-node is-on\"><i data-icon=\"database\"></i></span><b><span data-lang=\"de\">Erfassen</span><span data-lang=\"en\">Capture</span></b></div>\n        <i class=\"x-link\"></i>\n        <div><span class=\"kn-node\"><i data-icon=\"audit\"></i></span><b><span data-lang=\"de\">Prüfen</span><span data-lang=\"en\">Check</span></b></div>\n        <i class=\"x-link\"></i>\n        <div><span class=\"kn-node\"><i data-icon=\"doc\"></i></span><b><span data-lang=\"de\">Berichten</span><span data-lang=\"en\">Report</span></b></div>\n      </div>\n    </div>\n  </div>\ncss: |\n  .x-frame { position: relative; width: 1630px; height: 520px; overflow: hidden; border: 1px solid var(--kn-line-strong); border-radius: var(--kn-radius-l); }\n  .x-before, .x-after { position: absolute; inset: 0; display: grid; place-items: center; }\n  .x-label { position: absolute; top: 24px; left: 24px; }\n  .x-paper { width: 820px; padding: 34px 40px; border-radius: 6px; background: var(--kn-paper); color: var(--kn-paper-muted); font-size: 19px; box-shadow: var(--kn-shadow-card); }\n  .x-paper b { display: block; margin-bottom: 14px; color: var(--kn-paper-ink); font-size: 26px; }\n  .x-paper ul { margin: 0; padding-left: 22px; line-height: 1.6; }\n  .x-after { align-content: center; gap: 46px; background: radial-gradient(60% 80% at 70% 20%, rgba(var(--kn-blue-rgb), 0.35), transparent 70%), var(--kn-bg); clip-path: inset(0 0 0 100%); transition: clip-path 1.4s var(--ease-io); }\n  .x-claim { font-size: 64px; text-align: center; }\n  .x-claim .kn-accent { display: block; }\n  .x-flow { display: flex; align-items: center; gap: 22px; }\n  .x-flow > div { display: grid; justify-items: center; gap: 12px; }\n  .x-flow b { font-size: 22px; }\n  .x-link { width: 140px; height: 2px; margin-bottom: 36px; background: linear-gradient(90deg, var(--kn-accent), rgba(var(--kn-accent-rgb), 0.2)); }\n  &[data-build=\"1\"] .x-after { clip-path: inset(0 0 0 0); }"
+    },
+    {
+      "id": "schnittmenge",
+      "layout": "venn",
+      "title": "Wo drei Stärken sich treffen.",
+      "titleEn": "Where three strengths meet.",
+      "usage": "WANN: Zeigen, was entsteht, wenn zwei oder drei Bereiche zusammenkommen. core steht in der Mitte.",
+      "usageEn": "WHEN: Show what emerges when two or three areas come together. core sits in the middle.",
+      "script": "layout: venn\neyebrow: Unser Platz im Markt\neyebrow@en: Our place in the market\ntitle: Wo drei Stärken sich treffen.\ntitle@en: Where three strengths meet.\ncore: Unser Angebot\ncore@en: Our offer\ncoreicon: sparkle\nitems:\n  - title: Fachwissen\n    title@en: Expertise\n    text: Jahrzehnte Erfahrung\n    text@en: Decades of experience\n  - title: Digitalisierung\n    title@en: Digitalisation\n    text: Daten und Software\n    text@en: Data and software\n  - title: Kundennähe\n    title@en: Customer proximity\n    text: Vor Ort in der Region\n    text@en: On site in the region"
+    },
+    {
+      "id": "anbieter-bewertung",
+      "layout": "table",
+      "title": "Anbieter B erfüllt alle Muss-Kriterien.",
+      "titleEn": "Vendor B meets all must-have criteria.",
+      "usage": "WANN: Anbieter oder Lösungen nach Kriterien bewerten. ja/teilweise/nein werden zu Symbolen, highlight markiert die Empfehlung. Zeilen und Spalten per Klick ergänzen.",
+      "usageEn": "WHEN: Assess vendors or solutions against criteria. yes/partial/no become symbols, highlight marks the recommendation. Add rows and columns with one click.",
+      "script": "layout: table\neyebrow: Anbieterauswahl\neyebrow@en: Vendor selection\ntitle: Anbieter B erfüllt alle Muss-Kriterien.\ntitle@en: Vendor B meets all must-have criteria.\nlabels: Kriterium | Anbieter A | Anbieter B | Anbieter C\nlabels@en: Criterion | Vendor A | Vendor B | Vendor C\nhighlight: 2\nbadge: Empfehlung\nitems:\n  - title: Datenhaltung in der EU\n    title@en: Data stored in the EU\n    values: ja | ja | nein\n  - title: Offline-Fähigkeit\n    title@en: Offline capability\n    values: teilweise | ja | ja\n  - title: Offene Schnittstellen\n    title@en: Open interfaces\n    values: ja | ja | teilweise\n  - title: Kosten pro Nutzer\n    title@en: Cost per user\n    values: 38 € | 42 € | 29 €\n  - title: Referenzen in der Branche\n    title@en: Industry references\n    values: 2 | 6 | 1"
+    },
+    {
+      "id": "make-or-buy",
+      "layout": "versus",
+      "title": "Selbst bauen oder einkaufen?",
+      "titleEn": "Build it or buy it?",
+      "usage": "WANN: Zwei Wege mit einer Kennzahl vergleichen (Zeit, Kosten, Risiko). Die empfohlene Seite mit highlight markieren.",
+      "usageEn": "WHEN: Compare two paths with one figure (time, cost, risk). Mark the recommended side with highlight.",
+      "script": "layout: versus\neyebrow: Make or Buy\neyebrow@en: Make or buy\ntitle: Selbst bauen oder einkaufen?\ntitle@en: Build it or buy it?\nhighlight: 2\nbadge: oder\nbadge@en: or\nitems:\n  - label: Selbst entwickeln\n    label@en: Build in-house\n    value: 14 Monate\n    value@en: 14 months\n    text: Volle Kontrolle, aber eigenes Team nötig\n    text@en: Full control, but needs our own team\n  - label: Standard einkaufen\n    label@en: Buy a standard\n    value: 4 Monate\n    value@en: 4 months\n    text: Schneller Start, Anpassung über Partner\n    text@en: Fast start, customisation via partner\nsource: Beispieldaten\nsource@en: Sample data"
+    },
+    {
+      "id": "abwaegung",
+      "layout": "textcols",
+      "title": "Was dafür spricht – und was dagegen.",
+      "titleEn": "What speaks for it – and against it.",
+      "usage": "WANN: Argumente für und gegen eine Entscheidung als zwei Textspalten mit Aufzählungen.",
+      "usageEn": "WHEN: Arguments for and against a decision as two text columns with bullet lists.",
+      "script": "layout: textcols\neyebrow: Abwägung\neyebrow@en: Weighing up\ntitle: Was dafür spricht – und was dagegen.\ntitle@en: What speaks for it – and against it.\nitems:\n  - icon: check\n    title: Dafür\n    title@en: For\n    text: |\n      - Berichte am selben Tag\n      - Weniger Fehler durch Abtippen\n      - Einheitliche Daten für alle Standorte\n    text@en: |\n      - Reports on the same day\n      - Fewer errors from retyping\n      - Consistent data for all sites\n  - icon: warning\n    title: Dagegen\n    title@en: Against\n    text: |\n      - Schulungsaufwand in der Umstellung\n      - Zwei Wochen Parallelbetrieb\n      - Abhängigkeit von einer Plattform\n    text@en: |\n      - Training effort during the switch\n      - Two weeks of parallel operation\n      - Dependence on one platform"
+    },
+    {
+      "id": "annahmen-grenzen",
+      "layout": "textcols",
+      "title": "Annahmen und Grenzen der Analyse.",
+      "titleEn": "Assumptions and limits of the analysis.",
+      "usage": "WANN: Offen sagen, worauf eine Aussage beruht – schafft Vertrauen bei Entscheiderinnen und Entscheidern.",
+      "usageEn": "WHEN: Say openly what a statement rests on – builds trust with decision makers.",
+      "script": "layout: textcols\neyebrow: Rahmen\neyebrow@en: Scope\ntitle: Annahmen und Grenzen der Analyse.\ntitle@en: Assumptions and limits of the analysis.\nitems:\n  - icon: idea\n    title: Annahmen\n    title@en: Assumptions\n    text: Wir gehen von gleichbleibendem Auftragsvolumen und den heutigen Auftragsarten aus. Personalkosten sind Durchschnittswerte über alle Standorte.\n    text@en: We assume constant order volume and today’s order types. Staff costs are averages across all sites.\n  - icon: eye\n    title: Grenzen\n    title@en: Limits\n    text: Nicht betrachtet sind Sonderaufträge und internationale Standorte. Effekte auf die Kundenzufriedenheit sind geschätzt, nicht gemessen.\n    text@en: Special orders and international sites are not covered. Effects on customer satisfaction are estimated, not measured."
+    }
+  ]
+}

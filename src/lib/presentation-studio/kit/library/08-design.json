@@ -1,0 +1,88 @@
+{
+  "theme": "design",
+  "category": "Design & Nutzer",
+  "categoryEn": "Design & users",
+  "templates": [
+    {
+      "id": "persona",
+      "layout": "persona",
+      "title": "Für wen wir gestalten.",
+      "titleEn": "Who we design for.",
+      "usage": "WANN: Für wen ein Produkt gemacht wird – Persona-Karte mit Zitat, daneben Ziele, Hürden und was hilft.",
+      "usageEn": "WHEN: Who a product is made for – persona card with a quote, next to it goals, hurdles and what helps.",
+      "script": "layout: persona\neyebrow: Persona\ntitle: Für wen wir gestalten.\ntitle@en: Who we design for.\nname: Sandra, 41\nrole: Servicetechnikerin, viel unterwegs\nrole@en: Service technician, often on the road\nchips: Tablet | Oft offline | 12 Termine pro Woche\nchips@en: Tablet | Often offline | 12 visits a week\nquote: Ich will beim Kunden fertig werden – nicht abends im Hotel.\nquote@en: I want to finish at the customer's – not in the hotel at night.\nitems:\n  - icon: target\n    title: Ziele\n    title@en: Goals\n    text: |\n      - Bericht direkt vor Ort abschließen\n      - Nichts doppelt erfassen\n    text@en: |\n      - Finish the report on site\n      - Never capture anything twice\n  - icon: warning\n    title: Hürden\n    title@en: Hurdles\n    text: |\n      - Schlechte Verbindung\n      - Formulare mit 80 Feldern\n    text@en: |\n      - Poor connection\n      - Forms with 80 fields\n  - icon: idea\n    title: Was hilft\n    title@en: What helps\n    text: |\n      - Offline-Modus\n      - Vorausgefüllte Felder\n    text@en: |\n      - Offline mode\n      - Pre-filled fields"
+    },
+    {
+      "id": "persona-mit-foto",
+      "layout": "persona",
+      "title": "Was Mehmet antreibt.",
+      "titleEn": "What drives Mehmet.",
+      "usage": "WANN: Persona mit Foto und zwei Spalten – Alltag und Wünsche, Bedürfnisse und Sorgen o. Ä.",
+      "usageEn": "WHEN: Persona with a photo and two columns – daily life and wishes, needs and worries or similar.",
+      "script": "layout: persona\neyebrow: Persona\ntitle: Was Mehmet antreibt.\ntitle@en: What drives Mehmet.\nimage: Porträtfoto eines Facility Managers im Bürogebäude\nname: Mehmet, 34\nrole: Facility Manager, sechs Gebäude\nrole@en: Facility manager, six buildings\nquote: Ich brauche nicht mehr Daten. Ich brauche die richtige Erinnerung zur richtigen Zeit.\nquote@en: I don't need more data. I need the right reminder at the right time.\nitems:\n  - icon: calendar\n    title: Alltag\n    title@en: Daily life\n    text: |\n      - 40 Wartungstermine im Jahr\n      - Fristen in Excel und E-Mail\n      - Drei Dienstleister\n    text@en: |\n      - 40 service dates a year\n      - Deadlines in Excel and email\n      - Three service providers\n  - icon: heart\n    title: Wünsche\n    title@en: Wishes\n    text: |\n      - Fristen automatisch im Blick\n      - Ein Ansprechpartner\n      - Berichte an einem Ort\n    text@en: |\n      - Deadlines tracked automatically\n      - One contact person\n      - Reports in one place"
+    },
+    {
+      "id": "nutzerstimme-zur-loesung",
+      "layout": "insight",
+      "title": "Erkenntnisse leiten Entscheidungen.",
+      "titleEn": "Insights inform decisions.",
+      "usage": "WANN: Von einer Nutzerstimme zur Design-Entscheidung – rechts der Screen, der sie umsetzt (Schritte mit state: done / next).",
+      "usageEn": "WHEN: From a user's voice to a design decision – on the right the screen that delivers it (steps with state: done / next).",
+      "script": "layout: insight\neyebrow: Von der Erkenntnis zur Lösung\neyebrow@en: From insight to solution\ntitle: Erkenntnisse leiten Entscheidungen.\ntitle@en: Insights inform decisions.\nsource: Aus dem Nutzertest\nsource@en: From the user test\nquote: Ich habe den Antrag abgeschickt. Und jetzt?\nquote@en: I sent the request. Now what?\ncaption: Design-Entscheidung\ncaption@en: Design decision\ndecision: Status und nächsten Schritt immer zeigen.\ndecision@en: Always show the status and the next step.\nicon: apps\nscreen: Zugangsantrag\nscreen@en: Access request\nname: Ihr Antrag\nname@en: Your request\nstatus: In Prüfung\nstatus@en: In review\nitems:\n  - title: Eingereicht\n    title@en: Submitted\n    state: done\n  - title: In Prüfung\n    title@en: In review\n    state: next\n  - title: Fertig\n    title@en: Complete\nnexttitle: Nächster Schritt\nnexttitle@en: Next step\nnext: Sie bekommen eine E-Mail, sobald alles bereit ist.\nnext@en: You'll get an email when it's ready."
+    },
+    {
+      "id": "status-statt-rueckfragen",
+      "layout": "insight",
+      "title": "Status statt Rückfragen.",
+      "titleEn": "Status instead of follow-up calls.",
+      "usage": "WANN: Eine Produktänderung und ihre Wirkung – Text links, der Screen rechts (ohne Zitat).",
+      "usageEn": "WHEN: A product change and its effect – text on the left, the screen on the right (without a quote).",
+      "script": "layout: insight\neyebrow: Ergebnis\neyebrow@en: Result\ntitle: Status statt Rückfragen.\ntitle@en: Status instead of follow-up calls.\nlead: Seit Kunden sehen, wo ihr Auftrag steht, rufen 40 % weniger an.\nlead@en: Since customers can see where their order is, 40% fewer of them call.\ncaption: Was sich geändert hat\ncaption@en: What changed\ndecision: Jeder Auftrag zeigt Schritt, Termin und Ansprechpartner.\ndecision@en: Every order shows its step, date and contact.\nicon: dashboard\nscreen: Auftrag 4711\nscreen@en: Order 4711\nname: Relaunch Website\nname@en: Website relaunch\nstatus: Bericht folgt\nstatus@en: Report pending\nitems:\n  - title: Beauftragt\n    title@en: Ordered\n    state: done\n  - title: Vor Ort\n    title@en: On site\n    state: done\n  - title: Bericht\n    title@en: Report\n    state: next\n  - title: Abnahme\n    title@en: Sign-off\nnexttitle: Nächster Schritt\nnexttitle@en: Next step\nnext: Der Bericht kommt bis Freitag per E-Mail.\nnext@en: The report arrives by email by Friday."
+    },
+    {
+      "id": "vom-bedarf-zum-erlebnis",
+      "layout": "sequence",
+      "title": "Aus Erkenntnissen werden Erlebnisse.",
+      "titleEn": "Turn insights into experiences.",
+      "usage": "WANN: Wie aus einem Bedarf ein Produkt wird – Bildkacheln mit Pfeilen (visual: person, wire, screen, parts, phone, icon, number).",
+      "usageEn": "WHEN: How a need becomes a product – picture tiles with arrows (visual: person, wire, screen, parts, phone, icon, number).",
+      "script": "layout: sequence\neyebrow: UX/UI Design und Design System\neyebrow@en: UX/UI design and design system\ntitle: Aus Erkenntnissen werden Erlebnisse.\ntitle@en: Turn insights into experiences.\nitems:\n  - visual: person\n    title: Bedarf\n    title@en: User need\n    text: Wo ist mein Antrag?\n    text@en: Where's my request?\n  - visual: wire\n    title: Konzept\n    title@en: Concept\n  - visual: screen\n    title: UI\n    text: Zugangsantrag\n    text@en: Access request\n    value: In Prüfung\n    value@en: In review\n  - visual: parts\n    title: Bausteine\n    title@en: Components\n    text: Details\n    value: In Prüfung\n    value@en: In review\n  - visual: phone\n    title: Erlebnis\n    title@en: Experience\n    text: Antragsstatus\n    text@en: Request status\n    value: In Prüfung\n    value@en: In review"
+    },
+    {
+      "id": "skizze-bis-produkt",
+      "layout": "sequence",
+      "title": "Von der Skizze zum Produkt in sechs Wochen.",
+      "titleEn": "From sketch to product in six weeks.",
+      "usage": "WANN: Entwicklung eines Produkts in drei Stufen – Skizze, Prototyp, live.",
+      "usageEn": "WHEN: How a product developed in three stages – sketch, prototype, live.",
+      "script": "layout: sequence\neyebrow: Prototyping\ntitle: Von der Skizze zum Produkt in sechs Wochen.\ntitle@en: From sketch to product in six weeks.\nitems:\n  - visual: wire\n    title: Woche 1 · Skizze\n    title@en: Week 1 · Sketch\n  - visual: screen\n    title: Woche 3 · Klickdummy\n    title@en: Week 3 · Prototype\n    text: Projektbericht\n    text@en: Project report\n    value: Entwurf\n    value@en: Draft\n  - visual: phone\n    title: Woche 6 · Live\n    title@en: Week 6 · Live\n    text: Projektbericht\n    text@en: Project report\n    value: Freigegeben\n    value@en: Released\ncaption: Jede Stufe wurde mit fünf Nutzerinnen und Nutzern getestet.\ncaption@en: Every stage was tested with five users."
+    },
+    {
+      "id": "design-system",
+      "layout": "kit",
+      "title": "Ein System. Vertraute Erlebnisse.",
+      "titleEn": "One system. Familiar experiences.",
+      "usage": "WANN: Design-System erklären – Komponenten links (visual: pill, button, input, chip, toggle, check), Produkte rechts.",
+      "usageEn": "WHEN: Explain a design system – components on the left (visual: pill, button, input, chip, toggle, check), products on the right.",
+      "script": "layout: kit\neyebrow: Design System\ntitle: Ein System. Vertraute Erlebnisse.\ntitle@en: One system. Familiar experiences.\nleft: Gemeinsame Komponenten\nleft@en: Shared components\nright: In allen Produkten\nright@en: Across products\nitems:\n  - title: Status\n    text: In Prüfung\n    text@en: In review\n    visual: pill\n  - title: Aktion\n    title@en: Action\n    text: Details\n    visual: button\n  - title: Eingabe\n    title@en: Input\n    text: Suchen\n    text@en: Search\n    visual: input\nrightitems:\n  - icon: key\n    title: Zugangsanträge\n    title@en: Access requests\n    text: Kontozugang\n    text@en: Account access\n  - icon: checklist\n    title: Dokumentfreigabe\n    title@en: Document approval\n    text: Freigabe-Checkliste\n    text@en: Approval checklist\ncaption: Wer ein Muster einmal kennt, erkennt es überall wieder.\ncaption@en: People learn a pattern once and recognise it elsewhere."
+    },
+    {
+      "id": "gehoert-bedeutet-tun",
+      "layout": "pipeline",
+      "title": "Was wir gehört haben – und was wir tun.",
+      "titleEn": "What we heard – and what we do.",
+      "usage": "WANN: Ergebnisse eines Tests – O-Töne, ihre Bedeutung und was daraus folgt.",
+      "usageEn": "WHEN: Results of a test – quotes, what they mean and what follows from them.",
+      "script": "layout: pipeline\neyebrow: Nutzertest\neyebrow@en: User test\ntitle: Was wir gehört haben – und was wir tun.\ntitle@en: What we heard – and what we do.\nitems:\n  - icon: chat\n    title: Was wir gehört haben\n    title@en: What we heard\n    text: |\n      - „Wo finde ich das?“\n      - „Alles ausfüllen?“\n      - „Ist es durch?“\n    text@en: |\n      - “Where do I find it?”\n      - “Fill in all that?”\n      - “Did it go through?”\n  - icon: insights\n    title: Was es bedeutet\n    title@en: What it means\n    text: |\n      - Ablage unklar\n      - Zu viele Felder\n      - Kein Status\n    text@en: |\n      - Unclear filing\n      - Too many fields\n      - No status\nresulticon: rocket\nresult: Drei Änderungen\nresult@en: Three changes\nresulttext: Bericht oben, halb so viele Pflichtfelder, Status immer sichtbar\nresulttext@en: Report on top, half the required fields, status always visible"
+    },
+    {
+      "id": "ux-prinzipien",
+      "layout": "areas",
+      "title": "Vier Regeln für jede Oberfläche.",
+      "titleEn": "Four rules for every interface.",
+      "usage": "WANN: Prinzipien oder Regeln eines Teams – vier große Felder, je ein Wort und ein Satz.",
+      "usageEn": "WHEN: A team's principles or rules – four large fields, one word and one sentence each.",
+      "script": "layout: areas\neyebrow: Design-Prinzipien\neyebrow@en: Design principles\ntitle: Vier Regeln für jede Oberfläche.\ntitle@en: Four rules for every interface.\nitems:\n  - icon: eye\n    title: Klar\n    title@en: Clear\n    text: Eine Hauptaktion pro Screen\n    text@en: One main action per screen\n  - icon: layers\n    title: Konsistent\n    title@en: Consistent\n    text: Gleiche Dinge sehen gleich aus\n    text@en: Same things look the same\n  - icon: person\n    title: Zugänglich\n    title@en: Accessible\n    text: Lesbar für alle, auch draußen\n    text@en: Readable for everyone, outdoors too\n  - icon: shield\n    title: Ehrlich\n    title@en: Honest\n    text: Status und Fehler offen zeigen\n    text@en: Show status and errors openly"
+    }
+  ]
+}

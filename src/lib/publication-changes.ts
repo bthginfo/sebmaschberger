@@ -1,4 +1,4 @@
-import type { PageContent, Section, WebsiteContent } from "./types";
+import type { PageContent, PageSeo, Section, WebsiteContent } from "./types";
 type FieldChange = { name: string; before?: string; after?: string };
 type Change = { id: string; name: string; kind: "added" | "removed" | "changed"; fields: FieldChange[] };
 type DisplayValue = string | boolean | number | null | undefined;
@@ -13,7 +13,8 @@ const templateNames: Record<string, string> = {
   "shop-search": "Shop · Suchergebnisse",
 };
 
-function equal(a: unknown, b: unknown): boolean {
+/** Deep equality for stored content, independent of key order. */
+export function equal(a: unknown, b: unknown): boolean {
   if (a === b) return true;
   if (Array.isArray(a) || Array.isArray(b)) {
     return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((value, i) => equal(value, b[i]));
@@ -60,13 +61,19 @@ function sectionFields(before: Section[], after: Section[]): FieldChange[] {
   return changes;
 }
 
+/** Changes of the share texts and the own share picture (pages, posts and templates). */
+function shareFields(before: Partial<PageSeo> | undefined, after: Partial<PageSeo> | undefined): FieldChange[] {
+  return [...(!equal(before?.share, after?.share) ? [{ name: "Texte beim Teilen geändert" }] : []),
+    ...(!equal(before?.image, after?.image) ? [{ name: "Vorschaubild geändert" }] : [])];
+}
+
 function pageFields(before: PageContent, after: PageContent, beforePath: string, afterPath: string) {
   return [...scalar("Seitenadresse", beforePath, afterPath),
     ...scalar("Seitentitel", before.title, after.title),
     ...scalar("SEO-Titel", before.seo.title, after.seo.title),
     ...scalar("Meta-Beschreibung", before.seo.description, after.seo.description),
     ...scalar("Sprache", before.locale, after.locale),
-    ...(!equal(before.seo.image, after.seo.image) ? [{ name: "Vorschaubild geändert" }] : []),
+    ...shareFields(before.seo, after.seo),
     ...(!equal(Boolean(before.seo.noindex), Boolean(after.seo.noindex)) ? [{ name: "Indexierung geändert" }] : []),
     ...sectionFields(before.sections, after.sections)];
 }
@@ -93,6 +100,7 @@ export function publicationChanges(published: Snapshot, draft: Snapshot, pathFor
     changes.push({ id: "template:" + key, name: templateNames[key] ?? key, kind: "changed", fields: [
       ...scalar("SEO-Titel", a?.seo?.title, b?.seo?.title),
       ...scalar("Meta-Beschreibung", a?.seo?.description, b?.seo?.description),
+      ...shareFields(a?.seo, b?.seo),
       ...sectionFields(a?.sections ?? [], b?.sections ?? []),
     ] });
   }
@@ -103,6 +111,7 @@ export function publicationChanges(published: Snapshot, draft: Snapshot, pathFor
       navigation: "Navigation", footer: "Fußzeile", footerText: "Fußzeile", theme: "Gestaltung", designVariant: "Gestaltung",
       modules: "Module", consent: "Einwilligung", analytics: "Analyse", blog: "Blog",
       locales: "Sprachfassungen", defaultAdminLanguage: "Sprache", defaultWebsiteLanguage: "Sprache",
+      seo: "Standard-Vorschaubild geändert",
     };
     changes.push({ id: "config", name: "Website-Einstellungen", kind: "changed",
       fields: [...new Set(changed.map(key => labels[key] ?? "Unternehmensdaten"))].map(name => ({ name })) });
@@ -114,6 +123,7 @@ export function publicationChanges(published: Snapshot, draft: Snapshot, pathFor
     if (equal(a, b)) continue;
     changes.push({ id: "post:" + id, name: (b ?? a)!.title, kind: !a ? "added" : !b ? "removed" : "changed", fields: [
       ...scalar("Seitentitel", a?.title, b?.title), ...scalar("Seitenadresse", a?.slug, b?.slug),
+      ...(a && b ? shareFields(a.seo, b.seo) : []),
       ...sectionFields(a?.sections ?? [], b?.sections ?? []),
     ] });
   }

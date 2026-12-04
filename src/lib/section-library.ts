@@ -6,7 +6,7 @@ import { createRemixContent } from './creator/remix';
 import { createEngagementContent } from './creator/engagement';
 import { createJourneyContent } from './creator/journey';
 import { motionStoryStudioPoster } from './motion-story';
-import { createStarterVisualContent } from './starter-visuals.mjs';
+import { createStarterVisualContent, createTopicSearchContent } from './starter-visuals.mjs';
 import { ContentItem, Section, SectionContent, SectionDesign, SectionType, SiteConfig } from './types';
 
 export const sectionLibrary: {type:SectionType;name:string;description:string;category:string;icon:string}[] = [
@@ -38,6 +38,8 @@ export const sectionLibrary: {type:SectionType;name:string;description:string;ca
   {type:'coaching-comparison',name:'Vorher-Nachher-Vergleich',description:'Echte Bildpaare nebeneinander zeigen und zwischen Referenzen wechseln.',category:'Bilder',icon:'Columns2'},
   {type:'affiliate-links',name:'Partner & Affiliate-Links',description:'Empfehlungen mit eigener Kennzeichnung für Werbung und Affiliate-Links.',category:'Inhalte',icon:'Handshake'},
   {type:'project-index',name:'Filterbare Projektübersicht',description:'Ein Projekt groß vorstellen und weitere Arbeiten nach Kategorien filtern.',category:'Bilder',icon:'LayoutGrid'},
+  {type:'topic-search',name:'Themen-Suche',description:'Ab etwa acht Themen: Suchfeld mit Beispielbegriffen, Filter nach Kategorie und sofortige Treffer. Suchbegriffe und Synonyme pflegen Sie je Thema.',category:'Service',icon:'Search'},
+  {type:'face-row',name:'Gesichterreihe',description:'Runde Porträts der Personen von der Teamseite mit einem Link dorthin. Die Personen pflegen Sie auf der Teamseite.',category:'Inhalte',icon:'Users'},
   {type:'editorial-index',name:'Themenverzeichnis',description:'Angebote und Themen als redaktionelle Liste mit Beschreibungen, kleinen Bildern und Links.',category:'Inhalte',icon:'ListChecks'},
   {type:'statement',name:'Große Aussage',description:'Eine wichtige Aussage mit Raum und klarer Typografie.',category:'Text',icon:'Type'},
   {type:'services',name:'Leistungen',description:'Aufklappbare Themen mit Beschreibung und weiterführendem Link.',category:'Inhalte',icon:'Scale'},
@@ -117,11 +119,13 @@ const defaults:Partial<Record<SectionType,()=>SectionContent>>={
   'scene-sequence':()=>createStarterVisualContent('scene-sequence'),
   'project-finder':()=>({heading:'Finde einen passenden Vorschlag.',items:[]}),
   'coaching-comparison':()=>({heading:'Vorher und nachher',items:[]}),
-  'affiliate-links':()=>({heading:'Empfehlungen und Partner',items:[]}),
   'workflow-demo':()=>createStarterVisualContent('workflow-demo'),
   'project-stage':()=>createStarterVisualContent('project-stage'),
+  'affiliate-links':()=>({heading:'Empfehlungen und Partner',items:[]}),
   'project-index':()=>createStarterVisualContent('project-index'),
   'editorial-index':()=>createStarterVisualContent('editorial-index'),
+  'topic-search':()=>createTopicSearchContent(),
+  'face-row':()=>({heading:'Ihre Ansprechpersonen',text:'',primaryLabel:'Team kennenlernen',primaryHref:'/team'}),
  'newsletter-signup':()=>({heading:'Post von uns',text:'Melden Sie sich für Neuigkeiten und Termine an.',primaryLabel:'Anmelden',newsletterGroupId:''}),
  'newsletter-showcase':()=>({heading:'Newsletter und Webanalyse',text:'Schauen Sie sich eine Beispielausgabe an und entdecken Sie die Webanalyse im CMS.'}),
   'assistant-showcase':createAssistantShowcaseContent,
@@ -194,7 +198,7 @@ export function createSection(type:SectionType):Section {
   const base=aliases[type]??type;
   const visual = ['showcase-hero', 'scroll-story', 'scene-sequence', 'workflow-demo', 'project-stage', 'project-index', 'project-finder', 'editorial-index'].includes(type);
   const content:SectionContent = defaults[base]?.() ?? {heading:type.startsWith('blog-')?'Wissen und Einblicke.':definition.name,text:'',items:[]};
-  if (visual && content.items) content.items = content.items.map(item => ({ ...item, id: crypto.randomUUID() }));
+  if ((visual || type === 'topic-search') && content.items) content.items = content.items.map(item => ({ ...item, id: crypto.randomUUID() }));
   const design:SectionDesign = {...defaultDesign};
   if (type === 'coaching-comparison') Object.assign(design, {theme:'dark',spacing:'compact',animation:'reveal'});
   if (type === 'motion-story') Object.assign(design, {spacing:'compact',motionTrigger:'loop',motionEffect:'studio'});
@@ -204,7 +208,9 @@ export function createSection(type:SectionType):Section {
   if (base === 'announcement') Object.assign(design, {spacing:'compact',theme:'soft'});
   if (type === 'scene-sequence') Object.assign(design, {theme:'dark',width:'full',spacing:'compact'});
   if (type === 'workflow-demo') design.theme = 'soft';
-  if (visual || ['statement', 'services', 'team', 'split', 'cta', 'cards', 'gallery', 'quote', 'steps', 'comparison', 'columns', 'timeline'].includes(base) ||
+  if (type === 'topic-search') design.theme = 'soft';
+  if (type === 'face-row') design.spacing = 'compact';
+  if (visual || type === 'topic-search' || ['statement', 'services', 'team', 'split', 'cta', 'cards', 'gallery', 'quote', 'steps', 'comparison', 'columns', 'timeline'].includes(base) ||
     ['noir-manifesto', 'navy-bento', 'blog-cards', 'blog-editorial'].includes(type)) design.animation = 'reveal';
   return {id:crypto.randomUUID(),type,name:definition.name,visible:true,content,design};
 }

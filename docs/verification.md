@@ -17,3 +17,122 @@ Der Starter wurde aus dem in `template.manifest.json` dokumentierten CMS-Stand a
 Die lokale Windows-Neuinstallation und Browser-/Development-Laufzeitversuche liefen in Zeitüberschreitungen. Lokale Typ- und Modultests verwendeten vorübergehend bestehende Abhängigkeiten. Der vollständige Nachweis mit sauber installierten Paketen und Produktionsserver erfolgte deshalb in GitHub Actions. Die vorübergehende Verknüpfung wird nicht mit der Vorlage ausgeliefert.
 
 Für diesen Starter wurden keine produktiven Neon-, Blob- oder SMTP-Ressourcen angelegt. Echte Uploads und Mailzustellung benötigen die eigene Einrichtung und Prüfung je Website. Neue Kundendesigns werden zusätzlich visuell und auf Bedienbarkeit geprüft; die enthaltenen Rechtstextseiten und Unternehmensangaben sind bewusst Platzhalter.
+
+## Gestaltungsabnahme im Browser · Dezember 2026
+
+Für öffentliche Seiten gibt es neben `npm run review:visual` zwei vollständige Durchläufe. Beide nutzen eine vorhandene Playwright-Installation, lesen nur und finden die Seiten über `sitemap.xml`, sonst über die Navigation.
+
+- **`npm run review:mobile -- <adresse>`** scrollt jede Seite auf iPhone 14 (WebKit) und Pixel 7 (Chromium) in kleinen Schritten bis zum Ende und zurück, nimmt jeden Bildschirm auf und legt je Seite und Engine einen Kontaktbogen in `.checks/mobile/<zeitpunkt>/`. Automatische Befunde: durchsichtige Leisten über Inhalt, Überbreite, Elemente über dem Rand, nicht abgeschlossene Einblendungen, Seitenfehler. WebKit wird verwendet, wenn es installiert ist (`npx playwright install webkit`) oder über `--webkit-path` angegeben wird; sonst nennt der Bericht die fehlende iPhone-Prüfung.
+- **`npm run review:links -- <adresse>`** crawlt alle erreichbaren Seiten bei 1440 und 390 px und prüft Linkziele, Sprungmarken, Dateien, Telefon- und E-Mail-Links, verdeckte Links per `elementFromPoint`, gestreckte Kartenlinks an neun Messpunkten der Karte, Scheinlinks sowie doppelte Bilder je Seite und gleiche Einstiegsbilder über mehrere Seiten. Bericht in `.checks/links/<zeitpunkt>/`.
+
+Der Test `tests/generator.test.ts` stellt für alle Standardprofile sicher, dass kein Bild zweimal auf einer erzeugten Seite steht, kein Ausschnitt im selben Abschnitt wie sein Ausgangsmotiv und keine zwei Seiten mit demselben Bild beginnen.
+
+Abnahme der überarbeiteten Startdesigns am 1. Dezember 2026 mit erzeugten Projekten (`services`, `consulting`, `portfolio`, dazu `editorial` als Gegenprobe), lokal mit `next dev`:
+
+| Prüfung | Vorher (1.52.1) | Nachher |
+| --- | --- | --- |
+| `review:links`, Fehler / Hinweise | services 4 / 1, consulting 5 / 1, portfolio 3 / 1, jeweils doppelte Bilder und gleiche Einstiegsbilder | alle vier Profile 0 / 0 |
+| `review:mobile`, WebKit und Chromium, je 9 Seiten | ohne automatische Befunde | ohne automatische Befunde; alle Kontaktbögen angesehen |
+| `npm run typecheck`, `npm test` (659 Tests), `npm run build` | — | bestanden |
+
+Abnahme des CMS-Editors 1.54 am 1. Dezember 2026, lokal mit `next dev` und einer Kopie der Daten mit Testzugang (Musterstudio, erzeugtes `services`-Projekt, Design Noir):
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Editor angemeldet, Startseite, Leistungen, Über uns, Kontakt, Desktop 1440 px und 390 px | Link-Griffe mit sichtbarem Symbol auf hellen und dunklen Knöpfen, „Bild bearbeiten“ kompakt auf Porträts, leere Zusatzfelder nur im gewählten Abschnitt, Kopf- und Fußbereich sowie Statuskarte und Kontaktangaben öffnen die Einstellungen |
+| Öffentliche Seiten vorher/nachher, Pixel und sichtbares Markup, Startseite und drei Unterseiten, 1440 und 390 px | Markup gleich; Pixel gleich bis auf die Kantenglättung einer Bildbeschriftung, die auch mit dem unveränderten Code auftritt |
+| `review:links` auf dem erzeugten `services`-Projekt | 0 Fehler, 0 Hinweise (9 Seiten, 1440 und 390 px) |
+| `review:mobile` auf dem erzeugten `services`-Projekt | Chromium ohne Befunde, Kontaktbögen angesehen; WebKit in dieser Umgebung nicht installiert (Hinweis des Skripts) |
+
+Abnahme 1.55 am 1. Dezember 2026, lokal mit `next dev` an frisch erzeugten Projekten (WebKit-Binary über `--webkit-path`) und an der Musterseite des Starters:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `review:mobile` mit WebKit (iPhone 14), `services`, `consulting`, `portfolio`, je 7 Seiten | ohne automatische Befunde; Kontaktbögen angesehen. Befund aus den Bögen: Die Auswahlliste langer Projektübersichten war in WebKit auf dunklen Abschnitten unlesbar, behoben |
+| `review:links`, `services`, `consulting`, `portfolio` | je 0 Fehler, 0 Hinweise (8–9 Seiten, 1440 und 390 px) |
+| Beispiel `tax-office` (LINDENKONTOR): `review:mobile` WebKit und Chromium, `review:links` | ohne Befunde (6 Seiten), auch nach den Korrekturen aus der Durchsicht der Bögen: Umbruch der E-Mail-Adressen in Teamkarten, Fußzeilen-Name neben der Aktion, abgeschnittene Kategorie-Chips |
+| `consulting` mit Themen-Suche und Gesichterreihe: `review:mobile` WebKit und Chromium für `/`, `/team`, `/ablauf` | ohne automatische Befunde; aus den Bögen behoben: viermal dieselbe Büroadresse in den Beispielrollen der Teamseite, umbrechend im Knopf |
+| `review:mobile` und `review:links` an einer Prüfseite mit `color-mix()`-Leisten und ausgeblendetem Link | Leiste mit 92 % und Blur ohne Befund, Leiste mit 50 % als „Deckkraft 0.5“ gemeldet (vorher 0); Hinweis zum fehlenden Blur dieses WebKit; ausgeblendeter Link nicht als verdeckt gemeldet |
+| CMS mit Sandbox-Daten (Wegwerfzugang), Desktop und 390 px | Themen-Suche und Gesichterreihe in Vorschau und Inspektor („Suchtexte“, „Suchbegriffe und Synonyme“, Hinweis auf die Teamseite); Beschriftung geändert, gespeichert, veröffentlicht und öffentlich sichtbar; Suche „minijob“ findet „Löhne abrechnen“, leerer Zustand mit Kontaktweg; `/kontakt?thema=…` füllt den Betreff |
+| Öffentliche Seiten der Musterseite vorher (1.54.0) / nachher, Startseite, Kontakt, Team, Über uns, Designs 2–5 für Kontakt und Team, 1440 und 390 px, ohne Animation | pixelgleich; Abweichungen nur in der WebGL-Skulptur von Noir und an vier Pixeln einer Navy-Kante, die beide auch zwischen zwei Läufen desselben Stands wechseln |
+| `npm run typecheck`, `npm test` (679 Tests), `npm run build` | bestanden |
+
+Abnahme 1.56 (Präsentations-Studio) am 2. Dezember 2026, lokal mit `next dev` und `next start` auf einer Wegwerf-Kopie der Musterdaten (`scripts/help-guides/sandbox.mjs`, Inhaber und „Alex Beispiel“ aus der Redaktion), Chromium über Playwright:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Zwei Personen gleichzeitig (zwei Browser-Kontexte) | Präsenz mit Folie und Zeitpunkt beim anderen sichtbar; Änderungen an verschiedenen Folien in beiden Studios zusammengeführt, ohne Rückfrage; dieselbe Folie gleichzeitig geändert → Dialog „Gleichzeitig geändert“, „Beide behalten“ ergibt beide Fassungen |
+| Kommentare | Kommentar mit Erwähnung angelegt; Zähler „Erwähnungen“ beim erwähnten Redaktionskonto 1 |
+| Anlegen | Startfolge (6 Folien), „Mit KI“ (Prompt kopiert, Antwort mit Prosa und Codeblock eingefügt, bereinigt), Folienskript aus dem eigenen `.md`-Export (8 Folien), PowerPoint-Import der eigenen PPTX (8 Folien), Bild aus der Medienbibliothek als private Kopie |
+| Exporte aus dem CMS-Menü | PowerPoint 1,03 MB (7 Folien), Offline-HTML 1,78 MB, Folie als PNG 0,69 MB, Folienskript `.md` 2,3 KB, PDF-Druckpfad ausgelöst; die Offline-Datei läuft ohne Netz, ohne Host-Block, mit KI-Anleitung, PDF daraus 8 Seiten, 1,0 MB, Schriften eingebettet |
+| PowerPoint-Größe | Comondi-Startdeck 3 Folien 3,54 MB → 1,44 MB (Export 17 s → 8 s); neutrales Prüfdeck 1,44 MB → 0,29 MB |
+| MCP mit dem offiziellen Client (Streamable HTTP, Schlüssel mit `presentations:read/write`) | 8 Werkzeuge gelistet; Anleitung, Katalog, Prüfung; Anlegen aus Gliederung, Wiederholung mit derselben `operationId` ohne Doppelanlage; folienweise Änderung (replace + insert) mit Revision, veraltete Revision abgelehnt; Version „Vor der Änderung durch einen KI-Agenten“ vorhanden |
+| Teilen-Link | Gast-Seite auf 390 px, Geheimnis aus der Adresse entfernt, `X-Robots-Tag: noindex, nofollow, noarchive`; Ansehen-Link kann nicht speichern, widerrufener Link sofort 404 |
+| Darstellung | Übersicht und Editor bei 1440 und 390 px ohne Überlauf; Hilfe-Bilder Deutsch und Englisch angesehen |
+| `npm run presentation:verify` | 155 Vorlagen hell und dunkel ohne Layoutfehler, PDF, PowerPoint, Bedienung, Sandbox-Iframe mit Brücke: keine Befunde |
+
+Prüfung des PowerPoint-Exports für 1.57.0 am 2. Dezember 2026, Chromium über Playwright, Export über `KeynoteStudio.export('pptx')`, Folien beider Fassungen mit LibreOffice gerendert (1920 × 1080) und Pixel für Pixel verglichen:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Comondi-Markenpaket, 12 Folien (Titel mit Ringplanet zweimal, sechs Kapitelplaneten, Ablauf, Aussage, Abschluss) | 5,49 MB → 0,64 MB; Planeten-PNG (480–620 KB je Folie) jetzt im Hintergrund-JPEG (36–108 KB), gleiche Planeten und Logo einmal; mittlere Abweichung höchstens 0,33 von 255, Texte bearbeitbar |
+| Comondi-Startdeck 3 Folien / 5 helle und dunkle Folien | 1,44 → 0,37 MB / 2,91 → 0,45 MB; auf hellen Folien erscheint die Kopfzeile (vorher von der Folienfläche verdeckt) |
+| Neutrale Marke: Startfolge 7 Folien / Prüfdeck 1 Folie | 0,92 → 0,40 MB (Leuchten 351 → 9 KB, Ringe 194 → 58 KB) / 0,29 MB unverändert, pixelgleich |
+| Alle 155 Vorlagen als ein Deck, dunkel und hell | 20,9 → 14,4 MB und 28,2 → 14,3 MB; unterhalb der Kopfzeile auf keiner Folie eine Abweichung über 24 Tonwerte; keine doppelten oder ungenutzten Medienteile |
+| `npm run typecheck`, `npm test` (708 Tests), `npm run build` | bestanden |
+| `npm run presentation:verify` (neutral und Comondi-Markenpaket) | 155 Vorlagen hell und dunkel ohne Layoutfehler, PDF, PowerPoint (mit der neuen Prüfung auf doppelte und ungenutzte Medienteile), Bedienung, Sandbox-Iframe: keine Befunde |
+
+Abnahme 1.57 am 2. Dezember 2026 nach dem Zusammenführen (KI-Dialoge, PowerPoint-Import, PowerPoint-Größe, OAuth für den MCP-Zugang, Übersicht des CMS, Offline-Studio, Sicherheitsupdate), Production-Build mit `next start` auf einer Wegwerf-Kopie der Musterdaten (`scripts/help-guides/sandbox.mjs`, Präsentations-Studio eingeschaltet), Chrome über Playwright:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `npm run typecheck`, `npm test` (742 Tests), `npm run build` | bestanden |
+| `npm run presentation:verify` | 155 Vorlagen hell und dunkel ohne Layoutfehler, PDF, PowerPoint (ohne doppelte oder ungenutzte Medienteile), Bedienung, PowerPoint-Import (26 Folien, eine ausgeblendet), Sandbox-Iframe mit Brücke: keine Befunde |
+| `npm audit` | 0 Schwachstellen (vorher 1 kritisch, 2 hoch); Lockfile nur in den Einträgen von cross-spawn, minimatch und `@isaacs/nonrecursive-glob-match` geändert |
+| OAuth Ende-zu-Ende (offizieller MCP-SDK-Client mit OAuth-Provider, Headless-Chrome auf der Freigabeseite, Client-Seite auf eigenem Port) | 51 von 51 Prüfungen: standardmäßig aus (404), ein Schalter, Metadaten und 401 mit `resource_metadata`, DCR mit Loopback-Warnung, Gültigkeit 1–365 Tage, Freigabe erst nach echter Interaktion, CIMD von claude.ai und ChatGPT, Namensfälschung markiert, Fehler ohne automatische Weiterleitung, OAuth-App mit `client_secret_post`, Refresh-Rotation, „Trennen“ sofort wirksam, Ausschalten → 404, keine Konsolenfehler, 1440 und 390 px ohne Überlauf |
+| Übersicht bei 1440 und 390 px | Schnellzugriffe nur für genutzte Bereiche (mit Präsentations-Studio: „Präsentation erstellen“, „Medien“), „Technik“ mit Betriebscheck und Startcheck am Ende, „Startcheck öffnen“ öffnet und fokussiert den Startcheck, kein Überlauf |
+| Präsentationen: Übersicht, Karte „Mit KI arbeiten – drei Wege“, Offline-Studio | Karte offen ohne Präsentationen, drei Wege, claude.ai, ChatGPT, Gemini und Copilot als verfügbar, Links nach `/admin/agents`, `#claude` … `#copilot`; Download `musterstudio-praesentations-studio.html` (1,8 MB, mit KI-Anleitung), leere Titelfolie mit `private, no-store` und `sandbox`-CSP; Karte klappt ein und auf |
+| „Mit KI“-Dialog bei 1440 und 390 px | Verbundene KI, Im Studio, Offline-Datei in dieser Reihenfolge; „Offline-Datei“ mit demselben Download; „KI verbinden“ öffnet `/admin/agents`; mit einer Verbindung (`presentations:write`) Beispielsätze und „Im Studio“ eingeklappt |
+| KI & Agenten aus der Karte | `/admin/agents#gemini` öffnet die Gemini-Anleitung im sichtbaren Bereich unter der Kopfzeile und bleibt nach dem Neuladen dort; verbunden führt „Verbundene KIs ansehen“ nach `#verbunden`; die Redaktion sieht nur den Hinweis, die Inhaberin oder den Inhaber zu fragen; keine Konsolen- oder Seitenfehler |
+
+Prüfung für 1.57.1 am 2. Dezember 2026 (exportierte PowerPoint öffnet wieder, Fotos aus PowerPoint bleiben), Chromium über Playwright, Dateien geprüft mit dem Open XML SDK 3.3 (Office 2019) und eigenen Prüfungen auf Inhaltstypen, Beziehungen, Form-IDs und Animationsziele:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Ursache „konnte nicht repariert werden“ (PowerPoint Android) | Theme des Masters mit `<a:srgbClr val="NANNANNAN"/>` in den Diagrammfarben; nach der Korrektur 0 Schemafehler im Startdeck, in allen 155 Vorlagen, im Foto-Deck und in einer mit der KI-Anleitung erzeugten Präsentation |
+| Foto-Deck mit 6 Folien: Porträt im Bildplatzhalter, Bild mit Zuschnitt, Kreis mit Bildfüllung, Foto in Gruppe, Bild in `mc:AlternateContent`, Foto als Folienhintergrund | jede Folie bekommt ein Layout mit Bildplatz und ihr Foto (`asset:ppt…`); Export 0,29 MB, 0 Schemafehler, 0 Befunde der eigenen Prüfungen |
+| Ältere Studio-Datei (`.html`) auf ein neues Studio gezogen | Folien und Bilder übernommen, Export öffnet |
+| KI-Anleitung in einer nachgestellten Claude-Umgebung (`/mnt/user-data/uploads`, `/mnt/user-data/outputs`) | PowerPoint gefunden, Fotos als `folieNN_M` gelesen, von `keynote_datei` eingebettet, Ergebnis im Ausgabeordner |
+| `npm run typecheck`, `npm test` (743 Tests), `npm run build` | bestanden |
+| `npm run presentation:verify` | keine Befunde, mit der neuen Prüfung auf sechsstellige Hex-Farben und `NaN` in Maßen |
+
+Prüfung für 1.58.0 am 3. Dezember 2026 (KI-Anleitungen mit allen Layouts und allen 155 Vorlagen, Regel Abwechslung, CMS auf dem Handy), Chromium über Playwright mit Pixel 7 (412 × 915) und iPhone SE (320 × 568), Sandbox mit allen Modulen:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Vorlagenverzeichnis in jedem KI-Weg | Prompt „Mit KI“ im Studio (de 32.513, en 31.586 Zeichen) und im CMS-Dialog, Anfang der Offline-Datei (1,82 MB) und `presentation_guide` `overview`: alle 155 Kennungen mit Layout und Optionen, 0 fehlend |
+| `presentation_guide` nach Teilen | `overview` endet vor `# 01`, `design` beginnt mit `# 01 · `, `format` mit `# 02 · `, `custom` mit `# 05 · ` (vorher um einen Teil verschoben) |
+| Regel Abwechslung | `presentation_validate` meldet bei einem eintönigen Deck Wiederholung, Häufung und zu wenig Abwechslung als Hinweise mit Alternativen; Speichern bleibt möglich (Test) |
+| CMS-Bereiche auf beiden Handys (26 Wege) | Beitrags- und Präsentationsübersicht scrollen; „Mein Konto“ des Inhabers öffnet Zugang; Einstellungen, Sicherheit, Webanalyse, Newsletter und KI-Verbindungen enden über der Tab-Leiste; verbleibende Treffer „unter der Leiste“ in Übersicht und KI & Agenten sind eingeklappte Hilfetexte (Bildschirmfotos geprüft) |
+| Social Studio bei 320 × 568 | Zeitleiste unten angeschnitten, Bereich scrollt nicht (bekannte Grenze); bei 412 × 915 vollständig |
+| `npm run typecheck`, `npm test` (745 Tests), `npm run build` | bestanden |
+| `npm run presentation:verify` | keine Befunde |
+
+Prüfung für 1.58.1 am 3. Dezember 2026 (CMS auf kleinen Handys: Social Studio, Seiten- und Vorlageneditor, Schrift und Tippflächen), Chromium über Playwright mit Pixel 7 (412 × 915) und iPhone SE (320 × 568) mit Touch, Sandbox mit allen Modulen:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Seiteneditor bei 320 × 568 | Kopf zeigt „Startseite“ ganz (vorher „S…“); Aktionsleiste 300 px breit im Bildschirm (vorher endete „Veröffentlichen“ bei 324 px) |
+| Vorlageneditor bei 320 × 568 | keine Tab-Leiste, Aktionsleiste frei; Hinweis „Das Layout gilt für alle Seiten dieses Typs“ in eigener Zeile |
+| Social Studio bei 320 × 568 | Kopf 159 statt 248 px; Wischen auf der grauen Fläche scrollt die mittlere Spalte (scrollTop 0 → 135 → 165), Zeitleiste erreichbar. Der Audit meldet weiter „scrollt nicht“, weil sein Wischen in der Bildschirmmitte die Arbeitsfläche trifft, die Ebenen verschiebt |
+| Gezielter Handy-Audit (Editor, Vorlagen, Social Studio, Verein, Coach, Webanalyse) | Vereinsverwaltung ohne Befund; Coach Studio und Webanalyse nur noch DE/EN-Umschalter (29 px); Schrift unter 12 px nur noch in der Website-Vorschau und in den Werkzeugnamen des Social Studio (11 px, wie eine Tab-Leiste) |
+| `npm run typecheck`, `npm test` (745 Tests), `npm run build` | bestanden |
+
+Prüfung für 1.58.2 am 3. Dezember 2026 (Post-Planer auf Tablets, Coach-Editor auf dem Handy), Chromium über Playwright mit Touch, Sandbox mit Social Studio, Veröffentlichen und Coach Studio; der Planer mit 13 Beispielbeiträgen in einer Woche:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Planer, Woche und Monat bei 768 × 1024, 820 × 1180, 1024 × 768, 1180 × 820 und 1440 × 900 | Kanal, Uhrzeit, Marke und „Manuell“ 12 px (vorher 8 px); kein Text außerhalb der Karte (bei 768 px lief „Veröffentlicht“ vorher über den Rand); Titel und Status mit Silbentrennung |
+| Kopfzeile des Coach-Editors bei 320, 360 und 412 px | Rückgängig/Wiederholen 36 × 44 px bei 320 px, 40 × 44 px ab 360 px (vorher 24 × 35 und 27 × 35 px); Zeile ohne Überlauf |
+| Sprachwahl im Coach-Editor bei 360 px | nur „EN“ sichtbar; Antippen schaltet auf Englisch („Undo“), danach steht dort „DE“ |
+| `npm run typecheck`, `npm test` (745 Tests), `npm run build` | bestanden |

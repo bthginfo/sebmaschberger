@@ -24,7 +24,7 @@ Die Panels verwenden native Systemschrift, tabellarische Kennzahlen und kleinere
 
 Die Desktopaufnahmen bei 1440 px zeigen Zeitraum und Datumsfelder vor sechs Kennzahlkarten, anschließend Verlauf und zweispaltige Aufschlüsselungen. Bei 390 px bleiben Kennzahlen zweispaltig; Datumssteuerung bricht um, „Anwenden“ erhält eine volle Zeile, Aufschlüsselungen und Erklärungskarten werden einspaltig. Die vorhandene mobile Kopfzeile und das Dock bleiben sichtbar.
 
-Die Agentenansicht beginnt mit Zugang, Zustand und „Agent verbinden“. Erklärungskarten zum CMS-Assistenten und externen MCP-Agenten folgen danach. Verbindungsschritte und Serveradresse bilden einen eigenen Bereich; zusätzliche Konfigurations-, Rechte- und Datenschutzhilfe bleibt aufklappbar.
+Die Agentenansicht („KI verbinden“) beginnt mit Überschrift, Versprechen und dem Schalter „KI-Verbindungen erlauben“ in einer Zeile. Darunter stehen bei 1440 px zwei Spalten: Anbieter-Kacheln (Claude, ChatGPT, Gemini, Microsoft Copilot, Andere / Entwickler) mit der gewählten Schritt-für-Schritt-Anleitung und daneben „Verbundene KIs“ mit Rechten als Chips; ab 1020 px wird es einspaltig, bei 390 px stehen die Kacheln zweispaltig. „Für Entwickler“ ist aufklappbar und enthält Schlüssel, Befehle, Vorlagen und OAuth-Apps. Der Assistent im CMS erscheint nur eingerichtet als Karte, sonst als kleiner Hinweis am Ende.
 
 ## Elevation & Depth
 

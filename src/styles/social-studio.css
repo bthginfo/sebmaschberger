@@ -212,3 +212,30 @@
 }
 
 .social-new-choices>button strong,.social-new-choices>button small{display:block}
+
+/* 1.58.1 · Phones: text at least 12 px (tool labels under the icons 11 px like a tab bar), the canvas column scrolls when
+   the timeline does not fit (it was cut off below 600 px), a scrubber a finger can hold, and below 400 px the
+   top bar keeps undo, redo, save, export, plan and full screen in one row with icons. */
+@media (max-width: 759px) {
+  .social-studio .cms-label, .social-studio .cms-hint, .social-help, .social-template strong,
+  .social-template > span:not(.social-preview), .social-panel-title > span, .social-asset-grid span, .social-brand-logo,
+  .social-layer-select, .social-caption-count, .social-canvas-options button, .social-canvas-bottom,
+  .social-timeline-heading strong, .social-kind-toggle, .social-add-slide, .social-color-field legend, .social-custom-color,
+  .social-library-switch button, .social-mobile-properties.cms-button, .social-top-actions .cms-button,
+  .social-project-nav button, .social-studio .social-workflow-nav button { font-size: 12px; }
+  .social-library-switch button span, .social-slide-thumbnail > span { font-size: 11px; }
+  .social-toolrail > button { font-size: 11px; letter-spacing: -.01em; }
+  .social-center { overflow-y: auto; overscroll-behavior: contain; }
+  .social-canvas-board { flex: 1 0 120px; }
+  .social-time-scrubber { height: 28px; margin: 0; }
+}
+@media (max-width: 400px) {
+  .social-top-actions { flex-wrap: nowrap; justify-content: space-between; gap: 4px; }
+  .social-top-actions > .cms-icon-button:first-child { margin-right: 0; }
+  .social-top-actions .cms-button { min-width: 44px; padding-inline: 0; justify-content: center; }
+  .social-top-actions .cms-button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* Short phones: the name of the studio is already in the header above, so its own heading row goes. */
+@media (max-width: 759px) and (max-height: 760px) {
+  .social-document .social-studio-heading:not(:has(.social-workflow-nav)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

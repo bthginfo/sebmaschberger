@@ -4,7 +4,7 @@
 
 1. Neues Projekt mit dem Generator erstellen und `npm ci` ausführen.
 2. `npm run setup` fragt ein verborgenes Erstpasswort ab und erzeugt unabhängige Schlüssel in `.env.local`. Für eine Agenten-Testumgebung kann `node scripts/configure-auth.mjs --generate` einen zufälligen Erstzugang in der ignorierten Datei `.data/admin-access.json` ablegen.
-3. `npm run dev` starten und `/admin` öffnen. Die lokale Datei wird bei Bedarf angelegt. Auch eine vorhandene `DATABASE_URL` wird bei Entwicklung/Tests ohne `WS_USE_REMOTE_DATABASE=1` nicht benutzt.
+3. `npm run dev` starten und `/admin` öffnen. Die lokale Datei wird bei Bedarf angelegt. Ohne `BLOB_READ_WRITE_TOKEN` legt die Mediathek hochgeladene Bilder lokal in `.data/media` ab; im Livebetrieb ist der eigene Blob-Store Pflicht. Auch eine vorhandene `DATABASE_URL` wird bei Entwicklung/Tests ohne `WS_USE_REMOTE_DATABASE=1` nicht benutzt.
 4. Inhalte und Gestaltung entwickeln, CMS-Funktionen prüfen. Lokale Dateien und Erstzugänge nie committen oder veröffentlichen.
 
 ## Eigenständige Produktionsressourcen

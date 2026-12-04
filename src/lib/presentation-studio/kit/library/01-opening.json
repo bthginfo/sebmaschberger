@@ -1,0 +1,160 @@
+{
+  "theme": "opening",
+  "category": "Einstieg & Struktur",
+  "categoryEn": "Opening & structure",
+  "templates": [
+    {
+      "id": "titel-mit-flow",
+      "layout": "title",
+      "title": "Ein Titel, der eine Haltung hat.",
+      "titleEn": "A title with an attitude.",
+      "usage": "WANN: Erste Folie jeder Keynote. Die Stationen im Kreis zeigen das Thema als System (3–6 Stationen).\nINHALT: Titel als Aussage, nicht als Thema. Ohne items zeigt die Folie animierte Ringe, mit image ein Bild.",
+      "usageEn": "WHEN: First slide of every keynote. The stations on the ring show the topic as a system (3–6 stations).\nCONTENT: Title as a statement, not a topic. Without items the slide shows animated rings, with image a picture.",
+      "script": "layout: title\neyebrow: Anlass · Ort · Datum\neyebrow@en: Occasion · Place · Date\ntitle: Ein Titel, der eine Haltung hat.\ntitle@en: A title with an attitude.\nsubtitle: Und ein Untertitel, der neugierig macht.\nsubtitle@en: And a subtitle that sparks curiosity.\nlead: Ein Satz, worum es geht und was das Publikum davon hat.\nlead@en: One sentence on what it is about and what the audience gains.\nchips: Stichwort eins | Stichwort zwei | Stichwort drei\nchips@en: Keyword one | Keyword two | Keyword three\ncta: Los geht’s\ncta@en: Let’s go\ncore: Kernidee\ncore@en: Core idea\ncoreicon: idea\nitems:\n  - icon: search\n    title: Verstehen\n    title@en: Understand\n  - icon: idea\n    title: Entwerfen\n    title@en: Design\n  - icon: build\n    title: Bauen\n    title@en: Build\n  - icon: verified\n    title: Testen\n    title@en: Test\n  - icon: rocket\n    title: Starten\n    title@en: Launch"
+    },
+    {
+      "id": "titel-mit-bild",
+      "layout": "title",
+      "title": "Gemeinsam besser arbeiten.",
+      "titleEn": "Working better together.",
+      "usage": "WANN: Einstieg mit einem starken Foto. Das Bild steht gerahmt rechts neben dem Titel.\nINHALT: image als asset:hero (Beispielbild) oder als Bildbeschreibung – im Bearbeiten-Modus das echte Bild hineinziehen.",
+      "usageEn": "WHEN: Opening with a strong photo, framed to the right of the title.\nCONTENT: image as asset:hero (sample) or as an image description – drag the real image in while editing.",
+      "script": "layout: title\neyebrow: Jahresauftakt · 2027\neyebrow@en: Kick-off · 2027\ntitle: Gemeinsam besser arbeiten.\ntitle@en: Working better together.\nsubtitle: Und was wir dafür ändern.\nsubtitle@en: And what we change for it.\nlead: Ein Bild statt einer Grafik – für emotionale, persönliche Einstiege.\nlead@en: A picture instead of a graphic – for emotional, personal openings.\nimage: asset:hero"
+    },
+    {
+      "id": "agenda",
+      "layout": "agenda",
+      "title": "Agenda",
+      "titleEn": "Agenda",
+      "usage": "WANN: Nach dem Titel, bei Präsentationen ab etwa 15 Minuten. 3–6 Punkte, optional mit Zeit (tag).\nTIPP: current: 2 markiert einen Punkt als „jetzt“.",
+      "usageEn": "WHEN: After the title, for talks of about 15 minutes or more. 3–6 points, optionally with a time (tag).\nTIP: current: 2 marks one point as “now”.",
+      "script": "layout: agenda\neyebrow: Heute\neyebrow@en: Today\ntitle: Agenda\ntitle@en: Agenda\nsubtitle: Vier Teile, dreißig Minuten.\nsubtitle@en: Four parts, thirty minutes.\nitems:\n  - title: Ausgangslage\n    title@en: Where we stand\n    text: Wo wir heute stehen.\n    text@en: Our starting point.\n    tag: 5 min\n  - title: Die Idee\n    title@en: The idea\n    text: Was wir ändern wollen.\n    text@en: What we want to change.\n    tag: 8 min\n  - title: Der Plan\n    title@en: The plan\n    text: Wie wir dahin kommen.\n    text@en: How we get there.\n    tag: 10 min\n  - title: Entscheidung\n    title@en: Decision\n    text: Was wir heute brauchen.\n    text@en: What we need today.\n    tag: 7 min"
+    },
+    {
+      "id": "kapitel",
+      "layout": "chapter",
+      "title": "Die Idee",
+      "titleEn": "The idea",
+      "usage": "WANN: Trenner zwischen den Akten einer längeren Präsentation. Die große Ziffer zählt automatisch.",
+      "usageEn": "WHEN: Divider between the acts of a longer presentation. The big numeral counts automatically.",
+      "script": "layout: chapter\ntitle: Die Idee\ntitle@en: The idea\nlead: Ein Satz, der neugierig auf das Kapitel macht.\nlead@en: One sentence that makes people curious about the chapter."
+    },
+    {
+      "id": "statement",
+      "layout": "statement",
+      "title": "Daten, die man einmal erfasst,",
+      "titleEn": "Data you capture once",
+      "usage": "WANN: Die eine Aussage, die hängen bleiben soll. text ist der Aufbau, accent die Pointe auf Klick.",
+      "usageEn": "WHEN: The one message that should stick. text builds up, accent is the punchline on click.",
+      "script": "layout: statement\neyebrow: Die Kernaussage\neyebrow@en: The key message\ntext: Daten, die man einmal erfasst,\ntext@en: Data you capture once\naccent: sollte man nie wieder abtippen.\naccent@en: should never be typed again."
+    },
+    {
+      "id": "zitat",
+      "layout": "quote",
+      "title": "„Das Beste an der neuen Plattform ist, dass ich…“",
+      "titleEn": "“The best thing about the new platform is that …”",
+      "usage": "WANN: Stimmen von Kunden oder Mitarbeitenden. Echte Zitate nur mit echter Quelle.",
+      "usageEn": "WHEN: Voices of customers or employees. Real quotes only with a real source.",
+      "script": "layout: quote\nquote: Das Beste an der neuen Plattform ist, dass ich sie nicht bemerke.\nquote@en: The best thing about the new platform is that I don’t notice it.\nname: Beispielperson\nname@en: Sample person\nrole: Projektleiterin, Pilotstandort\nrole@en: Project lead, pilot site"
+    },
+    {
+      "id": "vollbild-foto",
+      "layout": "fullbleed",
+      "title": "Ein Bild sagt, warum.",
+      "titleEn": "A picture says why.",
+      "usage": "WANN: Atempause zwischen dichten Folien oder emotionaler Kapitelstart.",
+      "usageEn": "WHEN: A breather between dense slides or an emotional chapter start.",
+      "script": "layout: fullbleed\neyebrow: Bildsprache\neyebrow@en: Imagery\ntitle: Ein Bild sagt, warum.\ntitle@en: A picture says why.\nsubtitle: Echte Szenen, ruhige Farben, viel Raum.\nsubtitle@en: Real scenes, calm colours, lots of space.\nimage: asset:hero"
+    },
+    {
+      "id": "grosse-zahl",
+      "layout": "stats",
+      "title": "Eine Zahl erzählt die Geschichte.",
+      "titleEn": "One number tells the story.",
+      "usage": "WANN: Eine einzige, starke Zahl als Haken oder Beweis. Ein Eintrag in items wird groß zentriert.",
+      "usageEn": "WHEN: One single, strong number as a hook or proof. One entry in items is shown large.",
+      "script": "layout: stats\neyebrow: Die eine Zahl\neyebrow@en: The one number\ntitle: Eine Zahl erzählt die Geschichte.\ntitle@en: One number tells the story.\nitems:\n  - value: 9 Tage\n    value@en: 9 days\n    label: statt drei Wochen\n    label@en: instead of three weeks\n    text: von der Anfrage bis zum Angebot\n    text@en: from enquiry to offer\nsource: Beispieldaten\nsource@en: Sample data"
+    },
+    {
+      "id": "sitzungsziele",
+      "layout": "checklist",
+      "title": "Was wir heute erreichen wollen.",
+      "titleEn": "What we want to achieve today.",
+      "usage": "WANN: Ziele einer Sitzung zu Beginn sichtbar machen. state: done | next | risk | open setzt den Status, tag einen Termin oder eine Person.",
+      "usageEn": "WHEN: Make the goals of a meeting visible at the start. state: done | next | risk | open sets the status, tag a date or an owner.",
+      "script": "layout: checklist\neyebrow: Heute\neyebrow@en: Today\ntitle: Was wir heute erreichen wollen.\ntitle@en: What we want to achieve today.\nitems:\n  - title: Ein gemeinsames Bild der Lage\n    title@en: A shared picture of the situation\n    text: Zahlen und Erfahrungen aus dem Pilot\n    text@en: Figures and lessons from the pilot\n  - title: Zwei Optionen bewerten\n    title@en: Assess two options\n    text: Nutzen, Aufwand und Risiken\n    text@en: Benefits, effort and risks\n  - title: Eine Entscheidung treffen\n    title@en: Take a decision\n    text: Budget und Zeitplan freigeben\n    text@en: Approve budget and timeline\n    state: next"
+    },
+    {
+      "id": "themenueberblick",
+      "layout": "icongrid",
+      "title": "Sechs Themen, eine Stunde.",
+      "titleEn": "Six topics, one hour.",
+      "usage": "WANN: Agenda mit Bildern statt Liste – gut für Einstieg und Kapitelüberblick. 4–12 Kacheln; ohne icon werden es Wortmarken.",
+      "usageEn": "WHEN: An agenda with pictures instead of a list – good for openings and chapter overviews. 4–12 tiles; without icon they become wordmarks.",
+      "script": "layout: icongrid\neyebrow: Das erwartet Sie\neyebrow@en: What to expect\ntitle: Sechs Themen, eine Stunde.\ntitle@en: Six topics, one hour.\nitems:\n  - icon: flag\n    title: Ausgangslage\n    title@en: Starting point\n    text: Wo wir heute stehen\n    text@en: Where we stand today\n  - icon: insights\n    title: Erkenntnisse\n    title@en: Insights\n    text: Was der Pilot gezeigt hat\n    text@en: What the pilot showed\n  - icon: target\n    title: Ziele\n    title@en: Goals\n    text: Was wir bis 2027 wollen\n    text@en: What we want by 2027\n  - icon: route\n    title: Weg\n    title@en: Path\n    text: Drei Etappen\n    text@en: Three stages\n  - icon: euro\n    title: Budget\n    title@en: Budget\n    text: Kosten und Nutzen\n    text@en: Costs and benefits\n  - icon: handshake\n    title: Entscheidung\n    title@en: Decision\n    text: Was wir von Ihnen brauchen\n    text@en: What we need from you"
+    },
+    {
+      "id": "leitfrage",
+      "layout": "statement",
+      "title": "Wie beraten wir, ohne jedes Mal vor Ort zu sein?",
+      "titleEn": "How do we advise without being on site every time?",
+      "usage": "WANN: Eine offene Frage, die den Vortrag trägt. Die Pointe in accent erscheint auf den nächsten Klick.",
+      "usageEn": "WHEN: An open question that carries the talk. The punchline in accent appears on the next click.",
+      "script": "layout: statement\nicon: question\neyebrow: Die Leitfrage\neyebrow@en: The guiding question\ntext: Wie beraten wir, ohne jedes Mal vor Ort zu sein?\ntext@en: How do we advise without being on site every time?\naccent: Und was gewinnen unsere Kunden dabei?\naccent@en: And what do our customers gain from it?"
+    },
+    {
+      "id": "referent",
+      "layout": "bullets",
+      "title": "Vorname Nachname.",
+      "titleEn": "First name Last name.",
+      "usage": "WANN: Sich oder Gäste vorstellen. Das Foto im Bearbeiten-Modus einfach auf den Bildplatz ziehen.",
+      "usageEn": "WHEN: Introduce yourself or guests. Drag the photo onto the image slot in edit mode.",
+      "script": "layout: bullets\neyebrow: Ihr Referent\neyebrow@en: Your speaker\ntitle: Vorname Nachname.\ntitle@en: First name Last name.\nsubtitle: Leitung Digitale Services\nsubtitle@en: Head of Digital Services\nimage: Porträtfoto, freundlich, neutraler Hintergrund\nitems:\n  - icon: award\n    title: 15 Jahre Projektpraxis\n    title@en: 15 years of project practice\n  - icon: rocket\n    title: Drei digitale Produkte gestartet\n    title@en: Launched three digital products\n  - icon: chat\n    title: Fragen gern jederzeit\n    title@en: Questions welcome any time"
+    },
+    {
+      "id": "leitgedanke",
+      "layout": "bigtext",
+      "title": "In der nächsten Stunde entscheiden wir, ob wir den Pilot **auf alle Standorte** übertragen – und was wir dazu *gemeinsam* brauchen.",
+      "titleEn": "In the next hour we decide whether to take the pilot **to every site** – and what we need *together* to do it.",
+      "usage": "WANN: Zum Einstieg in einem Satz sagen, worum es geht und was am Ende stehen soll.",
+      "usageEn": "WHEN: At the start, say in one sentence what this is about and what should come out of it.",
+      "script": "layout: bigtext\neyebrow: Worum es heute geht\neyebrow@en: What today is about\ntext: In der nächsten Stunde entscheiden wir, ob wir den Pilot **auf alle Standorte** übertragen – und was wir dazu *gemeinsam* brauchen.\ntext@en: In the next hour we decide whether to take the pilot **to every site** – and what we need *together* to do it.\nalign: center"
+    },
+    {
+      "id": "einleitung",
+      "layout": "prose",
+      "title": "Wo wir stehen.",
+      "titleEn": "Where we stand.",
+      "usage": "WANN: Einleitung nach dem Titel – Ausgangslage und Ziel der Präsentation in zwei Absätzen.",
+      "usageEn": "WHEN: Introduction after the title – starting point and goal of the presentation in two paragraphs.",
+      "script": "layout: prose\neyebrow: Einleitung\neyebrow@en: Introduction\ntitle: Wo wir stehen.\ntitle@en: Where we stand.\nheadline: side\ncolumns: 1\nbody: |\n  Vor einem Jahr haben wir mit einem kleinen Team begonnen, unsere Serviceprozesse zu digitalisieren. Heute arbeiten drei Standorte damit.\n  In dieser Präsentation zeigen wir, was funktioniert hat, wo es hakt – und welche **Entscheidung** wir heute von Ihnen brauchen.\nbody@en: |\n  A year ago we started digitalising our service processes with a small team. Today three sites work with it.\n  In this presentation we show what worked, where it is stuck – and which **decision** we need from you today."
+    },
+    {
+      "id": "kern-und-bausteine",
+      "layout": "hub",
+      "title": "Was ist UX?",
+      "titleEn": "What is UX?",
+      "usage": "WANN: Einstieg in ein Thema – große Frage links, ein Kern mit drei Disziplinen oder Bausteinen rechts.",
+      "usageEn": "WHEN: Opening a topic – a big question on the left, a core with three disciplines or parts on the right.",
+      "script": "layout: hub\neyebrow: Auf einen Blick\neyebrow@en: At a glance\ntitle: Was ist UX?\ntitle@en: What is UX?\nlead: Wir sorgen dafür, dass digitale Angebote für die Menschen funktionieren, die sie nutzen.\nlead@en: We make digital services work for the people who use them.\ncore: Nutzer\ncore@en: User\ncoreicon: person\nitems:\n  - icon: search\n    title: UX Research\n    text: Verstehen, was gebraucht wird\n    text@en: Find what people need\n  - icon: devices\n    title: UX/UI Design\n    text: Gestalten, wie es funktioniert\n    text@en: Shape how it works\n  - icon: apps\n    title: Design System\n    text: Mit gemeinsamen Teilen bauen\n    text@en: Build with shared parts"
+    },
+    {
+      "id": "vier-staerken-um-kern",
+      "layout": "hub",
+      "title": "Ein Partner für den ganzen Lebenszyklus.",
+      "titleEn": "One partner for the whole life cycle.",
+      "usage": "WANN: Angebot oder Organisation um einen Kern – vier gleichwertige Stärken, die zusammengehören.",
+      "usageEn": "WHEN: An offer or organisation around one core – four equal strengths that belong together.",
+      "script": "layout: hub\neyebrow: Unser Angebot\neyebrow@en: What we offer\ntitle: Ein Partner für den ganzen Lebenszyklus.\ntitle@en: One partner for the whole life cycle.\nlead: Von der ersten Analyse bis zur Schulung Ihres Teams – alles aus einer Hand.\nlead@en: From the first analysis to training your team – all from one source.\ncore: Ihr Vorhaben\ncore@en: Your project\ncoreicon: target\nitems:\n  - icon: search\n    title: Analysieren\n    title@en: Analyse\n    text: Ausgangslage klar erfassen\n    text@en: Capture the starting point\n  - icon: tools\n    title: Umsetzen\n    title@en: Implement\n    text: Lösungen in den Alltag bringen\n    text@en: Bring solutions into daily work\n  - icon: school\n    title: Schulen\n    title@en: Train\n    text: Wissen ins Team bringen\n    text@en: Bring know-how to the team\n  - icon: chat\n    title: Beraten\n    title@en: Advise\n    text: Risiken früh erkennen\n    text@en: Spot risks early"
+    },
+    {
+      "id": "zwei-seiten-ein-kern",
+      "layout": "hub",
+      "title": "Sicherheit und Tempo sind kein Widerspruch.",
+      "titleEn": "Safety and speed are not a contradiction.",
+      "usage": "WANN: Zwei Dinge, die scheinbar gegeneinander stehen, auf einen gemeinsamen Kern zurückführen (side: left = Bild links).",
+      "usageEn": "WHEN: Trace two seemingly opposed things back to one shared core (side: left = picture on the left).",
+      "script": "layout: hub\nside: left\neyebrow: Unser Verständnis\neyebrow@en: How we see it\ntitle: Sicherheit und Tempo sind kein Widerspruch.\ntitle@en: Safety and speed are not a contradiction.\nlead: Beides wächst aus demselben Kern – Vertrauen in Daten, Menschen und Prozesse.\nlead@en: Both grow from the same core – trust in data, people and processes.\ncore: Vertrauen\ncore@en: Trust\ncoreicon: shield\nitems:\n  - icon: verified\n    title: Sicherheit\n    title@en: Safety\n    text: Jeder Schritt nachvollziehbar\n    text@en: Every step traceable\n  - icon: speed\n    title: Tempo\n    title@en: Speed\n    text: Ergebnisse am selben Tag\n    text@en: Results the same day"
+    }
+  ]
+}

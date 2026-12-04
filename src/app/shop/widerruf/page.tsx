@@ -6,7 +6,8 @@ import { WITHDRAWAL_LABEL, WITHDRAWAL_PATH } from '@/lib/commerce/withdrawal';
 import { WithdrawalForm } from '@/components/creator/withdrawal-form';
 import styles from '@/components/creator/withdrawal.module.css';
 
-export const dynamic = 'force-dynamic';
+// Reads only the published content, so it is prerendered and revalidated with every publication.
+export const revalidate = false;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { config } = await publishedContent();

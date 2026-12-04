@@ -1,0 +1,135 @@
+{
+  "id": "neutral",
+  "name": "Musterfirma",
+  "legalName": "Musterfirma GmbH",
+  "domain": "example.com",
+  "lang": "de",
+  "claims": [],
+  "logo": {
+    "dark": "logo-dark.svg",
+    "light": "logo-light.svg",
+    "mark": "mark-dark.svg",
+    "markLight": "mark-light.svg"
+  },
+  "favicon": "mark-light.svg",
+  "fonts": {
+    "sans": {
+      "family": "Inter",
+      "files": {
+        "400": "fonts/inter-400.woff",
+        "500": "fonts/inter-500.woff",
+        "700": "fonts/inter-700.woff"
+      },
+      "lineMetrics": {
+        "ascent": 93,
+        "descent": 22
+      },
+      "pptx": {
+        "regular": "Inter",
+        "medium": "Inter Medium",
+        "bold": "Inter"
+      },
+      "metrics": "fonts/metrics.json",
+      "license": "fonts/OFL-Inter.txt"
+    },
+    "mono": {
+      "family": "Fira Code",
+      "files": {
+        "400": "fonts/fira-code-400.woff"
+      },
+      "pptx": {
+        "regular": "Fira Code"
+      },
+      "metrics": "fonts/metrics.json",
+      "license": "fonts/OFL-FiraCode.txt"
+    }
+  },
+  "colors": {
+    "dark": {
+      "bg": "#0f1a1f",
+      "bgTop": "#14282d",
+      "bgBottom": "#0a1215",
+      "surface": "#173136",
+      "surfaceCode": "#0c1619",
+      "surfacePanel": "#0e1b1f",
+      "ink": "#ffffff",
+      "soft": "rgba(229, 241, 238, 0.8)",
+      "muted": "rgba(208, 226, 222, 0.68)",
+      "faint": "rgba(208, 226, 222, 0.5)",
+      "brand": "#2f7d6d",
+      "action": "#237362",
+      "actionHover": "#2c8a76",
+      "actionDeep": "#237362",
+      "accent": "#7fd6c2",
+      "accentStrong": "#4fbfa6",
+      "accentPale": "#c3efe5",
+      "success": "#5fd48f",
+      "info": "#6cc6e8",
+      "warning": "#f2b65f",
+      "danger": "#f47171",
+      "chart": [
+        "#c3efe5",
+        "#7fd6c2",
+        "#4fbfa6",
+        "#2f8f7b",
+        "#1f6656",
+        "#f2b65f"
+      ]
+    },
+    "light": {
+      "bg": "#ffffff",
+      "bgTop": "#ffffff",
+      "bgBottom": "#eef4f2",
+      "surface": "#edf4f2",
+      "surfaceCode": "#f5f9f8",
+      "surfacePanel": "#ffffff",
+      "ink": "#13262b",
+      "soft": "rgba(19, 38, 43, 0.82)",
+      "muted": "rgba(19, 38, 43, 0.68)",
+      "faint": "rgba(19, 38, 43, 0.55)",
+      "brand": "#2f7d6d",
+      "action": "#237362",
+      "actionHover": "#1b5e50",
+      "actionDeep": "#1a5a4c",
+      "accent": "#1d7462",
+      "accentStrong": "#175e50",
+      "accentPale": "#2d6b5f",
+      "success": "#137036",
+      "info": "#0e6a8a",
+      "warning": "#9a4a0b",
+      "danger": "#c02626",
+      "chart": [
+        "#0f4d40",
+        "#237362",
+        "#4fbfa6",
+        "#7fd6c2",
+        "#cdeee6",
+        "#c0761f"
+      ]
+    },
+    "paper": {
+      "paper": "#f4f7f6",
+      "bar": "#e5ecea",
+      "ink": "#13262b",
+      "muted": "#566b67",
+      "line": "#dbe4e1",
+      "success": "#067647",
+      "warning": "#b54708",
+      "danger": "#b42318"
+    }
+  },
+  "assets": {
+    "hero": "hero.webp"
+  },
+  "assetNotes": {
+    "hero": "Team bei einem Workshop: Eine Frau ordnet Haftnotizen an der Wand (Unsplash-Lizenz, siehe project/design/visual-starter-assets.json, Eintrag teamWorkshop)."
+  },
+  "deck": "start.deck.txt",
+  "texts": {
+    "de": {
+      "imagery": "Echte Fotos aus dem Arbeitsalltag: Menschen, Räume, Material und Werkzeug, ruhige Ausschnitte, natürliches Licht. Keine Symbolbilder, keine gestellten Stockfoto-Posen, keine fremden Logos.",
+      "voice": "Klar, freundlich und konkret, aus Sicht des Unternehmens. Fachbegriffe nur, wenn das Publikum sie kennt.",
+      "footer": ""
+    }
+  }
+}

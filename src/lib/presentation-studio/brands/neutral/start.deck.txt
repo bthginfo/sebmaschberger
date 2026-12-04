@@ -1,0 +1,13 @@
+---
+title: Präsentations-Studio
+lang: de
+---
+
+layout: title
+eyebrow: Präsentations-Studio
+title: Der Titel deiner Präsentation.
+subtitle: Und was sie besonders macht.
+lead: Taste E öffnet den Bearbeiten-Modus. Folien, Formen und Elemente kommen aus der Bibliothek. Speichern mit Strg+S.
+image: asset:hero
+notes: |
+  Startfolie einer neuen Präsentation. Im Bearbeiten-Modus (E) änderst du Texte direkt auf der Folie, fügst Folien und Elemente aus der Bibliothek ein und stellst im Modus „Erweitert“ Größe, Farbe und Animation ein.

@@ -48,6 +48,9 @@
   line-height: 1.4;
 }
 .status svg { flex: none; }
+.label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dirty { color: #8a4a12; }
+.error { color: #a32d1f; }
 @media (hover: hover) {
   .search button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
 }

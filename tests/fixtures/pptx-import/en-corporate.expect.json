@@ -1,0 +1,218 @@
+[
+ {
+  "best": [
+   "title"
+  ],
+  "ok": [],
+  "why": "Title slide"
+ },
+ {
+  "best": [
+   "agenda"
+  ],
+  "ok": [],
+  "why": "Agenda with bullets"
+ },
+ {
+  "best": [
+   "chapter"
+  ],
+  "ok": [],
+  "why": "Section header with number"
+ },
+ {
+  "best": [
+   "bullets",
+   "cards"
+  ],
+  "ok": [
+   "summary",
+   "textcols"
+  ],
+  "why": "Bullets with lead-in labels"
+ },
+ {
+  "best": [
+   "textcols",
+   "options"
+  ],
+  "ok": [
+   "cards"
+  ],
+  "why": "Two text boxes with bold heading and bullets"
+ },
+ {
+  "best": [
+   "table"
+  ],
+  "ok": [],
+  "why": "Budget table"
+ },
+ {
+  "best": [
+   "chart"
+  ],
+  "ok": [
+   "columns"
+  ],
+  "why": "Horizontal bar chart"
+ },
+ {
+  "best": [
+   "table",
+   "line"
+  ],
+  "ok": [
+   "columns"
+  ],
+  "why": "Column chart with two series"
+ },
+ {
+  "best": [
+   "kpi"
+  ],
+  "ok": [
+   "stats"
+  ],
+  "why": "Six KPI tiles"
+ },
+ {
+  "best": [
+   "quote"
+  ],
+  "ok": [
+   "bigtext"
+  ],
+  "why": "Quote with portrait"
+ },
+ {
+  "best": [
+   "swot"
+  ],
+  "ok": [
+   "matrix"
+  ],
+  "why": "SWOT in four boxes"
+ },
+ {
+  "best": [
+   "media"
+  ],
+  "ok": [
+   "bullets"
+  ],
+  "why": "Bullets left, screenshot right"
+ },
+ {
+  "best": [
+   "people"
+  ],
+  "ok": [],
+  "why": "Six people in a grid"
+ },
+ {
+  "best": [
+   "process"
+  ],
+  "ok": [
+   "phases"
+  ],
+  "why": "Boxes joined by arrows"
+ },
+ {
+  "best": [
+   "timeline"
+  ],
+  "ok": [],
+  "why": "Dated bullets"
+ },
+ {
+  "best": [
+   "qa"
+  ],
+  "ok": [
+   "text",
+   "prose"
+  ],
+  "why": "Questions with answers as sub-bullets"
+ },
+ {
+  "best": [
+   "prose",
+   "text"
+  ],
+  "ok": [
+   "bigtext"
+  ],
+  "why": "Three long paragraphs"
+ },
+ {
+  "best": [
+   "checklist"
+  ],
+  "ok": [
+   "progress",
+   "timeline"
+  ],
+  "why": "Next steps with status"
+ },
+ {
+  "best": [
+   "bullets",
+   "textcols"
+  ],
+  "ok": [
+   "cards",
+   "statement"
+  ],
+  "why": "Numbered reasons, not an agenda"
+ },
+ {
+  "best": [
+   "cards"
+  ],
+  "ok": [
+   "icongrid",
+   "textcols"
+  ],
+  "why": "Four grouped cards with icons"
+ },
+ {
+  "best": [
+   "sequence"
+  ],
+  "ok": [
+   "media",
+   "people",
+   "cards"
+  ],
+  "why": "Three product photos with captions"
+ },
+ {
+  "best": [
+   "media",
+   "statement",
+   "bullets"
+  ],
+  "ok": [
+   "text",
+   "bigtext",
+   "chapter"
+  ],
+  "why": "Picture with caption, picture missing"
+ },
+ {
+  "best": [
+   "table"
+  ],
+  "ok": [],
+  "why": "Hidden appendix with a large table"
+ },
+ {
+  "best": [
+   "closing"
+  ],
+  "ok": [],
+  "why": "Thank you with contact details"
+ }
+]

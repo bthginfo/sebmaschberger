@@ -1,0 +1,3054 @@
+{
+ "version": 2,
+ "capturedAt": "2026-12-02T12:48:08.337Z",
+ "viewport": {
+  "width": 1440,
+  "height": 900
+ },
+ "languages": {
+  "de": {
+   "erste-schritte": {
+    "cover": {
+     "src": "/admin-help/guides/de/erste-schritte/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 9564,
+     "step": "uebersicht"
+    },
+    "steps": {
+     "uebersicht": {
+      "src": "/admin-help/guides/de/erste-schritte/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 286,
+       "y": 155.7,
+       "width": 1124,
+       "height": 299.9,
+       "radius": 8
+      },
+      "bytes": 44034
+     },
+     "aufgaben": {
+      "src": "/admin-help/guides/de/erste-schritte/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 455.6,
+       "width": 1116,
+       "height": 233.7,
+       "radius": 24
+      },
+      "cursor": {
+       "x": 1320,
+       "y": 562
+      },
+      "bytes": 44034
+     },
+     "navigation": {
+      "src": "/admin-help/guides/de/erste-schritte/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 8,
+       "y": 75.5,
+       "width": 240,
+       "height": 666.5,
+       "radius": 14
+      },
+      "bytes": 44034
+     },
+     "schnell-finden": {
+      "src": "/admin-help/guides/de/erste-schritte/4.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 440,
+       "y": 326.1,
+       "width": 560,
+       "height": 247.9,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 669,
+       "y": 493
+      },
+      "bytes": 15872
+     },
+     "hilfe": {
+      "src": "/admin-help/guides/de/erste-schritte/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1328,
+       "y": 6,
+       "width": 48,
+       "height": 48,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1356,
+       "y": 37
+      },
+      "bytes": 44034
+     }
+    }
+   },
+   "text-aendern": {
+    "cover": {
+     "src": "/admin-help/guides/de/text-aendern/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 11746,
+     "step": "tippen"
+    },
+    "steps": {
+     "seite-waehlen": {
+      "src": "/admin-help/guides/de/text-aendern/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 202,
+       "width": 1116,
+       "height": 328,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 834,
+       "y": 488
+      },
+      "bytes": 54030
+     },
+     "text-anklicken": {
+      "src": "/admin-help/guides/de/text-aendern/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 70.6,
+       "y": 421.9,
+       "width": 428.6,
+       "height": 122.2,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 305,
+       "y": 494
+      },
+      "bytes": 34380
+     },
+     "tippen": {
+      "src": "/admin-help/guides/de/text-aendern/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 53.1,
+       "y": 204.9,
+       "width": 320.2,
+       "height": 120.4,
+       "radius": 8
+      },
+      "zoom": 1.8,
+      "bytes": 59182
+     },
+     "speichern": {
+      "src": "/admin-help/guides/de/text-aendern/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1128.5,
+       "y": 12,
+       "width": 135,
+       "height": 52,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1221,
+       "y": 46
+      },
+      "bytes": 59182
+     },
+     "rueckgaengig": {
+      "src": "/admin-help/guides/de/text-aendern/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1050.5,
+       "y": 14,
+       "width": 84,
+       "height": 48,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1082,
+       "y": 45
+      },
+      "bytes": 60810
+     }
+    }
+   },
+   "bild-austauschen": {
+    "cover": {
+     "src": "/admin-help/guides/de/bild-austauschen/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 9808,
+     "step": "mediathek"
+    },
+    "steps": {
+     "bild-bearbeiten": {
+      "src": "/admin-help/guides/de/bild-austauschen/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 74.6,
+       "y": 154.5,
+       "width": 1290.9,
+       "height": 737.2,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 744,
+       "y": 855
+      },
+      "bytes": 37562
+     },
+     "mediathek": {
+      "src": "/admin-help/guides/de/bild-austauschen/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 395,
+       "y": 569.9,
+       "width": 650,
+       "height": 161.9,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 640,
+       "y": 644
+      },
+      "bytes": 45236
+     },
+     "hochladen": {
+      "src": "/admin-help/guides/de/bild-austauschen/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 397,
+       "y": 468.1,
+       "width": 646,
+       "height": 55,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 525,
+       "y": 504
+      },
+      "bytes": 45236
+     },
+     "ausschnitt": {
+      "src": "/admin-help/guides/de/bild-austauschen/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 397,
+       "y": 156.8,
+       "width": 646,
+       "height": 202,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 798,
+       "y": 210
+      },
+      "bytes": 45236
+     },
+     "beschreibung": {
+      "src": "/admin-help/guides/de/bild-austauschen/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 397,
+       "y": 370.8,
+       "width": 646,
+       "height": 85.2,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 783,
+       "y": 432
+      },
+      "bytes": 46330
+     },
+     "uebernehmen": {
+      "src": "/admin-help/guides/de/bild-austauschen/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 397,
+       "y": 740.8,
+       "width": 189.3,
+       "height": 66.4,
+       "radius": 9
+      },
+      "cursor": {
+       "x": 527,
+       "y": 785
+      },
+      "bytes": 46330
+     }
+    }
+   },
+   "abschnitte": {
+    "cover": {
+     "src": "/admin-help/guides/de/abschnitte/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 6410,
+     "step": "bibliothek"
+    },
+    "steps": {
+     "aufbau": {
+      "src": "/admin-help/guides/de/abschnitte/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 12,
+       "y": 78,
+       "width": 268,
+       "height": 810,
+       "radius": 26
+      },
+      "bytes": 47946
+     },
+     "hinzufuegen": {
+      "src": "/admin-help/guides/de/abschnitte/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 945.5,
+       "y": 233.1,
+       "width": 479.4,
+       "height": 52,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1219,
+       "y": 265
+      },
+      "bytes": 47922
+     },
+     "bibliothek": {
+      "src": "/admin-help/guides/de/abschnitte/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 650,
+       "y": 3,
+       "width": 787,
+       "height": 894,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 794,
+       "y": 378
+      },
+      "bytes": 23992
+     },
+     "verschieben": {
+      "src": "/admin-help/guides/de/abschnitte/4.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 186,
+       "y": 325.5,
+       "width": 84,
+       "height": 48,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 212,
+       "y": 353
+      },
+      "bytes": 47930
+     },
+     "ausblenden": {
+      "src": "/admin-help/guides/de/abschnitte/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 22,
+       "y": 373.5,
+       "width": 248,
+       "height": 119,
+       "radius": 15
+      },
+      "cursor": {
+       "x": 176,
+       "y": 472
+      },
+      "bytes": 49892
+     },
+     "entfernen": {
+      "src": "/admin-help/guides/de/abschnitte/6.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 440,
+       "y": 330.8,
+       "width": 560,
+       "height": 238.5,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 931,
+       "y": 546
+      },
+      "bytes": 27024
+     }
+    }
+   },
+   "veroeffentlichen": {
+    "cover": {
+     "src": "/admin-help/guides/de/veroeffentlichen/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 9010,
+     "step": "pruefen"
+    },
+    "steps": {
+     "stand": {
+      "src": "/admin-help/guides/de/veroeffentlichen/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 138,
+       "width": 1116,
+       "height": 192,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 941,
+       "y": 310
+      },
+      "bytes": 52204
+     },
+     "karte": {
+      "src": "/admin-help/guides/de/veroeffentlichen/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 342,
+       "width": 1116,
+       "height": 260,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 834,
+       "y": 560
+      },
+      "bytes": 38362
+     },
+     "vorschau": {
+      "src": "/admin-help/guides/de/veroeffentlichen/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 437.8,
+       "y": 12,
+       "width": 181,
+       "height": 52,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 499,
+       "y": 45
+      },
+      "bytes": 48354
+     },
+     "veroeffentlichen": {
+      "src": "/admin-help/guides/de/veroeffentlichen/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1257.5,
+       "y": 12,
+       "width": 168.5,
+       "height": 52,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1373,
+       "y": 46
+      },
+      "bytes": 48354
+     },
+     "pruefen": {
+      "src": "/admin-help/guides/de/veroeffentlichen/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 288,
+       "y": 324.6,
+       "width": 864,
+       "height": 398.1,
+       "radius": 18
+      },
+      "cursor": {
+       "x": 1100,
+       "y": 784
+      },
+      "bytes": 38262
+     },
+     "versionen": {
+      "src": "/admin-help/guides/de/veroeffentlichen/6.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 288,
+       "y": 456,
+       "width": 864,
+       "height": 86.4,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1103,
+       "y": 506
+      },
+      "bytes": 23316
+     }
+    }
+   },
+   "beitrag": {
+    "cover": {
+     "src": "/admin-help/guides/de/beitrag/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 12824,
+     "step": "text"
+    },
+    "steps": {
+     "anlegen": {
+      "src": "/admin-help/guides/de/beitrag/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1127.5,
+       "y": 100.2,
+       "width": 174.3,
+       "height": 54,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1246,
+       "y": 135
+      },
+      "bytes": 35416
+     },
+     "angaben": {
+      "src": "/admin-help/guides/de/beitrag/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1125,
+       "y": 160,
+       "width": 312,
+       "height": 734,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1338,
+       "y": 339
+      },
+      "bytes": 64440
+     },
+     "text": {
+      "src": "/admin-help/guides/de/beitrag/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 611,
+       "y": 506.4,
+       "width": 364,
+       "height": 99.8,
+       "radius": 8
+      },
+      "bytes": 55866
+     },
+     "speichern": {
+      "src": "/admin-help/guides/de/beitrag/4.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1004.9,
+       "y": 67,
+       "width": 423.1,
+       "height": 50,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1163,
+       "y": 100
+      },
+      "bytes": 58010
+     },
+     "blog": {
+      "src": "/admin-help/guides/de/beitrag/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 180.4,
+       "width": 1009.9,
+       "height": 92.2,
+       "radius": 12
+      },
+      "cursor": {
+       "x": 1225,
+       "y": 234
+      },
+      "bytes": 34794
+     }
+    }
+   },
+   "medien": {
+    "cover": {
+     "src": "/admin-help/guides/de/medien/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 5930,
+     "step": "beschreiben"
+    },
+    "steps": {
+     "hochladen": {
+      "src": "/admin-help/guides/de/medien/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 180.4,
+       "width": 1116,
+       "height": 195,
+       "radius": 24
+      },
+      "cursor": {
+       "x": 494,
+       "y": 299
+      },
+      "bytes": 37298
+     },
+     "suchen": {
+      "src": "/admin-help/guides/de/medien/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 391.4,
+       "width": 1116,
+       "height": 343.5,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 428,
+       "y": 581
+      },
+      "bytes": 37298
+     },
+     "beschreiben": {
+      "src": "/admin-help/guides/de/medien/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 458,
+       "y": 449.9,
+       "width": 524,
+       "height": 122.8,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 822,
+       "y": 506
+      },
+      "bytes": 25766
+     },
+     "fokus": {
+      "src": "/admin-help/guides/de/medien/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 458,
+       "y": 579.7,
+       "width": 524,
+       "height": 182.5,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 517,
+       "y": 632
+      },
+      "bytes": 25766
+     },
+     "verwendung": {
+      "src": "/admin-help/guides/de/medien/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 458,
+       "y": 714.2,
+       "width": 528,
+       "height": 134.8,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 951,
+       "y": 832
+      },
+      "bytes": 29040
+     }
+    }
+   },
+   "anfragen": {
+    "cover": {
+     "src": "/admin-help/guides/de/anfragen/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 10820,
+     "step": "lesen"
+    },
+    "steps": {
+     "postfach": {
+      "src": "/admin-help/guides/de/anfragen/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 241.7,
+       "width": 342,
+       "height": 572,
+       "radius": 19
+      },
+      "cursor": {
+       "x": 494,
+       "y": 334
+      },
+      "bytes": 38072
+     },
+     "lesen": {
+      "src": "/admin-help/guides/de/anfragen/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 621,
+       "y": 242.7,
+       "width": 784,
+       "height": 246.7,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 763,
+       "y": 452
+      },
+      "bytes": 50356
+     },
+     "status": {
+      "src": "/admin-help/guides/de/anfragen/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 644,
+       "y": 607.5,
+       "width": 262,
+       "height": 77.8,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 800,
+       "y": 663
+      },
+      "bytes": 51252
+     },
+     "notiz": {
+      "src": "/admin-help/guides/de/anfragen/4.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 644,
+       "y": 504.3,
+       "width": 738,
+       "height": 241.5,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 761,
+       "y": 728
+      },
+      "bytes": 51496
+     },
+     "finden": {
+      "src": "/admin-help/guides/de/anfragen/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 103.2,
+       "width": 1116,
+       "height": 129.5,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1351,
+       "y": 136
+      },
+      "bytes": 51872
+     }
+    }
+   },
+   "zugang": {
+    "cover": {
+     "src": "/admin-help/guides/de/zugang/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 9312,
+     "step": "passwort"
+    },
+    "steps": {
+     "oeffnen": {
+      "src": "/admin-help/guides/de/zugang/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 10,
+       "y": 495,
+       "width": 226,
+       "height": 52,
+       "radius": 10
+      },
+      "cursor": {
+       "x": 101,
+       "y": 528
+      },
+      "bytes": 43906
+     },
+     "passwort": {
+      "src": "/admin-help/guides/de/zugang/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 534,
+       "y": 282.9,
+       "width": 732,
+       "height": 402.8,
+       "radius": 24
+      },
+      "cursor": {
+       "x": 833,
+       "y": 389
+      },
+      "bytes": 42648
+     },
+     "darstellung": {
+      "src": "/admin-help/guides/de/zugang/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 558,
+       "y": 380.6,
+       "width": 319.3,
+       "height": 50,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 831,
+       "y": 412
+      },
+      "bytes": 59374
+     },
+     "sprache": {
+      "src": "/admin-help/guides/de/zugang/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1206,
+       "y": 7.5,
+       "width": 76,
+       "height": 45,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1262,
+       "y": 36
+      },
+      "bytes": 59374
+     }
+    }
+   },
+   "mein-zugang": {
+    "cover": {
+     "src": "/admin-help/guides/de/mein-zugang/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 6194,
+     "step": "passwort"
+    },
+    "steps": {
+     "oeffnen": {
+      "src": "/admin-help/guides/de/mein-zugang/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 10,
+       "y": 449,
+       "width": 226,
+       "height": 52,
+       "radius": 10
+      },
+      "cursor": {
+       "x": 101,
+       "y": 482
+      },
+      "bytes": 51142
+     },
+     "passwort": {
+      "src": "/admin-help/guides/de/mein-zugang/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 180.4,
+       "width": 542,
+       "height": 307.1,
+       "radius": 20
+      },
+      "cursor": {
+       "x": 512,
+       "y": 255
+      },
+      "bytes": 27900
+     },
+     "darstellung": {
+      "src": "/admin-help/guides/de/mein-zugang/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 314,
+       "y": 691.6,
+       "width": 319.3,
+       "height": 50,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 587,
+       "y": 723
+      },
+      "bytes": 27900
+     },
+     "sprache": {
+      "src": "/admin-help/guides/de/mein-zugang/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1206,
+       "y": 7.5,
+       "width": 76,
+       "height": 45,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1262,
+       "y": 36
+      },
+      "bytes": 27900
+     }
+    }
+   },
+   "termine": {
+    "cover": {
+     "src": "/admin-help/guides/de/termine/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 7696,
+     "step": "zeitfenster"
+    },
+    "steps": {
+     "zeitfenster": {
+      "src": "/admin-help/guides/de/termine/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 317,
+       "y": 378.2,
+       "width": 1062,
+       "height": 145.8,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 458,
+       "y": 507
+      },
+      "bytes": 35406
+     },
+     "liste": {
+      "src": "/admin-help/guides/de/termine/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 317,
+       "y": 530,
+       "width": 1062,
+       "height": 157.4,
+       "radius": 8
+      },
+      "bytes": 37494
+     },
+     "buchungen": {
+      "src": "/admin-help/guides/de/termine/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 310.5,
+       "width": 1116,
+       "height": 246,
+       "radius": 21
+      },
+      "cursor": {
+       "x": 486,
+       "y": 283
+      },
+      "bytes": 35628
+     }
+    }
+   },
+   "shop": {
+    "cover": {
+     "src": "/admin-help/guides/de/shop/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 9274,
+     "step": "produkt"
+    },
+    "steps": {
+     "sortiment": {
+      "src": "/admin-help/guides/de/shop/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 294,
+       "y": 322.4,
+       "width": 1112,
+       "height": 151,
+       "radius": 12
+      },
+      "cursor": {
+       "x": 1352,
+       "y": 456
+      },
+      "bytes": 37020
+     },
+     "produkt": {
+      "src": "/admin-help/guides/de/shop/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 292,
+       "y": 85.6,
+       "width": 1112,
+       "height": 811.4,
+       "radius": 16
+      },
+      "cursor": {
+       "x": 637,
+       "y": 227
+      },
+      "bytes": 43328
+     },
+     "bestellungen": {
+      "src": "/admin-help/guides/de/shop/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 395.4,
+       "width": 1116,
+       "height": 353.2,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 827,
+       "y": 356
+      },
+      "bytes": 40294
+     },
+     "veroeffentlichen": {
+      "src": "/admin-help/guides/de/shop/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 877.7,
+       "y": 92.7,
+       "width": 528.3,
+       "height": 96,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1020,
+       "y": 125
+      },
+      "bytes": 40294
+     }
+    }
+   },
+   "speisekarte": {
+    "cover": {
+     "src": "/admin-help/guides/de/speisekarte/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 8236,
+     "step": "eintrag"
+    },
+    "steps": {
+     "kategorie": {
+      "src": "/admin-help/guides/de/speisekarte/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 169,
+       "width": 247,
+       "height": 186.7,
+       "radius": 20
+      },
+      "cursor": {
+       "x": 460,
+       "y": 313
+      },
+      "bytes": 38322
+     },
+     "eintrag": {
+      "src": "/admin-help/guides/de/speisekarte/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 572,
+       "y": 196.5,
+       "width": 807,
+       "height": 618,
+       "radius": 14
+      },
+      "cursor": {
+       "x": 1052,
+       "y": 327
+      },
+      "bytes": 36080
+     },
+     "veroeffentlichen": {
+      "src": "/admin-help/guides/de/speisekarte/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 862.1,
+       "y": 95.5,
+       "width": 543.9,
+       "height": 56,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1360,
+       "y": 131
+      },
+      "bytes": 42564
+     }
+    }
+   },
+   "reservierungen": {
+    "cover": {
+     "src": "/admin-help/guides/de/reservierungen/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 9038,
+     "step": "anfragen"
+    },
+    "steps": {
+     "tische": {
+      "src": "/admin-help/guides/de/reservierungen/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 172,
+       "width": 1116,
+       "height": 725,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 501,
+       "y": 209
+      },
+      "bytes": 42950
+     },
+     "anfragen": {
+      "src": "/admin-help/guides/de/reservierungen/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 315,
+       "y": 332.7,
+       "width": 1066,
+       "height": 338.3,
+       "radius": 8
+      },
+      "bytes": 39692
+     },
+     "zusagen": {
+      "src": "/admin-help/guides/de/reservierungen/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1150.3,
+       "y": 541.5,
+       "width": 215.7,
+       "height": 81.2,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1228,
+       "y": 605
+      },
+      "bytes": 39692
+     }
+    }
+   },
+   "newsletter": {
+    "cover": {
+     "src": "/admin-help/guides/de/newsletter/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 12136,
+     "step": "ausgabe"
+    },
+    "steps": {
+     "neu": {
+      "src": "/admin-help/guides/de/newsletter/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 315,
+       "y": 356.9,
+       "width": 204.9,
+       "height": 54,
+       "radius": 14
+      },
+      "cursor": {
+       "x": 456,
+       "y": 392
+      },
+      "bytes": 32854
+     },
+     "ausgabe": {
+      "src": "/admin-help/guides/de/newsletter/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 550.9,
+       "y": 295.2,
+       "width": 451.5,
+       "height": 601.8,
+       "radius": 20
+      },
+      "cursor": {
+       "x": 816,
+       "y": 414
+      },
+      "bytes": 55084
+     },
+     "empfaenger": {
+      "src": "/admin-help/guides/de/newsletter/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 293.2,
+       "width": 1116,
+       "height": 206.3,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 506,
+       "y": 239
+      },
+      "bytes": 32292
+     },
+     "einrichtung": {
+      "src": "/admin-help/guides/de/newsletter/4.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 293.2,
+       "width": 684,
+       "height": 429.6,
+       "radius": 22
+      },
+      "cursor": {
+       "x": 646,
+       "y": 239
+      },
+      "bytes": 35430
+     }
+    }
+   },
+   "flyer": {
+    "cover": {
+     "src": "/admin-help/guides/de/flyer/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 12274,
+     "step": "vorlage"
+    },
+    "steps": {
+     "neu": {
+      "src": "/admin-help/guides/de/flyer/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1263.6,
+       "y": 90,
+       "width": 142.4,
+       "height": 50,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1361,
+       "y": 123
+      },
+      "bytes": 31978
+     },
+     "vorlage": {
+      "src": "/admin-help/guides/de/flyer/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 270,
+       "y": 45,
+       "width": 900,
+       "height": 810,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1022,
+       "y": 464
+      },
+      "bytes": 53474
+     },
+     "text": {
+      "src": "/admin-help/guides/de/flyer/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 605.6,
+       "y": 583.2,
+       "width": 412.8,
+       "height": 86.4,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 931,
+       "y": 633
+      },
+      "bytes": 62332
+     },
+     "grafik": {
+      "src": "/admin-help/guides/de/flyer/4.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 791.6,
+       "y": 116,
+       "width": 460,
+       "height": 760,
+       "radius": 20
+      },
+      "cursor": {
+       "x": 868,
+       "y": 462
+      },
+      "bytes": 64994
+     },
+     "position": {
+      "src": "/admin-help/guides/de/flyer/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 729.7,
+       "y": 110,
+       "width": 356,
+       "height": 372.5,
+       "radius": 24
+      },
+      "cursor": {
+       "x": 908,
+       "y": 330
+      },
+      "bytes": 65892
+     },
+     "pdf": {
+      "src": "/admin-help/guides/de/flyer/6.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 270,
+       "y": 46.6,
+       "width": 900,
+       "height": 806.7,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1066,
+       "y": 826
+      },
+      "bytes": 49460
+     }
+    }
+   },
+   "praesentation": {
+    "cover": {
+     "src": "/admin-help/guides/de/praesentation/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 15074,
+     "step": "studio"
+    },
+    "steps": {
+     "neu": {
+      "src": "/admin-help/guides/de/praesentation/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1225.8,
+       "y": 129,
+       "width": 188.2,
+       "height": 50,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1355,
+       "y": 162
+      },
+      "bytes": 38320
+     },
+     "anlegen": {
+      "src": "/admin-help/guides/de/praesentation/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 270,
+       "y": 251,
+       "width": 900,
+       "height": 398.1,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 392,
+       "y": 406
+      },
+      "bytes": 29036
+     },
+     "studio": {
+      "src": "/admin-help/guides/de/praesentation/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 256,
+       "y": 118.3,
+       "width": 1181,
+       "height": 778.8,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 990,
+       "y": 415
+      },
+      "bytes": 59148
+     },
+     "kommentare": {
+      "src": "/admin-help/guides/de/praesentation/4.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1060,
+       "y": 118.3,
+       "width": 377,
+       "height": 778.8,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1320,
+       "y": 330
+      },
+      "bytes": 61858
+     },
+     "teilen": {
+      "src": "/admin-help/guides/de/praesentation/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1060,
+       "y": 118.3,
+       "width": 377,
+       "height": 778.8,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1251,
+       "y": 519
+      },
+      "bytes": 72846
+     },
+     "herunterladen": {
+      "src": "/admin-help/guides/de/praesentation/6.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1149.3,
+       "y": 62.6,
+       "width": 284.7,
+       "height": 319,
+       "radius": 16
+      },
+      "cursor": {
+       "x": 1266,
+       "y": 185
+      },
+      "bytes": 63422
+     }
+    }
+   }
+  },
+  "en": {
+   "erste-schritte": {
+    "cover": {
+     "src": "/admin-help/guides/en/erste-schritte/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 8792,
+     "step": "uebersicht"
+    },
+    "steps": {
+     "uebersicht": {
+      "src": "/admin-help/guides/en/erste-schritte/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 286,
+       "y": 155.7,
+       "width": 1124,
+       "height": 299.9,
+       "radius": 8
+      },
+      "bytes": 39190
+     },
+     "aufgaben": {
+      "src": "/admin-help/guides/en/erste-schritte/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 455.6,
+       "width": 1116,
+       "height": 233.7,
+       "radius": 24
+      },
+      "cursor": {
+       "x": 1318,
+       "y": 562
+      },
+      "bytes": 39190
+     },
+     "navigation": {
+      "src": "/admin-help/guides/en/erste-schritte/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 8,
+       "y": 75.5,
+       "width": 240,
+       "height": 666.5,
+       "radius": 14
+      },
+      "bytes": 39190
+     },
+     "schnell-finden": {
+      "src": "/admin-help/guides/en/erste-schritte/4.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 440,
+       "y": 326.1,
+       "width": 560,
+       "height": 247.9,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 669,
+       "y": 493
+      },
+      "bytes": 15342
+     },
+     "hilfe": {
+      "src": "/admin-help/guides/en/erste-schritte/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1328,
+       "y": 6,
+       "width": 48,
+       "height": 48,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1356,
+       "y": 37
+      },
+      "bytes": 39190
+     }
+    }
+   },
+   "text-aendern": {
+    "cover": {
+     "src": "/admin-help/guides/en/text-aendern/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 11058,
+     "step": "tippen"
+    },
+    "steps": {
+     "seite-waehlen": {
+      "src": "/admin-help/guides/en/text-aendern/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 202,
+       "width": 1116,
+       "height": 328,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 804,
+       "y": 488
+      },
+      "bytes": 48602
+     },
+     "text-anklicken": {
+      "src": "/admin-help/guides/en/text-aendern/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 70.6,
+       "y": 421.9,
+       "width": 428.6,
+       "height": 122.2,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 305,
+       "y": 494
+      },
+      "bytes": 32922
+     },
+     "tippen": {
+      "src": "/admin-help/guides/en/text-aendern/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 53.1,
+       "y": 204.9,
+       "width": 320.2,
+       "height": 120.4,
+       "radius": 8
+      },
+      "zoom": 1.8,
+      "bytes": 56342
+     },
+     "speichern": {
+      "src": "/admin-help/guides/en/text-aendern/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1217.1,
+       "y": 12,
+       "width": 99.7,
+       "height": 52,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1285,
+       "y": 46
+      },
+      "bytes": 56342
+     },
+     "rueckgaengig": {
+      "src": "/admin-help/guides/en/text-aendern/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1139.1,
+       "y": 14,
+       "width": 84,
+       "height": 48,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1170,
+       "y": 45
+      },
+      "bytes": 58106
+     }
+    }
+   },
+   "bild-austauschen": {
+    "cover": {
+     "src": "/admin-help/guides/en/bild-austauschen/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 8964,
+     "step": "mediathek"
+    },
+    "steps": {
+     "bild-bearbeiten": {
+      "src": "/admin-help/guides/en/bild-austauschen/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 74.6,
+       "y": 154.5,
+       "width": 1290.9,
+       "height": 737.2,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 731,
+       "y": 855
+      },
+      "bytes": 36090
+     },
+     "mediathek": {
+      "src": "/admin-help/guides/en/bild-austauschen/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 395,
+       "y": 569.9,
+       "width": 650,
+       "height": 161.9,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 640,
+       "y": 644
+      },
+      "bytes": 41832
+     },
+     "hochladen": {
+      "src": "/admin-help/guides/en/bild-austauschen/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 397,
+       "y": 468.1,
+       "width": 646,
+       "height": 55,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 512,
+       "y": 504
+      },
+      "bytes": 41832
+     },
+     "ausschnitt": {
+      "src": "/admin-help/guides/en/bild-austauschen/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 397,
+       "y": 156.8,
+       "width": 646,
+       "height": 202,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 798,
+       "y": 210
+      },
+      "bytes": 41832
+     },
+     "beschreibung": {
+      "src": "/admin-help/guides/en/bild-austauschen/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 397,
+       "y": 370.8,
+       "width": 646,
+       "height": 85.2,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 783,
+       "y": 432
+      },
+      "bytes": 42446
+     },
+     "uebernehmen": {
+      "src": "/admin-help/guides/en/bild-austauschen/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 397,
+       "y": 740.8,
+       "width": 134.3,
+       "height": 66.4,
+       "radius": 9
+      },
+      "cursor": {
+       "x": 489,
+       "y": 785
+      },
+      "bytes": 42446
+     }
+    }
+   },
+   "abschnitte": {
+    "cover": {
+     "src": "/admin-help/guides/en/abschnitte/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 6098,
+     "step": "bibliothek"
+    },
+    "steps": {
+     "aufbau": {
+      "src": "/admin-help/guides/en/abschnitte/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 12,
+       "y": 78,
+       "width": 268,
+       "height": 810,
+       "radius": 26
+      },
+      "bytes": 47736
+     },
+     "hinzufuegen": {
+      "src": "/admin-help/guides/en/abschnitte/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 956.7,
+       "y": 233.1,
+       "width": 468.2,
+       "height": 52,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1226,
+       "y": 265
+      },
+      "bytes": 47716
+     },
+     "bibliothek": {
+      "src": "/admin-help/guides/en/abschnitte/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 650,
+       "y": 3,
+       "width": 787,
+       "height": 894,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 794,
+       "y": 387
+      },
+      "bytes": 22580
+     },
+     "verschieben": {
+      "src": "/admin-help/guides/en/abschnitte/4.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 186,
+       "y": 325.5,
+       "width": 84,
+       "height": 48,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 212,
+       "y": 353
+      },
+      "bytes": 47734
+     },
+     "ausblenden": {
+      "src": "/admin-help/guides/en/abschnitte/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 22,
+       "y": 373.5,
+       "width": 248,
+       "height": 119,
+       "radius": 15
+      },
+      "cursor": {
+       "x": 176,
+       "y": 472
+      },
+      "bytes": 48644
+     },
+     "entfernen": {
+      "src": "/admin-help/guides/en/abschnitte/6.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 440,
+       "y": 342,
+       "width": 560,
+       "height": 216.1,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 939,
+       "y": 535
+      },
+      "bytes": 24168
+     }
+    }
+   },
+   "veroeffentlichen": {
+    "cover": {
+     "src": "/admin-help/guides/en/veroeffentlichen/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 8308,
+     "step": "pruefen"
+    },
+    "steps": {
+     "stand": {
+      "src": "/admin-help/guides/en/veroeffentlichen/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 138,
+       "width": 1116,
+       "height": 192,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 923,
+       "y": 310
+      },
+      "bytes": 45922
+     },
+     "karte": {
+      "src": "/admin-help/guides/en/veroeffentlichen/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 342,
+       "width": 1116,
+       "height": 260,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 804,
+       "y": 560
+      },
+      "bytes": 33202
+     },
+     "vorschau": {
+      "src": "/admin-help/guides/en/veroeffentlichen/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 590,
+       "y": 12,
+       "width": 179.9,
+       "height": 52,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 651,
+       "y": 45
+      },
+      "bytes": 46832
+     },
+     "veroeffentlichen": {
+      "src": "/admin-help/guides/en/veroeffentlichen/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1310.8,
+       "y": 12,
+       "width": 115.2,
+       "height": 52,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1389,
+       "y": 46
+      },
+      "bytes": 46832
+     },
+     "pruefen": {
+      "src": "/admin-help/guides/en/veroeffentlichen/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 288,
+       "y": 313,
+       "width": 864,
+       "height": 398.1,
+       "radius": 18
+      },
+      "cursor": {
+       "x": 1117,
+       "y": 773
+      },
+      "bytes": 33920
+     },
+     "versionen": {
+      "src": "/admin-help/guides/en/veroeffentlichen/6.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 288,
+       "y": 456,
+       "width": 864,
+       "height": 86.4,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1122,
+       "y": 506
+      },
+      "bytes": 19964
+     }
+    }
+   },
+   "beitrag": {
+    "cover": {
+     "src": "/admin-help/guides/en/beitrag/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 11484,
+     "step": "text"
+    },
+    "steps": {
+     "anlegen": {
+      "src": "/admin-help/guides/en/beitrag/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1093.5,
+       "y": 100.2,
+       "width": 133,
+       "height": 54,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1183,
+       "y": 135
+      },
+      "bytes": 29424
+     },
+     "angaben": {
+      "src": "/admin-help/guides/en/beitrag/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1125,
+       "y": 160,
+       "width": 312,
+       "height": 734,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1338,
+       "y": 339
+      },
+      "bytes": 58714
+     },
+     "text": {
+      "src": "/admin-help/guides/en/beitrag/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 611,
+       "y": 506.8,
+       "width": 364,
+       "height": 99.8,
+       "radius": 8
+      },
+      "bytes": 49656
+     },
+     "speichern": {
+      "src": "/admin-help/guides/en/beitrag/4.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1130.4,
+       "y": 67,
+       "width": 297.6,
+       "height": 50,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1250,
+       "y": 100
+      },
+      "bytes": 52442
+     },
+     "blog": {
+      "src": "/admin-help/guides/en/beitrag/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 180.4,
+       "width": 934.5,
+       "height": 92.2,
+       "radius": 12
+      },
+      "cursor": {
+       "x": 1163,
+       "y": 234
+      },
+      "bytes": 31446
+     }
+    }
+   },
+   "medien": {
+    "cover": {
+     "src": "/admin-help/guides/en/medien/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 5942,
+     "step": "beschreiben"
+    },
+    "steps": {
+     "hochladen": {
+      "src": "/admin-help/guides/en/medien/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 180.4,
+       "width": 1116,
+       "height": 195,
+       "radius": 24
+      },
+      "cursor": {
+       "x": 463,
+       "y": 299
+      },
+      "bytes": 34240
+     },
+     "suchen": {
+      "src": "/admin-help/guides/en/medien/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 391.4,
+       "width": 1116,
+       "height": 343.5,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 428,
+       "y": 581
+      },
+      "bytes": 34240
+     },
+     "beschreiben": {
+      "src": "/admin-help/guides/en/medien/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 458,
+       "y": 449.9,
+       "width": 524,
+       "height": 122.8,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 822,
+       "y": 506
+      },
+      "bytes": 24280
+     },
+     "fokus": {
+      "src": "/admin-help/guides/en/medien/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 458,
+       "y": 579.7,
+       "width": 524,
+       "height": 182.5,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 517,
+       "y": 632
+      },
+      "bytes": 24280
+     },
+     "verwendung": {
+      "src": "/admin-help/guides/en/medien/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 458,
+       "y": 714.2,
+       "width": 528,
+       "height": 134.8,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 961,
+       "y": 832
+      },
+      "bytes": 27218
+     }
+    }
+   },
+   "anfragen": {
+    "cover": {
+     "src": "/admin-help/guides/en/anfragen/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 10314,
+     "step": "lesen"
+    },
+    "steps": {
+     "postfach": {
+      "src": "/admin-help/guides/en/anfragen/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 241.7,
+       "width": 342,
+       "height": 572,
+       "radius": 19
+      },
+      "cursor": {
+       "x": 494,
+       "y": 334
+      },
+      "bytes": 36130
+     },
+     "lesen": {
+      "src": "/admin-help/guides/en/anfragen/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 621,
+       "y": 242.7,
+       "width": 784,
+       "height": 246.7,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 763,
+       "y": 452
+      },
+      "bytes": 46918
+     },
+     "status": {
+      "src": "/admin-help/guides/en/anfragen/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 644,
+       "y": 583.4,
+       "width": 262,
+       "height": 77.8,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 800,
+       "y": 639
+      },
+      "bytes": 47474
+     },
+     "notiz": {
+      "src": "/admin-help/guides/en/anfragen/4.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 644,
+       "y": 631.2,
+       "width": 738,
+       "height": 241.5,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 733,
+       "y": 855
+      },
+      "bytes": 48914
+     },
+     "finden": {
+      "src": "/admin-help/guides/en/anfragen/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 103.2,
+       "width": 1116,
+       "height": 129.5,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1361,
+       "y": 136
+      },
+      "bytes": 47930
+     }
+    }
+   },
+   "zugang": {
+    "cover": {
+     "src": "/admin-help/guides/en/zugang/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 8014,
+     "step": "passwort"
+    },
+    "steps": {
+     "oeffnen": {
+      "src": "/admin-help/guides/en/zugang/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 10,
+       "y": 495,
+       "width": 226,
+       "height": 52,
+       "radius": 10
+      },
+      "cursor": {
+       "x": 101,
+       "y": 528
+      },
+      "bytes": 38896
+     },
+     "passwort": {
+      "src": "/admin-help/guides/en/zugang/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 534,
+       "y": 262.5,
+       "width": 732,
+       "height": 402.8,
+       "radius": 24
+      },
+      "cursor": {
+       "x": 833,
+       "y": 369
+      },
+      "bytes": 37652
+     },
+     "darstellung": {
+      "src": "/admin-help/guides/en/zugang/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 558,
+       "y": 380.6,
+       "width": 297.6,
+       "height": 50,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 815,
+       "y": 412
+      },
+      "bytes": 51716
+     },
+     "sprache": {
+      "src": "/admin-help/guides/en/zugang/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1206,
+       "y": 7.5,
+       "width": 76,
+       "height": 45,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1262,
+       "y": 36
+      },
+      "bytes": 51716
+     }
+    }
+   },
+   "mein-zugang": {
+    "cover": {
+     "src": "/admin-help/guides/en/mein-zugang/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 5818,
+     "step": "passwort"
+    },
+    "steps": {
+     "oeffnen": {
+      "src": "/admin-help/guides/en/mein-zugang/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 10,
+       "y": 449,
+       "width": 226,
+       "height": 52,
+       "radius": 10
+      },
+      "cursor": {
+       "x": 101,
+       "y": 482
+      },
+      "bytes": 45564
+     },
+     "passwort": {
+      "src": "/admin-help/guides/en/mein-zugang/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 180.4,
+       "width": 542,
+       "height": 307.1,
+       "radius": 20
+      },
+      "cursor": {
+       "x": 512,
+       "y": 255
+      },
+      "bytes": 25940
+     },
+     "darstellung": {
+      "src": "/admin-help/guides/en/mein-zugang/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 314,
+       "y": 691.6,
+       "width": 297.6,
+       "height": 50,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 571,
+       "y": 723
+      },
+      "bytes": 25940
+     },
+     "sprache": {
+      "src": "/admin-help/guides/en/mein-zugang/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1206,
+       "y": 7.5,
+       "width": 76,
+       "height": 45,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1262,
+       "y": 36
+      },
+      "bytes": 25940
+     }
+    }
+   },
+   "termine": {
+    "cover": {
+     "src": "/admin-help/guides/en/termine/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 7400,
+     "step": "zeitfenster"
+    },
+    "steps": {
+     "zeitfenster": {
+      "src": "/admin-help/guides/en/termine/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 317,
+       "y": 378.2,
+       "width": 1062,
+       "height": 145.8,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 427,
+       "y": 507
+      },
+      "bytes": 32736
+     },
+     "liste": {
+      "src": "/admin-help/guides/en/termine/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 317,
+       "y": 530,
+       "width": 1062,
+       "height": 157.4,
+       "radius": 8
+      },
+      "bytes": 35474
+     },
+     "buchungen": {
+      "src": "/admin-help/guides/en/termine/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 310.5,
+       "width": 1116,
+       "height": 246,
+       "radius": 21
+      },
+      "cursor": {
+       "x": 479,
+       "y": 283
+      },
+      "bytes": 33528
+     }
+    }
+   },
+   "shop": {
+    "cover": {
+     "src": "/admin-help/guides/en/shop/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 8660,
+     "step": "produkt"
+    },
+    "steps": {
+     "sortiment": {
+      "src": "/admin-help/guides/en/shop/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 294,
+       "y": 296.9,
+       "width": 1112,
+       "height": 151,
+       "radius": 12
+      },
+      "cursor": {
+       "x": 1366,
+       "y": 430
+      },
+      "bytes": 33258
+     },
+     "produkt": {
+      "src": "/admin-help/guides/en/shop/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 292,
+       "y": 86.3,
+       "width": 1112,
+       "height": 810.7,
+       "radius": 16
+      },
+      "cursor": {
+       "x": 637,
+       "y": 228
+      },
+      "bytes": 39746
+     },
+     "bestellungen": {
+      "src": "/admin-help/guides/en/shop/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 369.9,
+       "width": 1116,
+       "height": 353.2,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 785,
+       "y": 331
+      },
+      "bytes": 34630
+     },
+     "veroeffentlichen": {
+      "src": "/admin-help/guides/en/shop/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 963,
+       "y": 102.9,
+       "width": 443,
+       "height": 50,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1063,
+       "y": 136
+      },
+      "bytes": 34630
+     }
+    }
+   },
+   "speisekarte": {
+    "cover": {
+     "src": "/admin-help/guides/en/speisekarte/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 7470,
+     "step": "eintrag"
+    },
+    "steps": {
+     "kategorie": {
+      "src": "/admin-help/guides/en/speisekarte/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 169,
+       "width": 247,
+       "height": 186.7,
+       "radius": 20
+      },
+      "cursor": {
+       "x": 451,
+       "y": 313
+      },
+      "bytes": 31710
+     },
+     "eintrag": {
+      "src": "/admin-help/guides/en/speisekarte/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 572,
+       "y": 196.5,
+       "width": 807,
+       "height": 618,
+       "radius": 14
+      },
+      "cursor": {
+       "x": 1052,
+       "y": 327
+      },
+      "bytes": 31672
+     },
+     "veroeffentlichen": {
+      "src": "/admin-help/guides/en/speisekarte/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1024.7,
+       "y": 95.5,
+       "width": 381.3,
+       "height": 56,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1376,
+       "y": 131
+      },
+      "bytes": 36178
+     }
+    }
+   },
+   "reservierungen": {
+    "cover": {
+     "src": "/admin-help/guides/en/reservierungen/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 8430,
+     "step": "anfragen"
+    },
+    "steps": {
+     "tische": {
+      "src": "/admin-help/guides/en/reservierungen/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 172,
+       "width": 1116,
+       "height": 725,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 493,
+       "y": 209
+      },
+      "bytes": 39370
+     },
+     "anfragen": {
+      "src": "/admin-help/guides/en/reservierungen/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 315,
+       "y": 332.7,
+       "width": 1066,
+       "height": 338.3,
+       "radius": 8
+      },
+      "bytes": 36468
+     },
+     "zusagen": {
+      "src": "/admin-help/guides/en/reservierungen/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1189.5,
+       "y": 541.5,
+       "width": 176.5,
+       "height": 81.2,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1250,
+       "y": 605
+      },
+      "bytes": 36468
+     }
+    }
+   },
+   "newsletter": {
+    "cover": {
+     "src": "/admin-help/guides/en/newsletter/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 10972,
+     "step": "ausgabe"
+    },
+    "steps": {
+     "neu": {
+      "src": "/admin-help/guides/en/newsletter/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 315,
+       "y": 356.9,
+       "width": 204.9,
+       "height": 54,
+       "radius": 14
+      },
+      "cursor": {
+       "x": 456,
+       "y": 392
+      },
+      "bytes": 28188
+     },
+     "ausgabe": {
+      "src": "/admin-help/guides/en/newsletter/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 550.9,
+       "y": 295.2,
+       "width": 451.5,
+       "height": 601.8,
+       "radius": 20
+      },
+      "cursor": {
+       "x": 816,
+       "y": 414
+      },
+      "bytes": 49628
+     },
+     "empfaenger": {
+      "src": "/admin-help/guides/en/newsletter/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 293.2,
+       "width": 1116,
+       "height": 206.3,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 474,
+       "y": 239
+      },
+      "bytes": 29246
+     },
+     "einrichtung": {
+      "src": "/admin-help/guides/en/newsletter/4.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 290,
+       "y": 293.2,
+       "width": 684,
+       "height": 429.6,
+       "radius": 22
+      },
+      "cursor": {
+       "x": 588,
+       "y": 239
+      },
+      "bytes": 32052
+     }
+    }
+   },
+   "flyer": {
+    "cover": {
+     "src": "/admin-help/guides/en/flyer/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 11618,
+     "step": "vorlage"
+    },
+    "steps": {
+     "neu": {
+      "src": "/admin-help/guides/en/flyer/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1277,
+       "y": 90,
+       "width": 129,
+       "height": 50,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1365,
+       "y": 123
+      },
+      "bytes": 29524
+     },
+     "vorlage": {
+      "src": "/admin-help/guides/en/flyer/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 270,
+       "y": 45,
+       "width": 900,
+       "height": 810,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1022,
+       "y": 464
+      },
+      "bytes": 49438
+     },
+     "text": {
+      "src": "/admin-help/guides/en/flyer/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 605.6,
+       "y": 583.2,
+       "width": 412.8,
+       "height": 51.2,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 931,
+       "y": 612
+      },
+      "bytes": 58296
+     },
+     "grafik": {
+      "src": "/admin-help/guides/en/flyer/4.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 779.8,
+       "y": 116,
+       "width": 460,
+       "height": 760,
+       "radius": 20
+      },
+      "cursor": {
+       "x": 856,
+       "y": 462
+      },
+      "bytes": 62104
+     },
+     "position": {
+      "src": "/admin-help/guides/en/flyer/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 708.6,
+       "y": 110,
+       "width": 356,
+       "height": 372.5,
+       "radius": 24
+      },
+      "cursor": {
+       "x": 887,
+       "y": 330
+      },
+      "bytes": 61136
+     },
+     "pdf": {
+      "src": "/admin-help/guides/en/flyer/6.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 270,
+       "y": 66.5,
+       "width": 900,
+       "height": 767,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1060,
+       "y": 806
+      },
+      "bytes": 43554
+     }
+    }
+   },
+   "praesentation": {
+    "cover": {
+     "src": "/admin-help/guides/en/praesentation/cover.webp",
+     "width": 1440,
+     "height": 900,
+     "bytes": 14882,
+     "step": "studio"
+    },
+    "steps": {
+     "neu": {
+      "src": "/admin-help/guides/en/praesentation/1.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1231.3,
+       "y": 129,
+       "width": 182.7,
+       "height": 50,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 1357,
+       "y": 162
+      },
+      "bytes": 35568
+     },
+     "anlegen": {
+      "src": "/admin-help/guides/en/praesentation/2.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 270,
+       "y": 251,
+       "width": 900,
+       "height": 398.1,
+       "radius": 26
+      },
+      "cursor": {
+       "x": 392,
+       "y": 406
+      },
+      "bytes": 27408
+     },
+     "studio": {
+      "src": "/admin-help/guides/en/praesentation/3.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 256,
+       "y": 118.3,
+       "width": 1181,
+       "height": 778.8,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 990,
+       "y": 415
+      },
+      "bytes": 57960
+     },
+     "kommentare": {
+      "src": "/admin-help/guides/en/praesentation/4.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1060,
+       "y": 118.3,
+       "width": 377,
+       "height": 778.8,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1320,
+       "y": 318
+      },
+      "bytes": 58616
+     },
+     "teilen": {
+      "src": "/admin-help/guides/en/praesentation/5.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1060,
+       "y": 118.3,
+       "width": 377,
+       "height": 778.8,
+       "radius": 8
+      },
+      "cursor": {
+       "x": 1251,
+       "y": 519
+      },
+      "bytes": 69804
+     },
+     "herunterladen": {
+      "src": "/admin-help/guides/en/praesentation/6.webp",
+      "width": 1440,
+      "height": 900,
+      "highlight": {
+       "x": 1192,
+       "y": 62.6,
+       "width": 242,
+       "height": 319,
+       "radius": 16
+      },
+      "cursor": {
+       "x": 1291,
+       "y": 185
+      },
+      "bytes": 62500
+     }
+    }
+   }
+  }
+ }
+}

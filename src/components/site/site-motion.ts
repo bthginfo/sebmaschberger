@@ -3,7 +3,7 @@ import type { SectionType } from "@/lib/types";
 // These scenes have their own timelines or handle interactive media and forms.
 const dedicatedMotion = new Set<SectionType>([
   "hero", "showcase-hero", "editorial-hero", "cinematic-hero", "noir-hero", "navy-hero",
-  "scroll-story", "scene-sequence", "workflow-demo", "project-stage", "project-index", "editorial-index",
+  "scroll-story", "scene-sequence", "workflow-demo", "project-stage", "project-index", "editorial-index", "topic-search",
   "motion-story", "scroll-3d", "stacked-panels", "case-deck", "image-curtain", "portrait-rail",
   "creator-hero", "creator-hero-stack", "creator-scroll-story", "creator-lens", "creator-orbit",
   "creator-remix", "creator-engagement", "creator-journey", "creator-demo",

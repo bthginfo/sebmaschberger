@@ -50,11 +50,86 @@
 }
 
 .ws-showcase-copy .ws-actions { margin-top: clamp(22px, 2.6cqi, 38px); }
-.ws-showcase-art { min-width: 0; }
+
+/* Proof points below the main action: three short facts a visitor can check, not a second paragraph. */
+.ws-showcase-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: clamp(20px, 2.4cqi, 30px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ws-showcase-proof li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 14px 7px 11px;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.ws-showcase-proof li > svg { flex: none; opacity: .78; }
+.ws-align-center .ws-showcase-proof { justify-content: center; }
+
+/* Availability on the picture: an opaque card, live state only in the browser. */
+.ws-site .ws-hero-status {
+  position: absolute;
+  z-index: 2;
+  top: clamp(12px, 1.8cqi, 22px);
+  left: clamp(12px, 1.8cqi, 22px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 24px);
+  padding: 11px 16px 11px 14px;
+  border-radius: 16px;
+  color: #15181d;
+  background: #fff;
+  box-shadow: 0 14px 34px rgb(12 16 24 / .16), 0 1px 2px rgb(12 16 24 / .08);
+  line-height: 1.25;
+}
+.ws-site .ws-showcase-copy > .ws-hero-status { position: relative; top: auto; left: auto; display: inline-flex; margin-top: 18px; }
+.ws-hero-status-text { display: grid; gap: 2px; min-width: 0; }
+.ws-hero-status-text strong { font-size: .95rem; font-weight: 700; }
+.ws-hero-status-text span { font-size: .86rem; color: #4b5260; }
+.ws-hero-status-dot {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #8b919b;
+}
+.ws-hero-status[data-open="true"] .ws-hero-status-dot { background: #1f9a55; }
+.ws-showcase-art { min-width: 0; position: relative; }
 .ws-showcase-image { aspect-ratio: 5 / 4; background: var(--ws-paper); }
 [data-layout="portrait"] .ws-showcase-image { aspect-ratio: 4 / 5; }
 [data-layout="panorama"] .ws-showcase-image { aspect-ratio: 2.22; }
 .ws-site .ws-visual-caption { margin-top: 10px; font-size: .82rem; }
+/* The example or credit line sits on the image as a quiet label instead of a separate caption row. */
+.ws-site .ws-showcase-art > .ws-visual-caption {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgb(14 16 20 / .68);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: .01em;
+}
 
 .ws-visual-section :is(.ws-section-heading, .ws-visual-title) { overflow-wrap: anywhere; }
 .ws-visual-section .ws-section-intro { margin-bottom: clamp(24px, 4cqi, 56px); }
@@ -108,17 +183,28 @@
 }
 
 .ws-project-choices, .ws-project-nav { display: flex; gap: 6px; align-items: center; }
+/* Drawn by the page instead of the engine: WebKit paints a native picker light and clips its label, so on a dark
+   section the chosen work was invisible. The chevron is two gradients in the text colour. */
 .ws-project-picker {
   display: none;
   max-inline-size: 100%;
   min-inline-size: 0;
   min-block-size: 44px;
-  padding-inline: 12px;
+  padding-inline: 12px 34px;
   border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
   border-radius: min(var(--section-radius), 8px);
-  background: var(--section-bg);
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: var(--section-bg);
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 19px) 52%, calc(100% - 14px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
   color: var(--section-fg);
   font: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .ws-project-picker[data-long-list] { display: block; }
 .ws-project-picker option { color: CanvasText; background: Canvas; }
@@ -332,6 +418,24 @@
     animation: ws-showcase-open .98s var(--ws-motion-ease) both;
   }
 
+  /* The card arrives after the picture; the open dot breathes slowly. Without motion both simply stand. */
+  .ws-showcase-hero.ws-in-view .ws-hero-status {
+    animation: ws-status-enter .6s .45s var(--ws-motion-ease) both;
+  }
+
+  .ws-hero-status[data-open="true"] .ws-hero-status-dot::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid #1f9a55;
+    animation: ws-status-pulse 2.4s ease-out infinite;
+  }
+
+  .ws-showcase-hero.ws-in-view .ws-showcase-proof li { animation: ws-section-enter .5s var(--ws-motion-ease) both; }
+  .ws-showcase-hero.ws-in-view .ws-showcase-proof li:nth-child(2) { animation-delay: .07s; }
+  .ws-showcase-hero.ws-in-view .ws-showcase-proof li:nth-child(3) { animation-delay: .14s; }
+
   .ws-site:not(.ws-site-editable) .ws-section-project-stage:not(.ws-animation-none) .ws-project-panel:not([hidden]) {
     animation: ws-project-enter .46s var(--ws-motion-ease) both;
   }
@@ -352,6 +456,16 @@
 @keyframes ws-showcase-open {
   from { clip-path: inset(0 6% 8% 0 round var(--section-radius)); opacity: .82; transform: translateY(12px); }
   to { clip-path: inset(0 round var(--section-radius)); opacity: 1; transform: none; }
+}
+
+@keyframes ws-status-enter {
+  from { opacity: 0; transform: translateY(8px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ws-status-pulse {
+  0% { opacity: .55; transform: scale(.6); }
+  70%, 100% { opacity: 0; transform: scale(1.5); }
 }
 
 @keyframes ws-project-enter {
@@ -424,7 +538,12 @@
       color-mix(in srgb, var(--section-bg) 88%, transparent) 34%,
       color-mix(in srgb, var(--section-bg) 12%, transparent) 76%);
   }
-  .ws-scene-sequence[data-pinned] .ws-scene-copy { position: relative; width: min(64%, 68rem); }
+  .ws-scene-sequence[data-pinned] .ws-scene-copy {
+    position: relative;
+    width: min(64%, 68rem);
+    opacity: calc(1 - var(--scene-fade, 0));
+    transform: translate3d(0, calc(var(--scene-fade, 0) * -14px), 0);
+  }
   .ws-align-center .ws-scene-sequence[data-pinned] .ws-scene-copy { margin-inline: auto; }
   .ws-align-center .ws-scene-sequence[data-pinned] .ws-scene-media::after {
     background: color-mix(in srgb, var(--section-bg) 77%, transparent);

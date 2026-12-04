@@ -1,7 +1,4 @@
 import '@/lib/workspace/modules.css';
-import { readAdminLanguage } from '@/lib/admin-i18n/server';
-import { REQUEST_LANGUAGE_HEADER } from '@/lib/admin-i18n/locale';
-import { headers } from 'next/headers';
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { colorModeBootstrap, themeColors } from '@/lib/site-color-mode';
@@ -9,9 +6,13 @@ import { projectBrand } from '@/lib/project-brand';
 import {bodyFont,bodyExtendedFont,creatorDisplayFont} from './fonts';
 export const metadata: Metadata = { title: { default: 'Website Starter', template: '%s' }, description: 'Individuelle Website mit eigener Inhaltsverwaltung.', icons: { icon: '/workspace-branding/favicon-32.png' }, referrer: 'strict-origin-when-cross-origin' };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: themeColors.dark };
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const requestLanguage = (await headers()).get(REQUEST_LANGUAGE_HEADER);
-  const language = requestLanguage === 'admin' ? await readAdminLanguage() : requestLanguage === 'en' ? 'en' : 'de';
-  const isPublic = requestLanguage !== 'admin';
-  return <html lang={language} suppressHydrationWarning={isPublic} data-seb-site={isPublic ? projectBrand : undefined} data-seb-mode={isPublic ? 'dark' : undefined} className={`${bodyFont.variable} ${bodyExtendedFont.variable} ${creatorDisplayFont.variable}`}><body>{isPublic && <script id="site-color-mode" dangerouslySetInnerHTML={{ __html: colorModeBootstrap }} />}{children}</body></html>;
+// The root layout reads no request data (no headers(), no cookies()), so public pages are prerendered and served from
+// the CDN. English pages set their document language on the page (DocumentLanguage), the CMS and the members area
+// through AdminLanguageProvider. tests/static-public-pages.test.ts keeps it that way.
+// The site's dark appearance is prerendered on <html>; before the first paint the inline script applies a stored light
+// choice on public pages and removes the site appearance from the CMS and the members area.
+const privateWorkspace = /^\/(?:admin|members)(?:\/|$)/;
+const colorModeScript = `if (${privateWorkspace}.test(location.pathname)) { delete document.documentElement.dataset.sebSite; delete document.documentElement.dataset.sebMode; } else { ${colorModeBootstrap} }`;
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="de" suppressHydrationWarning data-seb-site={projectBrand} data-seb-mode="dark" className={`${bodyFont.variable} ${bodyExtendedFont.variable} ${creatorDisplayFont.variable}`}><body><script id="site-color-mode" dangerouslySetInnerHTML={{ __html: colorModeScript }} />{children}</body></html>;
 }

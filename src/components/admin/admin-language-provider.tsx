@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react
 import { ADMIN_LANGUAGE_COOKIE, adminPageTitle, interpolateAdminMessage, type AdminLanguage, type AdminMessageValues } from "@/lib/admin-i18n/locale";
 import { adminCoreEnglish } from "@/lib/admin-i18n/core.en";
 import { adminModuleEnglish } from "@/lib/admin-i18n/modules.en";
+import { adminHelpGuideEnglish } from "@/lib/admin-i18n/help-guides.en";
 import { AdminLanguageContext } from "./admin-language";
 
 export function AdminLanguageProvider({ initialWorkspaceLanguage, initialPreferredLanguage, children, scope = "admin" }: {
@@ -32,6 +33,7 @@ export function AdminLanguageProvider({ initialWorkspaceLanguage, initialPreferr
     if (language === "en") {
       if (Object.hasOwn(adminCoreEnglish, message)) text = adminCoreEnglish[message];
       else if (Object.hasOwn(adminModuleEnglish, message)) text = adminModuleEnglish[message];
+      else if (Object.hasOwn(adminHelpGuideEnglish, message)) text = adminHelpGuideEnglish[message];
     }
     return interpolateAdminMessage(text, values);
   }, [language]);

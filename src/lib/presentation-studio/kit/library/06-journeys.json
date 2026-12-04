@@ -1,0 +1,88 @@
+{
+  "theme": "journeys",
+  "category": "Journeys & Roadmaps",
+  "categoryEn": "Journeys & roadmaps",
+  "templates": [
+    {
+      "id": "customer-journey",
+      "layout": "journey",
+      "title": "Fünf Momente entscheiden.",
+      "titleEn": "Five moments decide.",
+      "usage": "WANN: Erlebnis über 3–6 Phasen mit Stimmungskurve. score von -2 bis 2, ≤ -1 wird Schmerzpunkt.",
+      "usageEn": "WHEN: Experience across 3–6 stages with a mood curve. score from -2 to 2, ≤ -1 becomes a pain point.",
+      "script": "layout: journey\neyebrow: Customer Journey\ntitle: Fünf Momente entscheiden.\ntitle@en: Five moments decide.\nsubtitle: Einer davon tut weh.\nsubtitle@en: One of them hurts.\nitems:\n  - stage: Entdecken\n    stage@en: Discover\n    icon: search\n    title: Sucht eine Lösung\n    title@en: Looks for a solution\n    text: Empfehlung, Suche, Messe\n    text@en: Referral, search, trade fair\n    score: 1\n  - stage: Anfragen\n    stage@en: Enquire\n    icon: mail\n    title: Füllt das Formular aus\n    title@en: Fills in the form\n    text: Zu viele Pflichtfelder\n    text@en: Too many mandatory fields\n    score: -1\n  - stage: Beauftragen\n    stage@en: Order\n    icon: handshake\n    title: Erhält das Angebot\n    title@en: Receives the proposal\n    text: Klar und schnell\n    text@en: Clear and fast\n    score: 1\n  - stage: Umsetzen\n    stage@en: Deliver\n    icon: audit\n    title: Wartet auf den Termin\n    title@en: Waits for the appointment\n    text: Zwei Wochen Vorlauf\n    text@en: Two weeks lead time\n    score: -2\n  - stage: Nutzen\n    stage@en: Use\n    icon: verified\n    title: Bekommt den Bericht\n    title@en: Gets the report\n    text: Digital und verständlich\n    text@en: Digital and easy to read\n    score: 2"
+    },
+    {
+      "id": "roadmap",
+      "layout": "roadmap",
+      "title": "Die nächsten vier Quartale.",
+      "titleEn": "The next four quarters.",
+      "usage": "WANN: Vorhaben über Zeit in mehreren Spuren. from/to sind Periodennummern, tone: done, now, next oder risk.",
+      "usageEn": "WHEN: Initiatives over time in several lanes. from/to are period numbers, tone: done, now, next or risk.",
+      "script": "layout: roadmap\neyebrow: Roadmap\ntitle: Die nächsten vier Quartale.\ntitle@en: The next four quarters.\nsubtitle: Drei Spuren, ein Ziel.\nsubtitle@en: Three lanes, one goal.\nlabels: Q1 | Q2 | Q3 | Q4\ntoday: 1.6\ntodaylabel: Heute\ntodaylabel@en: Today\nitems:\n  - lane: Produkt\n    lane@en: Product\n    title: MVP\n    from: 1\n    to: 1\n    tone: done\n  - lane: Produkt\n    lane@en: Product\n    title: Pilot mit 3 Standorten\n    title@en: Pilot with 3 sites\n    from: 2\n    to: 3\n    tone: now\n  - lane: Produkt\n    lane@en: Product\n    title: Rollout\n    from: 4\n    to: 4\n    tone: next\n  - lane: Vertrieb\n    lane@en: Sales\n    title: Partner gewinnen\n    title@en: Win partners\n    text: zwei Integratoren\n    text@en: two integrators\n    from: 2\n    to: 4\n  - lane: Organisation\n    lane@en: Organisation\n    title: Team aufbauen\n    title@en: Build the team\n    from: 1\n    to: 2\n    tone: done\n  - lane: Organisation\n    lane@en: Organisation\n    title: Schulungen\n    title@en: Training\n    from: 3\n    to: 4\n    tone: risk"
+    },
+    {
+      "id": "meilensteine",
+      "layout": "timeline",
+      "title": "Fünf Termine bis zum Go-live.",
+      "titleEn": "Five dates until go-live.",
+      "usage": "WANN: Wichtige Termine eines Vorhabens. current markiert, wo wir heute stehen; danach wird es gedimmt.",
+      "usageEn": "WHEN: Key dates of a project. current marks where we are today; later items are dimmed.",
+      "script": "layout: timeline\neyebrow: Meilensteine\neyebrow@en: Milestones\ntitle: Fünf Termine bis zum Go-live.\ntitle@en: Five dates until go-live.\ncurrent: 3\nitems:\n  - date: Jan\n    title: Kick-off\n    title@en: Kick-off\n    text: Team und Ziele stehen\n    text@en: Team and goals are set\n  - date: Mär\n    date@en: Mar\n    title: Prototyp\n    title@en: Prototype\n    text: Erste Tests im Team\n    text@en: First tests with the team\n  - date: Jun\n    title: Pilot\n    title@en: Pilot\n    text: Drei Standorte live\n    text@en: Three sites live\n  - date: Sep\n    title: Rollout\n    title@en: Rollout\n    text: Alle Standorte Deutschland\n    text@en: All sites in Germany\n  - date: Dez\n    date@en: Dec\n    title: International\n    title@en: International\n    text: Start in zwei Ländern\n    text@en: Launch in two countries"
+    },
+    {
+      "id": "jetzt-naechstes-spaeter",
+      "layout": "cards",
+      "title": "Jetzt, als Nächstes, später.",
+      "titleEn": "Now, next, later.",
+      "usage": "WANN: Eine einfache Roadmap ohne Termine. tag benennt den Horizont, tone färbt das Badge (green, amber, red, muted).",
+      "usageEn": "WHEN: A simple roadmap without dates. tag names the horizon, tone colours the badge (green, amber, red, muted).",
+      "script": "layout: cards\neyebrow: Planung\neyebrow@en: Planning\ntitle: Jetzt, als Nächstes, später.\ntitle@en: Now, next, later.\nitems:\n  - icon: bolt\n    title: Termine online buchen\n    title@en: Book appointments online\n    text: Läuft im Pilot, Rollout im Juni.\n    text@en: Running in the pilot, rollout in June.\n    tag: Jetzt\n    tag@en: Now\n    tone: green\n  - icon: doc\n    title: Bericht am selben Tag\n    title@en: Same-day report\n    text: Start nach dem Pilot.\n    text@en: Starts after the pilot.\n    tag: Als Nächstes\n    tag@en: Next\n    tone: amber\n  - icon: sensor\n    title: Fernwartung mit Sensoren\n    title@en: Remote maintenance with sensors\n    text: Machbarkeit wird geprüft.\n    text@en: Feasibility is being assessed.\n    tag: Später\n    tag@en: Later\n    tone: muted"
+    },
+    {
+      "id": "transformationspfad",
+      "layout": "stairs",
+      "title": "In vier Etappen zum digitalen Service.",
+      "titleEn": "Four stages to digital service.",
+      "usage": "WANN: Ein mehrjähriger Weg in Etappen. Die Stufen steigen an – gut für Ambition und Reihenfolge.",
+      "usageEn": "WHEN: A multi-year path in stages. The steps rise – good for ambition and sequence.",
+      "script": "layout: stairs\neyebrow: Unser Weg\neyebrow@en: Our path\ntitle: In vier Etappen zum digitalen Service.\ntitle@en: Four stages to digital service.\ncurrent: 1\ntodaylabel: Start\nitems:\n  - title: 2026\n    text: Termine und Berichte digital\n    text@en: Appointments and reports digital\n  - title: 2027\n    text: Eine Plattform für alle Bereiche\n    text@en: One platform for all divisions\n  - title: 2028\n    text: Automatische Regeln\n    text@en: Automated rules\n  - title: 2030\n    text: Vorausschauender Service\n    text@en: Predictive service"
+    },
+    {
+      "id": "onboarding-journey",
+      "layout": "journey",
+      "title": "Die ersten 90 Tage.",
+      "titleEn": "The first 90 days.",
+      "usage": "WANN: Erlebnisse über Zeit – Kunden, Mitarbeitende, Partner. score von −2 bis 2 zeichnet die Stimmungskurve, negative Werte werden als Schmerzpunkt markiert.",
+      "usageEn": "WHEN: Experiences over time – customers, employees, partners. score from −2 to 2 draws the mood curve, negative values are marked as pain points.",
+      "script": "layout: journey\neyebrow: Employee Journey\neyebrow@en: Employee journey\ntitle: Die ersten 90 Tage.\ntitle@en: The first 90 days.\nsubtitle: Woche drei ist der kritische Moment.\nsubtitle@en: Week three is the critical moment.\nitems:\n  - stage: Vor dem Start\n    stage@en: Before day one\n    icon: mail\n    title: Willkommenspaket\n    title@en: Welcome pack\n    text: Klar und persönlich\n    text@en: Clear and personal\n    score: 1\n  - stage: Woche 1\n    stage@en: Week 1\n    icon: devices\n    title: Zugänge und Technik\n    title@en: Access and equipment\n    text: Laptop am ersten Tag\n    text@en: Laptop on day one\n    score: 1\n  - stage: Woche 3\n    stage@en: Week 3\n    icon: question\n    title: Erstes eigenes Projekt\n    title@en: First own project\n    text: Unsicher ohne Begleitung\n    text@en: Unsure without support\n    score: -2\n  - stage: Monat 2\n    stage@en: Month 2\n    icon: team\n    title: Patenmodell\n    title@en: Buddy model\n    text: Fester Ansprechpartner\n    text@en: A fixed contact person\n    score: 1\n  - stage: Monat 3\n    stage@en: Month 3\n    icon: trophy\n    title: Erste Weiterbildung\n    title@en: First training course\n    text: Selbstständig unterwegs\n    text@en: Working independently\n    score: 2"
+    },
+    {
+      "id": "rollout-plan",
+      "layout": "roadmap",
+      "title": "Standort für Standort.",
+      "titleEn": "Site by site.",
+      "usage": "WANN: Einführung über mehrere Standorte oder Länder. Eine Spur pro Standort, tone markiert erledigt, laufend, als Nächstes oder Risiko.",
+      "usageEn": "WHEN: Introduction across several sites or countries. One lane per site, tone marks done, now, next or risk.",
+      "script": "layout: roadmap\neyebrow: Rollout\neyebrow@en: Rollout\ntitle: Standort für Standort.\ntitle@en: Site by site.\nlabels: Q1 | Q2 | Q3 | Q4\ntoday: 1.5\ntodaylabel: Heute\ntodaylabel@en: Today\nitems:\n  - lane: Standort A\n    lane@en: Site A\n    title: Pilot\n    title@en: Pilot\n    from: 1\n    to: 1\n    tone: done\n  - lane: Standort A\n    lane@en: Site A\n    title: Regelbetrieb\n    title@en: Live operation\n    from: 2\n    to: 4\n    tone: now\n  - lane: Standort B\n    lane@en: Site B\n    title: Vorbereitung\n    title@en: Preparation\n    from: 2\n    to: 2\n    tone: next\n  - lane: Standort B\n    lane@en: Site B\n    title: Go-live\n    from: 3\n    to: 4\n  - lane: Standort C\n    lane@en: Site C\n    title: Go-live\n    from: 4\n    to: 4"
+    },
+    {
+      "id": "lessons-learned",
+      "layout": "textcols",
+      "title": "Was wir mitnehmen.",
+      "titleEn": "What we take away.",
+      "usage": "WANN: Lessons learned oder Retrospektive – drei Spalten: gut, nicht gut, anders.",
+      "usageEn": "WHEN: Lessons learned or retrospective – three columns: good, not good, different.",
+      "script": "layout: textcols\neyebrow: Rückblick\neyebrow@en: Looking back\ntitle: Was wir mitnehmen.\ntitle@en: What we take away.\nitems:\n  - icon: trophy\n    title: Lief gut\n    title@en: Went well\n    text: Kurze Schulungen vor Ort und ein fester Ansprechpartner je Standort.\n    text@en: Short on-site trainings and one fixed contact per site.\n  - icon: warning\n    title: Lief nicht gut\n    title@en: Did not go well\n    text: Zu späte Einbindung der IT bei Schnittstellen – das hat zwei Monate gekostet.\n    text@en: Involving IT too late on interfaces – that cost two months.\n  - icon: tune\n    title: Machen wir anders\n    title@en: We will change\n    text: Schnittstellen zuerst klären, dann Standorte umstellen.\n    text@en: Clarify interfaces first, then switch sites over."
+    },
+    {
+      "id": "digitalisierung-in-stufen",
+      "layout": "sequence",
+      "title": "Vier Stufen bis zum vernetzten Arbeiten.",
+      "titleEn": "Four steps to connected work.",
+      "usage": "WANN: Entwicklungsstufen mit je einer Kennzahl als Bildkacheln mit Pfeilen (visual: number).",
+      "usageEn": "WHEN: Stages of development, each with one figure, as picture tiles with arrows (visual: number).",
+      "script": "layout: sequence\neyebrow: Reifegrad\neyebrow@en: Maturity\ntitle: Vier Stufen bis zum vernetzten Arbeiten.\ntitle@en: Four steps to connected work.\nitems:\n  - visual: number\n    title: Papier\n    title@en: Paper\n    value: 0 %\n    text: digital erfasst\n    text@en: captured digitally\n  - visual: number\n    title: Formular\n    title@en: Form\n    value: 35 %\n    text: digital erfasst\n    text@en: captured digitally\n  - visual: number\n    title: App\n    value: 80 %\n    text: digital, auch offline\n    text@en: digital, offline too\n  - visual: number\n    title: Vernetzt\n    title@en: Connected\n    value: 100 %\n    text: digital, in Echtzeit\n    text@en: digital, in real time\ncaption: Heute stehen wir bei Stufe 3 – das Ziel für 2027 ist Stufe 4.\ncaption@en: Today we are at step 3 – the goal for 2027 is step 4."
+    }
+  ]
+}

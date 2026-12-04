@@ -31,7 +31,9 @@ export function EditableText({ as: Tag = "p", value, editable, onChange, classNa
   editable = useSectionContentEditable(editable);
   if (!value && !editable) return null;
   const nativeHeading = /^h[1-4]$/.test(Tag);
-  return <Tag id={id} className={`${className}${editable ? " ws-editable-text" : ""}`} style={style}
+  // Editor only: an empty field names what belongs there. The canvas shows it in the selected section (canvas-editor.css).
+  const placeholder = editable && !value ? t(nativeHeading ? "Überschrift eingeben" : Tag === "span" ? "Beschriftung eingeben" : "Text eingeben") : undefined;
+  return <Tag id={id} className={`${className}${editable ? " ws-editable-text" : ""}`} style={style} data-placeholder={placeholder}
     contentEditable={editable || undefined} suppressContentEditableWarning={editable}
     role={editable && !nativeHeading ? "textbox" : undefined} tabIndex={editable ? 0 : undefined}
     aria-label={editable && !nativeHeading ? t(label ?? "Text direkt bearbeiten") : undefined}
@@ -91,9 +93,9 @@ export function safeHref(href?: string) {
   return "#";
 }
 
-export function ContentLink({ href, editable, children, className = "", label, download, target, current, editField, editItemId, sponsored }: {
+export function ContentLink({ href, editable, children, className = "", label, download, target, sponsored, current, editField, editItemId }: {
   href?: string; editable?: boolean; children: ReactNode; className?: string; label?: string;
-  download?: boolean; target?: "_blank"; current?: "page"; sponsored?: boolean;
+  download?: boolean; target?: "_blank"; sponsored?: boolean; current?: "page";
   editField?: "primaryHref" | "secondaryHref" | "href"; editItemId?: string;
 }) {
   const {t} = useAdminLanguage();
@@ -105,7 +107,7 @@ export function ContentLink({ href, editable, children, className = "", label, d
     </button>}
   </div>;
   const destination=safeHref(href);
-  if(isClientPageLink(destination,{download,target}))return <Link href={destination} onNavigate={event => {
+  if(!sponsored&&isClientPageLink(destination,{download,target}))return <Link href={destination} onNavigate={event => {
     if (pageConsentScriptsActive()) {
       event.preventDefault();
       window.location.assign(destination);
@@ -140,6 +142,18 @@ export function EditableImage({ image, editable: canEdit, onChange, className = 
   const panelId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const figureRef = useRef<HTMLElement>(null);
+  // Small pictures (portrait rows, avatars, thumbnails) get the icon alone: the labelled chip would cover them and its
+  // neighbours ("Bild bearbeiten" over every face).
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const figure = figureRef.current;
+    if (!editable || !figure || typeof ResizeObserver === "undefined") return;
+    const measure = () => { const { width, height } = figure.getBoundingClientRect(); setCompact(width > 0 && (width < 170 || height < 90)); };
+    const observer = new ResizeObserver(measure);
+    observer.observe(figure); measure();
+    return () => observer.disconnect();
+  }, [editable]);
   useEffect(() => {
     if (!open) return;
     if (providedMedia !== undefined) {
@@ -189,25 +203,26 @@ export function EditableImage({ image, editable: canEdit, onChange, className = 
     } catch (reason) { setUploadError(reason instanceof Error ? reason.message : "Bitte versuchen Sie es erneut."); }
     finally { setUploading(false); if (fileRef.current) fileRef.current.value = ""; }
   }
-  return <figure className={`ws-image ${className}${editable ? " ws-image-editable" : ""}`}>
+  return <figure ref={figureRef} className={`ws-image ${className}${editable ? " ws-image-editable" : ""}${editable && compact ? " ws-image-editable--compact" : ""}`}>
     {current.src ? <img src={current.src} alt={current.alt} width={displayImage?.width||1300} height={displayImage?.height||900} srcSet={displayImage?.srcSet}
       style={{ objectPosition: current.position }} loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined} decoding="async" sizes={sizes||image?.sizes} />
       : <div className="ws-image-empty"><ImagePlus aria-hidden="true" /><span>{t("Bild hinzufügen")}</span></div>}
     {!editable && current.src && onOpen && <button type="button" className="ws-gallery-open-image" aria-label={openLabel ? `${openLabel} – ${current.alt || current.caption || "Photo"}` : `${current.alt || current.caption || "Bild"} – Großansicht öffnen`} aria-haspopup="dialog" onClick={event => { event.preventDefault(); event.stopPropagation(); onOpen(event.currentTarget); }}><span className="ws-gallery-open-cue" aria-hidden="true"><Maximize2 size={20} /></span></button>}
     {caption && current.caption && <figcaption>{current.caption}</figcaption>}
-    {editable && <button type="button" className="ws-image-edit-button" aria-controls={panelId}
-      onClick={(event) => { event.preventDefault(); event.stopPropagation(); setOpen(true); }}><ImagePlus size={16} /> {t(editLabel)}</button>}
-    {editable && <dialog ref={dialogRef} id={panelId} className="ws-image-dialog" aria-labelledby={`${panelId}-title`}
+    {editable && <button type="button" className={`ws-image-edit-button${compact ? " ws-image-edit-button--compact" : ""}`} data-help="image-edit" aria-controls={panelId}
+      aria-label={compact ? t(editLabel) : undefined} title={compact ? t(editLabel) : undefined}
+      onClick={(event) => { event.preventDefault(); event.stopPropagation(); setOpen(true); }}><ImagePlus size={16} aria-hidden="true" />{compact ? null : <> {t(editLabel)}</>}</button>}
+    {editable && <dialog ref={dialogRef} id={panelId} className="ws-image-dialog" data-help="image-dialog" aria-labelledby={`${panelId}-title`}
       onCancel={() => setOpen(false)} onClick={(event) => { event.stopPropagation(); if (event.target === event.currentTarget) setOpen(false); }}>
       <div className="ws-image-dialog-head"><h2 id={`${panelId}-title`}>{t("Bild bearbeiten")}</h2><button type="button" className="ws-icon-button" aria-label={t("Schließen")} onClick={() => setOpen(false)}><X size={21} /></button></div>
-      <div className="ws-image-settings">
+      <div className="ws-image-settings" data-help="image-crop">
         <div className="ws-crop-preview">{current.src && <img src={current.src} alt={t("Vorschau des gewählten Bildausschnitts")} style={{ objectPosition: current.position }} />}</div>
         <div><p className="ws-field-label">{t("Bildausschnitt")}</p><div className="ws-position-grid">{positions.map((position, index) => <button key={position} type="button" aria-label={t(positionLabels[index])} aria-pressed={current.position === position}
           onClick={() => onChange?.({ ...current, position })}>{current.position === position ? <Check size={14} /> : <span />}</button>)}</div><p className="ws-field-help">{t("Wählen Sie, welcher Teil des Fotos sichtbar bleibt.")}</p></div>
       </div>
-      <label className="ws-edit-field">{t("Bildbeschreibung")}<input value={current.alt} onChange={(event) => onChange?.({ ...current, alt: event.target.value })} placeholder={t("Was ist auf dem Bild zu sehen?")} /></label>
-      <div className="ws-inline-upload"><input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(event) => void upload(event.target.files?.[0])} />
+      <label className="ws-edit-field" data-help="image-alt">{t("Bildbeschreibung")}<input value={current.alt} onChange={(event) => onChange?.({ ...current, alt: event.target.value })} placeholder={t("Was ist auf dem Bild zu sehen?")} /></label>
+      <div className="ws-inline-upload" data-help="image-upload"><input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(event) => void upload(event.target.files?.[0])} />
         <button type="button" className="ws-button ws-button-outline" disabled={uploading} onClick={() => fileRef.current?.click()}>{uploading ? <><LoaderCircle size={17} className="ws-spin" /> {t("Wird hochgeladen …")}</> : <><Upload size={17} /> {t("Neues Bild hochladen")}</>}</button><span>{t("JPG, PNG oder WebP · höchstens 4 MB")}</span>
       </div>
       {uploadError && <p role="alert" className="ws-form-error">{t(uploadError)}</p>}
@@ -215,12 +230,12 @@ export function EditableImage({ image, editable: canEdit, onChange, className = 
       {busy && <p role="status" className="ws-inline-status"><LoaderCircle size={18} className="ws-spin" /> {t("Mediathek wird geladen …")}</p>}
       {error && <p role="alert" className="ws-form-error">{t(error)}</p>}
       {!busy && !error && media.length === 0 && <p className="ws-field-help">{t("Laden Sie zuerst ein Bild in der Mediathek des CMS hoch.")}</p>}
-      <div className="ws-image-picker">{media.filter((asset) => asset.type.startsWith("image/") && (!localMediaOnly || Boolean(isolatedMediaUrl(asset.url)))).map((asset) => <button type="button" key={asset.id} className={current.src === asset.url ? "is-selected" : ""}
+      <div className="ws-image-picker" data-help="image-library">{media.filter((asset) => asset.type.startsWith("image/") && (!localMediaOnly || Boolean(isolatedMediaUrl(asset.url)))).map((asset) => <button type="button" key={asset.id} className={current.src === asset.url ? "is-selected" : ""}
         aria-label={t("{p1} auswählen", { p1: asset.name })} aria-pressed={current.src === asset.url}
         onClick={() => onChange?.({ src: asset.url, alt: asset.alt, position: asset.position })}>
         <img src={asset.url} alt={asset.alt} loading="lazy" /><span>{asset.name}</span>
       </button>)}</div>
-      <button type="button" className="ws-button ws-button-dark" onClick={() => setOpen(false)}>{t("Übernehmen")} <Check size={17} /></button>
+      <button type="button" className="ws-button ws-button-dark" data-help="image-apply" onClick={() => setOpen(false)}>{t("Übernehmen")} <Check size={17} /></button>
     </dialog>}
   </figure>;
 }

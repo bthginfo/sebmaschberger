@@ -8,10 +8,7 @@ import { useAdminLanguage } from "@/components/admin/admin-language";
 import dynamic from "next/dynamic";
 import {CreatorCartProvider} from "@/components/creator/shop/cart-state";
 import type {CreatorSectionProps} from "@/lib/creator/types";
-import { RestaurantMenu } from "./restaurant-menu";
-import { ReservationWidget } from "./reservation-widget";
 import type { MenuSelection } from "@/lib/restaurant-menu/model";
-import reservationStyles from "./reservation-widget.module.css";
 import type {VariantSiteProps} from "./variants/types";
 import { useGalleryLightbox } from './gallery-lightbox';
 
@@ -19,21 +16,19 @@ import { useContext, useEffect, useRef, useState, type ComponentType, type CSSPr
 import { ArrowDown, ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BriefcaseBusiness, ShoppingBag, Building2, CalendarDays, Check, ChevronDown, Clock3, FileText, HeartHandshake, House, Info, Mail, MapPin, Menu, Minus, Phone, Plus, ShieldCheck, UsersRound, X } from "lucide-react";
 import type { ContentItem, ImageValue, MediaAsset, PageContent, Section, SectionContent, SiteConfig, SiteLanguage } from "@/lib/types";
 import { NewsletterSignup } from "./newsletter-signup";
-import { NewsletterShowcase } from "./newsletter-showcase";
 import { AppointmentBooking } from "./appointment-booking";
 import { ContactForm } from "./contact-form";
 import { ConsentManager, consentEvent, ExternalMedia, type PublishedConsent } from "./consent";
+import { siteStyleAttributes } from "@/lib/site-style";
 import { ContentDisclosure, ContentLink, EditableImage, EditableText, safeHref, SiteInteractionContext, SiteMediaContext, teamEmailLabel } from "./editable";
 import { languageForSlug, localizedSite, type TranslationSlugs } from "@/lib/site-languages";
 import { footerConfig, copyrightText } from "@/lib/site-config";
 import { FooterLegalLinks, FooterNavigation } from "./footer-navigation";
-import { EditorialSection, EditorialSite } from "./variants/editorial";
-import { ImmersiveSection, ImmersiveSite } from "./variants/immersive";
 import { PanoramaHero, PanoramaServices } from "./variants/panorama";
 import { BlogFeed } from "./blog-feed";
-import { NoirSection, NoirSite } from "./variants/noir";
-import { NavySection, NavySite } from "./variants/navy";
 import { ContentIcon } from "./content-icon";
+import { OpeningStatus } from "./opening-status";
+import { derivedFrom } from "./derived";
 import { PageHeadingProvider, SectionHeadingProvider, useSectionHeadingLevel } from "./heading-level";
 import { DesignReviewSwitcher, useDesignVariant, type DesignVariant } from "./preview-switcher";
 import { liquidGlassSettings } from '@/lib/liquid-glass.mjs';
@@ -42,17 +37,41 @@ import { useSmartHeader } from "./smart-header";
 import { installSiteMotion, sectionEntrance } from "./site-motion";
 import { HeroComposition } from "./variants/hero-compositions";
 import { clubTimelineItems, type PublicClubMatch } from "@/lib/club/fixtures";
+import { ProjectHeroArt } from "./project-hero-art";
 import { ProjectIndex, ProjectStage, SceneSequence, ScrollStory, WorkflowDemo } from "./visual-sections";
 import { projectBrand } from "@/lib/project-brand";
+// Sebastian Maschberger lists no phone number but offers a callback, so his contact form keeps the optional phone field.
 import { ColorModeSwitch } from "./color-mode-switch";
 import { ProjectFinder } from "./project-finder";
 import { CoachingComparison } from "./coaching-comparison";
+import { TopicSearch } from "./topic-search";
+import { FaceRow } from "./face-row";
+import { contactDetailsCopy, pagePeople, type FacePerson } from "@/lib/people-and-topics";
 const AssistantShowcase=dynamic(()=>import("@/components/assistant/assistant-showcase").then(module=>module.AssistantShowcase));
+// The newsletter demo builds a sample analytics report (zod-validated); only its section loads it.
+const NewsletterShowcase=dynamic(()=>import("./newsletter-showcase").then(module=>module.NewsletterShowcase));
+// Restaurant menu and table reservations are optional modules; their code and styles load with their sections.
+const RestaurantMenu=dynamic(()=>import("./restaurant-menu").then(module=>module.RestaurantMenu));
+const ReservationPlacement=dynamic(()=>import("./reservation-widget").then(module=>module.ReservationPlacement));
 const LiquidGlassLayer = dynamic(() => import("./liquid-glass").then(module => module.LiquidGlassLayer));
 const MotionStory = dynamic(() => import("./motion-story").then(module => module.MotionStory));
 const Scroll3d = dynamic(() => import("./scroll-3d").then(module => module.Scroll3d));
 const CreatorSite=dynamic(()=>import("@/components/creator/creator-editor-site").then(module=>module.CreatorSite));
 const CreatorSectionRenderer=dynamic(()=>import("@/components/creator/creator-editor-site").then(module=>module.CreatorSectionRenderer));
+// Designs 2–5 and the optional looks of design 1 bring their own stylesheets. They load only where a
+// page uses them; server rendering puts the stylesheets of the rendered design and sections in the head.
+// Rules for shared content inside a design stay global (styles/design-shells.css).
+const EditorialSite = dynamic(() => import("./variants/editorial").then(module => module.EditorialSite));
+const EditorialSection = dynamic(() => import("./variants/editorial").then(module => module.EditorialSection));
+const ImmersiveSite = dynamic(() => import("./variants/immersive").then(module => module.ImmersiveSite));
+const ImmersiveSection = dynamic(() => import("./variants/immersive").then(module => module.ImmersiveSection));
+const NoirSite = dynamic(() => import("./variants/noir").then(module => module.NoirSite));
+const NoirSection = dynamic(() => import("./variants/noir").then(module => module.NoirSection));
+const NavySite = dynamic(() => import("./variants/navy").then(module => module.NavySite));
+const NavySection = dynamic(() => import("./variants/navy").then(module => module.NavySection));
+// Carries the stylesheets of the optional looks of design 1 (renders nothing). Rendered before the
+// sections, so they keep their former place in the cascade, ahead of the design sections' styles.
+const AestheticStyles = dynamic(() => import("./aesthetic-styles").then(module => module.AestheticStyles));
 
 export interface SiteViewProps {
   cartHref?:string;
@@ -69,10 +88,12 @@ export interface SiteViewProps {
   onSectionSelect?: (id: string) => void;
   onSectionChange?: (section: Section) => void;
   onEditMenu?: (selection: MenuSelection) => void;
+  /** People of face rows, keyed by section id, from the pages the rows link to (src/lib/people-and-topics.ts). */
+  people?: Record<string, FacePerson[]>;
 }
 
 export function SiteView(props:SiteViewProps){return !props.site.modules?.creator?.enabled&&props.site.modules?.commerce?<CreatorCartProvider site={props.site}><SiteViewBody {...props}/></CreatorCartProvider>:<SiteViewBody {...props}/>;}
-function SiteViewBody({ cartHref, consent, creatorComponents, page: authoredPage, site: baseSite, translations, editable = false, selectedSectionId, readOnlySectionIds, onSectionSelect, onSectionChange: updateAuthoredSection, onEditMenu, variant, media }: SiteViewProps) {
+function SiteViewBody({ cartHref, consent, creatorComponents, page: authoredPage, site: baseSite, translations, editable = false, selectedSectionId, readOnlySectionIds, onSectionSelect, onSectionChange: updateAuthoredSection, onEditMenu, variant, media, people }: SiteViewProps) {
   const { t: adminText } = useAdminLanguage();
   const language = languageForSlug(authoredPage.slug);
   const site = localizedSite(baseSite, language);
@@ -136,29 +157,33 @@ function SiteViewBody({ cartHref, consent, creatorComponents, page: authoredPage
   const paletteOverride = Boolean(site.theme.palettes?.[activeVariant]);
   const appearanceId = useId();
   const appearance = cmsAppearanceCss(appearanceId, page.sections);
+  const styleChoices = siteStyleAttributes(site.theme);
   const siteStyle = {
     "--ws-ink": activeVariant === 1 ? palette.primary : site.theme.primary, "--ws-accent": activeVariant === 1 ? palette.accent : site.theme.accent,
     "--ws-paper": `var(--seb-mode-background, ${activeVariant === 1 ? palette.background : site.theme.background})`, "--ws-radius": `${site.theme.radius}px`,
     "--font-body": site.theme.font === "manrope" ? "'Manrope Variable', 'Manrope', sans-serif" : "'DM Sans Variable', 'DM Sans', sans-serif",
     "--ws-display": site.theme.font === "dm-sans" ? "var(--font-body)" : "var(--font-display)",
     ...(glass ? { "--lg-intensity": String(0.25 + glassSettings.intensity / 100), "--lg-ambient-duration": `${100 - glassSettings.speed * 0.5}s`, "--lg-reveal-duration": `${glassSettings.revealDuration}ms` } : {}),
+    ...styleChoices.vars,
     ...(paletteOverride ? { "--ws-palette-primary": palette.primary, "--ws-palette-accent": palette.accent, "--ws-palette-background": `var(--seb-mode-background, ${palette.background})`, "--ws-palette-text": `var(--seb-mode-text, ${palette.text})`, "--ws-palette-surface": `var(--seb-mode-surface, ${palette.surface})`, "--ws-palette-border": `var(--seb-mode-border, ${palette.border})` } : {}),
   } as CSSProperties;
-  const portraits = page.sections.filter((section) => section.visible && ["team", "portrait-mosaic", "portrait-rail", "people-index", "navy-people"].includes(section.type)).flatMap((section) => section.content.items ?? []);
+  const visibleSections = page.sections.filter(section => section.visible);
+  const portraits = visibleSections.filter((section) => ["team", "portrait-mosaic", "portrait-rail", "people-index", "navy-people"].includes(section.type)).flatMap((section) => section.content.items ?? []);
   const sceneImage = page.sections.find((section) => section.visible && section.type === "split" && section.content.image)?.content.image ?? page.sections.find((section) => section.visible && section.content.image)?.content.image;
   const firstHeadingId = page.sections.find((section) => section.visible && section.content.heading.trim() && (!section.type.startsWith("blog-") || (site.blog?.enabled && (section.id === "blog-feed" || section.content.items?.length))))?.id ?? null;
   const PublicCreatorSection=creatorComponents?.section;
   const CreatorLayout=creatorComponents?.site||CreatorSite;
-  const fallback = (section: Section) => <SectionHeadingProvider key={section.id} sectionId={section.id}>{PublicCreatorSection&&section.type.startsWith("creator-")?<PublicCreatorSection section={section} site={site} editable={editable} selected={selectedSectionId === section.id} onSelect={() => onSectionSelect?.(section.id)} onChange={onSectionChange}/>:<SectionRenderer glass={glass} section={section} site={site} language={language} editable={editable} selected={selectedSectionId === section.id} onSelect={() => onSectionSelect?.(section.id)} onChange={onSectionChange} onEditMenu={onEditMenu} portraits={portraits} sceneImage={sceneImage} />}</SectionHeadingProvider>;
+  const fallback = (section: Section) => <SectionHeadingProvider key={section.id} sectionId={section.id}>{PublicCreatorSection&&section.type.startsWith("creator-")?<PublicCreatorSection section={section} site={site} editable={editable} selected={selectedSectionId === section.id} onSelect={() => onSectionSelect?.(section.id)} onChange={onSectionChange}/>:<SectionRenderer glass={glass} section={section} pageSections={visibleSections} site={site} language={language} editable={editable} selected={selectedSectionId === section.id} onSelect={() => onSectionSelect?.(section.id)} onChange={onSectionChange} onEditMenu={onEditMenu} portraits={portraits} sceneImage={sceneImage} faces={people?.[section.id]} />}</SectionHeadingProvider>;
   const variantProps = { page, site, cartHref, editable, selectedSectionId, onSectionSelect, onSectionChange, fallback };
   const languageLinks = !editable && translations?.de !== undefined && translations?.en !== undefined
     ? <nav className="ws-language-switch" aria-label={language === "en" ? "Website language" : "Sprache der Website"}>
         {(["de", "en"] as const).map(code => <a key={code} href={"/" + translations[code]} hrefLang={code} lang={code}
-          aria-current={language === code ? "page" : undefined} aria-label={code === "en" ? "English" : "Deutsch"}>{code.toUpperCase()}</a>)}
+          aria-current={language === code ? "page" : undefined} aria-label={`${code.toUpperCase()}, ${code === "en" ? "English" : "Deutsch"}`}>{code.toUpperCase()}</a>)}
       </nav>
     : null;
-  if(site.modules?.creator?.enabled)return <SiteMediaContext.Provider value={media}><PageHeadingProvider firstSectionId={firstHeadingId} readOnlySectionIds={readOnlySectionIds}><div ref={rootRef} className={`ws-site creator-site${editable?' ws-site-editable':''}`} lang={language} data-cms-style-scope={appearanceId} style={siteStyle}>{appearance && <style>{appearance}</style>}{languageLinks}<CreatorLayout {...variantProps}/>{!editable&&<ConsentManager site={baseSite} language={language} published={consent} />}</div></PageHeadingProvider></SiteMediaContext.Provider>;
-  return <SiteMediaContext.Provider value={media}><PageHeadingProvider firstSectionId={firstHeadingId} readOnlySectionIds={readOnlySectionIds}><div ref={rootRef} className={`ws-site ws-design-${activeVariant}${editable ? " ws-site-editable" : ""}`} lang={language} data-site-aesthetic={glass ? "liquid-glass" : undefined} data-glass-motion={glass ? glassSettings.enabled ? "on" : "off" : undefined} data-glass-feedback={glass ? String(glassSettings.enabled && glassSettings.feedback && !editable) : undefined} data-project={projectBrand} data-brand-scheme={readableText(palette.background) === "#ffffff" ? "dark" : "light"} data-page-key={page.translationKey} data-design-version={activeVariant} data-presentation={activeVariant === 1 ? site.theme.presentation : undefined} data-cms-style-scope={appearanceId} style={siteStyle}>{appearance && <style>{appearance}</style>}
+  if(site.modules?.creator?.enabled)return <SiteMediaContext.Provider value={media}><PageHeadingProvider firstSectionId={firstHeadingId} readOnlySectionIds={readOnlySectionIds}><div ref={rootRef} className={`ws-site creator-site${editable?' ws-site-editable':''}`} lang={language} data-cms-style-scope={appearanceId} style={siteStyle} {...styleChoices.data}>{appearance && <style>{appearance}</style>}{languageLinks}<CreatorLayout {...variantProps}/>{!editable&&<ConsentManager site={baseSite} language={language} published={consent} />}</div></PageHeadingProvider></SiteMediaContext.Provider>;
+  return <SiteMediaContext.Provider value={media}><PageHeadingProvider firstSectionId={firstHeadingId} readOnlySectionIds={readOnlySectionIds}><div ref={rootRef} className={`ws-site ws-design-${activeVariant}${editable ? " ws-site-editable" : ""}`} lang={language} data-site-aesthetic={activeVariant === 1 && site.theme.aesthetic !== "standard" ? site.theme.aesthetic : undefined} data-glass-motion={glass ? glassSettings.enabled ? "on" : "off" : undefined} data-glass-feedback={glass ? String(glassSettings.enabled && glassSettings.feedback && !editable) : undefined} data-project={projectBrand} data-brand-scheme={readableText(palette.background) === "#ffffff" ? "dark" : "light"} data-page-key={page.translationKey} data-design-version={activeVariant} data-presentation={activeVariant === 1 ? site.theme.presentation : undefined} data-cms-style-scope={appearanceId} style={siteStyle} {...styleChoices.data}>{appearance && <style>{appearance}</style>}
+    {activeVariant === 1 && (Boolean(site.theme.aesthetic && site.theme.aesthetic !== "standard") || Boolean(site.theme.presentation)) && <AestheticStyles />}
     {glass && <LiquidGlassLayer settings={glassSettings} editable={editable} language={language} />}
     {!editable && <a className="ws-skip-link" href="#hauptinhalt">{language === "en" ? "Skip to content" : "Zum Inhalt springen"}</a>}
     {activeVariant !== 1 && languageLinks}
@@ -189,9 +214,9 @@ function SiteHeader({ site, editable, currentSlug, language, languageLinks }: { 
     return () => { window.removeEventListener("keydown", handleKey); window.removeEventListener("pointerdown", outside); };
   }, [open]);
   return <header {...smartHeader} className="ws-header">
-    <div className="ws-header-inner"><ContentLink href={language === "en" ? "/en" : "/de"} editable={editable} className="ws-brand"><span className="seb-mark seb-original-mark" aria-hidden="true">
+    <div className="ws-header-inner"><ContentLink href={language === "en" ? "/en" : "/de"} editable={editable} className={`ws-brand${site.theme.logo?.url ? " ws-brand--logo" : ""}`}>{site.theme.logo?.url ? <img className="ws-brand-logo" src={site.theme.logo.url} alt={site.theme.logo.showName === false ? site.theme.logo.alt || site.name : ""} /> : <span className="seb-mark seb-original-mark" aria-hidden="true">
         <img src="/media/project/sebastian-logo.svg" alt="" width={56} height={23} />
-      </span><span className="seb-brand-copy"><span className="ws-brand-name">{site.name}</span><span className="ws-brand-subline">{site.tagline}</span></span></ContentLink>
+      </span>}<span className="seb-brand-copy"><span className={site.theme.logo?.url && site.theme.logo.showName === false ? "ws-visually-hidden" : "ws-brand-name"}>{site.name}</span><span className="ws-brand-subline">{site.tagline}</span></span></ContentLink>
       <nav className="ws-desktop-nav" aria-label={language === "en" ? "Main navigation" : "Hauptnavigation"}>{site.navigation.filter((item) => item !== contact).map((item) => <ContentLink key={item.href} href={item.href} editable={editable} className={currentSlug && item.href === `/${currentSlug}` ? "is-current" : ""} current={item.href === `/${currentSlug}` ? "page" : undefined}>{item.label}</ContentLink>)}</nav>
       <div className="ws-header-actions">{languageLinks}{!editable && <ColorModeSwitch language={language} />}{site.modules?.commerce?.enabled && <ContentLink href={language === "en" ? "/en/cart" : "/warenkorb"} editable={editable} className="seb-cart-link" label={language === "en" ? "Cart" : "Warenkorb"}><ShoppingBag size={18} aria-hidden="true" /></ContentLink>}{contact && <ContentLink href={contact.href} editable={editable} className="ws-header-contact">{contact.label}<ArrowUpRight size={18} /></ContentLink>}
         <button ref={toggleRef} className="ws-menu-toggle" type="button" aria-label={language === "en" ? open ? "Close menu" : "Open menu" : open ? "Menü schließen" : "Menü öffnen"} aria-expanded={open} aria-controls="ws-mobile-menu" onClick={() => setOpen(!open)}>{open ? <X size={25} /> : <Menu size={25} />}</button></div>
@@ -211,17 +236,17 @@ function SiteFooter({ site, editable, language }: { site: SiteConfig; editable?:
     {(footer.brandText || footer.ctaLabel) && <div className="ws-footer-top">{footer.brandText && <ContentLink href={language === "en" ? "/en" : "/de"} editable={editable} className="ws-footer-brand"><span className="seb-footer-mark"><img src="/media/project/sebastian-logo.svg" alt="" width={80} height={32} loading="lazy" /></span>{footer.brandText}</ContentLink>}{footer.ctaLabel && <ContentLink href={footer.ctaHref} editable={editable} className="ws-footer-contact-link">{footer.ctaLabel}<ArrowUpRight size={32} /></ContentLink>}</div>}
     <div className="ws-footer-grid" style={{ "--footer-area-count": 1 + Number(footer.showAddress) + Number(footer.showContact || footer.showHours) + Number(footer.columns.length > 0) } as CSSProperties}><div className="ws-footer-intro"><p>{site.footerText}</p><p className="ws-footer-legal-name">{site.legalName}</p>{!editable && <ContentLink href="/portal">{language === "en" ? "Client portal" : "Kundenportal"}</ContentLink>}</div>
       {footer.showAddress && <div>{footer.addressHeading && <h2>{footer.addressHeading}</h2>}<address>{site.address}<br />{site.postalCode} {site.city}</address></div>}
-      {(footer.showContact || footer.showHours) && <div>{footer.contactHeading && <h2>{footer.contactHeading}</h2>}{footer.showContact && <><ContentLink href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} editable={editable}>{site.phone}</ContentLink><ContentLink href={`mailto:${site.email}`} editable={editable}>{site.email}</ContentLink></>}{footer.showHours && site.openingHours.map((entry) => <p className="ws-footer-hours" key={entry.day}><span>{entry.day}</span><span>{entry.hours}</span></p>)}</div>}
+      {(footer.showContact || footer.showHours) && <div>{footer.contactHeading && <h2>{footer.contactHeading}</h2>}{footer.showContact && <>{site.phone && <ContentLink href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} editable={editable}>{site.phone}</ContentLink>}<ContentLink href={`mailto:${site.email}`} editable={editable}>{site.email}</ContentLink></>}{footer.showHours && site.openingHours.map((entry) => <p className="ws-footer-hours" key={entry.day}><span>{entry.day}</span><span>{entry.hours}</span></p>)}</div>}
       <FooterNavigation site={site} editable={editable} />
     </div>
     <div className="ws-footer-bottom"><span>{copyrightText(site)}</span><div><FooterLegalLinks site={site} editable={editable} />{site.consent.enabled && footer.showCookieSettings && <button type="button" onClick={() => { if (!editable) window.dispatchEvent(new Event(consentEvent)); }}>{language === "en" ? "Cookie settings" : "Cookie-Einstellungen"}</button>}</div>{footer.showBackToTop && <a href="#hauptinhalt" className="ws-back-top" aria-label={language === "en" ? "Back to top" : "Zum Seitenanfang"}><ArrowUp size={18} /></a>}</div>
   </footer>;
 }
 
-type RendererProps = { glass?: boolean; section: Section; site: SiteConfig; language?: SiteLanguage; editable?: boolean; selected?: boolean; onSelect?: () => void; onChange?: (section: Section) => void; portraits?: ContentItem[]; sceneImage?: ImageValue; onEditMenu?: (selection: MenuSelection) => void };
+type RendererProps = { glass?: boolean; pageSections?: readonly Section[]; section: Section; site: SiteConfig; language?: SiteLanguage; editable?: boolean; selected?: boolean; onSelect?: () => void; onChange?: (section: Section) => void; portraits?: ContentItem[]; sceneImage?: ImageValue; onEditMenu?: (selection: MenuSelection) => void; faces?: FacePerson[] };
 type SectionStyle = CSSProperties & Record<`--${string}`, string | number>;
 
-export function SectionRenderer({ section, site, language = "de", editable = false, selected, onSelect, onChange, portraits, sceneImage, onEditMenu, glass = false }: RendererProps) {
+export function SectionRenderer({ section, pageSections = [], site, language = "de", editable = false, selected, onSelect, onChange, portraits, sceneImage, onEditMenu, glass = false, faces }: RendererProps) {
   const { t: adminText } = useAdminLanguage();
   const { content: c, design: d } = section;
   const teamGridRef = useRef<HTMLDivElement>(null);
@@ -252,6 +277,10 @@ export function SectionRenderer({ section, site, language = "de", editable = fal
   </div> : null;
   const intro = (className = "") => <div className={`ws-section-intro ${className}`}><div>{heading()}{c.subheading && text("subheading", "p", "ws-section-subheading")}</div>{c.text && text("text", "p", "ws-section-text")}</div>;
   const items = c.items ?? [];
+  // Fixed texts of the contact details are fields since 1.55; empty ones keep the former text (contactDetailsCopy).
+  const contactLabels = contactDetailsCopy(c, language);
+  const contactText = (key: keyof typeof contactLabels, as: "span" | "h3" | "p" = "span", className = "") => <EditableText as={as} value={contactLabels[key]} editable={editable} className={className}
+    onChange={(value) => update("contactCopy", { ...c.contactCopy, [key]: value.trim() && value !== contactDetailsCopy({}, language)[key] ? value : undefined })} />;
   const partnerMarker = (item: ContentItem) => {
     if (item.tags?.includes("affiliate")) return language === "en" ? "Advertising · affiliate link" : "Werbung · Affiliate-Link";
     if (item.tags?.includes("partner-code")) return language === "en" ? "Advertising · discount code" : "Werbung · Rabattcode";
@@ -260,7 +289,7 @@ export function SectionRenderer({ section, site, language = "de", editable = fal
   };
   const details = (item: ContentItem, index: number) => item.details?.length ? <ul className="ws-detail-list">{item.details.map((detail, detailIndex) => <li key={detailIndex}><Check size={16} /><EditableText as="span" value={detail} editable={editable} onChange={(value) => updateItem(index, "details", item.details!.map((entry, entryIndex) => entryIndex === detailIndex ? value : entry))} /></li>)}</ul> : null;
   const glassBackground = {
-    accent: "color-mix(in srgb, var(--ws-accent) 5%, transparent)",
+    accent: "transparent",
     dark: "var(--seb-highlight-section, transparent)",
     soft: "var(--seb-soft-section, transparent)",
     light: "transparent",
@@ -280,15 +309,11 @@ export function SectionRenderer({ section, site, language = "de", editable = fal
     case "reservation": {
       const layout = c.reservation?.layout ?? "card";
       const hasImage = layout === "split" && (Boolean(c.image?.src) || editable);
-      body = <div className={`ws-reservation-placement ${reservationStyles.placement}`} data-layout={layout} data-has-image={hasImage ? "" : undefined}>
-        <div className={reservationStyles.placementIntro}>
+      body = <ReservationPlacement layout={layout} hasImage={hasImage} language={language} editable={editable} image={className => image(className)} intro={<>
           {c.subheading && text("subheading", "p", "ws-visual-label")}
           {heading()}
           {c.text && text("text", "p", "ws-section-text")}
-          {hasImage && image(reservationStyles.placementImage)}
-        </div>
-        <ReservationWidget layout={layout} language={language} editable={editable} />
-      </div>;
+        </>} />;
       break;
     }
     case "newsletter-signup": body = <>{intro()}<NewsletterSignup label={c.primaryLabel||"Anmelden"} groupId={c.newsletterGroupId} preview={editable||isolated}/></>; break;
@@ -306,11 +331,17 @@ export function SectionRenderer({ section, site, language = "de", editable = fal
           {text("subheading", "p", "ws-visual-label")}
           {heading("ws-showcase-title")}
           {glass ? <div className="ws-glass-copy-panel">{text("text", "p", "ws-showcase-lead")}{actions()}</div> : <>{text("text", "p", "ws-showcase-lead")}{actions()}</>}
+          {items.length > 0 && <ul className="ws-showcase-proof">{items.map((item, index) => <li key={item.id} data-item-id={item.id}>
+            <ContentIcon name={item.icon} size={17} editable={editable} itemId={item.id} sectionId={section.id} />{itemText(item, index, "title", "span")}
+          </li>)}</ul>}
+          {c.liveStatus && !c.image?.src && !editable && <OpeningStatus rows={site.openingHours} language={language} />}
         </div>
         {(c.image?.src || editable) && <figure className="ws-showcase-art">
           <EditableImage image={c.image} editable={editable} onChange={value => update("image", value)}
             className="ws-showcase-image" priority={headingLevel === "h1"}
             sizes={layout === "panorama" ? "(max-width: 1500px) 92vw, 1424px" : "(max-width: 860px) 90vw, (max-width: 1550px) 52vw, 780px"} />
+          {c.liveStatus && <OpeningStatus rows={site.openingHours} language={language} editable={editable} />}
+          <ProjectHeroArt section={section} pageSections={pageSections} language={language} editable={editable} />
           <EditableText as="figcaption" value={c.caption} editable={editable}
             onChange={value => update("caption", value)} className="ws-visual-caption" />
         </figure>}
@@ -333,7 +364,7 @@ export function SectionRenderer({ section, site, language = "de", editable = fal
         language,
         media: (item: ContentItem, index: number) => item.image?.src || editable ? (
           <EditableImage image={item.image} editable={editable} onChange={value => updateItem(index, "image", value)}
-            className="ws-visual-image" sizes={section.type === "editorial-index" ? "(max-width: 350px) 75vw, 256px" : "(max-width: 860px) 90vw, (max-width: 1550px) 52vw, 780px"} />
+            className="ws-visual-image" sizes={section.type === "editorial-index" ? "(max-width: 350px) 75vw, 256px" : section.type === "scene-sequence" ? "100vw" : "(max-width: 860px) 90vw, (max-width: 1550px) 52vw, 780px"} />
         ) : null,
         copy: (item: ContentItem, index: number) => <>
           {itemText(item, index, "meta", "p", "ws-visual-label")}
@@ -387,6 +418,32 @@ export function SectionRenderer({ section, site, language = "de", editable = fal
       </div>;
       break;
     }
+    case "topic-search": {
+      const topicLink = (item: ContentItem) => item.href && <ContentLink href={item.href} editField="href" editItemId={item.id} editable={editable} className="ws-topic-link">
+        {item.label || (language === "en" ? "Ask about this topic" : "Anfrage zu diesem Thema")}<ArrowUpRight size={16} />
+      </ContentLink>;
+      body = <div className="ws-visual-section">
+        <div className="ws-section-entrance" data-ws-reveal={!editable && d.animation !== "none" ? "" : undefined}>{intro()}</div>
+        <TopicSearch content={c} items={items} language={language} editable={editable}
+          emptyAction={c.primaryLabel ? <ContentLink href={c.primaryHref} editable={editable} className="ws-button ws-button-primary">{c.primaryLabel}<ArrowUpRight size={20} /></ContentLink> : null}
+          topic={(item, index) => <article className="ws-topic-card" data-linked={item.href ? "" : undefined}>
+            {(item.icon || editable) && <span className="ws-topic-icon"><ContentIcon name={item.icon} size={20} editable={editable} itemId={item.id} sectionId={section.id} /></span>}
+            {itemText(item, index, "meta", "p", "ws-topic-category")}
+            {itemText(item, index, "title", "h3", "ws-topic-title")}
+            {itemText(item, index, "text", "p", "ws-topic-text")}
+            {topicLink(item)}
+          </article>} />
+        {actions("ws-section-bottom-actions")}
+      </div>;
+      break;
+    }
+    case "face-row": {
+      const people = faces ?? pagePeople({ sections: [...pageSections] });
+      body = <FaceRow people={people} href={c.primaryHref} language={language} editable={editable}
+        intro={<>{heading("ws-face-row-heading")}{(c.text || editable) && text("text", "p", "ws-face-row-text")}</>}
+        label={<EditableText as="span" value={c.primaryLabel} editable={editable} onChange={(value) => update("primaryLabel", value)} />} />;
+      break;
+    }
     case "hero": body = d.heroLayout && d.heroLayout !== "auto" ? <HeroComposition world={1} layout={d.heroLayout} section={section} site={site} editable={editable} onChange={onChange} portraits={portraits} /> : d.theme === "dark" ? <div className="ws-hero-immersed">{image("ws-hero-immersed-image", true)}<div className="ws-hero-overlay"><span className="ws-hero-location"><MapPin size={15} />{site.city}</span><div>{heading("ws-hero-heading")}{c.subheading && text("subheading", "p", "ws-hero-subheading")}</div><div className="ws-hero-overlay-bottom">{c.text && text("text", "p", "ws-hero-text")}{actions()}</div></div></div>
       : d.imageSide === "left" ? <div className="ws-hero-portrait-layout"><div className="ws-hero-portrait-media">{image("ws-hero-portrait-image", true)}{c.caption && text("caption", "p", "ws-hero-portrait-caption")}</div><div className="ws-hero-portrait-copy">{heading("ws-hero-heading")}{c.subheading && text("subheading", "p", "ws-hero-subheading")}<div className="ws-hero-portrait-note">{text("text", "p", "ws-hero-text")}{actions()}</div></div></div>
       : <PanoramaHero section={section} site={site} editable={editable} onChange={onChange} portraits={portraits} />; break;
@@ -404,17 +461,20 @@ export function SectionRenderer({ section, site, language = "de", editable = fal
     </article>)}</div>{actions("ws-section-bottom-actions")}</>; break;
     case "split": body = <div className={`ws-split-layout ws-image-${d.imageSide}`}>{image("ws-split-image")}<div className="ws-split-copy">{heading()}{c.subheading && text("subheading", "p", "ws-section-subheading")}{text("text", "p", "ws-split-text")}{items.length > 0 && <ul className="ws-split-facts">{items.map((item, index) => <li key={item.id} data-item-id={item.id}><ContentIcon name={item.icon} editable={editable} itemId={item.id} sectionId={section.id} /><div>{itemText(item, index, "title", "h3")}{itemText(item, index, "text")}</div></li>)}</ul>}{actions()}</div></div>; break;
     case "contact": body = <>{intro("ws-contact-intro")}{site.modules?.consultations?.enabled&&
-      (editable?<p>{adminText("Freie Termine erscheinen hier aus dem CMS.")}</p>:<AppointmentBooking language={language}/>)}<div className={site.phone || site.email || site.address ? "ws-contact-layout" : "ws-contact-layout seb-contact-single"}>{(site.phone || site.email || site.address) && <div className="ws-contact-info">
-      <ContentLink href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} editable={editable} className="ws-contact-phone"><Phone size={23} /><span>{site.phone}</span><ArrowUpRight size={22} /></ContentLink>
+      (editable?<p>{adminText("Freie Termine erscheinen hier aus dem CMS.")}</p>:<AppointmentBooking language={language}/>)}<div className={site.phone || site.email || site.address ? "ws-contact-layout" : "ws-contact-layout seb-contact-single"}>{(site.phone || site.email || site.address) && <div className="ws-contact-info" {...derivedFrom(editable, "Telefon, E-Mail, Anschrift und Öffnungszeiten kommen aus den Einstellungen.", { settings: "contact" })}>
+      {site.phone && <ContentLink href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} editable={editable} className="ws-contact-phone"><Phone size={23} /><span>{site.phone}</span><ArrowUpRight size={22} /></ContentLink>}
       <ContentLink href={`mailto:${site.email}`} editable={editable} className="ws-contact-email"><Mail size={21} /><span>{site.email}</span><ArrowUpRight size={20} /></ContentLink>
-      <div className="ws-contact-address"><MapPin size={21} /><div><strong>{site.name}</strong><address>{site.address}<br />{site.postalCode} {site.city}</address><ContentLink href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.address}, ${site.postalCode} ${site.city}`)}`} editable={editable} className="ws-inline-link" target="_blank">Anfahrt planen<ArrowUpRight size={15} /></ContentLink></div></div>
-      <div className="ws-contact-hours"><Clock3 size={21} /><div><h3>Unsere Bürozeiten</h3>{site.openingHours.map((entry) => <p key={entry.day}><span>{entry.day}</span><span>{entry.hours}</span></p>)}</div></div>
-      {site.fax && <p className="ws-contact-fax">Fax {site.fax}</p>}
-    </div>}{site.modules?.consultations?.enabled?<div><h3 className="ws-contact-alternative">
-      {language==="en"?"Prefer to send a message?":"Lieber erst eine Nachricht schreiben?"}</h3><ContactForm editable={editable} copy={c.form} language={language} informal /></div>:<ContactForm editable={editable} copy={c.form} language={language} informal />}</div></>; break;
+      <div className="ws-contact-address"><MapPin size={21} /><div><strong>{site.name}</strong><address>{site.address}<br />{site.postalCode} {site.city}</address><ContentLink href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.address}, ${site.postalCode} ${site.city}`)}`} editable={editable} className="ws-inline-link" target="_blank">{contactText("routeLabel")}<ArrowUpRight size={15} /></ContentLink></div></div>
+      <div className="ws-contact-hours"><Clock3 size={21} /><div>{contactText("hoursHeading", "h3")}{site.openingHours.map((entry) => <p key={entry.day}><span>{entry.day}</span><span>{entry.hours}</span></p>)}</div></div>
+      {site.fax && <p className="ws-contact-fax">{contactText("faxLabel")} {site.fax}</p>}
+    </div>}{site.modules?.consultations?.enabled?<div>{contactText("alternativeText", "h3", "ws-contact-alternative")}<ContactForm askPhone={Boolean(site.phone?.trim()) || Boolean(projectBrand)} editable={editable} copy={c.form} language={language} informal /></div>:<ContactForm askPhone={Boolean(site.phone?.trim()) || Boolean(projectBrand)} editable={editable} copy={c.form} language={language} informal />}</div></>; break;
     case "faq": case "accordion": body = <div className="ws-faq-layout"><div>{heading()}{text("text", "p", "ws-section-text")}{actions()}</div><div className="ws-faq-list">{items.map((item, index) => <ContentDisclosure editable={editable} key={item.id} data-item-id={item.id} className="ws-faq-item" summary={<>{itemText(item, index, "title", "h3")}<span className="ws-disclosure-icon"><Plus size={21} /><Minus size={21} /></span></>}><div className="ws-faq-answer">{itemText(item, index, "text")}{details(item, index)}{item.href && <ContentLink href={item.href} editField="href" editItemId={item.id} editable={editable} className="ws-inline-link">{item.label || "Mehr erfahren"}<ArrowUpRight size={15} /></ContentLink>}</div></ContentDisclosure>)}</div></div>; break;
     case "steps": body = <>{intro()}<ol className="ws-steps">{items.map((item, index) => <li key={item.id} data-item-id={item.id}><span className="ws-step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><div>{itemText(item, index, "title", "h3")}{itemText(item, index, "text")}{details(item, index)}</div></li>)}</ol>{actions("ws-section-bottom-actions")}</>; break;
-    case "stats": body = <>{intro()}<dl className="ws-stats">{items.map((item, index) => <div key={item.id} data-item-id={item.id}><dt>{itemText(item, index, "text", "span")}</dt><dd>{itemText(item, index, "title", "span")}</dd>{item.meta && itemText(item, index, "meta", "p")}</div>)}</dl></>; break;
+    case "stats": {
+      // With a picture (1.55) the numbers form a bento beside a photo tile; without one the markup stays as before.
+      const numbers = <dl className="ws-stats">{items.map((item, index) => <div key={item.id} data-item-id={item.id}><dt>{itemText(item, index, "text", "span")}</dt><dd>{itemText(item, index, "title", "span")}</dd>{(item.meta || editable) && <dd className="ws-stats-note">{itemText(item, index, "meta", "span")}</dd>}</div>)}</dl>;
+      body = <>{intro()}{c.image?.src ? <div className="ws-stats-bento">{image("ws-stats-photo")}{numbers}</div> : numbers}</>; break;
+    }
     case "gallery": body = <>{intro()}<div className="ws-gallery">{(c.images ?? []).map((entry, index) => <EditableImage key={index} image={entry} editable={editable} className="ws-gallery-image" caption onOpen={button => gallery.openImage(index, button)} onChange={(value) => update("images", c.images!.map((current, i) => index === i ? value : current))} />)}</div>{actions()}{!editable && gallery.lightbox}</>; break;
     case "richtext": body = <div className="ws-richtext"><header className="ws-richtext-header">{heading()}{c.subheading && text("subheading", "p", "ws-section-subheading")}{c.image && image("ws-richtext-image")}{actions()}</header><div className="ws-richtext-reading">{text("text", "div", "ws-richtext-body")}{items.map((item, index) => <article key={item.id} data-item-id={item.id} className="ws-richtext-block">{itemText(item, index, "title", "h3")}{itemText(item, index, "text", "p")}{details(item, index)}{item.href && <ContentLink href={item.href} editField="href" editItemId={item.id} editable={editable} className="ws-inline-link">{item.label || item.href}<ArrowUpRight size={16} /></ContentLink>}</article>)}</div></div>; break;
     case "cta": body = <div className="ws-cta-layout"><div>{heading("ws-cta-heading")}{text("text", "p", "ws-cta-text")}</div>{actions("ws-cta-actions")}</div>; break;
@@ -424,7 +484,7 @@ export function SectionRenderer({ section, site, language = "de", editable = fal
     case "quote": body = <figure className="ws-quote">{c.image && image("ws-quote-portrait")}<div>{c.heading && heading("ws-quote-heading")}{text("quote", "blockquote", "ws-quote-text")}<figcaption>{text("attribution", "span", "ws-quote-attribution")}{c.text && text("text", "span", "ws-quote-caption")}</figcaption></div></figure>; break;
     case "logos": body = <>{intro()}<div className="ws-logos">{(c.images ?? []).map((entry, index) => <EditableImage key={`image-${index}`} image={entry} editable={editable} className="ws-logo-image" onChange={(value) => update("images", c.images!.map((current, i) => index === i ? value : current))} />)}{items.map((item, index) => <div key={item.id} data-item-id={item.id}>{item.image ? itemImage(item, index, "ws-logo-image") : itemText(item, index, "title", "h3")}{item.image && itemText(item, index, "title", "p")}{itemText(item, index, "text", "p")}{item.href && <ContentLink href={item.href} editField="href" editItemId={item.id} editable={editable} label={`${item.label || "Zur Website"} – ${item.title}`} className="ws-inline-link">{item.label || "Zur Website"}<ArrowUpRight size={15} /></ContentLink>}</div>)}</div></>; break;
     case "video": body = <>{intro()}<ExternalMedia kind="video" url={c.videoUrl} title={c.heading} editable={editable} language={language} poster={c.image?.src ? image("seb-video-poster") : undefined} />{text("caption", "p", "ws-media-caption")}</>; break;
-    case "map": body = <div className="ws-map-layout"><div>{heading()}{text("text", "p", "ws-section-text")}<address className="ws-map-address">{site.address}<br />{site.postalCode} {site.city}</address>{actions()}</div><ExternalMedia kind="map" address={c.mapAddress || `${site.legalName}, ${site.address}, ${site.postalCode} ${site.city}`} url={c.videoUrl} title={c.heading} editable={editable} /></div>; break;
+    case "map": body = <div className="ws-map-layout"><div>{heading()}{text("text", "p", "ws-section-text")}<address className="ws-map-address" {...derivedFrom(editable, "Die Anschrift kommt aus den Einstellungen.", { settings: "contact" })}>{site.address}<br />{site.postalCode} {site.city}</address>{actions()}</div><ExternalMedia kind="map" address={c.mapAddress || `${site.legalName}, ${site.address}, ${site.postalCode} ${site.city}`} url={c.videoUrl} title={c.heading} editable={editable} /></div>; break;
     case "divider": body = <div className="ws-divider">{c.heading && heading("ws-divider-heading")}<hr />{text("text", "p")}</div>; break;
     case "timeline": body = <>{intro()}<ol className="ws-timeline">{items.map((item, index) => <li key={item.id} data-item-id={item.id}><div className="ws-timeline-date">{itemText(item, index, item.meta ? "meta" : "title", "span")}</div><span className="ws-timeline-dot" aria-hidden="true" /><div className="ws-timeline-content">{item.meta && itemText(item, index, "title", "h3")}{itemText(item, index, "text")}{(item.image || editable) && itemImage(item, index, "ws-timeline-image")}{details(item, index)}</div></li>)}</ol>{actions("ws-section-bottom-actions")}</>; break;
     case "announcement": body = <div className="ws-announcement">
@@ -446,7 +506,7 @@ export function SectionRenderer({ section, site, language = "de", editable = fal
     </>; break;
     case "comparison": body = <>{intro()}<div className="ws-comparison">{items.map((item, index) => <article key={item.id} data-item-id={item.id}>{itemText(item, index, "title", "h3")}{itemText(item, index, "meta", "p", "ws-comparison-meta")}{itemText(item, index, "text")}{details(item, index)}{item.href && <ContentLink href={item.href} editField="href" editItemId={item.id} editable={editable} className="ws-button ws-button-outline">{item.label || "Mehr erfahren"}<ArrowUpRight size={17} /></ContentLink>}</article>)}</div></>; break;
     case "columns": body = <>{intro()}<div className="ws-content-columns">{items.map((item, index) => <article key={item.id} data-item-id={item.id}>{item.image && itemImage(item, index)}{itemText(item, index, "title", "h3")}{itemText(item, index, "text")}{details(item, index)}{item.href && <ContentLink href={item.href} editField="href" editItemId={item.id} editable={editable} className="ws-inline-link">{item.label || "Mehr erfahren"}<ArrowUpRight size={16} /></ContentLink>}</article>)}</div></>; break;
-    case "opening-hours": body = <div className="ws-hours-layout"><div>{heading()}{text("text", "p", "ws-section-text")}{actions()}</div><div className="ws-hours-table">{items.length ? items.map((item, index) => <div key={item.id} data-item-id={item.id}>{itemText(item, index, "title", "h3")}{itemText(item, index, "text")}</div>) : site.openingHours.map((entry) => <div key={entry.day}><h3>{entry.day}</h3><p>{entry.hours}</p></div>)}</div></div>; break;
+    case "opening-hours": body = <div className="ws-hours-layout"><div>{heading()}{text("text", "p", "ws-section-text")}{actions()}</div><div className="ws-hours-table" {...(items.length ? {} : derivedFrom(editable, "Die Öffnungszeiten kommen aus den Einstellungen.", { settings: "contact" }))}>{items.length ? items.map((item, index) => <div key={item.id} data-item-id={item.id}>{itemText(item, index, "title", "h3")}{itemText(item, index, "text")}</div>) : site.openingHours.map((entry) => <div key={entry.day}><h3>{entry.day}</h3><p>{entry.hours}</p></div>)}</div></div>; break;
     default: body = <>{intro()}{actions()}</>;
   }
   return <section id={section.anchor || section.id} data-section-id={section.id} data-section-type={section.type} data-theme={d.theme}

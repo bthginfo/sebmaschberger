@@ -1,0 +1,226 @@
+[
+ {
+  "best": [
+   "title"
+  ],
+  "ok": [],
+  "why": "Titelfolie"
+ },
+ {
+  "best": [
+   "agenda"
+  ],
+  "ok": [],
+  "why": "Agenda nummeriert"
+ },
+ {
+  "best": [
+   "chapter"
+  ],
+  "ok": [],
+  "why": "Abschnittsüberschrift"
+ },
+ {
+  "best": [
+   "bullets"
+  ],
+  "ok": [
+   "cards",
+   "icongrid",
+   "summary",
+   "checklist"
+  ],
+  "why": "Kurze Aufzählung"
+ },
+ {
+  "best": [
+   "prose",
+   "text"
+  ],
+  "ok": [
+   "textcols",
+   "cards"
+  ],
+  "why": "Textlastig mit Unterpunkten"
+ },
+ {
+  "best": [
+   "compare"
+  ],
+  "ok": [],
+  "why": "Vergleich-Layout mit zwei Überschriften"
+ },
+ {
+  "best": [
+   "table"
+  ],
+  "ok": [
+   "options"
+  ],
+  "why": "Kleine Tabelle"
+ },
+ {
+  "best": [
+   "table"
+  ],
+  "ok": [],
+  "why": "Große Tabelle 12 × 7"
+ },
+ {
+  "best": [
+   "columns"
+  ],
+  "ok": [
+   "chart"
+  ],
+  "why": "Säulendiagramm, eine Reihe"
+ },
+ {
+  "best": [
+   "line"
+  ],
+  "ok": [
+   "table"
+  ],
+  "why": "Liniendiagramm, drei Reihen"
+ },
+ {
+  "best": [
+   "donut"
+  ],
+  "ok": [],
+  "why": "Kreisdiagramm in Prozent"
+ },
+ {
+  "best": [
+   "media"
+  ],
+  "ok": [
+   "fullbleed"
+  ],
+  "why": "Bild mit Beschriftung"
+ },
+ {
+  "best": [
+   "fullbleed"
+  ],
+  "ok": [
+   "media"
+  ],
+  "why": "Vollflächiges Foto mit Bildunterschrift"
+ },
+ {
+  "best": [
+   "people"
+  ],
+  "ok": [],
+  "why": "Vier Fotos mit Name und Rolle"
+ },
+ {
+  "best": [
+   "quote"
+  ],
+  "ok": [
+   "bigtext",
+   "statement"
+  ],
+  "why": "Zitat mit Autorin"
+ },
+ {
+  "best": [
+   "stats",
+   "kpi"
+  ],
+  "ok": [
+   "versus"
+  ],
+  "why": "Vier große Zahlen mit Beschriftung"
+ },
+ {
+  "best": [
+   "timeline"
+  ],
+  "ok": [
+   "process"
+  ],
+  "why": "Zeitachse mit Linie, Punkten und Daten"
+ },
+ {
+  "best": [
+   "process"
+  ],
+  "ok": [
+   "phases"
+  ],
+  "why": "Pfeilkette mit Beschreibungen"
+ },
+ {
+  "best": [
+   "process"
+  ],
+  "ok": [
+   "phases",
+   "cards"
+  ],
+  "why": "SmartArt-Prozess"
+ },
+ {
+  "best": [
+   "cards"
+  ],
+  "ok": [
+   "textcols",
+   "icongrid"
+  ],
+  "why": "Drei gruppierte Karten"
+ },
+ {
+  "best": [
+   "bullets"
+  ],
+  "ok": [
+   "cards",
+   "statement",
+   "textcols"
+  ],
+  "why": "Titel und Punkte als freie Textfelder"
+ },
+ {
+  "best": [
+   "bullets"
+  ],
+  "ok": [
+   "stats",
+   "checklist",
+   "cards",
+   "kpi"
+  ],
+  "why": "Zwei Inhalte, rechter Platzhalter leer"
+ },
+ {
+  "best": [
+   "bullets",
+   "cards"
+  ],
+  "ok": [
+   "summary",
+   "textcols",
+   "stats"
+  ],
+  "why": "Sehr langer Titel"
+ },
+ {
+  "best": [
+   "table"
+  ],
+  "ok": [],
+  "why": "Ausgeblendete Backup-Folie mit Tabelle"
+ },
+ {
+  "best": [
+   "closing"
+  ],
+  "ok": [],
+  "why": "Dank und Kontakt"
+ }
+]

@@ -21,6 +21,6 @@ export function SettingsAreaNav<Id extends string>({
     {query&&<button type="button" aria-label={translate("Suche leeren")} onClick={()=>setQuery("")}><X size={15}/></button>}
   </label>
   {!visible.length&&<p role="status">{translate("Keine passenden Einstellungen.")}</p>}
-  {visible.map(area=><button type="button" key={area.id} aria-current={active===area.id?"page":undefined} onClick={()=>{onSelect(area.id);setQuery("");}}>{area.title}</button>)}
+  {visible.map(area=><button type="button" key={area.id} data-area={area.id} aria-current={active===area.id?"page":undefined} onClick={()=>{onSelect(area.id);setQuery("");}}>{area.title}</button>)}
  </nav>;
 }

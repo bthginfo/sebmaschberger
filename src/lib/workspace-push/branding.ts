@@ -1,7 +1,8 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
 import sharp from 'sharp';
-import { AppError, deleteRecord, getRecord, mutateRecord, setRecord } from '@/lib/db';
+import { revalidateTag, unstable_cache } from 'next/cache';
+import { AppError, databaseCacheNamespace, deleteRecord, getRecord, mutateRecord, setRecord } from '@/lib/db';
 import { BodyLimitError, limitedBody } from '@/lib/business/request-body';
 
 export const brandIconKinds = ['favicon', 'cms', 'member'] as const;
@@ -12,8 +13,14 @@ const registry = 'workspace-brand-icons';
 const storage = 'workspace-brand-assets';
 const maxUpload = 3 * 1024 * 1024;
 
+// The favicon is requested on almost every first visit: version and image bytes come from the shared Data Cache, so
+// serving it never wakes the database. Saving an icon expires the version tag; bytes are immutable per version.
+const brandIconTag = 'ws-brand-icons';
+const cachedVersion = unstable_cache(async (kind: BrandIconKind) => (await getRecord<BrandIcon>(registry, kind))?.version ?? null, ['ws-brand-icon-version-v1', databaseCacheNamespace], { tags: [brandIconTag], revalidate: false });
+const cachedFiles = unstable_cache(async (version: string) => await getRecord<Partial<Record<Size, string>>>(storage, version) ?? null, ['ws-brand-icon-files-v1', databaseCacheNamespace], { tags: [brandIconTag], revalidate: false });
+
 export async function brandIconVersion(kind: BrandIconKind) {
-  return (await getRecord<BrandIcon>(registry, kind))?.version;
+  return (await cachedVersion(kind)) ?? undefined;
 }
 
 function sizes(kind: BrandIconKind): Size[] {
@@ -79,6 +86,7 @@ export async function saveBrandIcon(kind: BrandIconKind, request?: Request) {
     if (version) await deleteRecord(storage, version).catch(() => {});
     throw error;
   }
+  revalidateTag(brandIconTag, { expire: 0 });
   if (previous && previous !== version) await deleteRecord(storage, previous).catch(() => {});
   return brandIconSummary();
 }
@@ -94,7 +102,7 @@ export async function serveBrandIcon(request: Request, asset: string) {
   const etag = '"' + version + '-' + size + '"';
   const headers = { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=120, must-revalidate', ETag: etag, 'X-Content-Type-Options': 'nosniff' };
   if (request.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers });
-  const files = await getRecord<Partial<Record<Size, string>>>(storage, version);
+  const files = await cachedFiles(version);
   const encoded = files?.[size];
   return encoded ? new Response(new Uint8Array(Buffer.from(encoded, 'base64')), { headers }) : fallback();
 }

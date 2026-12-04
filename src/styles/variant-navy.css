@@ -1,24 +1,3 @@
-.ws-site.ws-design-5 {
-  --nv-brand: var(--ws-palette-primary, #09456e);
-  --nv-sky: var(--ws-palette-accent, #95ceef);
-  --nv-night-root: var(--ws-palette-background, #081728);
-  --nv-text-root: var(--ws-palette-text, #f4f7ff);
-  --nv-surface-root: var(--ws-palette-surface, #102a41);
-  --nv-border-root: var(--ws-palette-border, #35566d);
-  --ws-ink: var(--ws-palette-primary, #09456e) !important;
-  --ws-paper: var(--ws-palette-text, #f4f7ff) !important;
-  --ws-accent: var(--ws-palette-accent, #95ceef) !important;
-  --ws-display: var(--font-display, Manrope), sans-serif !important;
-  background: var(--nv-night-root);
-  color: var(--nv-text-root);
-}
-.ws-site.ws-design-5 ::selection { background: var(--nv-sky); color: var(--nv-brand); }
-.ws-site.ws-design-5 :focus-visible { outline: 3px solid var(--nv-sky); outline-offset: 5px; }
-.ws-site.ws-design-5 ::-webkit-scrollbar-thumb { background: var(--nv-border-root); }
-.ws-design-5 .ws-blog-feed { --ws-ink: var(--ws-palette-text, #f4f7ff); --ws-paper: var(--ws-palette-background, #081728); --ws-accent: var(--ws-palette-accent, #95ceef); }
-.ws-design-5 .ws-blog-feed[data-theme="dark"] { --ws-ink: var(--ws-palette-primary, #09456e); --ws-paper: var(--ws-palette-text, #f4f7ff); }
-.ws-design-5 .ws-blog-feed[data-theme="accent"] { --ws-ink: var(--ws-palette-primary, #09456e); }
-.ws-design-5 .ws-blog-feed[data-theme="soft"] { --ws-paper: var(--ws-palette-surface, #102a41); }
 .ws-site .nv-main { background: var(--nv-night-root, #081728); }
 .ws-site .nv-header { background: var(--nv-night-root, #081728); color: var(--nv-text-root, #f4f7ff); position: relative; z-index: 45; border-bottom: 1px solid var(--nv-border-root, #35566d); }
 .ws-site .nv-header-inner { width: min(calc(100% - clamp(44px, 9.4cqi, 168px)), 1480px); margin-inline: auto; display: flex; align-items: center; gap: 30px; min-height: 98px; padding-block: 19px; }
@@ -527,7 +506,7 @@
   .ws-site .nv-header-inner { min-height: 85px; padding-block: 16px; gap: 15px; }
   .ws-site .nv-brand { max-width: 72%; gap: 6px; }
   .ws-site .nv-brand > strong { font-size: 1.32rem; }
-  .ws-site .nv-brand > span { font-size: .65rem; max-width: 36ch; }
+  .ws-site .nv-brand > span { font-size: .75rem; max-width: 36ch; }
   .ws-site .nv-header-cta { display: none; }
   .ws-site .nv-heading { font-size: calc(clamp(1.9rem, 8.6cqi, 2.7rem) * var(--nv-scale)); line-height: 1.19; }
   .ws-site .nv-intro { margin-bottom: 30px; gap: 24px; }

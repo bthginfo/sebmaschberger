@@ -10,3 +10,5 @@
 *.jpeg binary
 *.webp binary
 *.pdf binary
+*.ttf binary
+*.woff2 binary

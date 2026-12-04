@@ -3,12 +3,20 @@ import "server-only";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { cache } from "react";
-import { getDraftConfig } from "@/lib/db";
+import { unstable_cache } from "next/cache";
+import { databaseCacheNamespace, getDraftConfig } from "@/lib/db";
 import { ADMIN_LANGUAGE_COOKIE, DEFAULT_ADMIN_LANGUAGE, adminPageTitle, parseAdminLanguage } from "./locale";
 
+// Bots probe /admin and /members all day. Without a session the workspace language comes from the shared Data Cache
+// (refreshed at most hourly), so those requests never wake the database; signed-in people read the current draft.
+const cachedWorkspaceLanguage = unstable_cache(async () => (await getDraftConfig().catch(() => undefined))?.defaultAdminLanguage ?? null, ['ws-admin-language-v1', databaseCacheNamespace], { revalidate: 3600 });
+const sessionCookies = ['ws_admin_session', 'ws_club_session'];
+
 export const readAdminLanguagePreferences = cache(async () => {
-  const [cookieStore, config] = await Promise.all([cookies(), getDraftConfig().catch(() => undefined)]);
-  const workspaceLanguage = parseAdminLanguage(config?.defaultAdminLanguage) ?? DEFAULT_ADMIN_LANGUAGE;
+  const cookieStore = await cookies();
+  const signedIn = sessionCookies.some(name => cookieStore.has(name));
+  const configured = signedIn ? (await getDraftConfig().catch(() => undefined))?.defaultAdminLanguage : await cachedWorkspaceLanguage().catch(() => null);
+  const workspaceLanguage = parseAdminLanguage(configured) ?? DEFAULT_ADMIN_LANGUAGE;
   const preferredLanguage = parseAdminLanguage(cookieStore.get(ADMIN_LANGUAGE_COOKIE)?.value);
   return { workspaceLanguage, preferredLanguage, language: preferredLanguage ?? workspaceLanguage };
 });

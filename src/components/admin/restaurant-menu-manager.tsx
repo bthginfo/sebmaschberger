@@ -63,7 +63,7 @@ export function RestaurantMenuManager({ menu, onChange, actions, initialSelectio
       <HospitalityDraftActions {...actions} />
     </header>}
     <div className="cms-menu-workspace">
-      <aside className="cms-hospitality-panel cms-menu-categories" aria-label={t('Kategorien')}>
+      <aside className="cms-hospitality-panel cms-menu-categories" data-help="menu-categories" aria-label={t('Kategorien')}>
         <div className="cms-hospitality-panel-title"><h2>{t('Kategorien')}</h2><span>{menu.categories.length}</span></div>
         {menu.categories.map(entry => <button type="button" key={entry.id} aria-pressed={category?.id === entry.id}
           onClick={() => { select(entry.id); setOpen(undefined); setQuery(''); }}>
@@ -71,7 +71,7 @@ export function RestaurantMenuManager({ menu, onChange, actions, initialSelectio
           {!entry.visible && <EyeOff size={15} aria-label={t('Ausgeblendet')} />}
           <small>{entry.items.length}</small>
         </button>)}
-        <Button onClick={addCategory} disabled={menu.categories.length >= 24}><Plus size={17} />{t('Kategorie hinzufügen')}</Button>
+        <Button data-help="menu-add-category" onClick={addCategory} disabled={menu.categories.length >= 24}><Plus size={17} />{t('Kategorie hinzufügen')}</Button>
       </aside>
       <div className="cms-hospitality-panel">
         {category ? <>
@@ -86,14 +86,14 @@ export function RestaurantMenuManager({ menu, onChange, actions, initialSelectio
           <details className="cms-details" key={category.id} open={(!category.items.length || (category.id === initialSelection?.categoryId && !initialSelection?.itemId)) || undefined}>
             <summary>{t('Kategorie bearbeiten')}</summary>
             <div className="cms-hospitality-fields">
-              <Field label={t('Name der Kategorie')}><Input value={category.name} maxLength={120} onChange={event => updateCategory({ ...category, name: event.target.value })} /></Field>
+              <Field help="menu-category-name" label={t('Name der Kategorie')}><Input value={category.name} maxLength={120} onChange={event => updateCategory({ ...category, name: event.target.value })} /></Field>
               <Field label={t('Beschreibung')}><Input value={category.description} maxLength={500} onChange={event => updateCategory({ ...category, description: event.target.value })} /></Field>
               <Toggle label={t('Kategorie anzeigen')} checked={category.visible} onChange={visible => updateCategory({ ...category, visible })} />
             </div>
           </details>
           <div className="cms-hospitality-list-tools">
             <label className="cms-search"><Search size={17} /><input type="search" placeholder={t('Einträge suchen')} aria-label={t('Einträge suchen')} value={query} onChange={event => setQuery(event.target.value)} /></label>
-            <Button variant="primary" onClick={addItem} disabled={total >= 500 || category.items.length >= 120}><Plus size={17} />{t('Eintrag hinzufügen')}</Button>
+            <Button variant="primary" data-help="menu-add-item" onClick={addItem} disabled={total >= 500 || category.items.length >= 120}><Plus size={17} />{t('Eintrag hinzufügen')}</Button>
           </div>
           {matches.length === 0 && <EmptyState icon={BookOpen} title={t(query ? 'Keine passenden Einträge' : 'Hier ist noch Platz auf der Karte')}>{t(query ? 'Versuchen Sie einen anderen Suchbegriff.' : 'Fügen Sie Speisen oder Getränke mit ihren Preisen hinzu.')}</EmptyState>}
           <div className="cms-hospitality-entries">
@@ -101,7 +101,7 @@ export function RestaurantMenuManager({ menu, onChange, actions, initialSelectio
               const index = category.items.indexOf(item);
               const expanded = open === item.id;
               const price = item.prices.find(entry => entry.cents !== null && entry.cents >= 0);
-              return <article className="cms-hospitality-entry" key={item.id}>
+              return <article className="cms-hospitality-entry" data-help="menu-item" key={item.id}>
                 <div className="cms-hospitality-entry-row">
                   <button type="button" className="cms-hospitality-entry-title" aria-expanded={expanded} onClick={() => setOpen(expanded ? undefined : item.id)}>
                     <strong>{item.name || t('Neuer Eintrag')}</strong>

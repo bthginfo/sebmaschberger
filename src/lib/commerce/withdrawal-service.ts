@@ -13,7 +13,12 @@ type Withdrawal = Inquiry & {
   receiptLease?: { id: string; until: number };
 };
 
-export async function deliverWithdrawalReceipt(id: string) {
+/**
+ * Sends the receipt unless it was sent already or another request is sending it. `mayMail` is asked right before the
+ * mail would go out; when it declines (or fails), the receipt stays "failed", so staff see it in the inbox and can send
+ * it again. The received declaration is never affected.
+ */
+export async function deliverWithdrawalReceipt(id: string, mayMail: () => Promise<boolean> = async () => true) {
   const leaseId = randomUUID(), now = Date.now();
   const claimed = await updateExistingRecord<Withdrawal>('inquiries', id, record => {
     if (record.kind !== 'withdrawal') throw new AppError('Dieser Widerruf wurde nicht gefunden.', 404);
@@ -24,7 +29,7 @@ export async function deliverWithdrawalReceipt(id: string) {
   if (claimed.receiptLease?.id !== leaseId) return claimed;
   let status: Inquiry['emailStatus'] = 'failed';
   try {
-    status = await sendWithdrawalReceipt(claimed);
+    if (await mayMail()) status = await sendWithdrawalReceipt(claimed);
   } catch {
     // The declaration remains received and can be confirmed again from the inbox.
   }
@@ -33,7 +38,8 @@ export async function deliverWithdrawalReceipt(id: string) {
   ) ?? { ...claimed, emailStatus: status };
 }
 
-export async function receiveWithdrawal(input: WithdrawalInput) {
+/** Stores the declaration first, then tries the receipt mail; the declaration counts as received either way. */
+export async function receiveWithdrawal(input: WithdrawalInput, mayMail?: () => Promise<boolean>) {
   const id = 'widerruf-' + input.requestId;
   const submissionHash = digest(JSON.stringify([input.name, input.email, input.contract]));
   const entry: Withdrawal = {
@@ -47,6 +53,6 @@ export async function receiveWithdrawal(input: WithdrawalInput) {
     }
     return current;
   });
-  const result = await deliverWithdrawalReceipt(id);
+  const result = await deliverWithdrawalReceipt(id, mayMail);
   return { id, receivedAt: result.createdAt, confirmation: withdrawalReceipt(result), delivery: result.emailStatus };
 }

@@ -6,6 +6,7 @@ import {commandInput} from '@/lib/newsletter/model';
 import {NewsletterError} from '@/lib/newsletter/service';
 import {newsletter} from '@/lib/server/newsletter/store';
 import {wakeNewsletter} from '@/lib/server/newsletter/queue';
+import {revalidatePublicSettings} from '@/lib/server/analytics/public';
 
 export const runtime='nodejs';
 export const maxDuration=60;
@@ -15,7 +16,8 @@ export const POST=handler(async request=>{
  const command=commandInput.parse(await readJson(request,150_000));
  try{
   if(command.action!=='pump')await newsletter.command(command);
-  if(command.action==='settings')revalidatePath('/datenschutz');
+  if(command.action!=='pump')revalidatePublicSettings();
+  if(command.action==='settings'){revalidatePath('/datenschutz');revalidatePath('/en/privacy');}
   let wakePending=false;
   if(command.action==='pump'||command.action==='queue'||command.action==='settings'&&command.settings.enabled){
    try{await wakeNewsletter();}catch{wakePending=true;}

@@ -6,9 +6,12 @@ import { digest, verifyPassword } from './security';
 import { credentialVersion, currentAdminSession, type AdminCredentials, type AdminRole, type AdminSession } from './auth-session';
 import type { StaffAccount } from './team/model';
 import { disconnectWorkspacePush } from './workspace-push/devices';
+import { CMS_SESSION_HINT_COOKIE } from './cms-session-hint';
 export type { AdminSession } from './auth-session';
 
 export const SESSION_COOKIE = 'ws_admin_session';
+const sessionSeconds = 12 * 3600;
+const cookieOptions = (maxAge: number) => ({ secure: process.env.NODE_ENV === 'production', sameSite: 'strict' as const, path: '/', maxAge });
 interface AuthConfig extends AdminCredentials { hash: string }
 
 export async function authConfig(): Promise<AuthConfig> {
@@ -40,7 +43,17 @@ export async function createSession(credentials: AdminCredentials, accountId?: s
     credentialVersion: credentialVersion(credentials), ...(accountId ? { accountId } : {})
   };
   await setRecord('sessions', id, session);
-  (await cookies()).set(SESSION_COOKIE, token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', path: '/', maxAge: 12 * 3600 });
+  const store = await cookies();
+  store.set(SESSION_COOKIE, token, { httpOnly: true, ...cookieOptions(sessionSeconds) });
+  // Readable companion without a credential; see cms-session-hint.ts.
+  store.set(CMS_SESSION_HINT_COOKIE, '1', { httpOnly: false, ...cookieOptions(sessionSeconds) });
+}
+
+/** Sessions that started before the readable hint existed receive it when the CMS loads (api/admin bootstrap). */
+export async function ensureCmsSessionHint(session: Pick<AdminSession, 'expiresAt'>): Promise<void> {
+  const store = await cookies();
+  const remaining = Math.floor((Date.parse(session.expiresAt) - Date.now()) / 1000);
+  if (!store.has(CMS_SESSION_HINT_COOKIE) && remaining > 0) store.set(CMS_SESSION_HINT_COOKIE, '1', { httpOnly: false, ...cookieOptions(Math.min(remaining, sessionSeconds)) });
 }
 
 export async function getSession(): Promise<AdminSession | null> {
@@ -66,7 +79,9 @@ export async function logout(): Promise<void> {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (token) await deleteRecord('sessions', digest(token));
   await disconnectWorkspacePush('cms').catch(() => {});
-  (await cookies()).delete(SESSION_COOKIE);
+  const store = await cookies();
+  store.delete(SESSION_COOKIE);
+  store.delete(CMS_SESSION_HINT_COOKIE);
 }
 
 export async function changePassword(previous: AuthConfig, hash: string, accountId?: string): Promise<void> {

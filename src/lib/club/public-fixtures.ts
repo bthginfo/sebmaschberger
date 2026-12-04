@@ -21,3 +21,7 @@ export const publicClubFixtures = unstable_cache(async (): Promise<PublicClubMat
 export function refreshClubFixtures() {
   revalidateTag(tag, { expire: 0 });
 }
+
+// Upcoming fixtures are filtered by the current time. Pages that list them are prerendered; reading this value while
+// rendering limits their lifetime to an hour (the shortest unstable_cache revalidate wins), without a database query.
+export const fixtureHour = unstable_cache(async () => true, ['ws-club-fixture-hour-v1'], { revalidate: 3600 });

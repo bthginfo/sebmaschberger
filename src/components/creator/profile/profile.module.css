@@ -6,10 +6,14 @@
 
 .demoBar a,.demoBar button{min-height:24px}
 
-.profile{--font-display:"Barlow Condensed",sans-serif;--font-body:"DM Sans Variable","DM Sans",sans-serif;--font-editorial:"Bodoni Moda Variable","Bodoni Moda",serif}
+.profile{--font-display:"Barlow Condensed","Barlow Condensed Fallback",sans-serif;--font-body:"DM Sans Variable","DM Sans",sans-serif;--font-editorial:"Bodoni Moda Variable","Bodoni Moda",serif}
 
 .navShell{position:sticky;top:0;z-index:60;transition:transform 260ms cubic-bezier(.16,1,.3,1);will-change:transform}.navShell[data-nav-hidden=true]{transform:translate3d(0,-105%,0)}.profile[data-editable=true] .navShell{position:relative;transform:none!important}.header{position:relative}.nav a{position:relative}.nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--mika-lime);transform:scaleX(0);transform-origin:left;transition:transform 240ms cubic-bezier(.16,1,.3,1)}.nav a:hover::after,.nav a.current::after{transform:scaleX(1)}.wordmark svg{transition:transform 280ms cubic-bezier(.16,1,.3,1)}.wordmark:hover svg{transform:rotate(-14deg)}.cart span{animation:quantity-pop 280ms cubic-bezier(.16,1,.3,1)}.footerCta svg{transition:transform 240ms cubic-bezier(.16,1,.3,1)}.footerCta:hover svg{transform:translate3d(4px,-4px,0)}
 @keyframes quantity-pop{from{transform:scale(.55)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.navShell{transition:none}.cart span{animation:none}}
 
 .profile[data-editable=true] *{animation:none!important;transition:none!important}
+
+/* Legal links stay readable and comfortably tappable. */
+.footerBottom{font-size:12px}
+.footerBottom a{display:inline-flex;align-items:center;min-height:32px}

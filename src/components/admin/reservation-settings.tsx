@@ -8,7 +8,7 @@ import { Button, Field, IconButton, Input, Select, Toggle, newId } from './admin
 const days = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
 const englishDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
-export function ReservationSettingsForm({ settings, onChange }: { settings: ReservationSettings; onChange: (settings: ReservationSettings) => void }) {
+export function ReservationSettingsForm({ settings, onChange, help }: { settings: ReservationSettings; onChange: (settings: ReservationSettings) => void; help?: string }) {
   const { t, language } = useAdminLanguage();
   const dayNames = language === 'de' ? days : englishDays;
   const update = <K extends keyof ReservationSettings>(key: K, value: ReservationSettings[K]) => onChange({ ...settings, [key]: value });
@@ -21,7 +21,7 @@ export function ReservationSettingsForm({ settings, onChange }: { settings: Rese
     update('closures', [...settings.closures, { id: newId(), name: '', from: today, to: today }]);
   }
 
-  return <div className="cms-hospitality-settings">
+  return <div className="cms-hospitality-settings" data-help={help}>
     <section className="cms-hospitality-panel">
       <div className="cms-hospitality-panel-title"><div><h2>{t('Tische')}</h2><p>{t('Gäste erhalten den kleinsten freien Tisch mit genügend Plätzen.')}</p></div>
         <Button disabled={settings.tables.length >= 80} onClick={() => update('tables', [...settings.tables, { id: newId(), name: t('Neuer Tisch'), capacity: 2, active: true }])}><Plus size={16} />{t('Tisch hinzufügen')}</Button></div>

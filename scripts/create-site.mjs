@@ -4,9 +4,10 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createSite } from './lib/scaffold.mjs';
 import { parseFeatures, scaffoldFeatureModules } from './lib/starter-features.mjs';
+import { frontendExamples } from './lib/frontend-examples.mjs';
 
 const switches = new Set([...Object.keys(scaffoldFeatureModules).map(feature => '--' + feature), '--git', '--help']);
-const allowed = new Set(['--name', '--out', '--profile', '--aesthetic', '--brief', '--features', ...switches]);
+const allowed = new Set(['--name', '--out', '--profile', '--aesthetic', '--example', '--brief', '--features', ...switches]);
 const args = {};
 for (let index = 2; index < process.argv.length; index++) {
   const key = process.argv[index];
@@ -15,7 +16,8 @@ for (let index = 2; index < process.argv.length; index++) {
   else { const value = process.argv[++index]; if (!value || value.startsWith('--')) throw new Error(`Wert für ${key} fehlt.`); args[key] = value; }
 }
 if (args['--help']) {
-  console.log('node scripts/create-site.mjs --name "Beispiel GmbH" --out "../beispiel" [--profile services|portfolio|consulting|editorial|creator] [--aesthetic standard|liquid-glass] [--brief briefing.json] [--features ' + Object.keys(scaffoldFeatureModules).join(',') + '] [--git]');
+  console.log('node scripts/create-site.mjs --name "Beispiel GmbH" --out "../beispiel" [--profile services|portfolio|consulting|editorial|creator] [--aesthetic standard|liquid-glass|photo-atlas] [--brief briefing.json] [--features ' + Object.keys(scaffoldFeatureModules).join(',') + '] [--git]');
+  console.log('node scripts/create-site.mjs --example ' + Object.keys(frontendExamples).join('|') + ' --out "../beispiel"');
   process.exit(0);
 }
 if (!args['--out']) throw new Error('--out muss ein neues Projektverzeichnis angeben.');
@@ -31,11 +33,11 @@ for(const [feature,name] of Object.entries(scaffoldFeatureModules)){
 const result = await createSite({
   sourceRoot: fileURLToPath(new URL('../', import.meta.url)), outputDir: args['--out'], brief,
   briefDirectory: args['--brief'] ? path.dirname(path.resolve(args['--brief'])) : process.cwd(),
-  profile: args['--profile'] || 'services',
+  profile: args['--profile'], example: args['--example'],
 });
 if (args['--git']) {
   const git = spawnSync('git', ['init', '-b', 'main'], { cwd: result.directory, encoding: 'utf8', windowsHide: true });
   if (git.status !== 0) throw new Error('Projekt wurde erstellt, Git-Initialisierung ist fehlgeschlagen: ' + git.stderr);
 }
 console.log(JSON.stringify(result, null, 2));
-console.log('Im neuen Projekt: npm ci, npm run setup, npm run dev. Inhalt und Gestaltung anhand von project/brief.json ausarbeiten.');
+console.log('Im neuen Projekt: npm ci, npm run setup, npm run dev. Gestaltung mit project/brief.json und skills/website-starter/references/frontend-directions.md ausarbeiten.');

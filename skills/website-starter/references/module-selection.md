@@ -18,6 +18,7 @@ Die aktuelle Wahrheit ist `template.manifest.json` → `activation` und `docs/fe
 | Interne Teams, Trainings-RSVP, Ergebnisse, private News, Profile und Posteingang | `club-management`. Rollen, geschützte Medien, Gestaltung, Nachrichten und optionale Gerätebenachrichtigungen prüfen. |
 | Interaktive Rugby-Spielzüge, Taktikeditor oder Coaching-Whiteboard | `coach-studio` bei ausdrücklichem Auftrag. Mit Club-Modul kombinieren, wenn Personen oder Teams Freigaben brauchen. Modellzugriff erfordert eigenen Anbieter. |
 | Interaktive 3D-Produktstory mit scrollgesteuerter Verwandlung | `scroll-3d` bei ausdrücklichem Auftrag. Den Baustein auf der gewünschten Seite einfügen und die [3D-Scroll-Abnahme](3d-scroll-stories.md) durchführen. |
+| Flyer, Falzflyer, Aushänge, Postkarten oder Gutscheine selbst gestalten und drucken | `flyer-studio`, wenn das Briefing eigene Drucksachen im CMS verlangt. Standardmäßig aus und unabhängig vom Profil; Vorlagen füllen sich aus Kontakt, Öffnungszeiten, Design und Medienbibliothek; Schriften (OFL) und Grafiken sind enthalten, Fotos kommen nur aus der eigenen Medienbibliothek. Ein Druckauftrag bei einer Druckerei ist nicht Teil des Moduls. |
 | Newsletter, Post-Design oder Social-Versand | Newsletter, Social Studio und Post-Planer getrennt wählen. Eigene autorisierte Konten, SMTP und Queue sind Voraussetzungen für realen Versand. |
 | Shop oder Rechnungen | Ausdrücklicher Auftrag. Shop und Finanzworkflow getrennt beurteilen; Anbieter-Testmodus, Belege und Rechte prüfen. |
 

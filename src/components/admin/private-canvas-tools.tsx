@@ -112,7 +112,7 @@ export function PrivateCanvasTools({ stage, section, selection, lockedContent, l
     action.node.focus({preventScroll:true});
     if (action.kind !== "text") action.node.click();
   }
-  return <div className={styles.tools} ref={root} onKeyDown={event => {
+  return <div className={styles.tools} ref={root} data-canvas-capsule="" onKeyDown={event => {
     if (event.key === "Escape" && panel) { event.preventDefault(); event.stopPropagation(); close(true); }
   }}>
     <div className={styles.bar} role="group" aria-label={en ? "Edit selection" : "Auswahl bearbeiten"}>

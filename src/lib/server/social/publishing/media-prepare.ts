@@ -8,8 +8,9 @@ import {mutateRecord} from '@/lib/db';
 import {MAX_PUBLISHING_MEDIA_BYTES,type PublishingMedia} from '@/lib/social/publishing/model';
 import {PUBLISHING_MEDIA,readStoredPublishingMedia} from './store';
 import {PlannerError,publishingHash,type StoredPublication,type StoredPublishingMedia} from './types';
+import {localDataDirectory} from '@/lib/database-policy';
 
-export function publishingMediaPath(id:string,mimeType:'image/jpeg'|'video/mp4',mode:'local'|'blob'){z.uuid().parse(id);const name=id+(mimeType==='image/jpeg'?'.jpg':'.mp4');return mode==='local'?resolve(process.cwd(),'.data','publishing-media',name):'social-publishing/'+name;}
+export function publishingMediaPath(id:string,mimeType:'image/jpeg'|'video/mp4',mode:'local'|'blob'){z.uuid().parse(id);const name=id+(mimeType==='image/jpeg'?'.jpg':'.mp4');return mode==='local'?resolve(localDataDirectory(),'publishing-media',name):'social-publishing/'+name;}
 function assertMp4Structure(bytes:Buffer){let moov=-1,mdat=-1;function boxes(start:number,end:number,depth=0){if(depth>8)throw new Error();let at=start;while(at+8<=end){let size=bytes.readUInt32BE(at),header=8;if(size===1){if(at+16>end)throw new Error();const large=bytes.readBigUInt64BE(at+8);if(large>BigInt(bytes.length))throw new Error();size=Number(large);header=16;}if(size===0)size=end-at;if(size<header||at+size>end)throw new Error();const type=bytes.toString('ascii',at+4,at+8);if(depth===0&&type==='moov')moov=at;if(depth===0&&type==='mdat')mdat=at;if(type==='edts')throw new Error();if(['moov','trak','mdia','minf','stbl'].includes(type))boxes(at+header,at+size,depth+1);at+=size;}}boxes(0,bytes.length);if(moov<0||mdat<0||moov>mdat||bytes.toString('ascii',4,8)!=='ftyp')throw new Error();}
 export async function validatePublishingVideo(bytes:Buffer){
  if(!bytes.length||bytes.length>MAX_PUBLISHING_MEDIA_BYTES)throw new PlannerError('Bitte ein kurzes H.264-MP4 bis 4 MB vorbereiten.',413);

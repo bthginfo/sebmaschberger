@@ -1,0 +1,169 @@
+{
+  "theme": "flows",
+  "category": "Abläufe & Prozesse",
+  "categoryEn": "Flows & processes",
+  "templates": [
+    {
+      "id": "prozess",
+      "layout": "process",
+      "title": "Vier Schritte zum Bericht.",
+      "titleEn": "Four steps to the report.",
+      "usage": "WANN: Lineare Abläufe mit 3–6 Schritten, ein Schritt pro Klick.",
+      "usageEn": "WHEN: Linear processes with 3–6 steps, one step per click.",
+      "script": "layout: process\neyebrow: Der Ablauf\neyebrow@en: The process\ntitle: Vier Schritte zum Bericht.\ntitle@en: Four steps to the report.\nitems:\n  - icon: devices\n    title: Erfassen\n    title@en: Capture\n    text: Auftragsdaten vor Ort aufnehmen.\n    text@en: Record order data on site.\n  - icon: audit\n    title: Prüfen\n    title@en: Check\n    text: Plausibilität automatisch checken.\n    text@en: Plausibility checked automatically.\n  - icon: verified\n    title: Freigeben\n    title@en: Approve\n    text: Vier-Augen-Prinzip digital.\n    text@en: Four-eyes principle, digital.\n  - icon: doc\n    title: Berichten\n    title@en: Report\n    text: Bericht entsteht auf Knopfdruck.\n    text@en: Report at the push of a button."
+    },
+    {
+      "id": "kreislauf",
+      "layout": "process",
+      "title": "Ein Kreislauf.",
+      "titleEn": "A cycle.",
+      "usage": "WANN: Wiederkehrende Abläufe (PDCA, Feedback-Schleifen). loop: yes schließt den Kreis.",
+      "usageEn": "WHEN: Recurring processes (PDCA, feedback loops). loop: yes closes the circle.",
+      "script": "layout: process\neyebrow: Kontinuierliche Verbesserung\neyebrow@en: Continuous improvement\ntitle: Ein Kreislauf.\ntitle@en: A cycle.\nsubtitle: Und dann wieder von vorn.\nsubtitle@en: And then all over again.\nloop: yes\nrecord: Jede Runde macht den nächsten Durchlauf besser\nrecord@en: Every round makes the next one better\nitems:\n  - icon: target\n    title: Planen\n    title@en: Plan\n    text: Ziele und Kennzahlen festlegen.\n    text@en: Set goals and KPIs.\n  - icon: build\n    title: Umsetzen\n    title@en: Do\n    text: Im Kleinen ausprobieren.\n    text@en: Try it on a small scale.\n  - icon: dashboard\n    title: Messen\n    title@en: Check\n    text: Ergebnisse mit Daten prüfen.\n    text@en: Check results with data.\n  - icon: loop\n    title: Anpassen\n    title@en: Act\n    text: Lernen und Standard setzen.\n    text@en: Learn and set the standard."
+    },
+    {
+      "id": "zeitstrahl",
+      "layout": "timeline",
+      "title": "Vom Pilot zum Standard.",
+      "titleEn": "From pilot to standard.",
+      "usage": "WANN: Historie oder Meilensteine mit Datum (3–6 Punkte). current markiert den heutigen Stand.",
+      "usageEn": "WHEN: History or milestones with dates (3–6 points). current marks where we are today.",
+      "script": "layout: timeline\neyebrow: Meilensteine\neyebrow@en: Milestones\ntitle: Vom Pilot zum Standard.\ntitle@en: From pilot to standard.\nitems:\n  - date: Jan 2026\n    title: Pilotstart\n    title@en: Pilot start\n    text: Drei Standorte, ein Team.\n    text@en: Three sites, one team.\n  - date: Apr 2026\n    title: Erste Ergebnisse\n    title@en: First results\n    text: Zeitersparnis messbar.\n    text@en: Time savings measurable.\n  - date: Jul 2026\n    title: Entscheidung\n    title@en: Decision\n    text: Freigabe für den Rollout.\n    text@en: Go for the rollout.\n  - date: Q4 2026\n    title: Rollout\n    text: Alle Standorte.\n    text@en: All sites.\ncurrent: 3"
+    },
+    {
+      "id": "pfad-mit-stationen",
+      "layout": "custom",
+      "title": "Fünf Etappen.",
+      "titleEn": "Five stages.",
+      "usage": "WANN: Ein Weg mit Etappen, ein leuchtender Punkt wandert auf Klick zur nächsten Station.",
+      "usageEn": "WHEN: A path with stages; a glowing dot moves to the next station on each click.",
+      "script": "layout: custom\neyebrow: Der Weg\neyebrow@en: The path\ntitle: Fünf Etappen.\ntitle@en: Five stages.\nsubtitle: Ein Punkt wandert mit.\nsubtitle@en: A dot travels along.\nhtml: |\n  <div class=\"x-path\">\n    <svg viewBox=\"0 0 1630 520\" aria-hidden=\"true\">\n      <path class=\"x-base\" d=\"M90 380 C 230 380, 300 150, 450 150 S 670 330, 815 330 S 1030 140, 1180 140 S 1400 320, 1540 320\"/>\n      <path class=\"x-progress\" d=\"M90 380 C 230 380, 300 150, 450 150 S 670 330, 815 330 S 1030 140, 1180 140 S 1400 320, 1540 320\"/>\n      <circle class=\"x-halo\" r=\"26\" cx=\"90\" cy=\"380\"/>\n      <circle class=\"x-dot\" r=\"10\" cx=\"90\" cy=\"380\"/>\n    </svg>\n    <div class=\"x-stop\" style=\"left:90px;top:380px\" data-at=\"0\" data-fx=\"pop\"><span class=\"kn-node\"><i data-icon=\"target\"></i></span><div class=\"x-label\"><b><span data-lang=\"de\">Ziel</span><span data-lang=\"en\">Goal</span></b><span><span data-lang=\"de\">Was wollen wir erreichen?</span><span data-lang=\"en\">What do we want to achieve?</span></span></div></div>\n    <div class=\"x-stop is-up\" style=\"left:450px;top:150px\" data-at=\"1\" data-fx=\"pop\"><span class=\"kn-node\"><i data-icon=\"search\"></i></span><div class=\"x-label\"><b><span data-lang=\"de\">Analyse</span><span data-lang=\"en\">Analysis</span></b><span><span data-lang=\"de\">Wo stehen wir heute?</span><span data-lang=\"en\">Where are we today?</span></span></div></div>\n    <div class=\"x-stop\" style=\"left:815px;top:330px\" data-at=\"2\" data-fx=\"pop\"><span class=\"kn-node\"><i data-icon=\"idea\"></i></span><div class=\"x-label\"><b><span data-lang=\"de\">Konzept</span><span data-lang=\"en\">Concept</span></b><span><span data-lang=\"de\">Wie sieht die Lösung aus?</span><span data-lang=\"en\">What does the solution look like?</span></span></div></div>\n    <div class=\"x-stop is-up\" style=\"left:1180px;top:140px\" data-at=\"3\" data-fx=\"pop\"><span class=\"kn-node\"><i data-icon=\"build\"></i></span><div class=\"x-label\"><b>Pilot</b><span><span data-lang=\"de\">Funktioniert es im Alltag?</span><span data-lang=\"en\">Does it work day to day?</span></span></div></div>\n    <div class=\"x-stop\" style=\"left:1540px;top:320px\" data-at=\"4\" data-fx=\"pop\"><span class=\"kn-node\"><i data-icon=\"rocket\"></i></span><div class=\"x-label\"><b>Rollout</b><span><span data-lang=\"de\">Für alle, mit Begleitung.</span><span data-lang=\"en\">For everyone, with support.</span></span></div></div>\n  </div>\ncss: |\n  .x-path { position: relative; width: 1630px; height: 520px; }\n  .x-path > svg { position: absolute; inset: 0; width: 1630px; height: 520px; overflow: visible; }\n  .x-base { fill: none; stroke: rgba(var(--kn-accent-rgb), 0.22); stroke-width: 2; stroke-dasharray: 6 10; }\n  .x-progress { fill: none; stroke: var(--kn-accent); stroke-width: 3; filter: drop-shadow(0 0 8px rgba(var(--kn-accent-rgb), 0.7)); }\n  .x-dot { fill: var(--kn-ink); }\n  .x-halo { fill: rgba(var(--kn-accent-rgb), 0.25); }\n  .x-stop { position: absolute; display: grid; justify-items: center; width: 300px; transform: translate(-50%, -38px); text-align: center; }\n  .x-stop .x-label { display: grid; gap: 6px; margin-top: 14px; }\n  .x-stop.is-up { transform: translate(-50%, calc(-100% + 38px)); }\n  .x-stop.is-up .kn-node { order: 2; }\n  .x-stop.is-up .x-label { order: 1; margin: 0 0 14px; }\n  .x-label b { font-size: 27px; }\n  .x-label > span { color: var(--kn-soft); font-size: 19px; line-height: 1.35; }\njs: |\n  const path = kit.$('.x-progress');\n  const dot = kit.$('.x-dot');\n  const halo = kit.$('.x-halo');\n  const total = path.getTotalLength();\n  const stations = [[90, 380], [450, 150], [815, 330], [1180, 140], [1540, 320]];\n  const stops = [0];\n  for (let s = 1; s < stations.length; s += 1) {\n    let best = stops[s - 1];\n    let bestDistance = Infinity;\n    for (let l = stops[s - 1]; l <= total; l += 2) {\n      const p = path.getPointAtLength(l);\n      const d = Math.hypot(p.x - stations[s][0], p.y - stations[s][1]);\n      if (d < bestDistance) {\n        bestDistance = d;\n        best = l;\n      }\n    }\n    stops.push(best);\n  }\n  path.style.strokeDasharray = `${total}`;\n  let shown = 0;\n  const place = length => {\n    const p = path.getPointAtLength(length);\n    for (const c of [dot, halo]) {\n      c.setAttribute('cx', p.x);\n      c.setAttribute('cy', p.y);\n    }\n    path.style.strokeDashoffset = `${total - length}`;\n  };\n  place(0);\n  kit.onBuild(build => {\n    const target = stops[Math.max(0, Math.min(build, stops.length - 1))];\n    const from = shown;\n    shown = target;\n    kit.tween(1100, t => place(from + (target - from) * t));\n  });"
+    },
+    {
+      "id": "pyramide",
+      "layout": "pyramid",
+      "title": "Alles baut aufeinander auf.",
+      "titleEn": "Everything builds on each other.",
+      "usage": "WANN: Ebenen, die aufeinander aufbauen (3–5). items von der Spitze zur Basis.",
+      "usageEn": "WHEN: Layers that build on each other (3–5). items from top to base.",
+      "script": "layout: pyramid\neyebrow: Aufbau\neyebrow@en: Structure\ntitle: Alles baut aufeinander auf.\ntitle@en: Everything builds on each other.\nsubtitle: Von unten nach oben.\nsubtitle@en: From the bottom up.\nitems:\n  - title: Vision\n    text: Wohin wir wollen\n    text@en: Where we want to go\n  - title: Strategie\n    title@en: Strategy\n    text: Wie wir dahin kommen\n    text@en: How we get there\n  - title: Prozesse\n    title@en: Processes\n    text: Was wir täglich tun\n    text@en: What we do every day\n  - title: Daten\n    title@en: Data\n    text: Worauf alles beruht\n    text@en: What everything rests on"
+    },
+    {
+      "id": "orbit",
+      "layout": "orbit",
+      "title": "Alles hängt zusammen.",
+      "titleEn": "Everything is connected.",
+      "usage": "WANN: Ein Kern mit Bereichen drumherum – Ökosysteme, Plattformen, Stakeholder (3–8 Stationen).",
+      "usageEn": "WHEN: A core with areas around it – ecosystems, platforms, stakeholders (3–8 stations).",
+      "script": "layout: orbit\neyebrow: Ein System\neyebrow@en: One system\ntitle: Alles hängt zusammen.\ntitle@en: Everything is connected.\nsubtitle: Sechs Bereiche, ein Kern.\nsubtitle@en: Six areas, one core.\nlead: Die gemeinsame Datenbasis verbindet alle Bereiche – jede Änderung ist überall sofort sichtbar.\nlead@en: The shared data base connects every area – each change is visible everywhere at once.\ncore: Datenbasis\ncore@en: Data base\ncoreicon: database\nitems:\n  - icon: devices\n    title: Erfassung\n    title@en: Capture\n  - icon: checklist\n    title: Bearbeitung\n    title@en: Processing\n  - icon: doc\n    title: Bericht\n    title@en: Report\n  - icon: euro\n    title: Abrechnung\n    title@en: Billing\n  - icon: folder\n    title: Archiv\n    title@en: Archive\n  - icon: dashboard\n    title: Steuerung\n    title@en: Control"
+    },
+    {
+      "id": "fluss-szene",
+      "layout": "custom",
+      "title": "Drei Stationen.",
+      "titleEn": "Three stations.",
+      "usage": "WANN: Input → Verarbeitung → Ergebnis mit pulsierendem Kern und fließenden Linien.",
+      "usageEn": "WHEN: Input → processing → result with a pulsing core and flowing lines.",
+      "script": "layout: custom\neyebrow: Vom Input zum Ergebnis\neyebrow@en: From input to result\ntitle: Drei Stationen.\ntitle@en: Three stations.\nsubtitle: Ein durchgehender Fluss.\nsubtitle@en: One continuous flow.\nhtml: |\n  <div class=\"x-scene\">\n    <svg class=\"x-beams\" viewBox=\"0 0 1630 420\" data-at=\"1\" data-fx=\"draw\" aria-hidden=\"true\">\n      <path d=\"M380 210 C 500 210, 560 210, 690 210\"/>\n      <path d=\"M940 210 C 1070 210, 1130 210, 1250 210\"/>\n    </svg>\n    <svg class=\"x-flow\" viewBox=\"0 0 1630 420\" data-at=\"2\" data-fx=\"fade\" aria-hidden=\"true\">\n      <path class=\"kn-dash\" d=\"M380 210 C 500 210, 560 210, 690 210\"/>\n      <path class=\"kn-dash\" d=\"M940 210 C 1070 210, 1130 210, 1250 210\"/>\n    </svg>\n    <div class=\"kn-card x-a\" data-at=\"0\" data-fx=\"left\">\n      <span class=\"kn-icon-tile\"><i data-icon=\"devices\"></i></span>\n      <h3><span data-lang=\"de\">Termin vor Ort</span><span data-lang=\"en\">Visit on site</span></h3>\n      <p><span data-lang=\"de\">Daten entstehen direkt beim Kunden.</span><span data-lang=\"en\">Data is created right at the customer’s site.</span></p>\n    </div>\n    <div class=\"x-core\" data-at=\"1\" data-fx=\"pop\" style=\"--d:300ms\">\n      <span class=\"kn-icon-tile is-lg is-solid kn-pulse\"><i data-icon=\"hub\"></i></span>\n      <b><span data-lang=\"de\">Plattform</span><span data-lang=\"en\">Platform</span></b>\n      <span class=\"kn-small\"><span data-lang=\"de\">Ein Datenbestand</span><span data-lang=\"en\">One data set</span></span>\n    </div>\n    <div class=\"kn-card is-accent x-c\" data-at=\"2\" data-fx=\"right\">\n      <span class=\"kn-icon-tile\"><i data-icon=\"doc\"></i></span>\n      <h3><span data-lang=\"de\">Bericht</span><span data-lang=\"en\">Report</span></h3>\n      <p><span data-lang=\"de\">Fertig, sobald der Termin endet.</span><span data-lang=\"en\">Ready when the visit ends.</span></p>\n    </div>\n  </div>\ncss: |\n  .x-scene { position: relative; height: 100%; }\n  .x-beams, .x-flow { position: absolute; top: 40px; left: 0; width: 1630px; height: 420px; overflow: visible; }\n  .x-beams path { fill: none; stroke: rgba(var(--kn-accent-rgb), 0.35); stroke-width: 2; }\n  .x-flow path { fill: none; stroke: var(--kn-accent); stroke-width: 3; }\n  .x-a, .x-c { position: absolute; top: 110px; width: 380px; }\n  .x-a { left: 0; }\n  .x-c { right: 0; }\n  .x-core { position: absolute; top: 150px; left: 50%; display: grid; justify-items: center; gap: 14px; width: 260px; text-align: center; transform: translateX(-50%); }\n  .x-core b { font-size: 30px; }"
+    },
+    {
+      "id": "pdca-zyklus",
+      "layout": "cycle",
+      "title": "Ein Kreislauf, der nie aufhört.",
+      "titleEn": "A cycle that never stops.",
+      "usage": "WANN: Wiederkehrende Abläufe, die in sich geschlossen sind (PDCA, Lebenszyklus, Feedback-Schleife). 3–6 Stationen, Pfeile erscheinen Klick für Klick.",
+      "usageEn": "WHEN: Recurring processes that close on themselves (PDCA, life cycle, feedback loop). 3–6 stations, arrows appear click by click.",
+      "script": "layout: cycle\neyebrow: Kontinuierliche Verbesserung\neyebrow@en: Continuous improvement\ntitle: Ein Kreislauf, der nie aufhört.\ntitle@en: A cycle that never stops.\ncore: PDCA\ncoreicon: loop\nitems:\n  - icon: target\n    title: Planen\n    title@en: Plan\n    text: Ziel und Maßnahme festlegen\n    text@en: Define goal and measure\n  - icon: build\n    title: Umsetzen\n    title@en: Do\n    text: Im Kleinen ausprobieren\n    text@en: Try it on a small scale\n  - icon: search\n    title: Prüfen\n    title@en: Check\n    text: Wirkung messen\n    text@en: Measure the effect\n  - icon: verified\n    title: Handeln\n    title@en: Act\n    text: Standard setzen\n    text@en: Make it the standard"
+    },
+    {
+      "id": "lebenszyklus",
+      "layout": "cycle",
+      "title": "Sechs Phasen, ein Produkt.",
+      "titleEn": "Six phases, one product.",
+      "usage": "WANN: Zeigen, an welchen Stellen eines Zyklus wir begleiten. Bis zu sechs Stationen ohne Text wirken ruhiger.",
+      "usageEn": "WHEN: Show where in a cycle we support. Up to six stations without text look calmer.",
+      "script": "layout: cycle\neyebrow: Produktlebenszyklus\neyebrow@en: Product life cycle\ntitle: Sechs Phasen, ein Produkt.\ntitle@en: Six phases, one product.\ncore: Ein Produkt\ncore@en: One product\ncoreicon: box\nitems:\n  - icon: idea\n    title: Entwicklung\n    title@en: Development\n  - icon: rocket\n    title: Markteinführung\n    title@en: Launch\n  - icon: factory\n    title: Produktion\n    title@en: Production\n  - icon: truck\n    title: Betrieb\n    title@en: Operation\n  - icon: tools\n    title: Wartung\n    title@en: Maintenance\n  - icon: recycle\n    title: Recycling\n    title@en: Recycling"
+    },
+    {
+      "id": "reifegradmodell",
+      "layout": "stairs",
+      "title": "Wir stehen auf Stufe zwei.",
+      "titleEn": "We are on level two.",
+      "usage": "WANN: Reifegrad- oder Stufenmodelle mit „Wir sind hier“. current setzt die aktuelle Stufe, todaylabel den Text der Markierung.",
+      "usageEn": "WHEN: Maturity or level models with “we are here”. current sets the current level, todaylabel the marker text.",
+      "script": "layout: stairs\neyebrow: Reifegrad\neyebrow@en: Maturity\ntitle: Wir stehen auf Stufe zwei.\ntitle@en: We are on level two.\ncurrent: 2\nitems:\n  - title: Papier\n    title@en: Paper\n    text: Formulare und Ordner\n    text@en: Forms and binders\n  - title: Digitalisiert\n    title@en: Digitised\n    text: PDF und E-Mail\n    text@en: PDF and email\n  - title: Vernetzt\n    title@en: Connected\n    text: Eine Plattform für alle\n    text@en: One platform for all\n  - title: Automatisiert\n    title@en: Automated\n    text: Regeln prüfen mit\n    text@en: Rules check along\n  - title: Vorausschauend\n    title@en: Predictive\n    text: Daten warnen früh\n    text@en: Data warns early"
+    },
+    {
+      "id": "organigramm",
+      "layout": "tree",
+      "title": "Klare Rollen, kurze Wege.",
+      "titleEn": "Clear roles, short paths.",
+      "usage": "WANN: Hierarchien und Zuständigkeiten: Organigramm, Projektstruktur, Zielbaum. Ein Kern (core) und bis zu fünf Äste, features werden zur Liste unter jedem Ast.",
+      "usageEn": "WHEN: Hierarchies and responsibilities: org chart, project structure, goal tree. One core and up to five branches, features become a list under each branch.",
+      "script": "layout: tree\neyebrow: Projektorganisation\neyebrow@en: Project organisation\ntitle: Klare Rollen, kurze Wege.\ntitle@en: Clear roles, short paths.\ncore: Lenkungskreis\ncore@en: Steering committee\ncoreicon: team\ncenterlabel: entscheidet monatlich\ncenterlabel@en: decides monthly\nitems:\n  - icon: person\n    title: Projektleitung\n    title@en: Project lead\n    text: Vorname Nachname\n    text@en: First name Last name\n    features: Planung | Budget\n  - icon: code\n    title: Technik\n    title@en: Technology\n    text: Vorname Nachname\n    text@en: First name Last name\n    features: Plattform | Schnittstellen\n  - icon: audit\n    title: Fachbereich\n    title@en: Business\n    text: Vorname Nachname\n    text@en: First name Last name\n    features: Prozesse | Anforderungen\n  - icon: school\n    title: Change\n    title@en: Change\n    text: Vorname Nachname\n    text@en: First name Last name\n    features: Schulung | Kommunikation"
+    },
+    {
+      "id": "projektstatus",
+      "layout": "progress",
+      "title": "Vier Arbeitspakete, ein Engpass.",
+      "titleEn": "Four workstreams, one bottleneck.",
+      "usage": "WANN: Statusbericht für Lenkungskreise. Ein Balken je Arbeitspaket, state als Ampel (grün/gelb/rot oder im Plan/Achtung/kritisch).",
+      "usageEn": "WHEN: Status report for steering committees. One bar per workstream, state as a traffic light (green/amber/red or on track/at risk/critical).",
+      "script": "layout: progress\neyebrow: Projektstatus\neyebrow@en: Project status\ntitle: Vier Arbeitspakete, ein Engpass.\ntitle@en: Four workstreams, one bottleneck.\nitems:\n  - title: Plattform\n    title@en: Platform\n    text: Release 2 ist live\n    text@en: Release 2 is live\n    value: 85 %\n    state: grün\n    state@en: green\n  - title: Datenmigration\n    title@en: Data migration\n    text: 3 von 5 Systemen\n    text@en: 3 of 5 systems\n    value: 60 %\n    state: gelb\n    state@en: amber\n  - title: Schulungen\n    title@en: Training\n    text: Termine geplant\n    text@en: Dates scheduled\n    value: 40 %\n    state: grün\n    state@en: green\n  - title: Schnittstellen\n    title@en: Interfaces\n    text: Partner liefert spät\n    text@en: Partner delivers late\n    value: 25 %\n    state: rot\n    state@en: red"
+    },
+    {
+      "id": "vorgehen-methodik",
+      "layout": "textcols",
+      "title": "So sind wir vorgegangen.",
+      "titleEn": "How we went about it.",
+      "usage": "WANN: Vorgehen oder Methodik in nummerierten Absätzen – wenn Text wichtiger ist als ein Ablaufdiagramm.",
+      "usageEn": "WHEN: Approach or method in numbered paragraphs – when text matters more than a flow diagram.",
+      "script": "layout: textcols\neyebrow: Methodik\neyebrow@en: Method\ntitle: So sind wir vorgegangen.\ntitle@en: How we went about it.\nnumbered: yes\nrows: yes\nitems:\n  - title: Interviews\n    title@en: Interviews\n    text: 24 Gespräche mit Mitarbeitenden und Kunden an drei Standorten.\n    text@en: 24 conversations with staff and customers at three sites.\n  - title: Prozessanalyse\n    title@en: Process analysis\n    text: Jeden Schritt vom Auftrag bis zur Rechnung aufgenommen und gemessen.\n    text@en: Every step from order to invoice mapped and measured.\n  - title: Pilot\n    title@en: Pilot\n    text: Sechs Monate digitaler Betrieb mit wöchentlichem Feedback.\n    text@en: Six months of digital operation with weekly feedback.\n  - title: Auswertung\n    title@en: Evaluation\n    text: Kennzahlen vorher und nachher, ergänzt um eine Befragung aller Beteiligten.\n    text@en: Metrics before and after, complemented by a survey of everyone involved."
+    },
+    {
+      "id": "phasen-mit-querschnitt",
+      "layout": "phases",
+      "title": "So entstehen bessere Lösungen.",
+      "titleEn": "How we create better solutions.",
+      "usage": "WANN: Phasen eines Vorgehens mit einer Tätigkeit, die alle Phasen begleitet (bandtitle + band).",
+      "usageEn": "WHEN: Phases of a process plus one activity that runs through all of them (bandtitle + band).",
+      "script": "layout: phases\neyebrow: Unser Vorgehen\neyebrow@en: Our process\ntitle: So entstehen bessere Lösungen.\ntitle@en: How we create better solutions.\nitems:\n  - icon: search\n    title: Verstehen\n    title@en: Understand\n  - icon: compass\n    title: Erkunden\n    title@en: Explore\n  - icon: edit\n    title: Gestalten\n    title@en: Design\n  - icon: checklist\n    title: Testen\n    title@en: Test\n  - icon: loop\n    title: Verbessern\n    title@en: Improve\nbandtitle: UX Research\nband:\n  - title: Studien planen\n    title@en: Plan studies\n  - title: Forschen\n    title@en: Conduct research\n  - title: Erkenntnisse teilen\n    title@en: Share findings\ncaption: Research begleitet jede Entscheidung im ganzen Zyklus.\ncaption@en: Research informs decisions throughout the cycle."
+    },
+    {
+      "id": "projekt-wo-wir-stehen",
+      "layout": "phases",
+      "title": "Wo das Projekt heute steht.",
+      "titleEn": "Where the project stands today.",
+      "usage": "WANN: Wo ein Projekt steht – erledigte Phasen mit Haken, die aktuelle hervorgehoben (current: Nummer der Phase).",
+      "usageEn": "WHEN: Where a project stands – finished phases ticked, the current one highlighted (current: number of the phase).",
+      "script": "layout: phases\neyebrow: Projektstatus\neyebrow@en: Project status\ntitle: Wo das Projekt heute steht.\ntitle@en: Where the project stands today.\ncurrent: 3\nitems:\n  - icon: search\n    title: Analyse\n    title@en: Analysis\n    text: Jan – Feb\n  - icon: idea\n    title: Konzept\n    title@en: Concept\n    text: März\n    text@en: March\n  - icon: rocket\n    title: Pilot\n    text: 3 Standorte, bis Juni\n    text@en: 3 sites, until June\n  - icon: globe\n    title: Rollout\n    text: ab Q3\n    text@en: from Q3\n  - icon: settings\n    title: Betrieb\n    title@en: Operation\n    text: ab 2027\n    text@en: from 2027\ncaption: Nächster Meilenstein – Go/No-Go für den Rollout am 30. Juni.\ncaption@en: Next milestone – go/no-go for the rollout on 30 June."
+    },
+    {
+      "id": "vier-phasen-mit-text",
+      "layout": "phases",
+      "title": "Von der Anfrage zum Ergebnis.",
+      "titleEn": "From request to result.",
+      "usage": "WANN: Ein Ablauf für Kunden in drei bis sechs Phasen, je mit einem kurzen Satz.",
+      "usageEn": "WHEN: A customer-facing process in three to six phases, each with one short sentence.",
+      "script": "layout: phases\neyebrow: Ablauf\neyebrow@en: How it works\ntitle: Von der Anfrage zum Ergebnis.\ntitle@en: From request to result.\nitems:\n  - icon: mail\n    title: Anfrage\n    title@en: Request\n    text: Online in fünf Minuten – mit Angebot am selben Tag.\n    text@en: Online in five minutes – quote the same day.\n  - icon: calendar\n    title: Termin\n    title@en: Meeting\n    text: Termin nach Wahl, vor Ort oder remote.\n    text@en: Date of your choice, on site or remote.\n  - icon: idea\n    title: Konzept\n    title@en: Concept\n    text: Ergebnisse mit Begründung und Empfehlung.\n    text@en: Results with reasons and advice.\n  - icon: checkCircle\n    title: Umsetzung\n    title@en: Delivery\n    text: Digital dokumentiert und jederzeit nachvollziehbar.\n    text@en: Documented digitally and traceable at any time."
+    },
+    {
+      "id": "verstehen-vor-bauen",
+      "layout": "pipeline",
+      "title": "Verstehen, bevor wir bauen.",
+      "titleEn": "Understand before you build.",
+      "usage": "WANN: Von Methoden über Erkenntnisse zu einem Ergebnis – Listen mit Pfeilen, das Ergebnis hervorgehoben.",
+      "usageEn": "WHEN: From methods via insights to one result – lists with arrows, the result highlighted.",
+      "script": "layout: pipeline\neyebrow: Research\ntitle: Verstehen, bevor wir bauen.\ntitle@en: Understand before you build.\nitems:\n  - icon: chat\n    title: Wie wir lernen\n    title@en: How we learn\n    text: |\n      - Interviews\n      - Beobachtung\n      - Tests\n    text@en: |\n      - Interviews\n      - Observation\n      - Testing\n  - icon: insights\n    title: Was wir lernen\n    title@en: What we learn\n    text: |\n      - Bedürfnisse\n      - Hürden\n      - Erkenntnisse\n    text@en: |\n      - Needs\n      - Pain points\n      - Insights\nresulticon: compass\nresult: Entscheidungen\nresult@en: Decisions\nresulttext: Wählen, was sich ändert\nresulttext@en: Choose what to change"
+    },
+    {
+      "id": "messwert-zur-massnahme",
+      "layout": "pipeline",
+      "title": "Von Messwerten zur Maßnahme.",
+      "titleEn": "From readings to action.",
+      "usage": "WANN: Drei Verarbeitungsstufen, die zu einer Maßnahme führen – Daten, Analyse, Bewertung, Handlung.",
+      "usageEn": "WHEN: Three processing stages that lead to one action – data, analysis, assessment, action.",
+      "script": "layout: pipeline\neyebrow: Vorausschauende Wartung\neyebrow@en: Predictive maintenance\ntitle: Von Messwerten zur Maßnahme.\ntitle@en: From readings to action.\nitems:\n  - icon: sensor\n    title: Erfassen\n    title@en: Capture\n    text: |\n      - Sensoren\n      - Wartungsprotokolle\n      - Fotos\n    text@en: |\n      - Sensors\n      - Maintenance logs\n      - Photos\n  - icon: insights\n    title: Auswerten\n    title@en: Analyse\n    text: |\n      - Trends\n      - Abweichungen\n      - Muster\n    text@en: |\n      - Trends\n      - Deviations\n      - Patterns\n  - icon: warning\n    title: Bewerten\n    title@en: Assess\n    text: |\n      - Risiko\n      - Dringlichkeit\n      - Kosten\n    text@en: |\n      - Risk\n      - Urgency\n      - Cost\nresulticon: tools\nresult: Gezielt warten\nresult@en: Targeted maintenance\nresulttext: Eingreifen, bevor etwas ausfällt\nresulttext@en: Act before something fails"
+    }
+  ]
+}

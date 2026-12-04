@@ -4,6 +4,7 @@ import { hasBilingualHomepage, languageForSlug, localeForSlug } from '../site-la
 import { defaultDesign } from '../section-library';
 import { applyRouteTemplate } from '../route-templates';
 import { routeTemplateKeyForPath, SHOP_SEARCH_SLUG, SHOP_SEARCH_EN_SLUG, type RouteTemplateKey } from '../route-template-keys';
+import { searchTitle } from '../search-readiness.mjs';
 
 export const productSlug = (product: Pick<CommerceProduct, 'slug'>, language: SiteLanguage = 'de') =>
   (language === 'en' ? 'en/shop/product/' : 'shop/produkt/') + product.slug;
@@ -89,7 +90,7 @@ export function resolveShopPage(content: WebsiteContent, slug: string, search = 
   };
   const page: PageContent = {
     id: slug, slug, title, locale: localeForSlug(slug), translationKey, sections: [body],
-    seo: { title: title + ' | ' + content.config.name, description: description.slice(0, 320), image, noindex }
+    seo: { title: searchTitle('', title, content.config.name), description: description.slice(0, 320), image, noindex }
   };
   return applyRouteTemplate(page, content.templates?.[key as RouteTemplateKey], slot => [{
     ...slot, id: preview ? slot.id : body.id,

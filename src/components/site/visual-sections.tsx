@@ -162,8 +162,12 @@ export function SceneSequence({ items, editable, motion, media, copy }: ItemsPro
       if (!host || !scene || !host.hasAttribute("data-pinned")) return;
       const distance = host.offsetHeight - scene.offsetHeight;
       const position = clamp01(-host.getBoundingClientRect().top / Math.max(1, distance)) * (panels.length - 1 + lastSceneHold);
+      // Copy leaves first, then the picture slides away, so no headline is ever cut by the stage edge.
+      // The last scene is the resting end state: it stays in place while the stage releases.
       for (const [index, panel] of panels.entries()) {
-        panel.style.setProperty("--scene-exit", String(clamp01((position - index - .36) / .64)));
+        const last = index === panels.length - 1;
+        panel.style.setProperty("--scene-fade", String(last ? 0 : clamp01((position - index - .14) / .2)));
+        panel.style.setProperty("--scene-exit", String(last ? 0 : clamp01((position - index - .36) / .64)));
       }
     }
     function request() {
@@ -303,7 +307,7 @@ export function WorkflowDemo({ items, editable, motion, language = "de", media, 
       <span>{current + 1} / {items.length}</span>
       <div className="ws-workflow-actions">
         {canPlay && <button type="button" onClick={togglePlayback}>{running ? <Pause size={16} /> : <Play size={16} />}{running ? text.pause : text.play}</button>}
-        <button type="button" aria-label={text.next} onClick={() => select((current + 1) % items.length)}><ArrowRight size={16} /><span className="ws-workflow-next-label">{text.next}</span><span className="ws-workflow-next-short">{text.compactNext}</span></button>
+        <button type="button" onClick={() => select((current + 1) % items.length)}><ArrowRight size={16} aria-hidden="true" /><span className="ws-workflow-next-label">{text.next}</span><span className="ws-workflow-next-short">{text.compactNext}</span></button>
         <button type="button" className="ws-workflow-reset" aria-label={text.reset} onClick={() => select(0)}><RotateCcw size={16} /></button>
       </div>
     </div>}

@@ -27,14 +27,15 @@
 .cms-preview-scaled-space{position:relative;min-height:100px}
 .cms-preview-scaled-space>.cms-preview-document{position:absolute;inset:0 auto auto 0;will-change:auto}
 .cms-preview-scale-tools{position:sticky;top:-20px;left:0;width:min(100%,600px);display:flex;align-items:center;gap:6px;background:#f4f6f0;padding:7px 9px;border:1px solid #d4decc;border-radius:7px;margin:0 0 12px;z-index:95;color:#3e5a36}
-.cms-preview-scale-tools>span{font-size:11px;margin-right:auto}
-.cms-preview-scale-tools>button{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:8px;border:0;border-radius:4px;background:transparent;color:#35582e;min-height:34px}
+.cms-preview-scale-tools>span{font-size:12px;margin-right:auto}
+.cms-preview-scale-tools>button{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:8px;border:0;border-radius:4px;background:transparent;color:#35582e;min-height:34px}
 .cms-preview-scale-tools>button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #142b2715}
 .cms-preview-scaled-space .cms-canvas-section-toolbar,.cms-preview-scaled-space .cms-canvas-item-toolbar{transform:scale(var(--cms-preview-inverse-scale,1));transform-origin:top right;max-width:calc((100% - 16px)/var(--cms-preview-inverse-scale,1))}
+.cms-preview-scaled-space .cms-canvas-derived{transform:scale(var(--cms-preview-inverse-scale,1));transform-origin:top left;max-width:min(460px,calc((100% - 16px)/var(--cms-preview-inverse-scale,1)))}
 .cms-canvas-editor:has([contenteditable="true"]:focus) .cms-canvas-overlay{opacity:0;pointer-events:none}
 .cms-blog-view{min-height:100%;height:100%}
 @media(max-width:900px){.cms-palette-workspace{grid-template-columns:1fr}.cms-palette-live-preview{position:static}.cms-palette-presets{grid-template-columns:repeat(3,minmax(0,1fr))}.cms-palette-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.cms-palette-presets{grid-template-columns:repeat(2,minmax(0,1fr))}.cms-palette-fields{grid-template-columns:1fr}.cms-preview-scale-tools{top:-12px;gap:3px;padding:5px}.cms-preview-scale-tools>span{font-size:10px}.cms-preview-scale-tools>button{font-size:10px}.cms-tabs button,.cms-editor-mobile-tabs button,.cms-blog-editor-mobile-tabs button{min-height:44px}}
+@media(max-width:600px){.cms-palette-presets{grid-template-columns:repeat(2,minmax(0,1fr))}.cms-palette-fields{grid-template-columns:1fr}.cms-preview-scale-tools{top:-12px;gap:3px;padding:5px}.cms-preview-scale-tools>span{font-size:12px}.cms-preview-scale-tools>button{font-size:12px}.cms-tabs button,.cms-editor-mobile-tabs button,.cms-blog-editor-mobile-tabs button{min-height:44px}}
 
 /* Closed mobile navigation must leave the focus order and accessibility tree. */
 @media (max-width: 1180px) {
@@ -47,7 +48,7 @@
 }
 
 .cms-visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-.cms-preview-zoom-hint { max-width:560px; margin:0 0 12px; color:var(--cms-muted); font-size:11px; line-height:1.6; }
+.cms-preview-zoom-hint { max-width:560px; margin:0 0 12px; color:var(--cms-muted); font-size:12px; line-height:1.6; }
 .cms-preview-scale-tools { flex-wrap:wrap; }
 .ws-site-editable .ws-editable-text { min-height:28px; }
 .ws-site-editable span.ws-editable-text { display:inline-block; }
@@ -60,7 +61,7 @@
 .cms-link-picker-trigger > svg { flex:0 0 auto; color:#47623e; }
 .cms-link-picker-trigger > span { display:grid; gap:4px; flex:1; min-width:0; overflow-wrap:anywhere; }
 .cms-link-picker-trigger strong { font-size:12px; font-weight:550; line-height:1.5; }
-.cms-link-picker-trigger small { color:var(--cms-muted); font-size:10px; line-height:1.5; }
+.cms-link-picker-trigger small { color:var(--cms-muted); font-size:12px; line-height:1.5; }
 .cms-link-target-modes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-bottom:22px; }
 .cms-link-target-modes > button { display:flex; align-items:center; justify-content:center; gap:7px; min-height:44px; padding:10px 8px; border:1px solid #d5ded1; border-radius:6px; background:#fff; color:#39513b; font-size:12px; }
 .cms-link-target-modes > button[aria-pressed=true] { background:#edf4e3; color:#264d2c; border-color:#739156; box-shadow:inset 0 0 0 1px #739156; }
@@ -72,14 +73,14 @@
 .cms-link-target-pages > button[aria-pressed=true],.cms-link-target-sections > button[aria-pressed=true] { border-color:#557c3d; background:#f0f6e7; box-shadow:inset 0 0 0 1px #557c3d; }
 .cms-link-target-pages > button > span:nth-child(2),.cms-link-target-sections > button > span:nth-child(2) { display:grid; flex:1; gap:4px; min-width:0; overflow-wrap:anywhere; }
 .cms-link-target-pages strong,.cms-link-target-sections strong { font-size:13px; font-weight:550; line-height:1.5; }
-.cms-link-target-pages small,.cms-link-target-sections small { color:var(--cms-muted); font-size:11px; line-height:1.55; }
+.cms-link-target-pages small,.cms-link-target-sections small { color:var(--cms-muted); font-size:12px; line-height:1.55; }
 .cms-link-target-pages > button > svg,.cms-link-target-sections > button > svg { flex:0 0 auto; color:#426338; }
 .cms-link-page-image { display:grid; place-items:center; width:56px; height:48px; flex:0 0 56px; overflow:hidden; border-radius:4px; background:#eaf0e3; color:#48663b; }
 .cms-link-page-image img { display:block; width:100%; height:100%; object-fit:cover; }
 .cms-link-section-number { display:grid; place-items:center; width:32px; height:32px; flex:0 0 32px; border:1px solid #d2deca; border-radius:5px; color:#3c5e31; font-size:12px; }
 .cms-link-choose-section { width:100%; margin-top:14px; white-space:normal; text-align:left; justify-content:flex-start; line-height:1.5; }
 .cms-link-target-preview { display:grid; gap:5px; padding:13px 14px; margin-top:20px; background:#f4f6f0; border:1px solid #dce4d4; border-radius:6px; }
-.cms-link-target-preview > span { color:var(--cms-muted); font-size:11px; }
+.cms-link-target-preview > span { color:var(--cms-muted); font-size:12px; }
 .cms-link-target-preview > strong { font-size:12px; font-weight:500; line-height:1.6; overflow-wrap:anywhere; }
 .cms-link-target-content > .cms-notice { margin-top:16px; }
 .cms-link-empty { margin:12px 0; color:var(--cms-muted); font-size:13px; line-height:1.7; }
@@ -87,7 +88,7 @@
 .cms-link-none p { max-width:40ch; margin:0; font-size:13px; line-height:1.75; }
 @media(max-width:420px) {
   .cms-link-target-modes { gap:6px; }
-  .cms-link-target-modes > button { gap:5px; padding:10px 4px; font-size:11px; }
+  .cms-link-target-modes > button { gap:5px; padding:10px 4px; font-size:12px; }
   .cms-link-page-image { width:43px; height:43px; flex-basis:43px; }
   .cms-link-target-pages > button,.cms-link-target-sections > button { gap:10px; padding-inline:10px; }
 }
@@ -97,7 +98,32 @@
 @media(max-width:760px){.cms-inquiry-work :is(input,select,textarea){font-size:16px;min-height:44px}.cms-conflict .cms-button{width:100%}.central-editor-notice .cms-button{flex:1}}
 
 .cms-canvas-editor [data-content-link]{position:relative}
-.cms-canvas-link{position:absolute;z-index:5;inset:-12px -12px auto auto;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #c4d2c4;background:#fff;color:#183228;cursor:pointer;box-shadow:0 2px 10px #142b2720;transform:scale(var(--cms-preview-inverse-scale,1));transform-origin:top right}
-.cms-canvas-link:focus-visible{outline:2px solid #548038}
+/* Link grip of buttons and links in the canvas (ContentLink in editable.tsx). It sits inside the design, so colours and
+   the icon are pinned against the designs' button rules (a white icon on the white grip looked empty). It sits on the
+   link's upper right corner, not on the label, and the link may overflow its box while it carries the grip. */
+.cms-canvas-editor .ws-site [data-content-link]:has(> .cms-canvas-link){overflow:visible!important}
+.cms-canvas-editor .ws-site .cms-canvas-link{position:absolute;z-index:6;inset:0 0 auto auto;display:grid;place-items:center;width:28px;height:28px;min-width:0;min-height:0;margin:0;padding:0;border-radius:50%;border:1px solid var(--cms-line-strong,#b9c1cc)!important;background:var(--cms-surface,#fff)!important;color:var(--cms-accent-text,#2b64c3)!important;font-size:0;line-height:0;opacity:1;visibility:visible;cursor:pointer;box-shadow:0 1px 2px #0000001f,0 3px 10px #00000030;transform:translate(50%,-60%) scale(var(--cms-preview-inverse-scale,1));transform-origin:center}
+/* Like the image chips: grips show in the selected section, under the pointer and with focus, so the rest of the page reads like the website. */
+.cms-canvas-editor .ws-site .ws-editable-section:not(.ws-section-selected):not(:hover):not(:focus-within) .cms-canvas-link{visibility:hidden!important}
+.cms-canvas-editor .ws-site .cms-canvas-link::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.cms-canvas-editor .ws-site .cms-canvas-link > svg{display:block;width:15px;height:15px;margin:0;color:inherit!important;stroke:currentColor!important;fill:none!important;opacity:1;transform:none;filter:none}
+.cms-canvas-editor .ws-site .cms-canvas-link:hover{border-color:transparent!important;background:var(--cms-accent,#2b64c3)!important;color:var(--cms-on-accent,#fff)!important}
+.cms-canvas-editor .ws-site .cms-canvas-link:focus-visible{outline:2px solid var(--cms-ring,var(--cms-accent,#2b64c3));outline-offset:2px}
 .cms-library-groups{display:grid;gap:22px}.cms-library-group>h3{margin:0 0 10px;font-size:14px}.cms-appearance-fields{margin:10px 0}
-@media(max-width:1000px){.cms-device-switch .cms-icon-button,.cms-preview-scale-tools>button{min-width:44px;min-height:44px}.cms-preview-bar{flex-wrap:wrap}.cms-canvas-link{width:44px;height:44px}}
+@media(max-width:1000px){.cms-app--glass .cms-editor--glass .cms-preview-scale-tools{margin-bottom:-50px}.cms-device-switch .cms-icon-button,.cms-preview-scale-tools>button{min-width:44px;min-height:44px}.cms-preview-bar{flex-wrap:wrap}.cms-canvas-editor .ws-site .cms-canvas-link{width:32px;height:32px}.cms-canvas-editor .ws-site .cms-canvas-link::after{inset:-6px}}
+
+/* "Bild bearbeiten" chip: icon in the colour of its label against the designs' figure and icon rules; on small pictures
+   only the icon (EditableImage sets --compact below 170 x 90 px), so portrait rows and thumbnails stay visible. */
+.cms-canvas-editor .ws-site .ws-image-edit-button > svg{flex:none;width:16px;height:16px;color:inherit!important;stroke:currentColor!important;fill:none!important;opacity:1}
+.cms-app .cms-canvas-editor .ws-site.ws-site-editable .ws-image-editable--compact > .ws-image-edit-button--compact{right:3px;bottom:3px;left:auto;top:auto;width:28px;height:28px;min-width:0;min-height:0;padding:0;gap:0;justify-content:center;border-radius:50%;font-size:0!important;opacity:0;transform:scale(var(--cms-preview-inverse-scale,1));transform-origin:bottom right}
+.cms-app .cms-canvas-editor .ws-site.ws-site-editable .ws-image-editable--compact:is(:hover,:focus-within) > .ws-image-edit-button--compact{opacity:1}
+/* With a mouse the chip shows when the picture is pointed at, also in the selected section: the designs place floating
+   cards on the picture's corner (status card, proof chips), and a permanent chip covered them. Touch screens keep it
+   visible in the selected section. */
+@media (hover:hover){.cms-app .cms-canvas-editor .ws-site.ws-site-editable .ws-section-selected .ws-image-editable:not(:hover):not(:focus-within) > .ws-image-edit-button:not(:focus-visible){opacity:0}}
+@media (hover:none){.cms-app .cms-canvas-editor .ws-site.ws-site-editable .ws-section-selected .ws-image-editable--compact > .ws-image-edit-button--compact{opacity:1}}
+
+/* Empty text fields name what belongs there (EditableText sets data-placeholder only in the editor). */
+/* The designs decorate some labels with ::before (a short line, or none at all); an empty field shows its name instead. */
+.ws-site-editable .ws-editable-text[data-placeholder]:empty::before{content:attr(data-placeholder)!important;display:inline!important;position:static!important;width:auto!important;height:auto!important;margin:0!important;background:none!important;border:0!important;transform:none!important;opacity:.62;pointer-events:none}
+.ws-site-editable .ws-editable-text[data-placeholder]:empty:not(:focus){outline:1px dashed currentColor;outline-offset:4px}

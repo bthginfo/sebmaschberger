@@ -1,0 +1,82 @@
+/* Flyer Studio: the "Grafiken" panel (popover on the desktop, panel above the bar on phones) and the graphic fields. */
+
+/* The desktop popover is wider than the shapes popover: four tiles per row. */
+.popover[role="dialog"] { width: 460px; max-width: calc(100vw - 32px); }
+
+/* One column that never grows past the panel: the chip rows scroll sideways instead. */
+.chooser { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.search { display: grid; gap: 4px; font-size: 12.5px; color: var(--cms-ink-2); }
+.search > span { font-weight: 540; }
+.searchInput {
+  box-sizing: border-box; width: 100%; min-height: 36px; padding: 6px 10px; border-radius: var(--cms-r-xs); border: 0;
+  box-shadow: inset 0 0 0 1px var(--cms-line-strong); background: var(--cms-surface); color: var(--cms-ink); font: inherit; font-size: 14px;
+}
+.searchInput:focus { outline: 2px solid var(--cms-ring); outline-offset: 0; }
+
+/* Categories and colour sets: one row each that scrolls sideways where it does not fit. */
+.row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; margin: 0 -2px; padding: 2px; }
+.row::-webkit-scrollbar { display: none; }
+.rowLabel { margin: 0 0 4px; font-size: 12.5px; font-weight: 540; color: var(--cms-ink-2); }
+.chip {
+  all: unset; box-sizing: border-box; flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 11px;
+  border-radius: 999px; font-size: 12.5px; font-weight: 560; color: var(--cms-ink-2); background: var(--cms-fill); cursor: pointer; white-space: nowrap;
+}
+.chip:hover { color: var(--cms-ink); }
+.chip:focus-visible { outline: 2px solid var(--cms-ring); outline-offset: 2px; }
+.chip[aria-pressed="true"] { background: var(--cms-ink); color: var(--cms-surface); }
+.dots { display: inline-flex; }
+.dots > span { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--cms-surface), inset 0 0 0 1px rgba(0, 0, 0, .2); }
+.dots > span + span { margin-left: -4px; }
+
+.sections { display: grid; gap: 14px; }
+.section { display: grid; gap: 8px; }
+.sectionTitle { margin: 0; font-size: 12.5px !important; font-weight: 600; color: var(--cms-ink-2) !important; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.tile {
+  all: unset; box-sizing: border-box; display: grid; justify-items: center; align-content: start; gap: 5px; min-width: 0; padding: 6px 4px 7px;
+  border-radius: var(--cms-r-xs); background: var(--cms-fill); color: var(--cms-ink); font-size: 11px; line-height: 1.2; text-align: center; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tile span { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
+.tile:focus-visible { outline: 2px solid var(--cms-ring); outline-offset: 1px; }
+@media (hover: hover) { .tile:hover { background: var(--cms-fill-2); } }
+.thumb { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); overflow: hidden; }
+.empty, .loading { margin: 6px 0; color: var(--cms-muted); font-size: 13px; }
+.loading { display: flex; align-items: center; gap: 8px; }
+
+/* Touch: tiles and chips at least 44 px. */
+.chooser[data-touch] .grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.chooser[data-touch] .tile { min-height: 88px; padding: 8px 5px 9px; font-size: 12px; }
+.chooser[data-touch] .chip { min-height: 44px; padding: 0 14px; font-size: 13.5px; }
+.chooser[data-touch] .searchInput { min-height: 44px; font-size: 16px; }
+
+@media (pointer: coarse) {
+  .chooser .chip { min-height: 44px; }
+  .chooser .tile { min-height: 88px; }
+  .chooser .searchInput { min-height: 44px; }
+}
+
+/* Inspector and panels: palettes, mirroring, quick actions. */
+.fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.button {
+  all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 0 10px;
+  border-radius: var(--cms-r-xs); background: var(--cms-fill); color: var(--cms-ink); font-size: 13px; cursor: pointer;
+}
+.button:hover { background: var(--cms-fill-2); }
+.button:focus-visible { outline: 2px solid var(--cms-ring); }
+.button:disabled { opacity: .45; cursor: default; }
+.button[aria-pressed="true"] { background: var(--cms-accent-tint); color: var(--cms-accent-text); }
+.hint { margin: 0; color: var(--cms-muted); font-size: 12.5px; line-height: 1.45; }
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 13px; color: var(--cms-ink); cursor: pointer; }
+.check input { width: 16px; height: 16px; margin: 0; accent-color: var(--cms-accent); }
+.fields[data-touch] .button, .fields[data-touch] .chip { min-height: 44px; padding: 0 14px; }
+.fields[data-touch] .check { min-height: 44px; }
+.fields[data-touch] .check input { width: 20px; height: 20px; }
+/* The shared colour and slider controls, at finger size inside the graphic panels. */
+.fields[data-touch] [role="group"] > div > button, .fields[data-touch] [role="group"] > div > input[type="color"] { width: 44px; height: 44px; }
+.fields[data-touch] input[type="range"] { min-height: 44px; }
+@media (pointer: coarse) {
+  .button, .chip { min-height: 44px; }
+  .check { min-height: 44px; }
+}

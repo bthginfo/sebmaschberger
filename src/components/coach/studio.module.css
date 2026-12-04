@@ -947,3 +947,28 @@
   .libraryTools .search { width: 100%; }
   .libraryTools .filters { gap: 4px; }
 }
+
+/* Phones: the help button in the library header is a finger wide. */
+@media (max-width: 540px) {
+  .topbarActions .guideButton { min-width: 44px; min-height: 44px; padding: 0; justify-content: center; }
+}
+
+/* 1.58.2 · Phones: the editor's undo and redo are a finger wide (40 px, 36 px below 351 px; they were 27 and 24 px) and every
+   button in its top bar is 44 px high on touch screens. Below 401 px the editor shows only the other language ("EN" or "DE")
+   and drops the logo mark to make room; help, export, share and save get 36 px from 351 px. */
+@media (max-width: 400px) {
+  .topbar:has(.saveButton) .mark { display: none; }
+  .topbar:has(.saveButton) .studioLanguage :global(.cms-language-switch) > [aria-pressed="true"] { display: none; }
+}
+@media (max-width: 540px) and (pointer: coarse) {
+  .historyButtons .iconButton { width: 40px; min-height: 44px; }
+  .guideTrigger { width: 36px; min-height: 44px; }
+  .topbar:has(.saveButton) .topbarActions :is(.exportMenu > summary, .button) { min-height: 44px; }
+}
+@media (min-width: 351px) and (max-width: 540px) and (pointer: coarse) {
+  .topbar:has(.saveButton) .topbarActions :is(.exportMenu > summary, .button) { min-width: 36px; justify-content: center; }
+}
+@media (max-width: 350px) and (pointer: coarse) {
+  .historyButtons .iconButton { width: 36px; }
+  .guideTrigger { width: 31px; }
+}

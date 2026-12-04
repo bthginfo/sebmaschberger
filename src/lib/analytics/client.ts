@@ -1,4 +1,5 @@
-import {safeAnalyticsPath,sourceHostname,type AnalyticsPublic} from './model';
+import {safeAnalyticsPath,sourceHostname} from './paths';
+import type {AnalyticsPublic} from './model';
 import {consentChangedEvent,readConsent,storageKey} from './consent-state';
 type StoredVisitor={id:string;expires:number};
 const visitorKey='cms-statistics-visitor-v1',sessionKey='cms-statistics-session-v1',attributionKey='cms-statistics-attribution-v1';
@@ -21,8 +22,12 @@ export function startFirstPartyAnalytics(config:AnalyticsPublic):()=>void{
    sessionStorage.setItem(attributionKey,JSON.stringify({generation:config.generation,session:session.id,pageId:snapshot.pageId,at:lastActivity}));
   }catch{/* Tracking failure never interrupts the website. */}
  }
- const enqueue=()=>{if(stopped||!currentPath)return;const snapshot={pageId,path:currentPath,engagedMs,source,campaign,medium,goal:config.goals.find(g=>g.path===currentPath)?.id};queue=queue.then(()=>send(snapshot),()=>send(snapshot));};
- function tick(){const at=Date.now(),elapsed=Math.min(at-lastTick,16000);lastTick=at;if(document.visibilityState==='visible'&&document.hasFocus())engagedMs=Math.min(1800000,engagedMs+elapsed);const next=safeAnalyticsPath(location.pathname);if(next!==currentPath){enqueue();currentPath=next;pageId=crypto.randomUUID();engagedMs=0;}if(document.visibilityState==='visible')enqueue();}
+ // Each signal is a database write, and any write keeps the database awake for minutes. So: one signal per page view,
+ // then at most one per minute of real (focused) reading, plus a final one when the page is left or hidden.
+ // An open but unused tab sends nothing.
+ let sentPage='',sentEngaged=-1;const heartbeatMs=60000;
+ const enqueue=()=>{if(stopped||!currentPath)return;if(sentPage===pageId&&sentEngaged===engagedMs)return;sentPage=pageId;sentEngaged=engagedMs;const snapshot={pageId,path:currentPath,engagedMs,source,campaign,medium,goal:config.goals.find(g=>g.path===currentPath)?.id};queue=queue.then(()=>send(snapshot),()=>send(snapshot));};
+ function tick(){const at=Date.now(),elapsed=Math.min(at-lastTick,16000);lastTick=at;if(document.visibilityState==='visible'&&document.hasFocus())engagedMs=Math.min(1800000,engagedMs+elapsed);const next=safeAnalyticsPath(location.pathname);if(next!==currentPath){enqueue();currentPath=next;pageId=crypto.randomUUID();engagedMs=0;if(document.visibilityState==='visible')enqueue();return;}if(document.visibilityState==='visible'&&(sentPage!==pageId||engagedMs-sentEngaged>=heartbeatMs))enqueue();}
  const interval=setInterval(tick,15000),routeInterval=setInterval(()=>{if(safeAnalyticsPath(location.pathname)!==currentPath)tick();},500);
  const visibility=()=>{if(document.visibilityState==='hidden'){tick();enqueue();}else lastTick=Date.now();};
  document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',enqueue);enqueue();

@@ -77,21 +77,21 @@ export function ReservationsManager({ module, onChange, actions, brand, onOpenMa
       <div><h1>{t('Reservierungen')}</h1><p>{t('Anfragen prüfen und verfügbare Tische verwalten.')}</p></div>
       {tab === 'settings' && <HospitalityDraftActions {...actions} />}
     </header>
-    <div className={`cms-tabs cms-hospitality-tabs ${tabStyles.tabs}`} role="group" aria-label={t('Reservierungen')}>
-      <button type="button" aria-pressed={tab === 'requests'} onClick={() => setTab('requests')}>{t('Anfragen')}{upcoming ? ` · ${upcoming}` : ''}</button>
-      <button type="button" aria-pressed={tab === 'settings'} onClick={() => setTab('settings')}>{t('Tische & Buchungszeiten')}</button>
+    <div className={`cms-tabs cms-hospitality-tabs ${tabStyles.tabs}`} role="group" data-help="reservation-tabs" aria-label={t('Reservierungen')}>
+      <button type="button" data-tab="requests" aria-pressed={tab === 'requests'} onClick={() => setTab('requests')}>{t('Anfragen')}{upcoming ? ` · ${upcoming}` : ''}</button>
+      <button type="button" data-tab="settings" aria-pressed={tab === 'settings'} onClick={() => setTab('settings')}>{t('Tische & Buchungszeiten')}</button>
     </div>
     {tab === 'settings' ? <>
       <div className="cms-hospitality-panel">
         <Toggle label={t('Online-Reservierungen öffnen')} checked={module.enabled} onChange={enabled => onChange({ ...module, enabled })} hint={t('Die Website übernimmt Änderungen nach dem Veröffentlichen.')}/>
       </div>
-      <ReservationSettingsForm settings={module.settings ?? emptyReservationSettings} onChange={settings => onChange({ ...module, settings })} />
+      <ReservationSettingsForm help="reservation-settings" settings={module.settings ?? emptyReservationSettings} onChange={settings => onChange({ ...module, settings })} />
     </> : <section className="cms-hospitality-panel">
       <div className="cms-hospitality-panel-title">
         <div><h2>{t(date ? 'Tagesübersicht' : 'Kommende Anfragen')}</h2><p>{t(date ? 'Anfragen und Tischbelegung für den ausgewählten Tag.' : 'Anfragen und Zusagen innerhalb des Buchungszeitraums.')}</p></div>
         <Button busy={loading} onClick={() => setRefresh(value => value + 1)}><RefreshCw size={16} />{t('Aktualisieren')}</Button>
       </div>
-      <div className="cms-hospitality-list-tools">
+      <div className="cms-hospitality-list-tools" data-help="reservation-filters">
         <Button variant={filter === 'pending' ? 'primary' : undefined} aria-pressed={filter === 'pending'}
           disabled={loading || !data} onClick={() => setFilter(value => value === 'pending' ? 'all' : 'pending')}>
           {t('Offen')} · {upcoming}
@@ -124,7 +124,7 @@ export function ReservationsManager({ module, onChange, actions, brand, onOpenMa
           {entries.map(booking => {
             const message = decisionMessage(booking, brand);
             const contact = booking.status === 'pending' ? `mailto:${encodeURIComponent(booking.email)}` : `mailto:${encodeURIComponent(booking.email)}?subject=${encodeURIComponent(message.subject)}&body=${encodeURIComponent(message.text)}`;
-            return <article className="cms-hospitality-entry cms-reservation-entry" key={booking.id}>
+            return <article className="cms-hospitality-entry cms-reservation-entry" data-help="reservation-entry" key={booking.id}>
               <div className="cms-reservation-entry-when"><strong>{booking.time}</strong><span>{formatDate(booking.date)}</span></div>
               <div className="cms-reservation-entry-main">
                 <h3>{booking.name}</h3>
@@ -132,7 +132,7 @@ export function ReservationsManager({ module, onChange, actions, brand, onOpenMa
                 {booking.note && <p className="cms-reservation-note">{booking.note}</p>}
                 <a className="cms-text-link" href={contact}><Mail size={15} />{booking.email}</a>
               </div>
-              <div className="cms-reservation-entry-actions">
+              <div className="cms-reservation-entry-actions" data-help="reservation-decision">
                 <span className="cms-reservation-status" data-status={booking.status}>{t(statusCopy[booking.status])}</span>
                 {isPendingExpired(booking, now) && <small>{t('Tisch nicht mehr freigehalten')}</small>}
                 {booking.delivery && booking.delivery.status !== 'unconfigured' && <small>{t(booking.delivery.status === 'sent' ? 'E-Mail gesendet' : booking.delivery.status === 'sending' ? 'E-Mail wird gesendet' : 'E-Mail-Versand fehlgeschlagen')}</small>}

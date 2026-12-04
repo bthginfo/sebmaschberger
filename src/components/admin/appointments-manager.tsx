@@ -47,27 +47,27 @@ export function AppointmentsManager() {
     {error&&<Notice tone="error">{error}</Notice>}
     {data&&!data.smtp&&<Notice>{t('E-Mail-Benachrichtigungen können Sie unter Einstellungen → E-Mail-Versand verbinden. Gäste erhalten ihren persönlichen Terminlink auch direkt nach der Buchung.','Connect email notifications under Settings → Email. Guests also receive their appointment link directly after booking.')}</Notice>}
     {!data && (error ? <Button onClick={()=>setRefresh(value=>value+1)}>{t('Erneut versuchen','Try again')}</Button> : <p role="status">{t('Termine werden geladen …','Loading appointments…')}</p>)}
-    <div className={styles.sections} role="group" aria-label={t('Terminverwaltung','Appointment management')}>
-      <button type="button" aria-pressed={section==='slots'} onClick={()=>setSection('slots')}>{t('Zeitfenster','Availability')}</button>
-      <button type="button" aria-pressed={section==='bookings'} onClick={()=>setSection('bookings')}>{t('Buchungen','Bookings')}{unread>0 && <span>{unread} {t('neu','new')}</span>}</button>
+    <div className={styles.sections} role="group" data-help="appointments-tabs" aria-label={t('Terminverwaltung','Appointment management')}>
+      <button type="button" data-tab="slots" aria-pressed={section==='slots'} onClick={()=>setSection('slots')}>{t('Zeitfenster','Availability')}</button>
+      <button type="button" data-tab="bookings" aria-pressed={section==='bookings'} onClick={()=>setSection('bookings')}>{t('Buchungen','Bookings')}{unread>0 && <span>{unread} {t('neu','new')}</span>}</button>
     </div>
     {feedback && <Notice tone="success">{feedback==='add'?t('Zeitfenster freigegeben.','Time slot opened.'):feedback==='remove'?t('Zeitfenster entfernt.','Time slot removed.'):t('Buchung als gelesen markiert.','Booking marked as read.')}</Notice>}
     <div className={styles.layout}>
       <section className={styles.panel} hidden={section!=='slots'}>
         <div className={styles.title}><CalendarDays size={21} aria-hidden="true"/><h2>{t('Zeitfenster','Availability')}</h2></div>
-        <form className={styles.form} onSubmit={add}>
+        <form className={styles.form} data-help="appointments-form" onSubmit={add}>
           <Field label={t('Datum und Uhrzeit in Berlin','Date and time in Berlin')}><Input type="datetime-local" name="time" required/></Field>
           <Field label={t('Dauer in Minuten','Duration in minutes')}><Input type="number" name="minutes" min={15} max={90} step={5} defaultValue={20} required/></Field>
           <label className={styles.sample}><input type="checkbox" name="sample"/>{t('Als Beispieltermin für die Vorschau anlegen','Add as a sample time for the preview')}</label>
           <Button type="submit" variant="primary" busy={busy} disabled={busy||!data}><Plus size={16} aria-hidden="true"/>{t('Zeitfenster freigeben','Open time slot')}</Button>
         </form>
         {data&&!data.slots.length&&<p>{t('Aktuell sind keine Zeitfenster eingetragen.','There are no time slots yet.')}</p>}
-        <ul className={styles.list}>{data?.slots.map(slot=><li key={slot.id}>
+        <ul className={styles.list} data-help="appointments-slots">{data?.slots.map(slot=><li key={slot.id}>
           <div><strong>{appointmentText(slot,language)}</strong><p>{slot.minutes} min · {slot.sample?t('Beispieltermin','Sample time'):taken.has(slot.id)?t('Gebucht','Booked'):t('Frei','Available')}</p></div>
           {!taken.has(slot.id)&&<Button disabled={busy} onClick={()=>void update({action:'remove',id:slot.id})}><Trash2 size={15} aria-hidden="true"/>{t('Entfernen','Remove')}</Button>}
         </li>)}</ul>
       </section>
-      <section className={styles.panel} hidden={section!=='bookings'}>
+      <section className={styles.panel} data-help="appointments-bookings" hidden={section!=='bookings'}>
         <div className={styles.title}><Clock3 size={21} aria-hidden="true"/><h2>{t('Buchungen','Bookings')}</h2>{unread>0&&<span className={styles.badge}>{unread} {t('neu','new')}</span>}</div>
         {data&&!data.bookings.length&&<p>{t('Neue Buchungen erscheinen hier.','New bookings will appear here.')}</p>}
         <ul className={styles.list}>{data?.bookings.map(booking=><li key={booking.id}>

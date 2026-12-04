@@ -8,10 +8,11 @@ import {isAutomaticInstagram,isReferenceSource,type PublicationRecord} from '@/l
 import {publicPublishingOrigin,publishingEnabled,publishingRepository,readStoredPublishingMedia} from './store';
 import {assertPublishingSource,PlannerError,publicConnection,publishingHash,type StoredPublication} from './types';
 import {mediaSignature,validateMediaSignature} from './signed-media';
+import {localDataDirectory} from '@/lib/database-policy';
 
 export async function readPublishingMedia(id:string){
  z.uuid().parse(id);const record=await readStoredPublishingMedia(id);if(!record)throw new PlannerError('Diese vorbereiteten Medien wurden nicht gefunden.',404);
- const extension=record.data.mimeType==='image/jpeg'?'.jpg':'.mp4',expected=record.storageMode==='local'?resolve(process.cwd(),'.data','publishing-media',id+extension):'social-publishing/'+id+extension;
+ const extension=record.data.mimeType==='image/jpeg'?'.jpg':'.mp4',expected=record.storageMode==='local'?resolve(localDataDirectory(),'publishing-media',id+extension):'social-publishing/'+id+extension;
  if(record.storagePath!==expected)throw new PlannerError('Der Medienpfad ist nicht verfügbar.',404);let bytes:Buffer;
  if(record.storageMode==='local'){if(process.env.VERCEL)throw new PlannerError('Diese lokalen Medien sind hier nicht verfügbar.',404);bytes=await readFile(expected);}
  else{const token=process.env.PRIVATE_SOCIAL_BLOB_READ_WRITE_TOKEN;if(!token)throw new PlannerError('Der private Medienspeicher fehlt.',503);const response=await get(expected,{access:'private',token,useCache:false});if(!response||response.statusCode!==200)throw new PlannerError('Diese Medien sind gerade nicht verfügbar.',404);const reader=response.stream.getReader(),parts:Uint8Array[]=[];let size=0;try{for(;;){const next=await reader.read();if(next.done)break;size+=next.value.byteLength;if(size>4*1024*1024){await reader.cancel();throw new PlannerError('Die Medien überschreiten die erlaubte Größe.',413);}parts.push(next.value);}}finally{reader.releaseLock();}bytes=Buffer.concat(parts);}

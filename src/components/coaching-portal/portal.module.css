@@ -35,7 +35,7 @@
 .headerInner { min-height:67px; max-width:1570px; padding:10px clamp(16px,3vw,46px); margin:auto; display:flex; align-items:center; justify-content:space-between; gap:15px; }
 .brand { display:flex; gap:11px; align-items:center; min-width:0; text-decoration:none; color:var(--ink)!important; font-weight:735; letter-spacing:-.022em; }
 .brand img { width:42px; height:29px; object-fit:contain; flex:none; }
-.brand small { display:block; color:var(--muted); font-size:.7rem; font-weight:560; letter-spacing:0; }
+.brand small { display:block; color:var(--muted); font-size:.75rem; font-weight:560; letter-spacing:0; }
 .controls,.actions,.pills { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
 .controls { justify-content:flex-end; flex:none; }
 .button { min-height:43px; padding:9px 13px; gap:7px; display:inline-flex; justify-content:center; align-items:center; text-decoration:none; border:1px solid var(--line); border-radius:13px; background:var(--surface-raised); color:var(--ink)!important; font-size:.87rem!important; font-weight:680!important; cursor:pointer; transition:transform .18s,background .18s,border-color .18s; }

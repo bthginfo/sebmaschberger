@@ -12,7 +12,7 @@ import path from 'node:path';
 import type { CmsState, Inquiry, MediaAsset, Revision, SiteConfig, SiteSettings, WebsiteContent } from './types';
 import { seedContent, seedFirstPartyAnalytics, seedMedia } from '@/data/seed';
 import { initialAnalyticsSettings } from './server/analytics/settings';
-import { useRemoteDatabase } from './database-policy';
+import { localDataDirectory, useRemoteDatabase } from './database-policy';
 import { loadReviewDatabase, seedReviewDatabase, updateReviewDatabase } from './review-database';
 import {commercePageRoutes} from './commerce/pages';
 import { projectPublicContent, projectPublicSiteConfig } from './public-projection';
@@ -33,7 +33,7 @@ let migration:Promise<void>|undefined;
 const metrics=globalThis as typeof globalThis & {wsQueryCount?:number;wsQueryBytes?:number};
 const blockedUntil=new Map<string,number>();
 let localQueue:Promise<unknown>=Promise.resolve();
-const directory=path.join(process.cwd(),'.data');
+const directory=localDataDirectory();
 const localPath=path.join(directory,'cms.json');
 const sql=useRemoteDatabase(process.env)?neon(process.env.DATABASE_URL!):null;
 const databaseIdentity=sql?new URL(process.env.DATABASE_URL!):null;
@@ -122,6 +122,8 @@ function stateFromRow(row:Row,revisions:Revision[]):CmsState{return{draft:row.dr
 const revisionsQuery=`(SELECT COALESCE(jsonb_agg(r ORDER BY r.created_at DESC),'[]'::jsonb) FROM (SELECT id,label,created_at FROM ws_revisions ORDER BY created_at DESC LIMIT 30) r)`;
 function rowRevisions(row:Row):Revision[]{return ((row.revisions||[]) as Row[]).map(r=>({id:String(r.id),label:String(r.label),createdAt:iso(r.created_at)}));}
 export async function getState():Promise<CmsState>{await initialize();if(!sql)return structuredClone((await readLocal()).state);const rows=await query(`SELECT draft,CASE WHEN draft=published THEN NULL ELSE published END AS published,draft=published AS same_snapshot,revision,updated_at,published_at,${revisionsQuery} AS revisions FROM ws_site WHERE id='main'`,[],'admin.state');return stateFromRow(rows[0],rowRevisions(rows[0]));}
+/** Revision stamp for detecting changes from another tab or person without loading the whole draft. */
+export async function getDraftStamp():Promise<{revision:number;updatedAt:string|null;publishedAt:string|null}>{await initialize();if(!sql){const {revision,updatedAt,publishedAt}=(await readLocal()).state;return {revision,updatedAt:updatedAt??null,publishedAt:publishedAt??null};}const rows=await query(`SELECT revision,updated_at,published_at FROM ws_site WHERE id='main'`,[],'admin.stamp');const row=rows[0]??{};const time=(value:unknown)=>value?new Date(value as string).toISOString():null;return {revision:Number(row.revision),updatedAt:time(row.updated_at),publishedAt:time(row.published_at)};}
 export async function getPublishedConfig():Promise<SiteConfig>{
   await initialize();
   if(!sql)return structuredClone((await readLocal()).state.published.config);
@@ -220,6 +222,21 @@ export async function recordsByKeyRange<T>(collection:string,from:string,to:stri
   const rows=await query('SELECT data FROM ws_records WHERE collection=$1 AND id BETWEEN $2 AND $3 ORDER BY id',[collection,from,to]);
   return rows.map(row=>row.data as T);
 }
+/**
+ * Chosen parts of the records of a collection (name → JSON path), for overviews of large records: only these parts leave
+ * the database. `ids` limits the result to ids between `from` and `to` (inclusive). Missing parts are left out.
+ */
+export async function recordParts<T extends Record<string,unknown>>(collection:string,parts:Record<string,readonly string[]>,ids?:{from:string;to:string}):Promise<Array<Partial<T>&{id:string}>>{
+  await initialize();
+  const names=Object.keys(parts);
+  const pick=(id:string,data:unknown)=>{const result:Record<string,unknown>={id};for(const name of names){let value:unknown=data;for(const key of parts[name])value=value&&typeof value==='object'?(value as Record<string,unknown>)[key]:undefined;if(value!==undefined&&value!==null)result[name]=value;}return result as Partial<T>&{id:string};};
+  if(!sql){const prefix=collection+':';return Object.entries((await readLocal()).records).filter(([key])=>key.startsWith(prefix)&&(!ids||(key>=prefix+ids.from&&key<=prefix+ids.to))).reverse().slice(0,3000).map(([key,value])=>pick(key.slice(prefix.length),value));}
+  const fields=names.map((_,index)=>`$${index*2+2}::text,data#>$${index*2+3}::text[]`).join(',');
+  const values=names.flatMap(name=>[name,[...parts[name]]]);
+  const range=ids?` AND id BETWEEN $${values.length+2} AND $${values.length+3}`:'';
+  const rows=await query(`SELECT id,jsonb_build_object(${fields}) AS part FROM ws_records WHERE collection=$1${range} ORDER BY created_at DESC LIMIT 3000`,[collection,...values,...(ids?[ids.from,ids.to]:[])],'records.parts');
+  return rows.map(row=>({id:String(row.id),...Object.fromEntries(Object.entries(row.part as Record<string,unknown>).filter(([,value])=>value!==null))}) as Partial<T>&{id:string});
+}
 export async function deleteCollection(collection:string):Promise<void>{await initialize();if(!sql){await withLocal(store=>{for(const k of Object.keys(store.records))if(k.startsWith(collection+':'))delete store.records[k];});return;}await query(`DELETE FROM ws_records WHERE collection=$1`,[collection]);}
 export async function rateLimit(key:string,max:number,windowSeconds:number):Promise<void>{
   const blocked=blockedUntil.get(key);if(blocked&&blocked>Date.now())throw new AppError('Bitte versuchen Sie es in einigen Minuten erneut.',429);
@@ -228,6 +245,22 @@ export async function rateLimit(key:string,max:number,windowSeconds:number):Prom
   if(!sql){await withLocal(store=>{const entry=store.records['limit:'+key] as {count:number;reset:number}|undefined;const now=Date.now();if(!entry||entry.reset<now)store.records['limit:'+key]={count:1,reset:now+windowSeconds*1000};else {entry.count++;if(entry.count>max)throw new AppError('Bitte versuchen Sie es in einigen Minuten erneut.',429);}});return;}
   const rows=await query(`INSERT INTO ws_limits(key,count,reset_at) VALUES($1,1,now()+$2*interval '1 second') ON CONFLICT(key) DO UPDATE SET count=CASE WHEN ws_limits.reset_at<now() THEN 1 ELSE ws_limits.count+1 END, reset_at=CASE WHEN ws_limits.reset_at<now() THEN now()+$2*interval '1 second' ELSE ws_limits.reset_at END RETURNING count,reset_at`,[key,windowSeconds]);
   if(Number(rows[0].count)>max){if(blockedUntil.size>=2048)blockedUntil.delete(blockedUntil.keys().next().value!);blockedUntil.set(key,new Date(rows[0].reset_at as string).getTime());throw new AppError('Bitte versuchen Sie es in einigen Minuten erneut.',429);}
+}
+/**
+ * Limits on credentials count failures only. `failureLimit` refuses before a credential is checked once `max` failures
+ * are recorded for the key in the current window; `recordFailure` adds one after a wrong credential. Correct credentials
+ * never use up the allowance.
+ */
+export async function failureLimit(key:string,max:number):Promise<void>{
+  await initialize();
+  if(!sql){const entry=(await readLocal()).records['limit:'+key] as {count:number;reset:number}|undefined;if(entry&&entry.reset>=Date.now()&&entry.count>=max)throw new AppError('Bitte versuchen Sie es in einigen Minuten erneut.',429);return;}
+  const rows=await query(`SELECT count FROM ws_limits WHERE key=$1 AND reset_at>=now()`,[key]);
+  if(rows[0]&&Number(rows[0].count)>=max)throw new AppError('Bitte versuchen Sie es in einigen Minuten erneut.',429);
+}
+export async function recordFailure(key:string,windowSeconds:number):Promise<void>{
+  await initialize();
+  if(!sql){await withLocal(store=>{const entry=store.records['limit:'+key] as {count:number;reset:number}|undefined;const now=Date.now();if(!entry||entry.reset<now)store.records['limit:'+key]={count:1,reset:now+windowSeconds*1000};else entry.count++;});return;}
+  await query(`INSERT INTO ws_limits(key,count,reset_at) VALUES($1,1,now()+$2*interval '1 second') ON CONFLICT(key) DO UPDATE SET count=CASE WHEN ws_limits.reset_at<now() THEN 1 ELSE ws_limits.count+1 END, reset_at=CASE WHEN ws_limits.reset_at<now() THEN now()+$2*interval '1 second' ELSE ws_limits.reset_at END`,[key,windowSeconds]);
 }
 export async function getSettings():Promise<SiteSettings>{return (await getRecord<SiteSettings>('settings','site'))??structuredClone(defaultSettings);}
 export function publicSettings(settings:SiteSettings):SiteSettings{return {...settings,smtp:{...settings.smtp,password:undefined,passwordSet:Boolean(settings.smtp.password)}};}
@@ -329,11 +362,12 @@ export async function recentAnalyticsSessions(generation:number,from:string,to:s
 export async function pruneModuleRecords(collection:string,before:string,field='startedAt'){
  if(!['startedAt','at','createdAt'].includes(field))throw new AppError('Ungültiger Löschfilter.');await initialize();if(!sql){await withLocal(store=>{for(const[k,v]of Object.entries(store.records))if(k.startsWith(collection+':')&&String((v as Record<string,unknown>)[field]??'')<before)delete store.records[k];});return;}await query(`DELETE FROM ws_records WHERE collection=$1 AND data->>$3<$2`,[collection,before,field]);
 }
-export async function commitAgentOperation(input:{guard:ModuleGuard;receiptId:string;hash:string;result:Record<string,unknown>;draft?:{content:WebsiteContent;revision:number};record?:{collection:string;id:string;data:unknown}}):Promise<Record<string,unknown>>{
+/** `record` inserts a new record, or with `expected` replaces exactly that stored state (compare-and-swap). */
+export async function commitAgentOperation(input:{guard:ModuleGuard;receiptId:string;hash:string;result:Record<string,unknown>;draft?:{content:WebsiteContent;revision:number};record?:{collection:string;id:string;data:unknown;expected?:unknown}}):Promise<Record<string,unknown>>{
  await initialize();const{guard,receiptId,hash,result,draft,record}=input;
  function receipt(previous:unknown){if(!previous)return null;const p=previous as {hash:string;result:Record<string,unknown>};if(p.hash!==hash)throw new AppError('Diese Vorgangskennung wurde bereits für andere Angaben verwendet.',409);return p.result;}
- if(!sql)return withLocal(store=>{checkModuleGuard(store,guard);const old=receipt(store.records['mcp-operations:'+receiptId]);if(old)return old;if(draft){if(store.state.revision!==draft.revision)throw new AppError('Der Entwurf wurde inzwischen geändert. Bitte erneut lesen.',409);store.state.draft=structuredClone(draft.content);store.state.revision++;store.state.updatedAt=new Date().toISOString();}if(record){const k=record.collection+':'+record.id;if(store.records[k])throw new AppError('Dieser Entwurf existiert bereits.',409);store.records[k]=record.data;}store.records['mcp-operations:'+receiptId]={hash,result,createdAt:new Date().toISOString()};return result;});
- const rows=await query(`WITH permission AS MATERIALIZED (SELECT data FROM ws_records WHERE collection=$1 AND id=$2 FOR UPDATE), old AS MATERIALIZED (SELECT data FROM ws_records WHERE collection='mcp-operations' AND id=$3), saved AS (UPDATE ws_site SET draft=$4::jsonb,revision=revision+1,updated_at=now() WHERE id='main' AND $4::jsonb IS NOT NULL AND revision=$5 AND NOT EXISTS(SELECT 1 FROM old) AND EXISTS(SELECT 1 FROM permission WHERE data=$6::jsonb) AND clock_timestamp()<$7::timestamptz RETURNING revision), inserted AS (INSERT INTO ws_records(collection,id,data) SELECT $8,$9,$10::jsonb WHERE $8::text IS NOT NULL AND NOT EXISTS(SELECT 1 FROM old) AND EXISTS(SELECT 1 FROM permission WHERE data=$6::jsonb) AND clock_timestamp()<$7::timestamptz ON CONFLICT(collection,id) DO NOTHING RETURNING id), logged AS (INSERT INTO ws_records(collection,id,data) SELECT 'mcp-operations',$3,$11::jsonb WHERE EXISTS(SELECT 1 FROM saved) OR EXISTS(SELECT 1 FROM inserted) RETURNING data) SELECT data FROM logged UNION ALL SELECT data FROM old WHERE EXISTS(SELECT 1 FROM permission WHERE data=$6::jsonb) AND clock_timestamp()<$7::timestamptz`,[guard.collection,guard.id,receiptId,draft?JSON.stringify(draft.content):null,draft?.revision??0,JSON.stringify(guard.expected),guard.notAfter??new Date(Date.now()+60000).toISOString(),record?.collection??null,record?.id??null,record?JSON.stringify(record.data):null,JSON.stringify({hash,result,createdAt:new Date().toISOString()})]);
+ if(!sql)return withLocal(store=>{checkModuleGuard(store,guard);const old=receipt(store.records['mcp-operations:'+receiptId]);if(old)return old;if(draft){if(store.state.revision!==draft.revision)throw new AppError('Der Entwurf wurde inzwischen geändert. Bitte erneut lesen.',409);store.state.draft=structuredClone(draft.content);store.state.revision++;store.state.updatedAt=new Date().toISOString();}if(record){const k=record.collection+':'+record.id;if(record.expected!==undefined){if(!isDeepStrictEqual(store.records[k],record.expected))throw new AppError('Die Daten wurden inzwischen geändert. Bitte erneut lesen.',409);}else if(store.records[k])throw new AppError('Dieser Entwurf existiert bereits.',409);store.records[k]=record.data;}store.records['mcp-operations:'+receiptId]={hash,result,createdAt:new Date().toISOString()};return result;});
+ const rows=await query(`WITH permission AS MATERIALIZED (SELECT data FROM ws_records WHERE collection=$1 AND id=$2 FOR UPDATE), old AS MATERIALIZED (SELECT data FROM ws_records WHERE collection='mcp-operations' AND id=$3), saved AS (UPDATE ws_site SET draft=$4::jsonb,revision=revision+1,updated_at=now() WHERE id='main' AND $4::jsonb IS NOT NULL AND revision=$5 AND NOT EXISTS(SELECT 1 FROM old) AND EXISTS(SELECT 1 FROM permission WHERE data=$6::jsonb) AND clock_timestamp()<$7::timestamptz RETURNING revision), inserted AS (INSERT INTO ws_records(collection,id,data) SELECT $8,$9,$10::jsonb WHERE $8::text IS NOT NULL AND $12::jsonb IS NULL AND NOT EXISTS(SELECT 1 FROM old) AND EXISTS(SELECT 1 FROM permission WHERE data=$6::jsonb) AND clock_timestamp()<$7::timestamptz ON CONFLICT(collection,id) DO NOTHING RETURNING id), updated AS (UPDATE ws_records SET data=$10::jsonb WHERE collection=$8 AND id=$9 AND $12::jsonb IS NOT NULL AND data=$12::jsonb AND NOT EXISTS(SELECT 1 FROM old) AND EXISTS(SELECT 1 FROM permission WHERE data=$6::jsonb) AND clock_timestamp()<$7::timestamptz RETURNING id), logged AS (INSERT INTO ws_records(collection,id,data) SELECT 'mcp-operations',$3,$11::jsonb WHERE EXISTS(SELECT 1 FROM saved) OR EXISTS(SELECT 1 FROM inserted) OR EXISTS(SELECT 1 FROM updated) RETURNING data) SELECT data FROM logged UNION ALL SELECT data FROM old WHERE EXISTS(SELECT 1 FROM permission WHERE data=$6::jsonb) AND clock_timestamp()<$7::timestamptz`,[guard.collection,guard.id,receiptId,draft?JSON.stringify(draft.content):null,draft?.revision??0,JSON.stringify(guard.expected),guard.notAfter??new Date(Date.now()+60000).toISOString(),record?.collection??null,record?.id??null,record?JSON.stringify(record.data):null,JSON.stringify({hash,result,createdAt:new Date().toISOString()}),record&&record.expected!==undefined?JSON.stringify(record.expected):null]);
  if(!rows.length)throw new AppError('Der Entwurf oder die Freigabe wurde inzwischen geändert. Bitte erneut lesen.',409);return receipt(rows[0].data)!;
 }
 

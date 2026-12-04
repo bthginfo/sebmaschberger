@@ -1,8 +1,12 @@
 import localFont from 'next/font/local';
 
 // Keep the public family names used by the existing CMS and creator designs.
-// Preload the actual self-hosted files from the document, rather than discovering
-// the display faces only after a lazily loaded component's stylesheet arrives.
+// Preload only the body face of the default design from the document; display faces of other
+// designs are discovered with their stylesheets.
+// The `declarations` rename every @font-face to its real family name. The generated
+// `variable` values do not follow that rename (Turbopack writes e.g. "bodyFont", webpack a
+// hashed name), so stylesheets name the families directly ("DM Sans Variable",
+// "Barlow Condensed") and never read these variables as a font-family.
 export const bodyFont=localFont({
   src:'../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2',
   weight:'100 1000',style:'normal',display:'optional',preload:true,
@@ -22,6 +26,11 @@ export const creatorDisplayFont=localFont({
     {path:'../../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2',weight:'600',style:'normal'},
     {path:'../../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2',weight:'700',style:'normal'},
   ],
-  display:'optional',preload:true,variable:'--ws-preloaded-creator-display',adjustFontFallback:false,
+  // Only design 3 and the creator module set type in Barlow Condensed; the default design does not, so
+  // its four files are no longer preloaded on every page. `swap` still shows it on a first visit. The
+  // size-adjusted stand-in "Barlow Condensed Fallback" (globals.css) keeps line breaks and heights
+  // until it arrives. It carries the metrics adjustFontFallback:'Arial' computes, under a fixed name:
+  // the generated fallback family is named differently by each bundler, like the variables above.
+  display:'swap',preload:false,variable:'--ws-creator-display',adjustFontFallback:false,
   declarations:[{prop:'font-family',value:'Barlow Condensed'}],
 });

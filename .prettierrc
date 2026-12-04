@@ -1,0 +1,12 @@
+{
+  "printWidth": 120,
+  "singleQuote": false,
+  "semi": true,
+  "trailingComma": "all",
+  "arrowParens": "avoid",
+  "endOfLine": "lf",
+  "overrides": [
+    { "files": ["*.mjs", "scripts/**/*.js"], "options": { "singleQuote": true } },
+    { "files": "*.md", "options": { "proseWrap": "preserve" } }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+ { "best": ["title"], "ok": ["media"], "why": "Neue Kollegin: Foto im Bildplatzhalter des Layouts" },
+ { "best": ["media"], "ok": ["persona"], "why": "Begrüßung mit zwei Fragen und Porträt als Bild" },
+ { "best": ["media"], "ok": ["persona"], "why": "Begrüßung mit Porträt als Füllung einer runden Form" },
+ { "best": ["media"], "ok": ["persona"], "why": "Begrüßung mit Porträt in einer Gruppe mit Namensschild" },
+ { "best": ["media"], "ok": ["persona"], "why": "Begrüßung mit Porträt in mc:AlternateContent" },
+ { "best": ["fullbleed"], "ok": ["media", "statement"], "why": "Foto als Hintergrund der Folie mit Titel" }
+]

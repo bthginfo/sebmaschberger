@@ -2,7 +2,7 @@
 .orbit::selection,.orbit ::selection{background:var(--orbit-lime);color:var(--orbit-ink)}
 .orbit :focus-visible{outline:3px solid var(--orbit-lime);outline-offset:5px}
 .intro{max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;position:relative;z-index:1}
-.intro>h1,.intro>h2,.intro>h3{font-family:var(--kc-headline-font,'Barlow Condensed'),sans-serif;font-weight:700;font-size:clamp(54px,7.5vw,108px);line-height:.9;letter-spacing:-.025em;text-transform:uppercase;max-width:820px;margin:0;text-wrap:balance}
+.intro>h1,.intro>h2,.intro>h3{font-family:var(--kc-headline-font,'Barlow Condensed','Barlow Condensed Fallback'),sans-serif;font-weight:700;font-size:clamp(54px,7.5vw,108px);line-height:.9;letter-spacing:-.025em;text-transform:uppercase;max-width:820px;margin:0;text-wrap:balance}
 .intro>p{font-size:14px;line-height:1.55;max-width:265px;margin:0 0 4px}
 .stage{position:relative;max-width:1440px;height:clamp(440px,43vw,620px);margin:8px auto 0;isolation:isolate;container-type:size;touch-action:pan-y pinch-zoom}
 .artifact{position:absolute;left:17%;top:8%;width:66%;height:84%;background:var(--orbit-paper);color:var(--orbit-ink);opacity:0;transform:scale(.92);transform-origin:50% 55%;transition:opacity .26s ease,transform .62s cubic-bezier(.16,1,.3,1);pointer-events:none;box-shadow:0 24px 72px #03061170}
@@ -26,7 +26,7 @@
 .photo{width:100%;height:100%;margin:0!important}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
 .cardLabel{position:absolute;top:12px;left:12px;max-width:calc(100% - 24px);padding:5px 7px;background:var(--orbit-ink);color:var(--orbit-paper);font-size:10px;line-height:1.2;font-weight:600;overflow-wrap:anywhere}
-.cardTitle{display:block;margin:0;padding:10px 12px 11px;font:700 clamp(16px,2.15cqw,28px)/.95 'Barlow Condensed',sans-serif;letter-spacing:-.01em;text-transform:uppercase;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:none;max-width:100%}
+.cardTitle{display:block;margin:0;padding:10px 12px 11px;font:700 clamp(16px,2.15cqw,28px)/.95 'Barlow Condensed','Barlow Condensed Fallback',sans-serif;letter-spacing:-.01em;text-transform:uppercase;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:none;max-width:100%}
 .noImage{background:var(--orbit-lime)}
 .orbit[data-gathered="true"] .artifact{opacity:1;transform:scale(1)}
 .orbit[data-gathered="true"] .slot{--turn:0deg;--zoom:1}

@@ -27,6 +27,9 @@
 @media (prefers-reduced-transparency:reduce), (prefers-contrast:more), (prefers-reduced-data:reduce), (forced-colors:active) {
   .workspaceShell:global(.cms-app) :global(.cms-app-header) { background: Canvas; color: CanvasText; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: currentColor; }
 }
+/* The sidebar stretches the navigation (flex: 1). As a grid (admin.css) its rows would share the free height and
+   the first entries grow 60–190 px tall when groups are collapsed; rows keep their own height instead. */
+:global(.cms-sidebar) nav.navigation { align-content: start; }
 .navigation .group { margin: 5px 0 0; padding-top: 5px; border-top: 1px solid var(--nav-line); }
 .navigation .links[hidden] { display: none; }
 :global(.cms-sidebar) nav.navigation button.disclosure,

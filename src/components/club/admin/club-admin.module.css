@@ -419,3 +419,11 @@
   .navigation { display: block; }
   .navigation ul { display: none; }
 }
+
+/* Phones: the way back, the language switch and the header icons are a finger wide; small labels and hints 12 px. */
+@media (max-width: 570px) {
+  .back { min-width: 44px; min-height: 44px; justify-content: center; }
+  .languageSwitch > button { min-width: 34px; min-height: 36px; font-size: 12px; }
+  .topbarActions > .iconButton { width: 40px; min-height: 40px; }
+  .metric > span, .eventMeta, .field > small, .toggle small, .languageFields small, .checkGroup > legend small, .actor .avatar { font-size: 12px; }
+}

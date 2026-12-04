@@ -1,6 +1,8 @@
 {
   "version": 1,
   "config": {
+    "defaultAdminLanguage": "de",
+    "defaultWebsiteLanguage": "en",
     "name": "Musterstudio",
     "legalName": "Musterstudio · Platzhalter",
     "tagline": "Ihr Angebot. Ihre Handschrift.",

@@ -4,6 +4,7 @@ import { defaultDesign } from './section-library';
 import { applyRouteTemplate, blogFeedType } from './route-templates';
 import { resolveShopPage, shopPublicPages } from './commerce/route-pages';
 import { isCommerceDestination } from './commerce/pages';
+import { searchTitle } from './search-readiness.mjs';
 
 export const BLOG_SECTION_TYPES = new Set(['blog-cards', 'blog-editorial', 'blog-list']);
 
@@ -54,7 +55,8 @@ export function blogIndexPage(content: WebsiteContent, preview = false): PageCon
   };
   const base: PageContent = {
     id: 'blog-index', slug: config.slug, title: config.title, locale: 'de',
-    seo: { title: config.navLabel + ' | ' + content.config.name, description: config.description }, sections: [section]
+    // Same title rule as pages (src/lib/metadata.ts): the website's name only while the result shows the title in full.
+    seo: { title: searchTitle('', config.navLabel, content.config.name), description: config.description }, sections: [section]
   };
   const page = applyRouteTemplate(base, content.templates?.['blog-index'], slot => [
     { ...slot, id: preview ? slot.id : 'blog-feed', content: { ...slot.content, blogFeed: undefined } }
@@ -74,7 +76,7 @@ export function blogPostPage(post: BlogPost, content: WebsiteContent, preview = 
   };
   const base: PageContent = {
     id: 'post-' + post.id, slug: config.slug + '/' + post.slug, title: post.title, locale: 'de',
-    seo: { ...post.seo, title: post.seo.title || post.title + ' | ' + content.config.name, description: post.seo.description || post.excerpt },
+    seo: { ...post.seo, title: searchTitle(post.seo.title, post.title, content.config.name), description: post.seo.description || post.excerpt },
     sections: [intro, ...post.sections]
   };
   return applyRouteTemplate(base, content.templates?.['blog-post'],

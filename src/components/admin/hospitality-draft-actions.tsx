@@ -16,7 +16,7 @@ export type DraftActions = {
 
 export function HospitalityDraftActions({ dirty, busy, canUndo, canRedo, onSave, onPublish, undo, redo }: DraftActions) {
   const { t } = useAdminLanguage();
-  return <div className="cms-hospitality-actions">
+  return <div className="cms-hospitality-actions" data-help="hospitality-actions">
     <span role="status" className="cms-hint">{t(dirty ? 'Ungespeicherte Änderungen' : 'Entwurf gespeichert')}</span>
     <IconButton label={t('Rückgängig')} disabled={!canUndo || Boolean(busy)} onClick={undo}><ArrowLeft size={17} /></IconButton>
     <IconButton label={t('Wiederholen')} disabled={!canRedo || Boolean(busy)} onClick={redo}><ArrowRight size={17} /></IconButton>

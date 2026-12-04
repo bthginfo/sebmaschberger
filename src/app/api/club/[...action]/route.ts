@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { after } from 'next/server';
 import { z } from 'zod';
-import { AppError, rateLimit } from '@/lib/db';
+import { AppError, failureLimit, rateLimit, recordFailure } from '@/lib/db';
 import { handler, ipKey, json, readJson, sameOrigin } from '@/lib/http';
 import { digest } from '@/lib/security';
 import { CoachConflict, createCoachPlay, getClubCoachEntry, removeCoachPlay, saveClubCoachRecord } from '@/lib/coach/store';
@@ -42,9 +42,16 @@ async function route(request: Request, context: Context) {
   if (method === 'POST' && !itemId) {
     if (resource === 'login') {
       const data = loginInput.parse(await readJson(request, 4_000));
+      // Every attempt counts against the sender's network. Wrong passwords also count against the member they were tried
+      // on, from that network: guessing one member's password stays bounded, a correct password never uses up the
+      // allowance, and nobody on another network can lock the member out. A limit keyed on the address alone would let
+      // anyone who knows a member's address keep that member out.
       await rateLimit(ipKey(request, 'club-login'), 18, 900);
-      await rateLimit(digest('club-login:' + data.email), 9, 900);
-      await loginToClub(data.email, data.password);
+      const accountKey = (account: string) => ipKey(request, 'club-login-account:' + account);
+      await loginToClub(data.email, data.password, {
+        check: account => failureLimit(accountKey(account), 9),
+        failed: account => recordFailure(accountKey(account), 900),
+      });
       return json({ ok: true });
     }
     if (resource === 'join') {

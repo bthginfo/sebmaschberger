@@ -56,11 +56,23 @@ export async function apiClubActor(request: Request, membersOnly = false) {
   throw new AppError('Sign in to your club account.', 401);
 }
 
-export async function loginToClub(email: string, password: string) {
+/**
+ * Limits wrong passwords per account. `check` runs before the password is compared and may refuse the attempt; `failed`
+ * runs after a wrong password. Both receive the account the password was compared with (an unknown address gets its own
+ * key), so a correct password is never counted.
+ */
+export interface ClubLoginGuard { check(account: string): Promise<void>; failed(account: string): Promise<void> }
+
+export async function loginToClub(email: string, password: string, guard: ClubLoginGuard) {
   const { people } = await clubDirectory();
   const account = people.find(person => person.email === email && person.status === 'active');
+  const key = account ? account.id : 'unknown:' + email;
+  await guard.check(key);
   const valid = await verifyPassword(password, account?.hash ?? dummyHash);
-  if (!account || !valid) throw new AppError('Email or password is incorrect.', 401);
+  if (!account || !valid) {
+    await guard.failed(key);
+    throw new AppError('Email or password is incorrect.', 401);
+  }
   await startSession(account);
 }
 

@@ -15,7 +15,7 @@ export const HospitalityLibraryContext = createContext<SiteConfig['modules']>(un
 const previewGroups: Record<string, string> = {
   'restaurant-menu': 'list', reservation: 'contact',
   'showcase-hero': 'hero', 'scroll-story': 'split', 'project-stage': 'gallery', 'project-index': 'cards', 'editorial-index': 'list',
-  'scene-sequence': 'gallery', 'workflow-demo': 'steps',
+  'scene-sequence': 'gallery', 'workflow-demo': 'steps', 'topic-search': 'faq', 'face-row': 'team',
   'editorial-hero': 'hero', 'cinematic-hero': 'hero', 'noir-hero': 'hero',
   'portrait-mosaic': 'team', 'portrait-rail': 'team', 'people-index': 'team',
   'service-explorer': 'services', 'focus-finder': 'services', 'case-deck': 'services',
@@ -54,7 +54,7 @@ export function SectionLibraryDialog({ onSelect, onClose, title = 'Abschnitt hin
     onSelect(type, placement);
   }
 
-  return <Modal title={adminText(title)} description={adminText("Suchen Sie nach einem Baustein oder nach seinem Zweck.")} onClose={onClose} wide drawer>
+  return <Modal help="section-library" title={adminText(title)} description={adminText("Suchen Sie nach einem Baustein oder nach seinem Zweck.")} onClose={onClose} wide drawer>
     <div className="cms-library-search">
       <SearchField value={search} onChange={setSearch} placeholder={adminText("Zum Beispiel FAQ, Kontakt oder Preise")} />
       {selectionName && <Select aria-label={adminText("Einfügeposition")} value={placement} onChange={event => setPlacement(event.target.value as SectionPlacement)}>
@@ -67,7 +67,7 @@ export function SectionLibraryDialog({ onSelect, onClose, title = 'Abschnitt hin
       <span>{adminText("Zuletzt verwendet")}</span>
       {recent.map(item => <button type="button" key={item.type} onClick={() => insert(item.type)}>{adminText(item.name)}</button>)}
     </div>}
-    <div className="cms-library-filters" role="group" aria-label={adminText("Abschnittskategorie")}>
+    <div className="cms-library-filters" role="group" aria-label={adminText("Abschnittskategorie")} data-help="library-categories">
       {categories.map(item => <button type="button" key={item} aria-pressed={active === item} onClick={() => setCategory(item)}>{adminText(item)}</button>)}
     </div>
     <p className="cms-hint" aria-live="polite">{filtered.length} {filtered.length === 1 ? adminText("Baustein") : adminText("Bausteine")}</p>
@@ -75,7 +75,7 @@ export function SectionLibraryDialog({ onSelect, onClose, title = 'Abschnitt hin
       ? <EmptyState title={adminText("Kein passender Abschnitt")} action={<Button onClick={() => { setSearch(''); setCategory('Alle'); }}>{adminText("Suche zurücksetzen")}</Button>}>{adminText("Probieren Sie einen kürzeren Begriff.")}</EmptyState>
       : <div className="cms-library-groups">
         {[...new Set(filtered.map(item => item.category))].map(group => <section className="cms-library-group" key={group} aria-label={group}><h3>{group}</h3><div className="cms-library-grid">
-        {filtered.filter(item => item.category === group).map(item => <button type="button" className="cms-library-item" key={item.type} onClick={() => insert(item.type)}>
+        {filtered.filter(item => item.category === group).map(item => <button type="button" className="cms-library-item" data-section-type={item.type} key={item.type} onClick={() => insert(item.type)}>
           <SectionPreview type={item.type}/>
           <span className="cms-library-item-heading"><strong>{item.name}</strong><Plus size={17}/></span>
           <span>{item.description}</span>

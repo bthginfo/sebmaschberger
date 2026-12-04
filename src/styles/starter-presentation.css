@@ -31,7 +31,6 @@
 .ws-site[data-presentation] .ws-showcase-copy .ws-visual-label::before { display: none; }
 .ws-site[data-presentation] .ws-showcase-title { font-weight: 730; letter-spacing: -.035em; text-wrap: balance; }
 .ws-site[data-presentation] .ws-showcase-lead { max-width: 40ch; margin-top: clamp(14px, 2cqi, 24px); }
-.ws-site[data-presentation] .ws-showcase-art .ws-visual-caption { padding-inline: .25em; }
 .ws-site[data-presentation] :is([data-section-id="services-hero"],[data-section-id="about-hero"]) .ws-showcase-image { aspect-ratio: 1.55; }
 
 .ws-site[data-presentation="services"] .ws-header-contact,
@@ -117,6 +116,9 @@
   padding-block-end: 12px;
   border-block-end: 1px solid var(--ws-panel-line);
 }
+.ws-site[data-presentation="editorial"]:not([data-site-aesthetic]) [data-section-id="home-hero"] .ws-showcase-art > .ws-visual-caption {
+  bottom: 24px;
+}
 
 @container ws-site (width > 860px) {
   .ws-site[data-presentation="services"] [data-section-id="home-hero"] .ws-showcase-hero {
@@ -159,4 +161,118 @@
 
 @media print {
   .ws-site[data-presentation] [data-section-id="home-hero"] { width: 100%; }
+}
+
+/* Soft bands take a tone of the profile palette instead of the neutral sage default.
+   A palette saved in the CMS sets the same property inline and wins. */
+.ws-site[data-presentation="portfolio"]:not([data-site-aesthetic]) { --ws-palette-surface: #e9e4d8; }
+.ws-site[data-presentation="consulting"]:not([data-site-aesthetic]) { --ws-palette-surface: #e3e5f4; }
+.ws-site[data-presentation="editorial"]:not([data-site-aesthetic]) { --ws-palette-surface: #efe6d5; }
+
+/* Start designs, 1.53: UI tiles beside the photographs. Numbers become a small bento, the process becomes
+   step cards, and a single contact person becomes a compact card with direct actions.
+   Sebastian Maschberger: a branded site (data-project) keeps its own tiles, so these rules skip it. */
+.ws-site[data-presentation]:where(:not([data-project])) [data-section-type="stats"] .ws-stats { gap: clamp(10px, 1.3cqi, 18px); }
+.ws-site[data-presentation]:where(:not([data-project])) [data-section-type="stats"] .ws-stats > div {
+  justify-content: flex-end;
+  min-height: clamp(150px, 15cqi, 220px);
+  padding: clamp(20px, 2.4cqi, 32px);
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: var(--ws-panel-radius);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+.ws-site[data-presentation]:where(:not([data-project])) [data-section-type="stats"] .ws-stats > div:first-child {
+  border-color: transparent;
+  color: var(--ws-ink);
+  background: var(--ws-accent);
+}
+.ws-site[data-presentation]:where(:not([data-project])) [data-section-type="stats"] .ws-stats dt { font-size: 1rem; font-weight: 600; }
+.ws-site[data-presentation]:where(:not([data-project])) [data-section-type="stats"] .ws-stats .ws-stats-note { font-size: .875rem; opacity: .82; }
+
+.ws-site[data-presentation]:where(:not([data-project])) .ws-steps { gap: clamp(10px, 1.3cqi, 18px); }
+.ws-site[data-presentation]:where(:not([data-project])) .ws-steps li {
+  padding: clamp(20px, 2.2cqi, 30px);
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: calc(var(--ws-panel-radius) * .75);
+  background: color-mix(in srgb, currentColor 3%, transparent);
+}
+.ws-site[data-presentation]:where(:not([data-project])) [data-section-type="steps"]:not([data-theme="dark"]) .ws-steps li {
+  background: color-mix(in srgb, var(--section-bg, var(--ws-paper)) 35%, #fff);
+  box-shadow: 0 1px 2px rgb(12 16 24 / .05);
+}
+.ws-site[data-presentation]:where(:not([data-project])) .ws-step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: clamp(18px, 2.6cqi, 34px);
+  border-radius: 50%;
+  color: var(--ws-ink);
+  background: var(--ws-accent);
+}
+.ws-site[data-presentation]:where(:not([data-project])) .ws-steps h3 { font-size: calc(clamp(1.2rem, 1.7cqi, 1.5rem) * var(--section-scale)); }
+.ws-site[data-presentation]:where(:not([data-project])) .ws-steps p { font-size: 1rem; line-height: 1.65; }
+
+.ws-site[data-presentation]:where(:not([data-project])) .ws-team-grid[data-count="1"] > .ws-person {
+  grid-template-columns: clamp(112px, 13cqi, 176px) minmax(0, 42rem);
+  grid-template-rows: 0 repeat(5, auto);
+  align-items: start;
+  column-gap: clamp(20px, 3.4cqi, 48px);
+  max-width: 1000px;
+  padding: clamp(18px, 2.6cqi, 36px);
+  border: 1px solid var(--ws-panel-line);
+  border-radius: var(--ws-panel-radius);
+  background: color-mix(in srgb, currentColor 3%, transparent);
+}
+.ws-site[data-presentation]:where(:not([data-project])) .ws-team-grid[data-count="1"] .ws-person-photo { aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+.ws-site[data-presentation]:where(:not([data-project])) .ws-person-role { font-size: .875rem; }
+.ws-site[data-presentation]:where(:not([data-project])) .ws-person-text { font-size: 1rem; line-height: 1.65; }
+.ws-site[data-presentation]:where(:not([data-project])) .ws-person-contact { flex-direction: row; flex-wrap: wrap; gap: 8px; font-size: .9375rem; }
+.ws-site[data-presentation]:where(:not([data-project])) .ws-person-contact :is(a, :where([data-content-link])) {
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 999px;
+}
+.ws-site[data-presentation]:where(:not([data-project])) .ws-person-contact svg { margin-top: 0; }
+
+@media (hover: hover) {
+  .ws-site[data-presentation]:where(:not([data-project])) .ws-person-contact :is(a, :where([data-content-link])):hover { background: color-mix(in srgb, currentColor 7%, transparent); }
+}
+
+/* Pressed buttons give way a little, like a native control. */
+@media (prefers-reduced-motion: no-preference) {
+  .ws-site[data-presentation] :is(.ws-button, .ws-person-contact a) { transition: transform .16s var(--ws-motion-ease, ease), background-color .2s; }
+  .ws-site[data-presentation] :is(.ws-button, .ws-person-contact a):active { transform: scale(.97); }
+}
+
+@container ws-site (width > 860px) {
+  /* Three numbers: the first one carries the bento, the other two stack beside it. */
+  .ws-site[data-presentation]:where(:not([data-project])) [data-section-type="stats"] .ws-stats:has(> div:nth-child(3):last-child) {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+  .ws-site[data-presentation]:where(:not([data-project])) [data-section-type="stats"] .ws-stats:has(> div:nth-child(3):last-child) > div:first-child {
+    grid-row: span 2;
+    min-height: clamp(260px, 24cqi, 340px);
+  }
+}
+
+@container ws-site (width <= 860px) {
+  .ws-site[data-presentation]:where(:not([data-project])) [data-section-type="stats"] .ws-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ws-site[data-presentation]:where(:not([data-project])) [data-section-type="stats"] .ws-stats > div:first-child { grid-column: 1 / -1; }
+}
+
+@container ws-site (width <= 560px) {
+  .ws-site[data-presentation]:where(:not([data-project])) [data-section-type="stats"] .ws-stats > div { min-height: 0; }
+  .ws-site[data-presentation]:where(:not([data-project])) .ws-steps li { display: block; }
+  .ws-site[data-presentation]:where(:not([data-project])) .ws-step-number { margin-bottom: 14px; }
+  .ws-site[data-presentation]:where(:not([data-project])) [data-section-type="stats"] .ws-stats { grid-template-columns: minmax(0, 1fr); }
+  .ws-site[data-presentation]:where(:not([data-project])) .ws-showcase-proof li { min-height: 32px; padding: 5px 11px 5px 9px; font-size: .82rem; }
+  .ws-site[data-presentation]:where(:not([data-project])) .ws-team-grid[data-count="1"] > .ws-person { grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 16px; }
+  .ws-site[data-presentation]:where(:not([data-project])) .ws-team-grid[data-count="1"] > .ws-person > .ws-person-photo { grid-column: 1; grid-row: 1 / span 2; width: 76px; align-self: center; }
+  .ws-site[data-presentation]:where(:not([data-project])) .ws-team-grid[data-count="1"] > .ws-person > .ws-person-name { grid-column: 2; grid-row: 1; margin-top: 0; align-self: end; }
+  .ws-site[data-presentation]:where(:not([data-project])) .ws-team-grid[data-count="1"] > .ws-person > .ws-person-role { grid-column: 2; grid-row: 2; align-self: start; }
+  .ws-site[data-presentation]:where(:not([data-project])) .ws-team-grid[data-count="1"] > .ws-person > :is(.ws-person-text, .ws-person-tags, .ws-person-contact) { grid-column: 1 / -1; grid-row: auto; }
+  .ws-site[data-presentation]:where(:not([data-project])) .ws-hero-status { padding: 9px 13px 9px 12px; border-radius: 14px; }
 }

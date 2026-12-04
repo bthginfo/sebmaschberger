@@ -7,3 +7,5 @@
 .cm-row>.cm-actions{margin:0}.cm-initial-loading{min-height:240px;padding:40px;color:#62707d;font:14px/1.6 system-ui,sans-serif}
 
 .cm-field.cm-checks{flex-direction:row;align-items:flex-start;gap:10px;min-height:32px;font-weight:400}.cm-field.cm-checks>input{flex:0 0 20px;width:20px;min-width:20px;height:20px;min-height:20px;margin:0}.cm-field.cm-checks>span{line-height:1.5}.cm-breakdown li{align-items:center;min-height:44px;padding:4px 0}.cm-breakdown button{min-height:44px}
+/* Touch: the questions under „Für Entwickler“ and similar notes are a full finger high. */
+@media(pointer:coarse){.cm-help summary{padding-block:10px}}

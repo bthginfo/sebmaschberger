@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import {revalidateTag} from 'next/cache';
 import {revalidatePublishedSite} from '@/lib/publishing-cache';
-import { checkPassword, createSession, logout, requireAdmin, changePassword } from '@/lib/auth';
-import { AppError, databaseConfigured, defaultSettings, deleteRecord, getAdminSnapshot, getQueryCount, getRecord, getSettings, getState, listInquiries, listMedia, publicSettings, publish, rateLimit, restoreRevision, saveDraft, saveSnapshots, setRecord, updateExistingRecord } from '@/lib/db';
+import { checkPassword, createSession, ensureCmsSessionHint, logout, requireAdmin, changePassword } from '@/lib/auth';
+import { AppError, databaseConfigured, defaultSettings, deleteRecord, getAdminSnapshot, getDraftStamp, getQueryCount, getRecord, getSettings, getState, listInquiries, listMedia, publicSettings, publish, rateLimit, restoreRevision, saveDraft, saveSnapshots, setRecord, updateExistingRecord } from '@/lib/db';
 import { handler, ipKey, json, readJson, sameOrigin } from '@/lib/http';
 import { encrypt, hashPassword } from '@/lib/security';
 import { settingsSchema, websiteSchema } from '@/lib/validation';
@@ -49,6 +49,7 @@ const route=handler(async(request:Request)=>{
   if(action==='logout'&&method==='POST'){await logout();return json({ok:true});}
   if(action==='diagnostics'&&method==='GET'&&process.env.WS_DB_DIAGNOSTICS==='1')return json({queries:getQueryCount()});
   if(action==='bootstrap'&&method==='GET'){
+    await ensureCmsSessionHint(session);
     if(role!=='owner'){
       const [state,media]=await Promise.all([getState(),role==='editor'?listMedia():[]]);
       if(role==='shop'){
@@ -57,12 +58,13 @@ const route=handler(async(request:Request)=>{
         state.draft=state.published={version:1,config,pages:[]};
       }
       state.revisions=[];
-      return json({state,settings:defaultSettings,media,inquiries:[],account:{role,name:session.name},system:{database:databaseConfigured(),blob:Boolean(process.env.BLOB_READ_WRITE_TOKEN),smtp:false,region:'fra1',mode:process.env.VERCEL?'production':'development',initialized:true}});
+      return json({state,settings:defaultSettings,media,inquiries:[],account:{role,name:session.name,login:session.accountId},system:{database:databaseConfigured(),blob:Boolean(process.env.BLOB_READ_WRITE_TOKEN),smtp:false,region:'fra1',mode:process.env.VERCEL?'production':'development',initialized:true}});
     }
     const {state,settings,media,inquiries}=await getAdminSnapshot();
     const launchIssues=launchPublicationIssues(state.published,settings.siteUrl);
     return json({state,settings:publicSettings(settings),media,inquiries,system:{database:databaseConfigured(),blob:Boolean(process.env.BLOB_READ_WRITE_TOKEN),smtp:settings.smtp.enabled,region:'fra1',mode:process.env.VERCEL?'production':'development',initialized:true,launchIssues}});
   }
+  if(action==='revision'&&method==='GET')return json(await getDraftStamp());
   if(action==='content'&&method==='PUT'){
     const {content,revision}=z.object({content:websiteSchema,revision:revisionSchema}).parse(await readJson(request));
     let draft=content;

@@ -2,7 +2,8 @@
 
 import {useEffect,useState,type FormEvent} from 'react';
 import {ArrowRight,CalendarDays,CheckCircle2,Clock3} from 'lucide-react';
-import {appointmentText,appointmentZone,type AppointmentSlot,type AppointmentDelivery} from '@/lib/consultations/model';
+import {appointmentText,appointmentZone,type AppointmentSlot} from '@/lib/consultations/format';
+import type {AppointmentDelivery} from '@/lib/consultations/model';
 import type {SiteLanguage} from '@/lib/types';
 import styles from './appointment-booking.module.css';
 

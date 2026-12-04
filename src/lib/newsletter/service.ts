@@ -103,9 +103,9 @@ export function createNewsletter(deps:Deps){
   const state=await read(),group=state.groups.find(item=>item.id===groupId&&item.public);
   return {enabled:state.settings.enabled&&(!groupId||Boolean(group))&&await deps.ready(),group:group?.name??null};
  }
- async function disclosure(){
+ async function disclosure(language:'de'|'en'='de'){
   const {settings}=await read();
-  return settings.everEnabled&&settings.provider?newsletterDisclosure(settings.provider):null;
+  return settings.everEnabled&&settings.provider?newsletterDisclosure(settings.provider,language):null;
  }
  async function subscribe(input:z.infer<typeof subscribeInput>){
   if(input.website)return;

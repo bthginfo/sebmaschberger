@@ -1,0 +1,340 @@
+{
+  "theme": "text",
+  "category": "Text & Argumente",
+  "categoryEn": "Text & arguments",
+  "templates": [
+    {
+      "id": "stichpunkte",
+      "layout": "bullets",
+      "title": "Drei Dinge werden anders.",
+      "titleEn": "Three things change.",
+      "usage": "WANN: 3–5 Punkte, die nacheinander erklärt werden. Jeder Punkt kommt auf Klick.",
+      "usageEn": "WHEN: 3–5 points explained one after another, one per click.",
+      "script": "layout: bullets\neyebrow: Was sich ändert\neyebrow@en: What changes\ntitle: Drei Dinge werden anders.\ntitle@en: Three things change.\nsubtitle: Und eines bleibt.\nsubtitle@en: And one stays.\nitems:\n  - icon: database\n    title: Einmal erfassen\n    title@en: Capture once\n    text: Auftragsdaten werden direkt beim Kunden digital aufgenommen.\n    text@en: Order data is recorded digitally at the customer’s site.\n  - icon: loop\n    title: Überall verfügbar\n    title@en: Available everywhere\n    text: Bericht, Rechnung und Archiv greifen auf dieselben Daten zu.\n    text@en: Report, invoice and archive use the same data.\n  - icon: shield\n    title: Nachvollziehbar\n    title@en: Traceable\n    text: Jede Änderung ist dokumentiert und prüfbar.\n    text@en: Every change is documented and auditable."
+    },
+    {
+      "id": "karten",
+      "layout": "cards",
+      "title": "Worauf die Lösung steht.",
+      "titleEn": "What the solution stands on.",
+      "usage": "WANN: 2–6 gleichwertige Elemente (Säulen, Angebote, Prinzipien). highlight hebt eine Karte hervor.",
+      "usageEn": "WHEN: 2–6 equal elements (pillars, offers, principles). highlight emphasises one card.",
+      "script": "layout: cards\neyebrow: Drei Säulen\neyebrow@en: Three pillars\ntitle: Worauf die Lösung steht.\ntitle@en: What the solution stands on.\nitems:\n  - icon: devices\n    title: Mobile Erfassung\n    title@en: Mobile capture\n    text: Erfassung direkt vor Ort, auch offline.\n    text@en: Capture right on site, even offline.\n    tag: Vor Ort\n    tag@en: On site\n  - icon: hub\n    title: Gemeinsame Plattform\n    title@en: Shared platform\n    text: Ein Datenbestand für alle Abteilungen.\n    text@en: One data set for all departments.\n    tag: Zentral\n    tag@en: Central\n  - icon: doc\n    title: Automatischer Bericht\n    title@en: Automatic report\n    text: Aus den Daten entsteht der Bericht auf Knopfdruck.\n    text@en: The report is generated from the data at one click.\n    tag: Ergebnis\n    tag@en: Result\nhighlight: 2"
+    },
+    {
+      "id": "stimmen",
+      "layout": "cards",
+      "title": "Was das Team sagt.",
+      "titleEn": "What the team says.",
+      "usage": "WANN: Mehrere kurze Stimmen statt eines langen Zitats. Nur echte Aussagen verwenden.",
+      "usageEn": "WHEN: Several short voices instead of one long quote. Use real statements only.",
+      "script": "layout: cards\neyebrow: Stimmen aus dem Pilot\neyebrow@en: Voices from the pilot\ntitle: Was das Team sagt.\ntitle@en: What the team says.\nitems:\n  - icon: quote\n    title: „Endlich kein Abtippen mehr.“\n    title@en: “Finally no more retyping.”\n    text: Beispielperson, Service\n    text@en: Sample person, service\n  - icon: quote\n    title: „Der Bericht ist fertig, wenn ich gehe.“\n    title@en: “The report is done when I leave.”\n    text: Beispielperson, Außendienst\n    text@en: Sample person, field service\n  - icon: quote\n    title: „Wir sehen sofort, was offen ist.“\n    title@en: “We instantly see what is open.”\n    text: Beispielperson, Disposition\n    text@en: Sample person, dispatch"
+    },
+    {
+      "id": "faq",
+      "layout": "bullets",
+      "title": "Die drei häufigsten Fragen.",
+      "titleEn": "The three most common questions.",
+      "usage": "WANN: Einwände vorwegnehmen – Frage als Titel, Antwort als Text.",
+      "usageEn": "WHEN: Anticipate objections – question as title, answer as text.",
+      "script": "layout: bullets\neyebrow: Häufige Fragen\neyebrow@en: Frequently asked\ntitle: Die drei häufigsten Fragen.\ntitle@en: The three most common questions.\nitems:\n  - icon: help\n    title: Brauche ich neue Hardware?\n    title@en: Do I need new hardware?\n    text: Nein – vorhandene Tablets reichen aus.\n    text@en: No – existing tablets are enough.\n  - icon: help\n    title: Funktioniert es offline?\n    title@en: Does it work offline?\n    text: Ja, Daten werden später synchronisiert.\n    text@en: Yes, data syncs later.\n  - icon: help\n    title: Wer schult das Team?\n    title@en: Who trains the team?\n    text: Je Standort ein Champion, begleitet vom Projektteam.\n    text@en: One champion per site, supported by the project team."
+    },
+    {
+      "id": "fliesstext-fakten",
+      "layout": "text",
+      "title": "Worum es geht.",
+      "titleEn": "What it is about.",
+      "usage": "WANN: Folien zum Nachlesen, Berichte, Hintergrund. 2–4 Absätze, je Zeile ein Absatz. items rechts als Faktenspalte.",
+      "usageEn": "WHEN: Slides to read, reports, background. 2–4 paragraphs, one per line. items on the right as a fact column.",
+      "script": "layout: text\neyebrow: Hintergrund\neyebrow@en: Background\ntitle: Worum es geht.\ntitle@en: What it is about.\nsubtitle: Die Lage in drei Absätzen.\nsubtitle@en: The situation in three paragraphs.\nbody: |\n  Heute werden Auftragsdaten an vielen Stellen mehrfach erfasst: auf Papier beim Kunden, danach im System und noch einmal für den Bericht. Das kostet Zeit und erzeugt Fehler.\n  Der Pilot hat gezeigt, dass eine **durchgängig digitale Erfassung** funktioniert – auch an Standorten mit schwacher Verbindung.\n  Jetzt geht es darum, die Lösung so auszurollen, dass sie für alle Teams zum Standard wird.\nbody@en: |\n  Today order data is captured several times: on paper at the customer’s site, then in the system and again for the report. That costs time and creates errors.\n  The pilot showed that **fully digital capture** works – even at sites with a weak connection.\n  Now it is about rolling the solution out so that it becomes the standard for every team.\nitems:\n  - value: 3\n    label: Pilotstandorte\n    label@en: Pilot sites\n  - value: 120\n    label: Beteiligte\n    label@en: People involved\n  - value: 9 Monate\n    value@en: 9 months\n    label: Laufzeit\n    label@en: Duration"
+    },
+    {
+      "id": "fliesstext-zitat",
+      "layout": "text",
+      "title": "Was wir gelernt haben.",
+      "titleEn": "What we learned.",
+      "usage": "WANN: Erzählender Text mit einem prägnanten Zitat als Gegengewicht.",
+      "usageEn": "WHEN: Narrative text balanced by one concise quote.",
+      "script": "layout: text\neyebrow: Erfahrungen aus dem Pilot\neyebrow@en: Lessons from the pilot\ntitle: Was wir gelernt haben.\ntitle@en: What we learned.\nbody: |\n  Die Technik war selten das Problem. Entscheidend war, ob die Lösung in den Ablauf vor Ort passt – mit Handschuhen, wenig Zeit und wechselnden Bedingungen.\n  Deshalb haben wir jede Maske gemeinsam mit dem Außendienst getestet und alles gestrichen, was niemand vermisst hat.\nbody@en: |\n  Technology was rarely the problem. What mattered was whether the solution fits the work on site – with gloves, little time and changing conditions.\n  So we tested every screen with the field team and removed everything nobody missed.\nquote: Wir haben weniger gebaut als geplant – und genau das hat funktioniert.\nquote@en: We built less than planned – and that is exactly what worked.\nsource: Beispielperson, Projektleitung\nsource@en: Sample person, project lead"
+    },
+    {
+      "id": "zusammenfassung",
+      "layout": "summary",
+      "title": "Wir sind im Plan.",
+      "titleEn": "We are on track.",
+      "usage": "WANN: Management-Zusammenfassung – Kernpunkte, KPIs, eine klare Empfehlung.",
+      "usageEn": "WHEN: Management summary – key points, KPIs, one clear recommendation.",
+      "script": "layout: summary\neyebrow: Executive Summary\ntitle: Wir sind im Plan.\ntitle@en: We are on track.\nsubtitle: Und brauchen jetzt eine Entscheidung.\nsubtitle@en: And need a decision now.\nrecommendation: Wir empfehlen den Rollout auf alle Standorte ab Q3.\nrecommendation@en: We recommend rolling out to all sites from Q3.\nitems:\n  - title: Pilot abgeschlossen\n    title@en: Pilot completed\n    text: Drei Standorte, alle Ziele erreicht.\n    text@en: Three sites, all targets met.\n  - title: Kosten im Rahmen\n    title@en: Costs on budget\n    text: Vier Prozent unter Budget.\n    text@en: Four percent under budget.\n  - icon: warning\n    title: Risiko Personal\n    title@en: Staffing risk\n    text: Zwei Schlüsselrollen sind noch offen.\n    text@en: Two key roles are still open.\nkpis:\n  - value: 96 %\n    label: Zielerreichung\n    label@en: Target achievement\n  - value: −4 %\n    label: Abweichung vom Budget\n    label@en: Budget variance\n  - value: 3\n    label: Standorte\n    label@en: Sites"
+    },
+    {
+      "id": "okr",
+      "layout": "cards",
+      "title": "Drei Ziele, messbar.",
+      "titleEn": "Three goals, measurable.",
+      "usage": "WANN: Ziele mit messbaren Ergebnissen (OKR). tag nennt das Key Result. Beispieldaten.",
+      "usageEn": "WHEN: Goals with measurable results (OKR). tag names the key result. Sample data.",
+      "script": "layout: cards\neyebrow: Ziele 2026\neyebrow@en: Goals 2026\ntitle: Drei Ziele, messbar.\ntitle@en: Three goals, measurable.\nitems:\n  - icon: target\n    title: Schneller berichten\n    title@en: Report faster\n    text: Durchlaufzeit unter 10 Tage\n    text@en: Lead time below 10 days\n    tag: KR 1\n  - icon: verified\n    title: Qualität sichern\n    title@en: Secure quality\n    text: Nacharbeit unter 2 %\n    text@en: Rework below 2 %\n    tag: KR 2\n  - icon: team\n    title: Alle mitnehmen\n    title@en: Bring everyone along\n    text: 100 % der Teams geschult\n    text@en: 100 % of teams trained\n    tag: KR 3"
+    },
+    {
+      "id": "pro-contra",
+      "layout": "compare",
+      "title": "Was dafür spricht – und was dagegen.",
+      "titleEn": "What speaks for it – and against it.",
+      "usage": "WANN: Eine Entscheidung fair abwägen. Links die Gegenargumente, rechts die Argumente dafür – erscheint Klick für Klick.",
+      "usageEn": "WHEN: Weigh a decision fairly. Arguments against on the left, for on the right – revealed click by click.",
+      "script": "layout: compare\neyebrow: Abwägung\neyebrow@en: Weighing up\ntitle: Was dafür spricht – und was dagegen.\ntitle@en: What speaks for it – and against it.\nleft: Dagegen\nleft@en: Against\nleftitems:\n  - title: Hohe Anfangsinvestition\n    title@en: High initial investment\n  - title: Umstellung kostet Zeit\n    title@en: Change takes time\nright: Dafür\nright@en: For\nrightitems:\n  - title: Halbe Durchlaufzeit\n    title@en: Half the lead time\n  - title: Weniger Nacharbeit\n    title@en: Less rework\n  - title: Daten für bessere Entscheidungen\n    title@en: Data for better decisions"
+    },
+    {
+      "id": "thesen",
+      "layout": "cards",
+      "title": "Was sich bis 2030 ändert.",
+      "titleEn": "What will change by 2030.",
+      "usage": "WANN: Pointierte Aussagen zur Zukunft oder zur Diskussion. highlight hebt die wichtigste These hervor.",
+      "usageEn": "WHEN: Pointed statements about the future or for discussion. highlight emphasises the most important thesis.",
+      "script": "layout: cards\neyebrow: Drei Thesen\neyebrow@en: Three theses\ntitle: Was sich bis 2030 ändert.\ntitle@en: What will change by 2030.\nhighlight: 2\nitems:\n  - title: Service wird vorausschauend\n    title@en: Service becomes proactive\n    text: Daten melden, bevor etwas passiert.\n    text@en: Data reports before something happens.\n  - title: Berichte werden zu Daten\n    title@en: Reports become data\n    text: Software liest mit, Menschen entscheiden.\n    text@en: Software reads along, people decide.\n  - title: Vertrauen wird messbar\n    title@en: Trust becomes measurable\n    text: Nachweise sind jederzeit abrufbar.\n    text@en: Evidence is available at any time."
+    },
+    {
+      "id": "problem-loesung",
+      "layout": "versus",
+      "title": "Vom Suchen zum Finden.",
+      "titleEn": "From searching to finding.",
+      "usage": "WANN: Problem und Lösung in einem Bild, ein Wort pro Seite. badge ersetzt das „vs“ (hier ein Pfeil).",
+      "usageEn": "WHEN: Problem and solution in one picture, one word per side. badge replaces the “vs” (here an arrow).",
+      "script": "layout: versus\neyebrow: Problem und Lösung\neyebrow@en: Problem and solution\ntitle: Vom Suchen zum Finden.\ntitle@en: From searching to finding.\nhighlight: 2\nbadge: →\nitems:\n  - label: Das Problem\n    label@en: The problem\n    value: Suchen\n    value@en: Searching\n    text: Teams verbringen ein Drittel ihrer Zeit mit Unterlagen.\n    text@en: Teams spend a third of their time on paperwork.\n  - label: Die Lösung\n    label@en: The solution\n    value: Finden\n    value@en: Finding\n    text: Alle Unterlagen an einem Ort – auch offline.\n    text@en: All documents in one place – offline too."
+    },
+    {
+      "id": "drei-gruende",
+      "layout": "bullets",
+      "title": "Drei Gründe, nicht zu warten.",
+      "titleEn": "Three reasons not to wait.",
+      "usage": "WANN: Dringlichkeit begründen. Drei Gründe mit Icon, Klick für Klick. Beispieldaten.",
+      "usageEn": "WHEN: Make the case for urgency. Three reasons with icons, click by click. Sample data.",
+      "script": "layout: bullets\neyebrow: Warum jetzt\neyebrow@en: Why now\ntitle: Drei Gründe, nicht zu warten.\ntitle@en: Three reasons not to wait.\nitems:\n  - icon: law\n    title: Die Regulierung kommt\n    title@en: Regulation is coming\n    text: Ab 2027 sind digitale Belege Pflicht.\n    text@en: Digital records become mandatory from 2027.\n  - icon: team\n    title: Fachkräfte fehlen\n    title@en: Skilled staff are scarce\n    text: Jede gesparte Stunde zählt doppelt.\n    text@en: Every hour saved counts twice.\n  - icon: trend\n    title: Kunden erwarten es\n    title@en: Customers expect it\n    text: Bericht am selben Tag wird Standard.\n    text@en: Same-day reports become the standard."
+    },
+    {
+      "id": "begriffe",
+      "layout": "cards",
+      "title": "Damit wir dasselbe meinen.",
+      "titleEn": "So we mean the same thing.",
+      "usage": "WANN: Fachbegriffe klären, bevor es ins Detail geht. Sechs Karten in drei Spalten.",
+      "usageEn": "WHEN: Clarify technical terms before going into detail. Six cards in three columns.",
+      "script": "layout: cards\neyebrow: Begriffe\neyebrow@en: Glossary\ntitle: Damit wir dasselbe meinen.\ntitle@en: So we mean the same thing.\ncolumns: 3\nitems:\n  - title: Auftrag\n    title@en: Order\n    text: Eine Anfrage mit Umfang, Termin und Verantwortlichen.\n    text@en: A request with scope, date and owners.\n  - title: Meilenstein\n    title@en: Milestone\n    text: Ein Zwischenergebnis, das abgenommen wird.\n    text@en: An interim result that is signed off.\n  - title: Nachweis\n    title@en: Evidence\n    text: Foto, Zahl oder Dokument zum Ergebnis.\n    text@en: Photo, figure or document for a result.\n  - title: Freigabe\n    title@en: Approval\n    text: Zweite Person bestätigt den Bericht.\n    text@en: A second person confirms the report.\n  - title: Status\n    title@en: Status\n    text: Wo der Auftrag gerade steht, für alle sichtbar.\n    text@en: Where the order stands, visible to everyone.\n  - title: Wiedervorlage\n    title@en: Follow-up\n    text: Nächster Termin nach Frist oder offener Frage.\n    text@en: Next appointment after a deadline or open question."
+    },
+    {
+      "id": "textseite-einspaltig",
+      "layout": "prose",
+      "title": "Warum wir jetzt handeln.",
+      "titleEn": "Why we act now.",
+      "usage": "WANN: Eine Argumentation in zwei, drei Absätzen – lesbar wie ein Artikel. Erster Absatz hell, der Rest leiser.",
+      "usageEn": "WHEN: An argument in two or three paragraphs – readable like an article. First paragraph bright, the rest quieter.",
+      "script": "layout: prose\neyebrow: Ausgangslage\neyebrow@en: Starting point\ntitle: Warum wir jetzt handeln.\ntitle@en: Why we act now.\ncolumns: 1\nbody: |\n  Projektberichte entstehen heute in drei Schritten: Notizen beim Kunden, Abtippen im Büro, Freigabe per E-Mail. Jeder Schritt kostet Zeit – und jeder Medienbruch ist eine Fehlerquelle.\n  Gleichzeitig erwarten Kundinnen und Kunden **Ergebnisse am selben Tag**. Wer heute noch eine Woche auf einen Bericht wartet, vergleicht morgen mit Anbietern, die schneller sind.\n  Die gute Nachricht: Die nötige Technik ist erprobt. Es geht jetzt darum, sie _konsequent_ einzusetzen.\nbody@en: |\n  Today project reports are created in three steps: notes at the customer’s site, retyping in the office, approval by e-mail. Every step costs time – and every media break is a source of errors.\n  At the same time, customers expect **results on the same day**. Anyone who waits a week for a report today will compare us with faster providers tomorrow.\n  The good news: the technology is proven. Now it is about using it _consistently_."
+    },
+    {
+      "id": "textseite-ohne-headline",
+      "layout": "prose",
+      "title": "Textseite ohne headline",
+      "titleEn": "Textseite ohne headline",
+      "usage": "WANN: Ein Gedanke ohne Überschrift, groß gesetzt. headline: none, wenn auch im Bearbeiten-Modus kein Titel erscheinen soll.",
+      "usageEn": "WHEN: One thought without a headline, set large. headline: none keeps the title away in edit mode too.",
+      "script": "layout: prose\ncolumns: 1\nbody: |\n  Gute Präsentationen brauchen nicht immer eine Überschrift. Manchmal reicht **ein klarer Gedanke**, groß und ruhig gesetzt – damit das Publikum liest, statt zu scannen.\n  Diese Folie trägt einen Absatz oder zwei. Mehr nicht.\nbody@en: |\n  Good presentations don’t always need a headline. Sometimes **one clear thought** is enough, set large and calm – so the audience reads instead of scanning.\n  This slide carries a paragraph or two. Nothing more."
+    },
+    {
+      "id": "textseite-zweispaltig",
+      "layout": "prose",
+      "title": "Was der Pilot gezeigt hat.",
+      "titleEn": "What the pilot showed.",
+      "usage": "WANN: Ein ausführlicher Abschnitt mit Zwischenüberschriften (### im Text) – wie eine Seite in einem Bericht.",
+      "usageEn": "WHEN: A longer section with subheadings (### in the text) – like a page in a report.",
+      "script": "layout: prose\neyebrow: Bericht\neyebrow@en: Report\ntitle: Was der Pilot gezeigt hat.\ntitle@en: What the pilot showed.\ncolumns: 2\nbody: |\n  ### Ergebnis\n  An drei Standorten haben 40 Mitarbeitende im Außendienst sechs Monate lang digital gearbeitet. Die Durchlaufzeit vom Termin bis zum Bericht sank von neun auf **zwei Tage**.\n  Die Fehlerquote in Berichten ging deutlich zurück, weil Angaben nicht mehr abgetippt werden.\n  ### Was wir gelernt haben\n  Technik war selten das Problem. Entscheidend waren klare Zuständigkeiten, eine kurze Schulung vor Ort und ein Ansprechpartner je Standort.\n  Wo das gegeben war, lag die Akzeptanz nach vier Wochen bei über 90 Prozent.\nbody@en: |\n  ### Result\n  At three sites, 40 field staff worked digitally for six months. The lead time from appointment to report dropped from nine to **two days**.\n  The error rate in reports fell markedly because details are no longer retyped.\n  ### What we learned\n  Technology was rarely the problem. What mattered were clear responsibilities, a short on-site training and one contact person per site.\n  Where that was in place, acceptance was above 90 percent after four weeks."
+    },
+    {
+      "id": "textseite-zweispaltig-ohne-headline",
+      "layout": "prose",
+      "title": "Textseite zweispaltig ohne headline",
+      "titleEn": "Textseite zweispaltig ohne headline",
+      "usage": "WANN: Längerer Text ohne Überschrift, z. B. als Einleitung oder Nachwort. Zwei Spalten halten die Zeilen kurz.",
+      "usageEn": "WHEN: Longer text without a headline, e.g. as an introduction or epilogue. Two columns keep lines short.",
+      "script": "layout: prose\ncolumns: 2\nbody: |\n  Digitalisierung ist kein Projekt mit Enddatum. Sie verändert, wie wir planen, arbeiten und berichten – und sie verlangt, dass wir regelmäßig innehalten und fragen, was wirklich besser geworden ist.\n  Deshalb messen wir nicht nur Durchlaufzeiten, sondern auch, wie zufrieden Teams und Kunden sind. Beides gehört zusammen.\n  Wo Zahlen und Stimmen auseinanderlaufen, schauen wir genauer hin. Oft liegt die Antwort in einem kleinen Prozessschritt, nicht in der Software.\n  Dieser Text steht für sich – ohne Überschrift, in zwei ruhigen Spalten.\nbody@en: |\n  Digitalisation is not a project with an end date. It changes how we plan, work and report – and it requires us to pause regularly and ask what has really improved.\n  That is why we measure not only lead times but also how satisfied teams and customers are. The two belong together.\n  Where numbers and voices diverge, we look closer. Often the answer lies in a small process step, not in the software.\n  This text stands on its own – without a headline, in two calm columns."
+    },
+    {
+      "id": "textseite-dreispaltig",
+      "layout": "prose",
+      "title": "Drei Perspektiven auf ein Thema.",
+      "titleEn": "Three perspectives on one topic.",
+      "usage": "WANN: Drei gleich lange Gedanken nebeneinander, als Text statt als Karten. Zwischenüberschriften mit ### beginnen.",
+      "usageEn": "WHEN: Three equally long thoughts side by side, as text instead of cards. Start subheadings with ###.",
+      "script": "layout: prose\neyebrow: Hintergrund\neyebrow@en: Background\ntitle: Drei Perspektiven auf ein Thema.\ntitle@en: Three perspectives on one topic.\ncolumns: 3\nbody: |\n  ### Kunden\n  Sie wollen wissen, wann ihr Ergebnis kommt – und sich darauf verlassen können. Transparenz über den Status ist für sie wichtiger als ein paar Stunden Zeitgewinn.\n  ### Projektteams\n  Sie brauchen Werkzeuge, die auch offline funktionieren, und möglichst wenig Doppelerfassung. Jede Minute am Schreibtisch fehlt beim nächsten Termin.\n  ### Organisation\n  Sie braucht einheitliche Daten über alle Standorte, um Qualität vergleichen und Kapazitäten planen zu können.\nbody@en: |\n  ### Customers\n  They want to know when their result arrives – and be able to rely on it. Transparency about the status matters more to them than saving a few hours.\n  ### Project teams\n  They need tools that also work offline and as little double entry as possible. Every minute at the desk is missing at the next appointment.\n  ### Organisation\n  It needs consistent data across all sites to compare quality and plan capacity."
+    },
+    {
+      "id": "textseite-headline-links",
+      "layout": "prose",
+      "title": "Was „digital“ für uns bedeutet.",
+      "titleEn": "What “digital” means to us.",
+      "usage": "WANN: Headline links, Text rechts – ruhig und hochwertig, gut für Definitionen, Positionen und Einordnungen. headline: side.",
+      "usageEn": "WHEN: Headline on the left, text on the right – calm and refined, good for definitions, positions and context. headline: side.",
+      "script": "layout: prose\neyebrow: Einordnung\neyebrow@en: Context\ntitle: Was „digital“ für uns bedeutet.\ntitle@en: What “digital” means to us.\nheadline: side\ncolumns: 1\nbody: |\n  Digital heißt für uns nicht, Papier durch ein Tablet zu ersetzen. Es heißt, Daten **einmal** zu erfassen und überall zu nutzen – im Bericht, in der Rechnung, in der Auswertung.\n  Es heißt auch, dass unsere Fachleute mehr Zeit für das haben, was nur sie können: genau hinsehen, erklären, beraten.\n  Und es heißt, dass Kunden jederzeit sehen, wo ihr Auftrag steht.\nbody@en: |\n  Digital does not mean replacing paper with a tablet. It means capturing data **once** and using it everywhere – in the report, the invoice, the analysis.\n  It also means our specialists have more time for what only they can do: look closely, explain, advise.\n  And it means customers can see at any time where their order stands."
+    },
+    {
+      "id": "textseite-initiale",
+      "layout": "prose",
+      "title": "Vertrauen entsteht im Detail.",
+      "titleEn": "Trust is built in the details.",
+      "usage": "WANN: Editorial, Leitartikel oder Haltung – mit großer Initiale am Anfang (dropcap: yes).",
+      "usageEn": "WHEN: Editorial, leading article or position – with a large initial at the start (dropcap: yes).",
+      "script": "layout: prose\neyebrow: Editorial\neyebrow@en: Editorial\ntitle: Vertrauen entsteht im Detail.\ntitle@en: Trust is built in the details.\ncolumns: 2\ndropcap: yes\nbody: |\n  Seit unserer Gründung arbeiten wir daran, dass sich unsere Kunden auf uns verlassen können. Die Werkzeuge haben sich verändert – vom Notizblock zur App, vom Formular zum Datensatz. Der Anspruch ist geblieben.\n  Wer uns beauftragt, will sich auf ein Ergebnis verlassen können. Das gelingt nur, wenn jeder Schritt nachvollziehbar ist: Wer hat wann was entschieden, auf welcher Grundlage, mit welchem Ergebnis?\n  Digitale Abläufe machen genau das sichtbar. Sie sind kein Selbstzweck, sondern die konsequente Fortsetzung dessen, wofür unser Name steht.\nbody@en: |\n  Since we were founded we have worked to make sure our customers can rely on us. The tools have changed – from notepad to app, from form to data record. The standard has remained.\n  Anyone who commissions us wants to rely on a result. That only works if every step is traceable: who decided what, when, on which basis, with which result?\n  Digital processes make exactly that visible. They are not an end in themselves but the logical continuation of what our name stands for."
+    },
+    {
+      "id": "textseite-merkkasten",
+      "layout": "prose",
+      "title": "Vier-Augen-Prinzip für Berichte.",
+      "titleEn": "Four-eyes principle for reports.",
+      "usage": "WANN: Erklärender Text plus ein Kasten mit dem, was hängen bleiben soll (aside, asidetitle). Im Kasten gehen auch Aufzählungen.",
+      "usageEn": "WHEN: Explaining text plus a box with what should stick (aside, asidetitle). The box takes bullet lists too.",
+      "script": "layout: prose\neyebrow: Neue Regel\neyebrow@en: New rule\ntitle: Vier-Augen-Prinzip für Berichte.\ntitle@en: Four-eyes principle for reports.\ncolumns: 1\nbody: |\n  Ab dem nächsten Quartal wird jeder Bericht vor dem Versand von einer zweiten Person freigegeben. Das gilt für alle Standorte und alle Auftragsarten.\n  Die Freigabe erfolgt direkt in der Plattform und dauert im Schnitt weniger als fünf Minuten. Der Bericht wird erst danach an den Kunden übermittelt.\nasidetitle: Merke\nasidetitle@en: Remember\naside: |\n  - Gilt ab 1. Juli\n  - Freigabe in der Plattform\n  - Keine Ausnahmen bei Eilaufträgen\naside@en: |\n  - Applies from 1 July\n  - Approval in the platform\n  - No exceptions for rush orders"
+    },
+    {
+      "id": "textseite-listen",
+      "layout": "prose",
+      "title": "So läuft die Umstellung.",
+      "titleEn": "How the switch works.",
+      "usage": "WANN: Text mit Aufzählungen und nummerierten Schritten. Im Text einfach „- “ oder „1. “ an den Zeilenanfang schreiben – oder beim Bearbeiten die Listen-Knöpfe nutzen.",
+      "usageEn": "WHEN: Text with bullet lists and numbered steps. Just start a line with “- ” or “1. ” – or use the list buttons while editing.",
+      "script": "layout: prose\neyebrow: Vorgehen\neyebrow@en: Approach\ntitle: So läuft die Umstellung.\ntitle@en: How the switch works.\ncolumns: 2\nbody: |\n  Die Umstellung erfolgt standortweise. Jeder Standort durchläuft dieselben Schritte:\n  1. Kick-off mit Leitung und Champion\n  2. Schulung aller Teams\n  3. Zwei Wochen Parallelbetrieb\n  4. Umstellung und Abschaltung der Papierformulare\n  ### Was jeder Standort mitbringt\n  - Einen Champion mit zwei Tagen pro Woche\n  - Tablets mit aktuellem Betriebssystem\n  - Eine Liste der häufigsten Auftragsarten\nbody@en: |\n  The switch happens site by site. Every site goes through the same steps:\n  1. Kick-off with management and champion\n  2. Training for all teams\n  3. Two weeks of parallel operation\n  4. Switch-over and retirement of paper forms\n  ### What every site brings\n  - A champion with two days per week\n  - Tablets with a current operating system\n  - A list of the most common order types"
+    },
+    {
+      "id": "textspalten-zwei",
+      "layout": "textcols",
+      "title": "Wohin wir wollen – und wie.",
+      "titleEn": "Where we want to go – and how.",
+      "usage": "WANN: Zwei Gedanken mit Zwischenüberschrift nebeneinander – Ziel und Weg, Problem und Lösung. Im Text sind Aufzählungen erlaubt.",
+      "usageEn": "WHEN: Two thoughts with subheadings side by side – goal and path, problem and solution. Bullet lists are allowed in the text.",
+      "script": "layout: textcols\neyebrow: Ziel und Weg\neyebrow@en: Goal and path\ntitle: Wohin wir wollen – und wie.\ntitle@en: Where we want to go – and how.\nitems:\n  - icon: target\n    title: Das Ziel\n    title@en: The goal\n    text: |\n      Bis Ende des Jahres arbeiten alle Standorte mit einer gemeinsamen Plattform. Berichte gehen am Tag des Termins raus.\n      - Ein Datenstand für alle\n      - Bericht am selben Tag\n      - Status für Kunden sichtbar\n    text@en: |\n      By the end of the year every site works on one shared platform. Reports go out on the day of the appointment.\n      - One data set for everyone\n      - Report on the same day\n      - Status visible to customers\n  - icon: route\n    title: Der Weg\n    title@en: The path\n    text: |\n      Wir gehen Standort für Standort vor und lernen nach jedem Schritt dazu. Was funktioniert, wird Standard.\n      - Pilot in drei Regionen\n      - Rollout in vier Wellen\n      - Review nach jeder Welle\n    text@en: |\n      We go site by site and learn after every step. What works becomes the standard.\n      - Pilot in three regions\n      - Rollout in four waves\n      - Review after every wave"
+    },
+    {
+      "id": "textspalten-drei",
+      "layout": "textcols",
+      "title": "Drei Gedanken, die uns leiten.",
+      "titleEn": "Three thoughts that guide us.",
+      "usage": "WANN: Drei gleichwertige Gedanken als Text mit großen Nummern (numbered: yes) – ruhiger als Karten.",
+      "usageEn": "WHEN: Three equal thoughts as text with large numbers (numbered: yes) – calmer than cards.",
+      "script": "layout: textcols\neyebrow: Prinzipien\neyebrow@en: Principles\ntitle: Drei Gedanken, die uns leiten.\ntitle@en: Three thoughts that guide us.\nnumbered: yes\nitems:\n  - title: Einfach anfangen\n    title@en: Start simple\n    text: Ein Standort, ein Team, ein klares Ziel. Was dort funktioniert, wird zum Standard für alle.\n    text@en: One site, one team, one clear goal. What works there becomes the standard for everyone.\n  - title: Gemeinsam lernen\n    title@en: Learn together\n    text: Jede Rückmeldung fließt in die nächste Version – wöchentlich, nicht jährlich.\n    text@en: Every piece of feedback flows into the next version – weekly, not yearly.\n  - title: Sichtbar machen\n    title@en: Make it visible\n    text: Fortschritt ist für alle offen einsehbar, auch das, was noch nicht klappt.\n    text@en: Progress is open to everyone, including what does not work yet."
+    },
+    {
+      "id": "textspalten-vier",
+      "layout": "textcols",
+      "title": "Vier Felder, ein Ansprechpartner.",
+      "titleEn": "Four fields, one contact.",
+      "usage": "WANN: Vier kurze Textspalten mit Icon – Leistungen, Bereiche, Rollen.",
+      "usageEn": "WHEN: Four short text columns with icons – services, areas, roles.",
+      "script": "layout: textcols\neyebrow: Leistungen\neyebrow@en: Services\ntitle: Vier Felder, ein Ansprechpartner.\ntitle@en: Four fields, one contact.\nitems:\n  - icon: search\n    title: Analyse\n    title@en: Analysis\n    text: Ausgangslage, Ziele und Bedarf, vor Ort oder remote.\n    text@en: Starting point, goals and needs, on site or remote.\n  - icon: tools\n    title: Umsetzung\n    title@en: Implementation\n    text: Projekte und Prozesse, national und international.\n    text@en: Projects and processes, national and international.\n  - icon: school\n    title: Schulung\n    title@en: Training\n    text: Seminare und E-Learning für Fach- und Führungskräfte.\n    text@en: Seminars and e-learning for specialists and managers.\n  - icon: insights\n    title: Beratung\n    title@en: Consulting\n    text: Von der Risikoanalyse bis zur Umsetzung im Betrieb.\n    text@en: From risk analysis to implementation in operations."
+    },
+    {
+      "id": "nummerierte-absaetze",
+      "layout": "textcols",
+      "title": "Was wir vorschlagen.",
+      "titleEn": "What we propose.",
+      "usage": "WANN: Nummerierte Absätze untereinander – Empfehlungen, Beschlüsse, Leitsätze. rows: yes und numbered: yes.",
+      "usageEn": "WHEN: Numbered paragraphs one under another – recommendations, decisions, guiding principles. rows: yes and numbered: yes.",
+      "script": "layout: textcols\neyebrow: Empfehlungen\neyebrow@en: Recommendations\ntitle: Was wir vorschlagen.\ntitle@en: What we propose.\nnumbered: yes\nrows: yes\nitems:\n  - title: Plattform standardisieren\n    title@en: Standardise the platform\n    text: Alle Standorte nutzen ab Q3 dieselbe Lösung. Sonderwege werden schrittweise abgelöst.\n    text@en: All sites use the same solution from Q3. Special solutions are phased out step by step.\n  - title: Champions stärken\n    title@en: Strengthen champions\n    text: Je Standort eine Person mit festem Zeitbudget, die Fragen beantwortet und Feedback sammelt.\n    text@en: One person per site with a fixed time budget who answers questions and collects feedback.\n  - title: Wirkung messen\n    title@en: Measure impact\n    text: Durchlaufzeit, Fehlerquote und Zufriedenheit monatlich berichten – für alle sichtbar.\n    text@en: Report lead time, error rate and satisfaction monthly – visible to everyone."
+    },
+    {
+      "id": "grosser-text",
+      "layout": "bigtext",
+      "title": "Wir arbeiten nicht für den nächsten Bericht. Wir arbeiten, damit sich Menschen auf unsere Arbeit **verlassen können** – heute, morgen und *in jeder Situation*.",
+      "titleEn": "We don’t work for the next report. We work so that people can **rely on what we do** – today, tomorrow and *in every situation*.",
+      "usage": "WANN: Ein Absatz, der wirken soll: Haltung, Mission, Kernbotschaft. **fett** wird weiß, *Akzent* leuchtet in der Akzentfarbe.",
+      "usageEn": "WHEN: One paragraph that should land: stance, mission, key message. **bold** turns white, *accent* glows in the accent colour.",
+      "script": "layout: bigtext\neyebrow: Unser Anspruch\neyebrow@en: Our ambition\ntext: Wir arbeiten nicht für den nächsten Bericht. Wir arbeiten, damit sich Menschen auf unsere Arbeit **verlassen können** – heute, morgen und *in jeder Situation*.\ntext@en: We don’t work for the next report. We work so that people can **rely on what we do** – today, tomorrow and *in every situation*."
+    },
+    {
+      "id": "grosser-text-zentriert",
+      "layout": "bigtext",
+      "title": "Qualität ist kein Zustand, sondern eine *tägliche Entscheidung* – von allen, die planen, bauen und betreuen.",
+      "titleEn": "Quality is not a state but a *daily decision* – by everyone who plans, builds and looks after things.",
+      "usage": "WANN: Ein zentrierter Leitgedanke mit Quelle – ruhiger als ein Zitat mit Foto. align: center.",
+      "usageEn": "WHEN: A centred guiding thought with a source – calmer than a quote with a photo. align: center.",
+      "script": "layout: bigtext\neyebrow: Leitgedanke\neyebrow@en: Guiding idea\ntext: Qualität ist kein Zustand, sondern eine *tägliche Entscheidung* – von allen, die planen, bauen und betreuen.\ntext@en: Quality is not a state but a *daily decision* – by everyone who plans, builds and looks after things.\nsource: Leitbild\nsource@en: Guiding principles\nalign: center"
+    },
+    {
+      "id": "fragen-antworten",
+      "layout": "qa",
+      "title": "Was Teams vor dem Start wissen wollen.",
+      "titleEn": "What teams want to know before the start.",
+      "usage": "WANN: Vier bis acht Fragen mit kurzen Antworten, zweispaltig. Antworten dürfen Aufzählungen enthalten.",
+      "usageEn": "WHEN: Four to eight questions with short answers, in two columns. Answers may contain bullet lists.",
+      "script": "layout: qa\neyebrow: Häufige Fragen\neyebrow@en: Frequently asked\ntitle: Was Teams vor dem Start wissen wollen.\ntitle@en: What teams want to know before the start.\nitems:\n  - title: Brauchen wir neue Hardware?\n    title@en: Do we need new hardware?\n    text: Nein – vorhandene Tablets reichen aus.\n    text@en: No – existing tablets are enough.\n  - title: Funktioniert es offline?\n    title@en: Does it work offline?\n    text: Ja. Daten werden synchronisiert, sobald wieder Netz da ist.\n    text@en: Yes. Data syncs as soon as there is a connection again.\n  - title: Wer schult das Team?\n    title@en: Who trains the team?\n    text: Je Standort ein Champion, begleitet vom Projektteam.\n    text@en: One champion per site, supported by the project team.\n  - title: Was passiert mit alten Berichten?\n    title@en: What happens to old reports?\n    text: Sie werden archiviert und bleiben durchsuchbar.\n    text@en: They are archived and remain searchable."
+    },
+    {
+      "id": "interview",
+      "layout": "qa",
+      "title": "Drei Fragen an die Projektleitung.",
+      "titleEn": "Three questions for the project lead.",
+      "usage": "WANN: Interview oder Gesprächsauszug, einspaltig (columns: 1). Echte Aussagen verwenden.",
+      "usageEn": "WHEN: Interview or conversation excerpt, single column (columns: 1). Use real statements.",
+      "script": "layout: qa\neyebrow: Interview\neyebrow@en: Interview\ntitle: Drei Fragen an die Projektleitung.\ntitle@en: Three questions for the project lead.\ncolumns: 1\nitems:\n  - title: Was hat Sie im Pilot am meisten überrascht?\n    title@en: What surprised you most in the pilot?\n    text: Wie schnell die Teams eigene Verbesserungen vorgeschlagen haben. Nach vier Wochen kamen die besten Ideen aus dem Außendienst.\n    text@en: How quickly the teams proposed their own improvements. After four weeks the best ideas came from field service.\n  - title: Was war die größte Hürde?\n    title@en: What was the biggest hurdle?\n    text: Alte Gewohnheiten. Technik lässt sich in Tagen einführen, neue Routinen brauchen Wochen.\n    text@en: Old habits. Technology can be introduced in days, new routines take weeks.\n  - title: Was raten Sie den nächsten Standorten?\n    title@en: What do you advise the next sites?\n    text: Früh einen Champion benennen – und ihm wirklich Zeit geben.\n    text@en: Name a champion early – and really give them time."
+    },
+    {
+      "id": "glossar",
+      "layout": "qa",
+      "title": "Begriffe, die wir heute verwenden.",
+      "titleEn": "Terms we use today.",
+      "usage": "WANN: Begriffe mit Erklärung als Glossar – Begriff links, Erklärung rechts (terms: yes).",
+      "usageEn": "WHEN: Terms with explanations as a glossary – term on the left, explanation on the right (terms: yes).",
+      "script": "layout: qa\neyebrow: Glossar\neyebrow@en: Glossary\ntitle: Begriffe, die wir heute verwenden.\ntitle@en: Terms we use today.\nterms: yes\nitems:\n  - title: Auftrag\n    title@en: Order\n    text: Die Anfrage eines Kunden mit Umfang, Termin und Ansprechperson.\n    text@en: A customer’s request with scope, date and contact person.\n  - title: Abweichung\n    title@en: Deviation\n    text: Ein dokumentierter Unterschied zum Plan – mit Foto, Zahl oder Beschreibung.\n    text@en: A documented difference from the plan – with photo, figure or description.\n  - title: Freigabe\n    title@en: Approval\n    text: Die Bestätigung des Berichts durch eine zweite Person (Vier-Augen-Prinzip).\n    text@en: Confirmation of the report by a second person (four-eyes principle).\n  - title: Champion\n    title@en: Champion\n    text: Ansprechperson je Standort, die Fragen beantwortet und Rückmeldungen sammelt.\n    text@en: Contact person per site who answers questions and collects feedback."
+    },
+    {
+      "id": "brief-vorwort",
+      "layout": "letter",
+      "title": "Ein Jahr, das uns verändert hat.",
+      "titleEn": "A year that changed us.",
+      "usage": "WANN: Vorwort, Editorial oder persönliche Botschaft mit Unterschrift. Optional mit Porträt (image).",
+      "usageEn": "WHEN: Foreword, editorial or personal message with a signature. Optionally with a portrait (image).",
+      "script": "layout: letter\neyebrow: Vorwort\neyebrow@en: Foreword\ntitle: Ein Jahr, das uns verändert hat.\ntitle@en: A year that changed us.\ngreeting: Liebe Kolleginnen und Kollegen,\ngreeting@en: Dear colleagues,\nbody: |\n  vor zwölf Monaten haben wir uns vorgenommen, unsere Abläufe **einfacher, schneller und nachvollziehbarer** zu machen.\n  Heute arbeiten drei Standorte mit der neuen Lösung – und die Rückmeldungen zeigen, dass sich der Weg lohnt.\n  Danke für Ihre Geduld, Ihre Ideen und Ihre Offenheit.\nbody@en: |\n  twelve months ago we set out to make our processes **simpler, faster and more traceable**.\n  Today three sites work with the new solution – and the feedback shows the path is worth it.\n  Thank you for your patience, your ideas and your openness.\nsignoff: Herzliche Grüße\nsignoff@en: Kind regards\nname: Dr. Beispiel Person\nname@en: Dr Sample Person\nrole: Leitung Digitalisierung\nrole@en: Head of Digitalisation"
+    },
+    {
+      "id": "brief",
+      "layout": "letter",
+      "title": "Brief",
+      "titleEn": "Brief",
+      "usage": "WANN: Ein Brief ohne Folientitel – zentriert, z. B. Kundeninformation oder offizielle Mitteilung.",
+      "usageEn": "WHEN: A letter without a slide title – centred, e.g. customer information or an official announcement.",
+      "script": "layout: letter\ngreeting: Sehr geehrte Damen und Herren,\ngreeting@en: Dear Sir or Madam,\nbody: |\n  vielen Dank für Ihr Vertrauen im vergangenen Jahr. Mit diesem Schreiben informieren wir Sie über die Umstellung auf digitale Berichte ab dem 1. Juli.\n  Für Sie ändert sich wenig – außer dass Ihr Bericht **schneller** kommt. Den Status Ihres Auftrags sehen Sie künftig jederzeit im Kundenportal.\n  Bei Fragen ist Ihr gewohnter Ansprechpartner weiterhin für Sie da.\nbody@en: |\n  thank you for your trust over the past year. With this letter we inform you about the switch to digital reports from 1 July.\n  Little changes for you – except that your report arrives **faster**. You will be able to see the status of your order at any time in the customer portal.\n  If you have questions, your usual contact remains available.\nsignoff: Mit freundlichen Grüßen\nsignoff@en: Yours faithfully\nname: Beispiel Person\nname@en: Sample Person\nrole: Kundenservice\nrole@en: Customer service"
+    },
+    {
+      "id": "einsatzfelder",
+      "layout": "areas",
+      "title": "Wo KI uns heute schon hilft.",
+      "titleEn": "Where AI already helps us today.",
+      "usage": "WANN: Sechs (bis neun) Felder, in denen etwas passiert – je ein Name und ein Satz, nummeriert, ruhig und groß.",
+      "usageEn": "WHEN: Six (up to nine) fields where something happens – one name and one sentence each, numbered, calm and large.",
+      "script": "layout: areas\neyebrow: KI im Arbeitsalltag\neyebrow@en: AI in everyday work\ntitle: Wo KI uns heute schon hilft.\ntitle@en: Where AI already helps us today.\nitems:\n  - title: Research\n    text: Interviews transkribieren\n    text@en: Transcribe interviews\n  - title: Synthese\n    title@en: Synthesis\n    text: Beobachtungen clustern\n    text@en: Cluster observations\n  - title: Ideen\n    title@en: Ideation\n    text: Alternativen entwickeln\n    text@en: Generate alternatives\n  - title: Prototypen\n    title@en: Prototyping\n    text: Interaktionen entwerfen\n    text@en: Draft interactions\n  - title: Tests\n    title@en: Testing\n    text: Testaufgaben vorbereiten\n    text@en: Prepare test tasks\n  - title: Doku\n    title@en: Documentation\n    text: Berichtsentwürfe erstellen\n    text@en: Draft reports"
+    },
+    {
+      "id": "vier-handlungsfelder",
+      "layout": "areas",
+      "title": "Vier Felder, in denen wir handeln.",
+      "titleEn": "Four fields where we act.",
+      "usage": "WANN: Vier Handlungsfelder einer Strategie als große 2×2-Felder mit Icon-Zeile.",
+      "usageEn": "WHEN: Four fields of action of a strategy as large 2×2 fields with an icon line.",
+      "script": "layout: areas\neyebrow: Strategie 2027\neyebrow@en: Strategy 2027\ntitle: Vier Felder, in denen wir handeln.\ntitle@en: Four fields where we act.\nitems:\n  - icon: person\n    title: Kunden\n    title@en: Customers\n    text: Alles digital beauftragen und verfolgen\n    text@en: Order and track everything digitally\n  - icon: route\n    title: Prozesse\n    title@en: Processes\n    text: Einmal erfassen, überall nutzen\n    text@en: Capture once, use everywhere\n  - icon: database\n    title: Daten\n    title@en: Data\n    text: Ergebnisse vergleichbar machen\n    text@en: Make results comparable\n  - icon: team\n    title: Menschen\n    title@en: People\n    text: Jedes Team mit eigenem Champion\n    text@en: Every team with its own champion"
+    },
+    {
+      "id": "drei-versprechen",
+      "layout": "areas",
+      "title": "Worauf Sie sich verlassen können.",
+      "titleEn": "What you can rely on.",
+      "usage": "WANN: Drei Versprechen oder Werte in einer Reihe – ein Wort, ein Satz.",
+      "usageEn": "WHEN: Three promises or values in a row – one word, one sentence.",
+      "script": "layout: areas\neyebrow: Unser Versprechen\neyebrow@en: Our promise\ntitle: Worauf Sie sich verlassen können.\ntitle@en: What you can rely on.\nitems:\n  - icon: bolt\n    title: Schnell\n    title@en: Fast\n    text: Bericht am selben Tag\n    text@en: Report the same day\n  - icon: eye\n    title: Nachvollziehbar\n    title@en: Traceable\n    text: Jeder Schritt mit Beleg und Datum\n    text@en: Every step with record and date\n  - icon: shield\n    title: Verlässlich\n    title@en: Reliable\n    text: Zusagen, die halten\n    text@en: Commitments that hold"
+    },
+    {
+      "id": "neun-themen",
+      "layout": "areas",
+      "title": "Neun Themen, ein Programm.",
+      "titleEn": "Nine topics, one programme.",
+      "usage": "WANN: Überblick über ein Programm mit vielen Themen – bis zu neun Felder im 3×3-Raster.",
+      "usageEn": "WHEN: Overview of a programme with many topics – up to nine fields in a 3×3 grid.",
+      "script": "layout: areas\neyebrow: Programm 2027\neyebrow@en: Programme 2027\ntitle: Neun Themen, ein Programm.\ntitle@en: Nine topics, one programme.\nitems:\n  - icon: cloud\n    title: Plattform\n    title@en: Platform\n    text: Eine Basis für alle Anwendungen\n    text@en: One base for all applications\n  - icon: devices\n    title: Mobile Erfassung\n    title@en: Mobile capture\n    text: Offline vor Ort erfassen\n    text@en: Capture offline on site\n  - icon: robot\n    title: KI-Assistenz\n    title@en: AI assistance\n    text: Notizen schneller zusammenfassen\n    text@en: Summarise notes faster\n  - icon: database\n    title: Datenqualität\n    title@en: Data quality\n    text: Einheitliche Stammdaten\n    text@en: Consistent master data\n  - icon: lock\n    title: Sicherheit\n    title@en: Security\n    text: Zugriff nur für die, die ihn brauchen\n    text@en: Access only for those who need it\n  - icon: person\n    title: Kundenportal\n    title@en: Customer portal\n    text: Status jederzeit sichtbar\n    text@en: Status visible at any time\n  - icon: school\n    title: Schulung\n    title@en: Training\n    text: Champions an jedem Standort\n    text@en: Champions at every site\n  - icon: chart\n    title: Reporting\n    text: Kennzahlen live statt monatlich\n    text@en: Live figures instead of monthly\n  - icon: leaf\n    title: Nachhaltigkeit\n    title@en: Sustainability\n    text: Weniger Papier, weniger Wege\n    text@en: Less paper, fewer trips"
+    }
+  ]
+}

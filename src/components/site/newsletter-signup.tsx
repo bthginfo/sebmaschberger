@@ -1,7 +1,7 @@
 "use client";
 
 import {useEffect,useRef} from 'react';
-import {consentCopy} from '@/lib/newsletter/model';
+import {consentCopy} from '@/lib/newsletter/consent';
 import {mountNewsletterSignup} from '@/lib/newsletter/signup';
 import '@/lib/newsletter/signup.css';
 

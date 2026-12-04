@@ -1,16 +1,74 @@
 import test from 'node:test';
+import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { cp, mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import { createSite, normalizeBrief, parseFeatures, projectSlug } from '../scripts/lib/scaffold.mjs';
 import { websiteSchema } from '../src/lib/validation';
 import { publishIssues } from '../src/lib/publish-check';
+import { artworkSources } from '../src/lib/starter-visuals.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const exampleLibrary = path.join(root, 'examples/frontends');
+
+test('frontend examples generate editable pages, working navigation and only the selected design', { skip: existsSync(path.join(root, 'project/origin.json')) }, async () => {
+  await temporary(async directory => {
+    const source = await neutralSource(path.join(directory, 'starter'));
+    await cp(exampleLibrary, path.join(source, 'examples/frontends'), { recursive: true });
+    const routes = { 'material-studio': 'eisenrand', 'night-programme': 'tiefer-takt', 'field-notes': 'etappenblatt', 'tax-office': 'ratgeber' };
+    for (const [example, detail] of Object.entries(routes)) {
+      const output = path.join(directory, example);
+      const brief = { example, projectName: 'Eigenes Beispiel', hero: { heading: 'Eigener Auftakt' }, modules: { clubManagement: { enabled: true } } };
+      await createSite({ sourceRoot: source, outputDir: output, brief });
+      const content = websiteSchema.parse(JSON.parse(await readFile(path.join(output, 'src/data/content.json'), 'utf8')));
+      const home = content.pages.find(page => page.slug === '')!;
+      assert.equal(home.sections[0].content.heading, brief.hero.heading);
+      assert.equal(content.config.name, brief.projectName);
+      assert(content.pages.find(page => page.slug === detail)?.sections.length);
+      assert.equal(content.config.navigation.filter(item => item.href === '/members').length, 1);
+      assert.equal(content.config.footer?.columns[0].links.filter(item => item.href === '/members').length, 1);
+      assert.equal(JSON.parse(await readFile(path.join(output, 'project/origin.json'), 'utf8')).example, example);
+      assert.deepEqual(await readFile(path.join(output, 'src/styles/project.css')), await readFile(path.join(exampleLibrary, example, 'style.css')));
+      assert.deepEqual(await readFile(path.join(output, 'src/components/site/project-hero-art.tsx')), await readFile(path.join(exampleLibrary, example, 'hero-art.tsx')));
+      assert.equal(existsSync(path.join(output, 'examples')), false);
+      if (example === 'field-notes') {
+        const stage = home.sections.find(section => section.id === 'grat-wegpunkte')!;
+        const unrelated = { ...stage, id: 'another-stage', content: { ...stage.content, items: [] } };
+        const { ProjectHeroArt } = await import(pathToFileURL(path.join(exampleLibrary, example, 'hero-art.tsx')).href);
+        const renderProfile = (sections: typeof home.sections) => renderToStaticMarkup(createElement(ProjectHeroArt, {
+          section: home.sections[0], pageSections: sections, language: 'de', editable: false,
+        }));
+        assert.match(renderProfile([unrelated, stage]), /Höhenprofil/);
+        assert.equal(renderProfile([unrelated, { ...stage, visible: false }]), '');
+      }
+      if (example === 'tax-office') {
+        // The modern service pattern: proof chips and status, topic search, bento with photo, face row, steps, advice, closing.
+        assert.deepEqual(home.sections.map(section => section.type), ['showcase-hero', 'topic-search', 'stats', 'face-row', 'steps', 'cards', 'cta']);
+        assert.equal(home.sections[0].content.items?.length, 3);
+        assert.equal(home.sections[0].content.liveStatus, true);
+        assert(home.sections[2].content.image?.src);
+        const people = content.pages.find(page => page.slug === 'team')!.sections.find(section => section.type === 'team')!.content.items!;
+        assert(people.length >= 4 && people.every(person => person.image?.src.startsWith('/media/example/')));
+        const guide = content.pages.find(page => page.slug === 'ratgeber')!;
+        for (const card of home.sections[5].content.items!) assert(guide.sections.some(section => '/ratgeber#' + section.anchor === card.href), card.href);
+        assert.deepEqual(publishIssues(content), []);
+        const { ProjectHeroArt } = await import(pathToFileURL(path.join(exampleLibrary, example, 'hero-art.tsx')).href);
+        const render = (sections: typeof home.sections) => renderToStaticMarkup(createElement(ProjectHeroArt, { section: home.sections[0], pageSections: sections, language: 'de', editable: false }));
+        assert.match(render(home.sections), /Was Sie mitbringen[\s\S]*Lohnsteuerbescheinigung/);
+        assert.equal(render(home.sections.filter(section => section.type !== 'topic-search')), '');
+      }
+      for (const match of JSON.stringify(content).matchAll(/"(\/media\/example\/[\w.-]+)"/g)) {
+        assert(existsSync(path.join(output, 'public', match[1])), match[1]);
+      }
+    }
+  });
+});
 async function temporary<T>(run: (directory: string) => Promise<T>) {
   const directory = await mkdtemp(path.join(tmpdir(), 'website-starter-test-'));
   try { return await run(directory); }
@@ -28,6 +86,7 @@ async function neutralSource(directory:string){await mkdir(directory,{recursive:
 test('every profile generates a valid independent CMS project with the requested identity', async () => {
   await temporary(async directory => {
     const source=await neutralSource(path.join(directory,'neutral-template'));
+    const rhythms = new Set<string>();
     for (const profile of ['services', 'portfolio', 'consulting', 'editorial','creator']) {
       const output = path.join(directory, profile);
       const result = await createSite({ sourceRoot: source, outputDir: output, profile, brief: { projectName: 'Neue Hände GmbH', legalName: 'Neue Hände GmbH', email: 'kontakt@example.org', style: 'Warm und ruhig', hero: { heading: 'Wir bauen im Bestand.', text: 'Wir klären früh, was sich erhalten lässt.' }, colors: { primary: '#243a31' }, functions: ['CMS', 'Podcast'] } });
@@ -56,7 +115,7 @@ test('every profile generates a valid independent CMS project with the requested
       assert.equal(cover.design.headingTypeface, faces[profile]);
       assert.match(cover.content.image?.src ?? '', /^\/placeholders\/visual-starter\/[^/]+\.webp$/);
       if (profile !== 'creator') {
-        const featureType = profile === 'services' ? 'scroll-story' : profile === 'consulting' ? 'scene-sequence' : 'project-stage';
+        const featureType = profile === 'consulting' ? 'scene-sequence' : 'project-stage';
         const feature = home.sections.find(section => section.type === featureType);
         const entries = feature?.content.items;
         assert(feature && entries);
@@ -64,6 +123,22 @@ test('every profile generates a valid independent CMS project with the requested
         assert.equal(entries.length, 3);
         assert.equal(feature.design.animation, 'reveal');
         assert.equal(cover.design.heroLayout, profile === 'portfolio' ? 'panorama' : profile === 'editorial' ? 'portrait' : 'split');
+        // A complete start page: offer, proof, process, a contact person, FAQ and a closing action.
+        assert(home.sections.length >= 7 && home.sections.length <= 9, profile);
+        assert.equal(home.sections.at(-1)?.type, 'cta');
+        assert.equal(new Set(home.sections.map(section => section.id)).size, home.sections.length);
+        rhythms.add(home.sections.map(section => `${section.type}:${section.design.theme}`).join());
+        const faq = home.sections.find(section => section.type === 'faq')!;
+        assert((faq.content.items?.length ?? 0) >= 3);
+        assert(faq.content.items!.some(item => /Preis|kostet|abgerechnet/.test(item.title)), 'FAQ covers the price logic');
+        assert(faq.content.items!.some(item => /lange|dauert/.test(item.title)), 'FAQ covers the duration');
+        const [person] = home.sections.find(section => section.type === 'team')?.content.items ?? [];
+        assert.match(person?.meta ?? '', /Beispielprofil/);
+        assert.equal(person?.email, 'kontakt@example.org');
+        assert(home.sections.some(section => section.content.items?.some(item => /Beispiel/.test(item.meta ?? '')) || /Beispiel/.test(section.content.text ?? '')), 'example data stays marked');
+        if (profile === 'editorial') {
+          assert.equal(content.posts?.filter(post => post.status === 'published' && post.excerpt.startsWith('Beispielbeitrag')).length, 3);
+        }
         const projects = content.pages.find(page => page.slug === 'projekte')?.sections[1];
         assert.equal(projects?.type, profile === 'portfolio' ? 'project-index' : 'project-stage');
         assert(projects?.content.items?.every(item => item.meta));
@@ -76,6 +151,14 @@ test('every profile generates a valid independent CMS project with the requested
           assert(workflow);
           assert.equal(workflow.type, 'workflow-demo');
           assert.equal(workflow.content.items?.length, 4);
+          // Topic search and face row (1.55): eight topics with search terms, and the people of the team page.
+          const topics = home.sections.find(section => section.type === 'topic-search');
+          assert((topics?.content.items?.length ?? 0) >= 8 && topics!.content.items!.every(item => item.tags?.length && item.href?.startsWith('/kontakt?thema=')));
+          const faces = home.sections.find(section => section.type === 'face-row');
+          assert.equal(faces?.content.primaryHref, '/team');
+          const team = content.pages.find(page => page.slug === 'team')?.sections.find(section => section.type === 'team');
+          assert.equal(team?.content.items?.length, 4);
+          assert(team!.content.items!.every(item => /Beispielprofil/.test(item.meta ?? '')));
         }
       }
       if(profile==='creator'){
@@ -89,6 +172,7 @@ test('every profile generates a valid independent CMS project with the requested
         assert.equal(home.sections.some(section=>section.type==='creator-remix'),false);
       }
       assert.deepEqual(publishIssues(content), []);
+      if (profile === 'creator') assert.equal(cover.content.subheading, '', 'the brand stays in the navigation only');
       const brief = JSON.parse(await readFile(path.join(output, 'project/brief.json'), 'utf8'));
       assert.equal(brief.style, 'Warm und ruhig');
       assert.deepEqual(brief.functions, ['CMS', 'Podcast']);
@@ -98,6 +182,40 @@ test('every profile generates a valid independent CMS project with the requested
       for (const excluded of ['.git', '.env.local', '.data', '.vercel', 'node_modules', '.next']) assert.equal(await exists(path.join(output, excluded)), false, excluded);
       assert.equal(await exists(path.join(output, 'src/components/admin/admin-app.tsx')), true);
       assert.equal(await exists(path.join(output, 'src/app/api/admin/[...action]/route.ts')), true);
+    }
+    assert.equal(rhythms.size, 4, 'each standard profile composes its own start page');
+  });
+});
+
+test('start designs show every picture once per page, keep details apart from their source and open with proof', async () => {
+  await temporary(async directory => {
+    const source = await neutralSource(path.join(directory, 'neutral-template'));
+    const sources = artworkSources as Record<string, string>;
+    for (const profile of ['services', 'portfolio', 'consulting', 'editorial']) {
+      const output = path.join(directory, profile);
+      await createSite({ sourceRoot: source, outputDir: output, profile, brief: { projectName: 'Bildprobe' } });
+      const content = websiteSchema.parse(JSON.parse(await readFile(path.join(output, 'src/data/content.json'), 'utf8')));
+      const leads = new Map<string, string>();
+      for (const page of content.pages) {
+        const seen = new Map<string, string>();
+        for (const section of page.sections.filter(entry => entry.visible)) {
+          const pictures = [section.content.image, ...(section.content.images ?? []), ...(section.content.items ?? []).map(item => item.image)]
+            .map(image => image?.src).filter((src): src is string => Boolean(src) && !src!.endsWith('.svg'));
+          for (const src of pictures) {
+            assert(!seen.has(src), `${profile} /${page.slug}: ${src} in ${seen.get(src)} and ${section.id}`);
+            seen.set(src, section.id);
+          }
+          const families = pictures.map(src => { const name = path.basename(src).replace(/\.\w+$/, ''); return sources[name] ?? name; });
+          assert.equal(new Set(families).size, families.length, `${profile} /${page.slug} ${section.id}: a detail next to its source motif`);
+          for (const src of pictures) assert(existsSync(path.join(root, 'public', src)), src);
+        }
+        const lead = page.sections[0]?.content.image?.src;
+        if (lead) { assert(!leads.has(lead), `${profile}: /${page.slug} and /${leads.get(lead)} open with ${lead}`); leads.set(lead, page.slug); }
+      }
+      const cover = content.pages.find(page => page.slug === '')!.sections[0];
+      assert.equal(cover.content.items?.length ?? 0, profile === 'editorial' ? 0 : 3, `${profile}: proof points below the main action`);
+      assert(cover.content.items?.every(item => item.icon && item.title.length <= 40) ?? true);
+      assert.equal(cover.content.liveStatus === true, profile === 'services' || profile === 'consulting');
     }
   });
 });
@@ -319,5 +437,30 @@ test('Liquid Glass is an explicit independent aesthetic in briefing and CLI', as
     assert.equal(content.config.modules?.scroll3d?.enabled, undefined);
     await assert.rejects(createSite({ sourceRoot: source, outputDir: path.join(directory, 'creator-glass'), profile: 'creator', brief: { projectName: 'Studio', aesthetic: 'liquid-glass' } }), /Creator-Profil/);
     assert.equal(await exists(path.join(directory, 'creator-glass')), false);
+  });
+});
+
+test('Photo Atlas is explicitly selected in the CLI or brief and retains editable profile content', async () => {
+  await temporary(async directory => {
+    const source = await neutralSource(path.join(directory, 'source'));
+    const output = path.join(directory, 'atlas');
+    const brief = { projectName: 'Atelier Linden', aesthetic: 'photo-atlas', colors: { accent: '#c7d5bb' } };
+    assert.equal(normalizeBrief(brief).aesthetic, 'photo-atlas');
+    const briefFile = path.join(directory, 'brief.json');
+    await writeFile(briefFile, JSON.stringify(brief));
+    await promisify(execFile)(process.execPath, [path.join(source, 'scripts/create-site.mjs'), '--name', brief.projectName, '--out', output, '--profile', 'portfolio', '--aesthetic', 'photo-atlas', '--brief', briefFile], { windowsHide: true });
+    const content = websiteSchema.parse(JSON.parse(await readFile(path.join(output, 'src/data/content.json'), 'utf8')));
+    assert.equal(content.config.theme.presentation, 'portfolio');
+    assert.equal(content.config.theme.aesthetic, 'photo-atlas');
+    assert.equal(content.config.theme.accent, brief.colors.accent);
+    assert.equal(content.config.theme.glass, undefined);
+    const home = content.pages.find(page => page.slug === '')!;
+    const hero = home.sections[0];
+    assert.equal(hero.type, 'showcase-hero');
+    assert.equal(hero.design.heroLayout, 'split');
+    assert.equal(hero.design.headingTypeface, 'dm-sans');
+    assert.ok(hero.content.image?.srcSet);
+    assert.ok(home.sections.some(section => '#' + section.id === hero.content.primaryHref));
+    await assert.rejects(createSite({ sourceRoot: source, outputDir: path.join(directory, 'creator'), profile: 'creator', brief }), /Creator-Profil/);
   });
 });

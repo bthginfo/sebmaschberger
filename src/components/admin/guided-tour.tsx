@@ -5,10 +5,13 @@ import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } f
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import type { AdminView } from "./admin-app";
+import type { GuideTourStep } from "@/lib/help-guides";
 
 type EditorArea = "preview" | "outline" | "properties";
 type SettingsArea = "design" | "navigation" | "email" | "app";
 type TourStep = {
+  /** Stable name; a visual guide on the Help page can start the tour here ("Im CMS zeigen"). */
+  id: GuideTourStep | "app";
   view: AdminView;
   area: string;
   title: string;
@@ -23,7 +26,8 @@ type TourStep = {
 type Rect = { left: number; top: number; width: number; height: number };
 type Viewport = { width: number; height: number };
 
-export const guidedTourStorageKey = "ws-admin-guided-tour-v4";
+/** v5: the short tour replaces this website's v4 tour and is offered again once. scripts/help-guides/capture.mjs marks the same key as complete. */
+export const guidedTourStorageKey = "ws-admin-guided-tour-v5";
 export function browserTourComplete() { try { return window.localStorage.getItem(guidedTourStorageKey) === "complete"; } catch { return false; } }
 export function markBrowserTourComplete() { try { window.localStorage.setItem(guidedTourStorageKey, "complete"); } catch { /* The tour remains closed for this visit when storage is unavailable. */ } }
 
@@ -35,123 +39,98 @@ const appStep = {
   selectors: [".cms-workspace-app-settings [data-workspace-app-install]", ".cms-workspace-app-settings"],
 };
 
+/** Thirty seconds: choose a page, then three gestures (tap, change, publish). Everything else lives in contextual hints and Help. */
 const tourSteps: TourStep[] = [
   {
-    view: "dashboard", area: "Übersicht", title: "Ihre Website selbst pflegen.",
-    text: "Hier sehen Sie den Stand Ihrer Website und neue Kontaktanfragen. In dieser Einführung lernen Sie die wichtigsten Bereiche kennen.",
-    hint: "Die Einführung verändert keine Inhalte. Sie können sie jederzeit beenden.",
-    selectors: [".cms-dashboard-publication", ".cms-dashboard-main", ".cms-dashboard"],
+    id: "pages", view: "pages", area: "Seiten", title: "Wählen Sie die Seite, die Sie ändern möchten.",
+    text: "„Seiten bearbeiten“ zeigt zuerst alle Seiten als Karten mit Stand, Abschnitten und SEO-Hinweis. Die Startseite steht oben; ein Klick auf eine Karte öffnet den Editor.",
+    hint: "Im Editor führt „Alle Seiten“ hierher zurück. Ungespeicherte Änderungen bleiben dabei erhalten.",
+    selectors: [".cms-page-overview [data-page-overview-home]", ".cms-page-overview"],
   },
   {
-    view: "editor", editor: "preview", area: "Seiten bearbeiten", title: "Texte direkt auf der Seite ändern.",
-    text: "Wählen Sie oben eine Seite aus. Klicken Sie in der Vorschau auf einen Text und schreiben Sie Ihre Änderung direkt hinein.",
-    hint: "Die Symbole für Bildschirm und Smartphone wechseln die Vorschaugröße.",
+    id: "tap", view: "editor", editor: "preview", area: "1 · Antippen", title: "Tippen Sie auf das, was Sie ändern möchten.",
+    text: "Hier sehen Sie Ihre Website so, wie Besucher sie sehen. Ein Tipp auf eine Überschrift, einen Text oder ein Bild wählt es aus.",
+    hint: "Neue Inhalte ergänzen Sie mit „Abschnitt einfügen“ direkt zwischen zwei Abschnitten.",
     selectors: [".cms-editor .cms-preview", ".cms-editor"],
   },
   {
-    view: "editor", editor: "outline", area: "Seitenaufbau", title: "Seiten aus Abschnitten aufbauen.",
-    text: `Links sehen Sie den Aufbau Ihrer Seite. Über „Abschnitt hinzufügen“ wählen Sie passende Bausteine – etwa Karten, Bilder, Listen oder Galerien.`,
-    hint: "Pfeile ändern die Reihenfolge. Das Auge blendet einen Abschnitt aus. Hier öffnen Sie auch die SEO- und Seiteneinstellungen.",
-    selectors: [".cms-editor .cms-outline", ".cms-editor .cms-add-section"],
+    id: "change", view: "editor", editor: "preview", area: "2 · Ändern", title: "Ändern Sie es direkt.",
+    text: "Schreiben Sie direkt in den Text. Bilder, Links und Farben des Abschnitts finden Sie im Bereich daneben, auf dem Handy unten. „Fertig“ schließt ihn wieder.",
+    hint: "Jede Änderung lässt sich mit „Rückgängig“ oder ⌘/Strg + Z zurücknehmen.",
+    selectors: [".cms-editor .cms-inspector", ".cms-editor .cms-preview"],
   },
   {
-    view: "editor", editor: "properties", area: "Inhalt und Gestaltung", title: "Jeden Abschnitt passend gestalten.",
-    text: "Rechts ändern Sie Bilder, Links und weitere Angaben. Unter „Gestaltung“ wählen Sie Farben, Schrift, Abstände und Formen für diesen Abschnitt.",
-    hint: "Ein Klick auf ein Symbol in der Vorschau öffnet die durchsuchbare Symbolauswahl.",
-    selectors: [".cms-editor .cms-inspector", ".cms-editor"],
-  },
-  {
-    view: "editor", editor: "preview", audience: "owner", area: "Speichern und veröffentlichen", title: "Erst speichern, dann veröffentlichen.",
-    text: "„Entwurf speichern“ sichert Ihre Arbeit. Prüfen Sie die Vorschau für Bildschirm und Smartphone. „Veröffentlichen“ macht den gespeicherten Entwurf auf der Website sichtbar.",
-    hint: "Mit „Rückgängig“ nehmen Sie eine Änderung in dieser Sitzung zurück. Gespeicherte Fassungen finden Sie unter „Versionen“.",
+    id: "publish", view: "editor", editor: "preview", audience: "owner", area: "3 · Veröffentlichen", title: "Veröffentlichen, wenn alles passt.",
+    text: "„Veröffentlichen“ speichert Ihre Änderungen und zeigt kurz, was online geht. Erst danach sehen Besucher die neue Fassung.",
+    hint: "Frühere Fassungen finden Sie unter „Versionen“. Farben und Schriften ändern Sie im Bereich „Design“.",
     selectors: [".cms-editor .cms-editor-actions", ".cms-editor .cms-editor-toolbar"],
   },
   {
-    view: "editor", editor: "preview", audience: "staff", area: "Entwurf speichern", title: "Änderungen als Entwurf speichern.",
-    text: "Speichern Sie Ihre Arbeit als Entwurf und prüfen Sie die Vorschau für Bildschirm und Smartphone. Die Veröffentlichung übernimmt der Inhaber des CMS.",
-    hint: "Mit „Rückgängig“ nehmen Sie eine Änderung in dieser Sitzung zurück.",
+    id: "publish", view: "editor", editor: "preview", audience: "staff", area: "3 · Speichern", title: "Speichern, wenn alles passt.",
+    text: "„Speichern“ sichert Ihre Arbeit als Entwurf. Die Veröffentlichung übernimmt der Inhaber des CMS.",
+    hint: "Jede Änderung lässt sich mit „Rückgängig“ zurücknehmen.",
     selectors: [".cms-editor .cms-editor-actions", ".cms-editor .cms-editor-toolbar"],
   },
+  { ...appStep, id: "app", view: "account", audience: "staff" },
+];
+
+/** Steps a visual guide may start the tour at (tests check every guide against them). */
+export const tourStepIds: readonly string[] = tourSteps.map(step => step.id);
+
+export type ContextualHelpTopic = { view: AdminView; area: string; title: string; text: string; hint: string; terms: string };
+
+/** Former tour stops for optional areas. The Help page lists the ones the current account can open. */
+export const contextualHelp: ContextualHelpTopic[] = [
   {
-    view: "media", area: "Medien", title: "Bilder an einem Ort verwalten.",
-    text: "Hier laden Sie Bilder hoch und finden vorhandene Dateien. Eine Bildbeschreibung hilft Menschen, die sich Inhalte vorlesen lassen.",
-    hint: "Mit dem Raster aus neun Punkten richten Sie den Bildausschnitt aus. Bei Porträts sollte das Gesicht gut sichtbar bleiben.",
-    selectors: [".cms-media-page"],
-  },
-  {
-    view: "blog", area: "Beiträge", title: "Beiträge in Ruhe vorbereiten.",
-    text: "Legen Sie einen Beitrag mit Texten, Bildern und Abschnitten an. Jeder Beitrag wird einzeln veröffentlicht.",
-    hint: "Der Blog bleibt ausgeblendet, bis Sie ihn in den Blog-Einstellungen freigeben. Dort wählen Sie auch die Darstellung der Übersicht.",
-    selectors: [".cms-blog-feature-status", ".cms-blog-manager", ".cms-blog-workbench"],
-  },
-  {
-    view: "inquiries", area: "Anfragen", title: "Kontaktanfragen im Blick behalten.",
-    text: "Nachrichten aus dem Kontaktformular erscheinen hier. Öffnen Sie eine Anfrage, wählen Sie den Bearbeitungsstatus und ergänzen Sie bei Bedarf eine interne Notiz.",
-    hint: "Die Nachrichten werden auch gespeichert, wenn der E-Mail-Versand noch nicht eingerichtet ist.",
-    selectors: [".cms-inbox", ".cms-inquiries-page"],
-  },
-  {
-    view: "club", navigation: true, area: "Vereinsverwaltung", title: "Den Verein organisieren.",
-    text: "In der Vereinsverwaltung pflegen Sie Teams und Profile, verschicken Einladungen und verwalten Trainings, Rückmeldungen und Spielergebnisse.",
-    hint: "Über diesen Menüpunkt öffnen Sie den geschützten Vereinsbereich.",
-    selectors: ['.cms-sidebar [data-admin-view="club"]'],
-  },
-  {
-    view: "coach", navigation: true, area: "Coach Studio", title: "Trainings und Spielzüge erklären.",
-    text: "Im Coach Studio zeichnen Sie Übungen und Spielzüge auf dem Taktikboard. Speichern Sie die Abläufe als Animation und teilen Sie sie mit Ihrem Team.",
-    hint: "Gespeicherte Taktiken können Sie als PDF oder interaktive HTML-Datei exportieren.",
-    selectors: ['.cms-sidebar [data-admin-view="coach"]'],
-  },
-  {
-    view: "appointments", area: "Termine", title: "Zeitfenster freigeben.",
+    view: "appointments", area: "Termine", title: "Zeitfenster freigeben.", terms: "termine buchung erstgespräch zeitfenster kalender",
     text: "Wählen Sie Datum, Uhrzeit und Dauer. Im selben Bereich sehen Sie Buchungen, Umbuchungen und Absagen.",
     hint: "Mit eingerichtetem E-Mail-Versand erhalten beide Seiten eine Bestätigung. Gästen steht ein persönlicher Terminlink zur Verfügung.",
-    selectors: [".cms-appointments"],
   },
   {
-    view: "client-portal", navigation: true, area: "Coaching-Kunden", title: "Kunden begleiten und Pläne freigeben.",
-    text: "Im Kundenbereich erstellen Sie Einladungen, planen Training und Mahlzeiten und prüfen die Kundenansicht vor der Freigabe.",
-    hint: "Der Rundgang im Coaching-Bereich zeigt auch die Teamzuordnung, den Chat und die Geräteschnittstellen.",
-    selectors: ['.cms-sidebar [data-admin-view="client-portal"]'],
-  },
-  {
-    view: "google-ads", navigation: true, area: "Google Ads", title: "Eine Suchkampagne vorbereiten.",
-    text: "Öffnen Sie den Kampagnenentwurf, um Keywords und Anzeigentexte zu prüfen, anzupassen und zu kopieren.",
-    hint: "Die Freigabe speichert den geprüften Entwurf im CMS. In Google Ads richten Sie die Kampagne separat ein.",
-    selectors: ['.cms-sidebar [data-admin-view="google-ads"]'],
-  },
-  {
-    view: "commerce", area: "Shop", title: "Produkte und Bestellungen verwalten.",
+    view: "commerce", area: "Shop", title: "Produkte und Bestellungen verwalten.", terms: "shop produkte bestellungen kasse zahlung",
     text: "Im Shop finden Sie die Produktdaten und eingegangenen Bestellungen für Ihren Zugang.",
     hint: "Unter Einrichtung finden Sie den Zahlungsstatus und die Vorschau für den Bestellablauf.",
-    selectors: [".cms-commerce-tabs", ".cms-commerce .cms-page-heading", ".cms-commerce"],
   },
   {
-    view: "settings", settings: "design", area: "Globale Gestaltung", title: "Farben für die ganze Website.",
-    text: "Diese Farben und Grundeinstellungen gelten für den gewählten Website-Entwurf. Die Vorschau zeigt, wie Texte, Flächen und Schaltflächen zusammenwirken.",
-    hint: "Einzelne Abschnitte können eigene Farben erhalten. Abschnitte ohne eigene Farben übernehmen die globalen Einstellungen.",
-    selectors: [".cms-theme-editor"],
+    view: "documents", area: "Vorlagen", title: "Rechnungen und Bestellmails gestalten.", terms: "vorlagen rechnung beleg pdf bestellmail erstattung logo absender templates invoice receipt",
+    text: "Unter Vorlagen pflegen Sie Logo, Farben und Absenderdaten für Belege und E-Mails. Die PDF-Vorschau zeigt Bestätigung und Erstattung so, wie Ihre Kundschaft sie erhält.",
+    hint: "Für den Versand richten Sie den E-Mail-Versand in den Einstellungen ein.",
   },
   {
-    view: "settings", settings: "navigation", area: "Navigation und Fußbereich", title: "Menü und Seitenende pflegen.",
-    text: "Hier ändern Sie Bezeichnungen, Ziele und Reihenfolge Ihrer Menülinks. Über „Linkziel“ wählen Sie Seiten und Abschnitte aus einer Liste aus.",
-    hint: "Darunter bearbeiten Sie die Texte und Linkspalten im Fußbereich sowie die Anzeige von Kontaktdaten und Bürozeiten.",
-    selectors: [".cms-settings-main"],
+    view: "presentations", area: "Präsentationen", title: "Präsentationen im Markenlook.", terms: "präsentation folien vortrag pitch keynote powerpoint pptx pdf präsentieren teilen kommentare ki mcp",
+    text: "Starten Sie mit der Startfolge, einem Folienskript, einer PowerPoint-Datei oder „Mit KI erstellen“. Farben, Schriften und Logo kommen aus dem Design; mehrere Personen arbeiten gleichzeitig daran.",
+    hint: "„Herunterladen“ erzeugt PDF, PowerPoint, eine Offline-Datei oder das Folienskript. „Teilen“ erstellt ablaufende Links zum Ansehen oder Mitbearbeiten.",
   },
   {
-    view: "settings", settings: "email", area: "Einstellungen", title: "E-Mail und weitere Einstellungen.",
-    text: "Mit den Zugangsdaten Ihres E-Mail-Anbieters richten Sie Benachrichtigungen zu neuen Anfragen ein. Speichern Sie die Verbindung, bevor Sie eine Test-E-Mail senden.",
-    hint: "Weitere Bereiche enthalten Kontaktdaten, Cookie-Hinweis, Statistikdienste und das Passwort für die Verwaltung.",
-    selectors: [".cms-settings-main"],
+    view: "flyers", area: "Flyer Studio", title: "Flyer, Aushänge und Karten gestalten.", terms: "flyer falzflyer aushang postkarte gutschein einladung druck pdf vorlage",
+    text: "Wählen Sie eine Vorlage oder ein leeres Format. Name, Kontaktdaten, Öffnungszeiten, Logo, Farben und Schriften kommen aus Ihrer Website, Bilder aus der Medienbibliothek.",
+    hint: "„PDF“ prüft Ränder, Bildschärfe und QR-Codes und erzeugt eine Druckdatei für den eigenen Drucker oder mit Beschnitt für die Druckerei.",
   },
   {
-    view: "help", area: "Hilfe", title: "Die Anleitungen bleiben hier.",
-    text: "Suchen Sie nach einem Thema oder öffnen Sie eine der kurzen Anleitungen. Hier finden Sie auch die Übersicht aller Abschnitte.",
-    hint: "Über „Einführung wiederholen“ starten Sie diesen Rundgang jederzeit von vorn.",
-    selectors: [".cms-help-guides", ".cms-help-page"],
+    view: "club", area: "Vereinsverwaltung", title: "Den Verein organisieren.", terms: "verein teams mitglieder training spiele einladungen",
+    text: "In der Vereinsverwaltung pflegen Sie Teams und Profile, verschicken Einladungen und verwalten Trainings, Rückmeldungen und Spielergebnisse.",
+    hint: "Über diesen Menüpunkt öffnen Sie den geschützten Vereinsbereich.",
   },
-  { ...appStep, view: "settings", settings: "app", audience: "owner" },
-  { ...appStep, view: "account", audience: "staff" },
+  {
+    view: "coach", area: "Coach Studio", title: "Trainings und Spielzüge erklären.", terms: "coach taktik spielzug training animation",
+    text: "Im Coach Studio zeichnen Sie Übungen und Spielzüge auf dem Taktikboard. Speichern Sie die Abläufe als Animation und teilen Sie sie mit Ihrem Team.",
+    hint: "Gespeicherte Taktiken können Sie als PDF oder interaktive HTML-Datei exportieren.",
+  },
+  {
+    view: "client-portal", area: "Coaching-Kunden", title: "Kunden begleiten und Pläne freigeben.", terms: "coaching kunden klienten kundenbereich einladung zugang betreuungsteam training trainingsplan mahlzeiten essensplan wochenplan kundenansicht chat geräte apple health clients plans meals devices",
+    text: "Im Kundenbereich erstellen Sie Einladungen, planen Training und Mahlzeiten und prüfen die Kundenansicht vor der Freigabe.",
+    hint: "Der Rundgang im Coaching-Bereich zeigt auch die Teamzuordnung, den Chat und die Geräteschnittstellen.",
+  },
+  {
+    view: "google-ads", area: "Google Ads", title: "Eine Suchkampagne vorbereiten.", terms: "google ads suchanzeigen suchkampagne kampagne keywords anzeigen anzeigentexte csv editor startcheck tagesbudget conversion search ads campaign",
+    text: "Öffnen Sie den Kampagnenentwurf, um Keywords und Anzeigentexte zu prüfen, anzupassen und zu kopieren.",
+    hint: "Die Freigabe speichert den geprüften Entwurf im CMS. In Google Ads richten Sie die Kampagne separat ein.",
+  },
+  {
+    view: "settings", area: "App & Benachrichtigungen", title: "Das CMS als App öffnen.", terms: "app installieren startbildschirm dock push benachrichtigungen",
+    text: "Fügen Sie den Arbeitsbereich zum Startbildschirm oder Dock hinzu. Verfügbare Browser-Benachrichtigungen können Sie unter „Einstellungen → App & Benachrichtigungen“ für dieses Gerät einschalten.",
+    hint: "Die Installationsschritte hängen von Browser und Gerät ab.",
+  },
 ];
 
 function visibleElement(selectors: string[]) {
@@ -220,15 +199,17 @@ function restoreFocus(opener: HTMLElement | null) {
   if (previousTabIndex === null) target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
 }
 
-export function GuidedTour({ availableViews, owner, onNavigate, onClose }: {
+/** `startAt` begins at a later step (from "Im CMS zeigen" of a visual guide), else at the first. */
+export function GuidedTour({ availableViews, owner, onNavigate, onClose, startAt }: {
   availableViews: readonly AdminView[];
   owner: boolean;
   onNavigate: (view: AdminView) => void;
   onClose: () => void;
+  startAt?: GuideTourStep;
 }) {
   const { t: adminText } = useAdminLanguage();
   const [mounted, setMounted] = useState(false);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => Math.max(0, tourSteps.filter(item => availableViews.includes(item.view) && (!item.audience || item.audience === (owner ? "owner" : "staff"))).findIndex(item => item.id === startAt)));
   const [spotlight, setSpotlight] = useState<Rect | null>(null);
   const [missing, setMissing] = useState(false);
   const [viewport, setViewport] = useState<Viewport>({ width: 1024, height: 768 });

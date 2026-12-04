@@ -289,7 +289,7 @@
     padding-inline: 3px;
     white-space: normal;
     text-align: center;
-    font-size: clamp(.68rem, 2.1cqi, .83rem);
+    font-size: clamp(.75rem, 2.1cqi, .83rem);
   }
   .ws-site[data-project] .ws-workflow :is(.ws-workflow-controls,.ws-workflow-actions) { gap: 5px; }
   .ws-site[data-project] .ws-workflow-actions button { padding-inline: 9px; gap: 5px; }
@@ -298,7 +298,7 @@
   .ws-site[data-project] .ws-consent-wrap { bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; width: calc(100% - 24px); }
   .ws-site[data-project] .ws-consent { padding: 16px; }
   .ws-site[data-project] .ws-consent-actions { margin-top: 12px; }
-  .ws-site[data-project] .ws-consent-actions .ws-button { font-size: .69rem; padding-inline: 8px; }
+  .ws-site[data-project] .ws-consent-actions .ws-button { font-size: .75rem; padding-inline: 8px; }
   .ws-site[data-project] .ws-consent-actions .ws-text-button { gap: 5px; margin-inline: 0; padding-inline: 4px; }
   .ws-site[data-project] .ws-consent-actions .ws-text-button svg { width: 14px; height: 14px; }
   .ws-site[data-project] .ws-consent-links { margin-top: 8px; }

@@ -1,0 +1,95 @@
+/* Light mode around the slide: backdrop, top bar and chapter rail follow the current slide (.kn.is-light);
+   thumbnails, presenter view and print pages carry .kn-chrome-light next to a light slide. */
+.kn.is-light {
+  background: #ffffff;
+}
+.kn.is-light .kn-backdrop {
+  background:
+    radial-gradient(70vw 60vh at 88% -12%, rgba(var(--kn-light-blue-rgb), 0.1), transparent 62%),
+    radial-gradient(60vw 70vh at -8% 118%, rgba(var(--kn-light-brand-rgb), 0.07), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f7f9fc 58%, var(--kn-light-bg-bottom) 100%);
+}
+.kn.is-light .kn-backdrop i {
+  opacity: 0.08;
+}
+.kn.is-light .kn-top,
+.kn-chrome-light > .kn-top {
+  --kn-muted: rgba(var(--kn-light-ink-rgb), 0.6);
+  color: var(--kn-light-ink);
+}
+.kn.is-light .kn-top::after,
+.kn-chrome-light > .kn-top::after {
+  background: rgba(var(--kn-light-ink-rgb), 0.12);
+}
+.kn.is-light .kn-progress,
+.kn-chrome-light > .kn-top .kn-progress {
+  background: linear-gradient(90deg, var(--kn-light-blue), var(--kn-light-accent));
+}
+.kn.is-light .kn-counter b,
+.kn-chrome-light > .kn-top .kn-counter b {
+  color: var(--kn-light-ink);
+}
+.kn.is-light .kn-chapters button {
+  color: rgba(var(--kn-light-ink-rgb), 0.6);
+}
+.kn.is-light .kn-chapters button span {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 1px rgba(var(--kn-light-ink-rgb), 0.1);
+}
+.kn.is-light .kn-chapters i {
+  background: rgba(var(--kn-light-ink-rgb), 0.28);
+}
+.kn.is-light .kn-chapters button:hover span,
+.kn.is-light .kn-chapters button[aria-current="step"] span {
+  color: var(--kn-light-ink);
+}
+.kn.is-light .kn-chapters button[aria-current="step"] i {
+  background: var(--kn-light-accent);
+  box-shadow: 0 0 0 4px rgba(var(--kn-light-accent-rgb), 0.14);
+}
+
+/* Slide parts the automatic light mapping cannot read from their CSS alone */
+.kn-mode-light .kn-stair.is-current .kn-stair-block {
+  background: linear-gradient(180deg, var(--kn-blue), var(--kn-light-blue-hover));
+  --kn-ink: #fff;
+  --kn-soft: rgba(255, 255, 255, 0.86);
+  color: #fff;
+}
+.kn-mode-light .kn-stair-here > svg {
+  color: var(--kn-light-chart-4);
+}
+.kn-mode-light .kn-rings-orbit > em {
+  background: var(--kn-blue);
+  box-shadow: 0 0 18px 4px rgba(var(--kn-light-blue-rgb), 0.35);
+}
+.kn-mode-light .kn-phase.is-current .kn-phase-node {
+  background: radial-gradient(circle at 50% 30%, var(--kn-dark-blue-hover), var(--kn-light-brand));
+  color: #fff;
+}
+.kn-mode-light .kn-rm-today {
+  box-shadow: 0 0 12px 1px rgba(var(--kn-light-blue-rgb), 0.35);
+}
+/* The total value sits above its blue bar, so it keeps the slide ink instead of the bar's white */
+.kn-mode-light .kn-wf-col.is-total .kn-wf-value {
+  color: var(--kn-light-ink);
+}
+/* Column chart: pale glass bars and a white-topped highlight disappear on white */
+.kn-mode-light .kn-col-bar {
+  background: linear-gradient(180deg, rgba(var(--kn-light-blue-rgb), 0.42), rgba(var(--kn-light-blue-rgb), 0.1));
+}
+.kn-mode-light .kn-col.is-hi .kn-col-bar {
+  background: linear-gradient(180deg, var(--kn-dark-blue-hover), var(--kn-light-blue-hover));
+}
+/* Dimmed build states: the same opacity reads much paler on white than on navy */
+.is-focus .kn-list > li.is-in:not(.is-now):where(.kn-mode-light, .kn-mode-light *) {
+  opacity: 0.57;
+}
+.kn-tl-item.is-future:where(.kn-mode-light, .kn-mode-light *) {
+  opacity: 0.69;
+}
+.kn-phase.is-todo:where(.kn-mode-light, .kn-mode-light *)::after {
+  opacity: 0.55;
+}
+.kn-phase.is-todo:where(.kn-mode-light, .kn-mode-light *) > * {
+  opacity: 0.65;
+}

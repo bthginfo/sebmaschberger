@@ -1,0 +1,19 @@
+/* Share pages of the Presentation Studio: a quiet bar above the studio, nothing else. */
+.page { position: fixed; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #0c0f14; color: #f4f6fa; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.bar { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 12px; background: #141922; border-bottom: 1px solid rgba(255,255,255,.08); min-width: 0; }
+.title { flex: 1; min-width: 0; display: grid; }
+.title strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
+.title span { font-size: 12.5px; color: rgba(244,246,250,.66); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.button { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.08); color: inherit; cursor: pointer; font-size: 14px; font-weight: 560; white-space: nowrap; }
+.button:hover { background: rgba(255,255,255,.14); }
+.button:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
+.button:disabled { opacity: .5; cursor: default; }
+.frame { display: block; width: 100%; height: 100%; border: 0; }
+.people { display: flex; }
+.avatar { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-left: -6px; border-radius: 50%; font-size: 11px; font-weight: 700; background: hsl(var(--hue, 210) 62% 46%); box-shadow: 0 0 0 2px #141922; }
+.card { margin: auto; display: grid; gap: 14px; justify-items: start; max-width: 460px; padding: 32px; border-radius: 20px; background: #141922; box-shadow: 0 30px 80px -30px rgba(0,0,0,.6); }
+.card h1 { margin: 0; font-size: 22px; }
+.card p { margin: 0; color: rgba(244,246,250,.75); }
+.error { color: #ffb4ab; }
+.status { font-size: 12.5px; }
+@media (max-width: 560px) { .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .page { grid-template-rows: auto minmax(0, 1fr); } }

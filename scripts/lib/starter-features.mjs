@@ -1,5 +1,7 @@
 export const scaffoldFeatureModules = Object.freeze({
   'social-studio': 'socialStudio',
+  'flyer-studio': 'flyerStudio',
+  'presentation-studio': 'presentationStudio',
   'ai-assistant': 'aiAssistant',
   'social-publishing': 'socialPublishing',
   'coach-studio': 'coachStudio',

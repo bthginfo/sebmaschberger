@@ -1,6 +1,6 @@
 {
   "id": "website-starter",
-  "version": "1.37.1",
+  "version": "1.58.2",
   "repository": "https://github.com/bthginfo/website-starter",
   "stack": "nextjs-react-typescript",
   "runtime": "node-24",
@@ -76,7 +76,25 @@
     "localized-consent-scripts",
     "restaurant-menu",
     "reservations",
-    "liquid-glass-aesthetic"
+    "liquid-glass-aesthetic",
+    "photo-atlas-aesthetic",
+    "visual-review",
+    "mobile-review",
+    "link-review",
+    "robust-draft-saving",
+    "overview-task-list",
+    "media-usage-and-local-store",
+    "workspace-search-pages-settings",
+    "cms-liquid-glass-workspace",
+    "cms-design-area",
+    "page-overview",
+    "flyer-studio",
+    "presentation-studio",
+    "help-guides",
+    "share-preview",
+    "search-standard",
+    "canvas-sources",
+    "topic-search-face-row"
   ],
   "recipes": [
     "podcast",
@@ -101,12 +119,14 @@
     "creator": "explicit creator profile; defaults off for other profiles",
     "commerce": "server-authoritative Stripe Checkout; separate merchant configuration and sandbox validation required; grouped products and services, explicit inclusive VAT rules, country delivery zones, immutable numbered paid-invoice snapshots and private PDF originals, separated Stripe test/live modes and a two-step consumer withdrawal form with durable receipt",
     "social-sources": "local mock sources and official adapter contract; no account configured",
+    "flyer-studio": "independent opt-in for every profile, default off; private flyers, folded leaflets, postcards and notices in nine print formats (A4/A5 one- or two-sided, A6, DL, roll fold, zigzag, folded card) with eleven neutral templates filled from the site settings, design settings and media library; 37 embedded OFL font families served only by the module's private route; shapes, lines, arrows and curves; a graphics library of 57 vector graphics drawn by the starter itself in colour sets made from the brand colours, loaded as its own chunk; touch editing with a context bar, smart guides and position controls; browser-side PDF with embedded TrueType subsets and vector graphics, optional 3 mm bleed and crop marks; owner and editor roles; German and English CMS texts",
+    "presentation-studio": "independent opt-in for every profile, default off; presentations in the website's brand derived automatically from the design settings (colours with contrast correction, logo with a white variant for dark slides, CMS typeface, name, claim, footer) or pinned to a stored brand state; the sandboxed studio kit of src/lib/presentation-studio (58 layouts, 155 templates, elements, scenes, symbols, speaker view) embedded through a postMessage bridge; start deck, blank, deck script, PowerPoint import mapped for real-world Office, corporate-master and LibreOffice slides (title from the first slide, nothing dropped silently) and the same three AI ways in both AI dialogs and a guide card on the overview (connected AI through the agent access, copy the guide and paste the answer, offline file); offline studio download in the website's brand without CMS data; private records with revisions, versions and restore; private content-addressed images from the device or the media library; event-based collaboration without polling (presence on open, focus, slide change and leave; slide-by-slide three-way merge on save; conflict dialog per slide); comments per slide with mentions and resolved state; per-presentation roles (manage, edit, view) on top of owner and editor; expiring, revocable, noindex share links to view or edit along; exports PDF (print path with embedded fonts), PPTX (brand master, compact media), offline single-file HTML with the studio and AI guide, deck script (.md/.txt) and slide PNG; MCP tools presentation_list/read/create/update/validate/catalog/guide/link in the existing agent access; German and English CMS texts",
     "social-studio": "independent opt-in for every profile; private design collection, post/carousel/reel creation, format copies, media search and in-place media replacement, private MP4/WebM layers, local rendering and lazy exports",
     "security-center": "owner-only dashboard, lockfile advisory checks, weekly GitHub dependency workflow and protected CMS responses",
     "ai-assistant": "explicit independent opt-in; selected text editing, reviewed pages from available sections, native factual CMS guidance, social drafts and ideas; own server-only OpenAI or Anthropic configuration for generation, separate labeled public simulations and editable generic assistant-showcase section",
     "social-publishing": "explicit default-off Post-Planner requiring Social-Studio; eight manual channels and native connectors including Meta Unified Login for new Instagram apps and preserved legacy Instagram Login, encrypted per-platform app settings, official OAuth and explicit account selection; own provider approval, private media and durable Queue setup required for real delivery; five-step visual provider onboarding; explicit Instagram carousels of 2–20 immutable JPEG slides with joint approval and durable native publishing; bounded provider-confirmed token lifetimes; separate explicit first-party Meta system-user import with explicit profile and publishing-authorization verification and 60-day renewal; visual week/month/list planner with immutable previews, focused editing and optional setup help; provider-confirmed scheduled delivery for Instagram, Facebook Pages, Threads, LinkedIn, Pinterest, YouTube and Bluesky; TikTok scheduled verified-domain PULL_FROM_URL inbox handoff with read-only reconciliation, final publication in TikTok; Bluesky UTF-8 link facets",
     "document-studio": "private brand logo, readable colors and PDF layouts with actual mobile canvas previews; editable order, refund, partial refund and inquiry emails with revision guards; own legal/tax profile, no invented bank or tax details",
-    "mcp-agent-access": "private default-off HTTP MCP server with one-time hashed API keys, 1/7/30/90/180/365 day or explicit Endless lifetimes, revocation, scoped versioned text/page drafts, optional Social-Studio drafts, native CMS help and aggregate analytics; external agent supplies its own model; no automatic publication, payment, secrets or OAuth grants",
+    "mcp-agent-access": "private default-off HTTP MCP server for Claude, ChatGPT, Gemini, Copilot and custom agents: OAuth 2.1 per MCP authorization (protected resource and authorization server metadata, owner consent page, PKCE S256, iss, audience-bound hourly tokens, rotating refresh for public clients; Client ID Metadata Documents with SSRF guard, limited Dynamic Client Registration, owner-created OAuth apps with client secret) or one-time hashed API keys; 1/7/30/90/180/365 day or explicit Endless lifetimes, immediate revocation, scoped versioned text/page drafts, optional Social-Studio drafts and presentations, native CMS help and aggregate analytics; external agent supplies its own model; no automatic publication, payment or secrets",
     "newsletter": "Owner-only editor, audience groups, public double opt-in signup section, private delivery queue, opt-out, and aggregate reporting. Default off. Configure SMTP and add the consent-aware signup section only for customers who request it. See docs/newsletter.md.",
     "native-analytics": "private enabled-at-setup consent-only first-party statistics with signed bounded event grants, pseudonymous browser/session identifiers, visible active time, UTC date/device/path/source/campaign/country filters, complete prior-period comparison, interactive dashboard, CSV, goal and outcome breakdowns, and an owner-only five-minute Live view based on existing consented signals; automatic consent renewal and privacy disclosure; 30/90/180/365 day retention and cleanup; excludes private routes and raw IPs, form contents and URL parameters",
     "project-proposals": "default-off owner workspace for versioned inquiry proposals and single-use decisions with private, expiring links",
@@ -136,7 +156,12 @@
       "security-center",
       "workspace-apps",
       "workspace-push",
-      "workspace-brand-icons"
+      "workspace-brand-icons",
+      "help-guides",
+      "share-preview",
+      "search-standard",
+      "canvas-sources",
+      "topic-search-face-row"
     ],
     "note": "New sites include accessible, section-level entrance motion. Core analytics collect only after consent. Push only delivers on devices where the user enables it. No shared storage, keys or external providers.",
     "modules": {
@@ -157,6 +182,18 @@
         "flag": "coach-studio",
         "guide": "docs/coach-studio.md",
         "use": "The user explicitly asks for tactical animation or Coach Studio. Independent of the club module."
+      },
+      "flyer-studio": {
+        "policy": "brief",
+        "flag": "flyer-studio",
+        "guide": "docs/flyer-studio.md",
+        "use": "The brief asks to design printed flyers, folded leaflets, postcards, vouchers or notices in the CMS. Default off; the module adds no public section and no route while switched off."
+      },
+      "presentation-studio": {
+        "policy": "brief",
+        "flag": "presentation-studio",
+        "guide": "docs/presentation-studio.md",
+        "use": "The brief asks to create, present, share or download presentations (PDF, PowerPoint) in the company's look inside the CMS, or to work on presentations with an AI (claude.ai, ChatGPT, Gemini or Copilot connected through mcp-agent-access, copy and paste, or the offline file). Default off; no public section; share links are private, expiring and noindex."
       },
       "social-studio": {
         "policy": "brief",
@@ -209,7 +246,7 @@
       "mcp-agent-access": {
         "policy": "explicit",
         "guide": "docs/mcp-agent-access.md",
-        "use": "The user requests an external agent or private HTTP MCP client."
+        "use": "The user requests an external agent, a private HTTP MCP client or a connector for claude.ai, ChatGPT, Gemini or Copilot."
       },
       "project-proposals": {
         "policy": "brief",
@@ -260,7 +297,16 @@
         "use": "Enable when the brief asks visitors to book one-to-one appointments from published availability."
       }
     },
+    "frontendExamples": ["material-studio", "night-programme", "field-notes", "tax-office"],
     "aesthetics": {
+      "photo-atlas": {
+        "policy": "explicit",
+        "flag": "--aesthetic photo-atlas",
+        "config": "theme.aesthetic",
+        "profiles": ["services", "portfolio", "consulting", "editorial"],
+        "guide": "skills/website-starter/references/photo-atlas.md",
+        "use": "A photographic split spread on solid surfaces, with a lightly translucent navigation bar and accessible solid fallbacks."
+      },
       "liquid-glass": {
         "policy": "explicit",
         "flag": "--aesthetic liquid-glass",

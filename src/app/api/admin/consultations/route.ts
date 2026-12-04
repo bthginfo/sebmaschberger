@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {revalidateConsultations} from '@/lib/server/public-widgets';
 import {requireAdmin} from '@/lib/auth';
 import {getDraftConfig,AppError} from '@/lib/db';
 import {handler,json,readJson,sameOrigin} from '@/lib/http';
@@ -22,5 +23,6 @@ export const POST=handler(async(request:Request)=>{
   if(input.action==='add')await addAppointmentSlot(input.slot);
   else if(input.action==='remove')await removeAppointmentSlot(input.id);
   else await seeAppointment(input.id);
+  if(input.action!=='seen')revalidateConsultations();
   return json(await adminAppointments());
 });

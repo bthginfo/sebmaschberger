@@ -4,7 +4,7 @@ export type MediaReferenceAsset = {id:string;url:string};
 export const MEDIA_REFERENCE_QUERY = `SELECT (
  EXISTS(SELECT 1 FROM ws_site WHERE strpos(draft::text,$1)>0 OR strpos(published::text,$1)>0)
  OR EXISTS(SELECT 1 FROM ws_revisions WHERE strpos(content::text,$1)>0)
- OR EXISTS(SELECT 1 FROM ws_records WHERE collection IN ('social-projects','social-brand','social-publications')
+ OR EXISTS(SELECT 1 FROM ws_records WHERE collection IN ('social-projects','social-brand','social-publications','flyers')
    AND (strpos(data::text,$1)>0 OR strpos(data::text,$2)>0))
 ) AS referenced`;
 
@@ -20,7 +20,7 @@ function contains(value:unknown,needles:string[]):boolean {
 export function hasLocalMediaReference(store:{state:unknown;records:Record<string,unknown>},asset:MediaReferenceAsset):boolean {
  const needles=mediaReferenceNeedles(asset);
  if(contains(store.state,needles))return true;
- return Object.entries(store.records).some(([key,value])=>(key.startsWith('social-projects:')||key.startsWith('social-brand:')||key.startsWith('social-publications:'))&&contains(value,needles));
+ return Object.entries(store.records).some(([key,value])=>(key.startsWith('social-projects:')||key.startsWith('social-brand:')||key.startsWith('social-publications:')||key.startsWith('flyers:'))&&contains(value,needles));
 }
 export async function hasRemoteMediaReference(query:(sql:string,parameters:unknown[])=>Promise<Record<string,unknown>[]>,asset:MediaReferenceAsset):Promise<boolean> {
  const rows=await query(MEDIA_REFERENCE_QUERY,mediaReferenceNeedles(asset));

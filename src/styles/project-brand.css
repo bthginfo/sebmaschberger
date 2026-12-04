@@ -67,7 +67,7 @@
 }
 .ws-site[data-project] .ws-showcase-image { box-shadow: 0 20px 54px #1e261f1c; }
 .ws-site[data-project] .ws-showcase-copy .ws-visual-label {
-  width: fit-content; font-size: .68rem; letter-spacing: .14em; font-weight: 850;
+  width: fit-content; font-size: .75rem; letter-spacing: .14em; font-weight: 850;
   border: 1px solid var(--seb-line); border-radius: 50px; padding: 8px 12px; background: var(--seb-glass);
 }
 .ws-site[data-project] .ws-showcase-copy .ws-visual-label::before { display: none; }
@@ -84,7 +84,7 @@
 .ws-site[data-project] .ws-editorial-card :is(.ws-editable-image,figure) { border-radius: 17px; overflow: hidden; }
 .ws-site[data-project] .ws-editorial-card img { transition: transform 540ms cubic-bezier(.2,.75,.2,1); }
 .ws-site[data-project] .ws-editorial-card:hover img { transform: scale(1.035); }
-.ws-site[data-project] .ws-card-meta { font-size: .69rem; font-weight: 800; letter-spacing: .11em; opacity: .82; }
+.ws-site[data-project] .ws-card-meta { font-size: .75rem; font-weight: 800; letter-spacing: .11em; opacity: .82; }
 .ws-site[data-project] .ws-section[data-theme="dark"]:not(.ws-section-showcase-hero) { border-radius: 32px; margin: 24px var(--seb-space); }
 .ws-site[data-project] .ws-section[data-theme="dark"] :is(.ws-button-primary,.ws-button-dark) { background: var(--section-accent, var(--ws-accent)); color: var(--ws-ink) !important; }
 .ws-site[data-project] .ws-section[data-theme="dark"] .ws-button-outline { color: #fbf7ed; border-color: #fff7; }
@@ -106,7 +106,7 @@
 .ws-site[data-project="coaching"] #evidence .ws-stats > div { border: 0; border-right: 1px solid #cfd7c7; padding: clamp(12px, 2.2cqi, 27px); }
 .ws-site[data-project="coaching"] #evidence .ws-stats > div:last-child { border: 0; }
 .ws-site[data-project="coaching"] #evidence .ws-stats dd { font-size: clamp(1rem, 2.6cqi, 2.2rem); font-weight: 810; letter-spacing: -.065em; }
-.ws-site[data-project="coaching"] #evidence .ws-stats dt { font-size: clamp(.67rem, 1.4cqi, .9rem); }
+.ws-site[data-project="coaching"] #evidence .ws-stats dt { font-size: clamp(.75rem, 1.4cqi, .9rem); }
 .ws-site[data-project="coaching"] .ws-section-heading { font-weight: 800; }
 .ws-site[data-project="scents"] { --ws-display: "CMS Cormorant Garamond", Georgia, serif !important; }
 .ws-site[data-project="scents"] .ws-brand-name { letter-spacing: -.03em; font-size: clamp(1.05rem, 1.85cqi, 1.5rem); }

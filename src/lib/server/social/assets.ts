@@ -9,11 +9,12 @@ import {AppError,getRecord,mutateRecord} from '@/lib/db';
 import type {MediaAsset} from '@/lib/types';
 import {idSchema,type SocialAsset} from '@/lib/social/model';
 import {requireSocialEnabled,socialAssetView} from './store';
+import {localDataDirectory} from '@/lib/database-policy';
 
 export const MAX_SOCIAL_IMAGE_BYTES=3*1024*1024;
 type AssetRecord=SocialAsset&{storageMode:'local'|'blob';storagePath:string;contentHash:string;preparedHash:string};
 const digest=(bytes:Buffer|string)=>createHash('sha256').update(bytes).digest('hex');
-function localPath(id:string){z.uuid().parse(id);return resolve(process.cwd(),'.data','social-assets',id+'.webp');}
+function localPath(id:string){z.uuid().parse(id);return resolve(localDataDirectory(),'social-assets',id+'.webp');}
 export async function prepareSocialImage(bytes:Buffer,mimeType:string){
  if(!bytes.length||bytes.length>MAX_SOCIAL_IMAGE_BYTES)throw new AppError('Bitte verwenden Sie ein Bild bis 3 MB.',413);
  const expected=({'image/jpeg':'jpeg','image/png':'png','image/webp':'webp'} as Record<string,string>)[mimeType];

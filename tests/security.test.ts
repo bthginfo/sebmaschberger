@@ -22,3 +22,12 @@ test('links cannot inject executable protocols or protocol-relative redirects',(
   for(const link of ['/kontakt','#team','https://example.org/','tel:+490000000000','mailto:info@example.org'])assert.equal(safeLink(link),true,link);
   for(const link of ['javascript:alert(1)','data:text/html,test','//example.org','/\\example.org','vbscript:test'])assert.equal(safeLink(link),false,link);
 });
+test('rate limits group IPv6 clients by their /64 network and keep IPv4 addresses',async()=>{
+  const {clientNetwork}=await import('../src/lib/client-network');
+  assert.equal(clientNetwork('203.0.113.9'),'203.0.113.9');
+  assert.equal(clientNetwork('::ffff:203.0.113.9'),'203.0.113.9');
+  assert.equal(clientNetwork('2001:db8:0:12:aaaa:bbbb:cccc:dddd'),'2001:db8:0:12::/64');
+  assert.equal(clientNetwork('2001:DB8:0:12::1'),clientNetwork('[2001:db8:0:12:ffff::2]:443'));
+  assert.notEqual(clientNetwork('2001:db8:0:12::1'),clientNetwork('2001:db8:0:13::1'));
+  assert.equal(clientNetwork('::1'),'0:0:0:0::/64');
+});

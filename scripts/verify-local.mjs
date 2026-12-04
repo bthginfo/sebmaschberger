@@ -50,11 +50,20 @@ async function verifyMetadata(predicate, message) {
 async function expectWebsiteHome(path) {
   const response = await fetch(new URL('/', base), { redirect: 'manual', signal: AbortSignal.timeout(60000) });
   assert.equal(response.status, 307);
-  assert.equal(new URL(response.headers.get('location'), base).pathname, path);
+  // "/" is prerendered. Next.js 16.4 repeats the Location field once on the first response after a revalidation
+  // (fetch joins it to "/en, /en"); browsers accept identical copies, so only conflicting targets fail here.
+  const targets = new Set(response.headers.get('location').split(', '));
+  assert.equal(targets.size, 1, 'Die Startseite leitet auf unterschiedliche Ziele weiter.');
+  assert.equal(new URL([...targets][0], base).pathname, path);
 }
 try {
   const initialMetadata = await metadata();
   assert(!initialMetadata['/sitemap.xml'].includes(metadataSlug));
+  // During the design review (robots.txt without "Allow") every page is noindex and the sitemap stays empty (1.53);
+  // llms.txt and robots.txt then show that publishing and address changes refresh the metadata routes.
+  const review = !/^Allow:/m.test(initialMetadata['/robots.txt']);
+  if (review) assert(!/<url>/.test(initialMetadata['/sitemap.xml']), 'Während der Entwurfsphase bleibt die Sitemap leer.');
+  const inSitemap = (data, text) => review || data['/sitemap.xml'].includes(text);
   const draft = structuredClone(original.draft);
   const publishedDefault = original.published.config.defaultWebsiteLanguage === 'de' ? 'de' : 'en';
   const nextDefault = publishedDefault === 'en' ? 'de' : 'en';
@@ -83,7 +92,7 @@ try {
     await new Promise(resolve => setTimeout(resolve, 500));
   }
   assert(visible, 'Eine Veröffentlichung muss im öffentlichen Ergebnis erscheinen.');
-  await verifyMetadata(data => data['/sitemap.xml'].includes(metadataSlug) && data['/llms.txt'].includes(metadataSlug), 'Published additions must invalidate sitemap and llms caches.');
+  await verifyMetadata(data => inSitemap(data, metadataSlug) && data['/llms.txt'].includes(metadataSlug), 'Published additions must invalidate sitemap and llms caches.');
   const removed = structuredClone(current.draft);
   removed.pages = removed.pages.filter(page => page.slug !== metadataSlug);
   const savedRemoval = await api('content', 'PUT', { content: removed, revision: current.revision });
@@ -96,7 +105,7 @@ try {
   const settingsUpdate = await api('settings', 'PUT', { settings: { ...originalSettings, siteUrl: temporarySiteUrl } });
   assert.equal(settingsUpdate.response.status, 200);
   assert.deepEqual(settingsUpdate.data.settings.smtp, originalSettings.smtp, 'Changing the canonical URL must preserve all SMTP settings.');
-  await verifyMetadata(data => data['/sitemap.xml'].includes(temporarySiteUrl + '/') && data['/llms.txt'].includes(temporarySiteUrl + '/') && data['/robots.txt'].includes(temporarySiteUrl + '/sitemap.xml'), 'Canonical URL changes must refresh all public metadata routes.');
+  await verifyMetadata(data => inSitemap(data, temporarySiteUrl + '/') && data['/llms.txt'].includes(temporarySiteUrl + '/') && data['/robots.txt'].includes(temporarySiteUrl + '/sitemap.xml'), 'Canonical URL changes must refresh all public metadata routes.');
   const message = await fetch(new URL('/api/contact', base), { method: 'POST', signal: AbortSignal.timeout(60000), headers: { origin: base.origin, 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Lokale Testperson', email: 'qa@example.invalid', message: inquiryMessage, consent: true }) });
   assert.equal(message.status, 201);
   const inquiries = await api('inquiries');

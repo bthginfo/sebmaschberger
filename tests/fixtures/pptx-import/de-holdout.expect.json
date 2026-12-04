@@ -1,0 +1,185 @@
+[
+ {
+  "best": [
+   "title"
+  ],
+  "ok": [],
+  "why": "Titel aus Textfeldern, Bild rechts"
+ },
+ {
+  "best": [
+   "agenda"
+  ],
+  "ok": [
+   "bullets",
+   "textcols"
+  ],
+  "why": "Agenda mit sieben Punkten in zwei Spalten, Nummern von Hand"
+ },
+ {
+  "best": [
+   "stats"
+  ],
+  "ok": [
+   "kpi",
+   "rings"
+  ],
+  "why": "Drei Kennzahlen in Kreisen"
+ },
+ {
+  "best": [
+   "process"
+  ],
+  "ok": [
+   "phases",
+   "timeline"
+  ],
+  "why": "Vier nummerierte Schritte ohne Pfeile"
+ },
+ {
+  "best": [
+   "prose",
+   "text",
+   "textcols"
+  ],
+  "ok": [
+   "bigtext"
+  ],
+  "why": "Fließtext in zwei Spalten"
+ },
+ {
+  "best": [
+   "table"
+  ],
+  "ok": [
+   "options"
+  ],
+  "why": "Funktionstabelle mit Häkchen"
+ },
+ {
+  "best": [
+   "tree"
+  ],
+  "ok": [
+   "people",
+   "cards"
+  ],
+  "why": "Organigramm mit Kästen und Linien"
+ },
+ {
+  "best": [
+   "table",
+   "line"
+  ],
+  "ok": [
+   "columns"
+  ],
+  "why": "Gestapelte Säulen mit drei Reihen"
+ },
+ {
+  "best": [
+   "donut"
+  ],
+  "ok": [],
+  "why": "Ringdiagramm"
+ },
+ {
+  "best": [
+   "quote"
+  ],
+  "ok": [
+   "bigtext",
+   "media"
+  ],
+  "why": "Zitat ohne Anführungszeichen, kursiv, mit Foto"
+ },
+ {
+  "best": [
+   "qa"
+  ],
+  "ok": [
+   "textcols",
+   "prose",
+   "text"
+  ],
+  "why": "Fragen fett, Antworten normal, in einem Textfeld"
+ },
+ {
+  "best": [
+   "options"
+  ],
+  "ok": [
+   "cards",
+   "table"
+  ],
+  "why": "Drei Preispakete in Kästen"
+ },
+ {
+  "best": [
+   "funnel"
+  ],
+  "ok": [
+   "stats",
+   "process"
+  ],
+  "why": "Trichter aus Trapezen mit Zahlen"
+ },
+ {
+  "best": [
+   "matrix"
+  ],
+  "ok": [
+   "cards"
+  ],
+  "why": "Vier Felder im Quadrat"
+ },
+ {
+  "best": [
+   "statement",
+   "bigtext"
+  ],
+  "ok": [
+   "chapter"
+  ],
+  "why": "Eine große Aussage"
+ },
+ {
+  "best": [
+   "summary"
+  ],
+  "ok": [
+   "bullets",
+   "cards"
+  ],
+  "why": "Zusammenfassung"
+ },
+ {
+  "best": [
+   "cycle"
+  ],
+  "ok": [
+   "process"
+  ],
+  "why": "SmartArt-Zyklus"
+ },
+ {
+  "best": [
+   "icongrid",
+   "text",
+   "prose",
+   "bullets"
+  ],
+  "ok": [
+   "cards",
+   "checklist"
+  ],
+  "why": "Zehn kurze Punkte"
+ },
+ {
+  "best": [
+   "closing"
+  ],
+  "ok": [],
+  "why": "Danke mit Kontakt und Bild"
+ }
+]

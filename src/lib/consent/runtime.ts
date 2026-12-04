@@ -1,5 +1,6 @@
 import { consentChangedEvent, readConsent, storageKey, type Consent } from "../analytics/consent-state";
 import { secureScriptUrl, type ConsentScript, type PublicConsentScripts } from "./model";
+import { hasCmsSessionHint } from "../cms-session-hint";
 import type { SiteLanguage } from "../types";
 
 type PageRun = { key: string; location: string; cancel: AbortController };
@@ -16,6 +17,14 @@ export function pageConsentScriptsActive() {
 export function consentedScripts(bundle: PublicConsentScripts, consent: Consent | null): ConsentScript[] {
   if (consent?.scriptsGeneration !== bundle.generation) return [];
   return bundle.items.filter(script => script.enabled && consent[script.category] === true);
+}
+
+/**
+ * Page-context code runs with this document's origin. Public pages are prerendered for every visitor, so a signed-in
+ * CMS session is recognised here in the browser (cms-session-hint.ts): it runs sandboxed services only.
+ */
+export function pageContextScripts(selected: readonly ConsentScript[], cookie: string): ConsentScript[] {
+  return hasCmsSessionHint(cookie) ? [] : selected.filter(item => item.context === "page");
 }
 
 function reloadDocument() {
@@ -111,7 +120,7 @@ export function mountConsentScripts(bundle: PublicConsentScripts, language: Site
   const update = () => {
     if (reloading) return;
     const selected = consentedScripts(bundle, readConsent());
-    const trusted = selected.filter(item => item.context === "page");
+    const trusted = pageContextScripts(selected, document.cookie);
     const trustedKey = trusted.length ? bundle.generation + ":" + JSON.stringify(trusted.map(item => item.id)) : "";
     if (pageRun && (pageRun.location !== locationKey() || pageRun.key !== trustedKey)) {
       frame?.remove();

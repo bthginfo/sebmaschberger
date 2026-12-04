@@ -123,7 +123,7 @@ export function PersonalAccount({ name }: { name?: string }) {
     finally { setBusy(false); }
   }
   return <div className="cms-page cms-team"><div className="cms-page-heading"><div><h1>{t("Mein Zugang")}</h1><p>{name || t("Persönlicher Zugang")}</p></div><KeyRound size={23} /></div>
-    <form className="cms-team-form cms-team-personal" onSubmit={submit}>
+    <form className="cms-team-form cms-team-personal" data-help="password-form" onSubmit={submit}>
       <Field label={t("Aktuelles Passwort")}><Input type="password" autoComplete="current-password" required value={currentPassword} onChange={event => setCurrent(event.target.value)} /></Field>
       <Field label={t("Neues Passwort")} hint={t("Mindestens 12 Zeichen")}><Input type="password" autoComplete="new-password" required minLength={12} maxLength={200} value={newPassword} onChange={event => setNext(event.target.value)} /></Field>
       {error && <Notice tone="error">{t(error)}</Notice>}{saved && <Notice tone="success">{t("Ihr Passwort wurde geändert.")}</Notice>}

@@ -1,5 +1,7 @@
 "use client";
 
+// Loaded with the cinematic design (immersive.tsx), after its main stylesheet.
+import "@/styles/variant-cinematic-inner.css";
 import { sectionEntrance } from "../site-motion";
 
 import { useAdminLanguage } from "@/components/admin/admin-language";
@@ -95,7 +97,7 @@ export function CinematicInnerSection(props: VariantSectionProps) {
 }
 
 function CinematicFacts({ b }: InnerProps) {
-  return <div className="ic-wrap ic-scene ic-facts">{b.intro()}<dl className="ic-fact-strip">{b.items.map((item, index) => <div className="ic-fact" key={item.id} data-item-id={item.id}><dt>{b.itemText(item, index, "text", "span", "ic-fact-label")}</dt><dd>{b.itemText(item, index, "title", "span", "ic-fact-value")}</dd>{item.meta && b.itemText(item, index, "meta", "p", "ic-meta")}{item.icon && <span className="ic-fact-icon">{b.icon(item)}</span>}</div>)}</dl>{b.actions()}</div>;
+  return <div className="ic-wrap ic-scene ic-facts">{b.intro()}<dl className="ic-fact-strip">{b.items.map((item, index) => <div className="ic-fact" key={item.id} data-item-id={item.id}><dt>{b.itemText(item, index, "text", "span", "ic-fact-label")}</dt><dd>{b.itemText(item, index, "title", "span", "ic-fact-value")}</dd>{item.meta && <dd className="ic-meta">{b.itemText(item, index, "meta", "span")}</dd>}{item.icon && <dd className="ic-fact-icon">{b.icon(item)}</dd>}</div>)}</dl>{b.actions()}</div>;
 }
 
 function CinematicManuscript({ b }: InnerProps) {
@@ -155,7 +157,7 @@ function CinematicVideo({ b, editable }: InnerProps) {
 }
 
 function CinematicMap({ b, site, editable }: InnerProps) {
-  return <div className="ic-wrap ic-scene ic-arrival"><header className="ic-arrival-title">{b.heading()}{b.text("subheading", "p", "ic-subheading")}</header><div className="ic-arrival-address"><MapPin size={31} strokeWidth={1.3} aria-hidden="true" /><address><strong>{site.name}</strong><span>{site.address}</span><span>{site.postalCode} {site.city}</span></address>{b.text("text", "p", "ic-copy")}<div className="ic-arrival-contact"><ContentLink href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} editable={editable}><Phone size={17} /><span>{site.phone}</span></ContentLink><ContentLink href={`mailto:${site.email}`} editable={editable}><Mail size={17} /><span>{site.email}</span></ContentLink></div>{b.actions()}</div><div className="ic-arrival-map ic-media-frame"><ExternalMedia kind="map" address={b.c.mapAddress || `${site.legalName}, ${site.address}, ${site.postalCode} ${site.city}`} url={b.c.videoUrl} title={b.c.heading} editable={editable} /></div></div>;
+  return <div className="ic-wrap ic-scene ic-arrival"><header className="ic-arrival-title">{b.heading()}{b.text("subheading", "p", "ic-subheading")}</header><div className="ic-arrival-address"><MapPin size={31} strokeWidth={1.3} aria-hidden="true" /><address><strong>{site.name}</strong><span>{site.address}</span><span>{site.postalCode} {site.city}</span></address>{b.text("text", "p", "ic-copy")}<div className="ic-arrival-contact">{site.phone && <ContentLink href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} editable={editable}><Phone size={17} /><span>{site.phone}</span></ContentLink>}<ContentLink href={`mailto:${site.email}`} editable={editable}><Mail size={17} /><span>{site.email}</span></ContentLink></div>{b.actions()}</div><div className="ic-arrival-map ic-media-frame"><ExternalMedia kind="map" address={b.c.mapAddress || `${site.legalName}, ${site.address}, ${site.postalCode} ${site.city}`} url={b.c.videoUrl} title={b.c.heading} editable={editable} /></div></div>;
 }
 
 function CinematicTimeline({ b, editable }: InnerProps) {

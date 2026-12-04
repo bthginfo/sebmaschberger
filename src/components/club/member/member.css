@@ -15,7 +15,7 @@
   min-width: 0;
   background: var(--club-paper);
   color: var(--club-ink);
-  font-family: var(--ws-preloaded-body, "DM Sans Variable"), "Segoe UI", sans-serif;
+  font-family: "DM Sans Variable", "DM Sans", "Segoe UI", sans-serif;
   font-size: 15px;
   line-height: 1.48;
   caret-color: var(--club-link);

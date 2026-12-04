@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 const utf8 = new TextDecoder('utf-8', { fatal: true });
-const managed = /^(?:(?:src|public|scripts|tests|docs|profiles|skills|\.github)\/|(?:package(?:-lock)?\.json|template\.manifest\.json|tsconfig\.json|next\.config\.ts|next-env\.d\.ts|vercel\.json|\.env\.example|\.gitignore|\.gitattributes|\.vercelignore|AGENTS\.md|START-HERE\.md)$)/;
+const managed = /^(?:(?:src|public|scripts|tests|docs|profiles|skills|\.github)\/|(?:package(?:-lock)?\.json|template\.manifest\.json|tsconfig\.json|next\.config\.ts|next-env\.d\.ts|vercel\.json|\.env\.example|\.gitignore|\.gitattributes|\.vercelignore|AGENTS\.md|CLAUDE\.md|START-HERE\.md)$)/;
 const runtimePaths = /(?:^|\/)(?:\.env(?!\.example$)|\.data|\.local|\.git|\.vercel|node_modules)(?:[./]|$)/;
 const privatePaths = /^(?:src\/data\/)/;
 const originPath = 'project/origin.json';

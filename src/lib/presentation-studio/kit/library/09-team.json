@@ -1,0 +1,106 @@
+{
+  "theme": "team",
+  "category": "Team & Abschluss",
+  "categoryEn": "Team & closing",
+  "templates": [
+    {
+      "id": "team",
+      "layout": "people",
+      "title": "Drei Rollen.",
+      "titleEn": "Three roles.",
+      "usage": "WANN: Team, Ansprechpartner, Rollen (2–6 Personen). image pro Person setzt ein Foto, sonst Initialen.",
+      "usageEn": "WHEN: Team, contacts, roles (2–6 people). image per person sets a photo, otherwise initials.",
+      "script": "layout: people\neyebrow: Das Team\neyebrow@en: The team\ntitle: Drei Rollen.\ntitle@en: Three roles.\nsubtitle: Ein Ziel.\nsubtitle@en: One goal.\nitems:\n  - name: Beispielperson A\n    name@en: Sample person A\n    role: Projektleitung\n    role@en: Project lead\n    text: Hält Ziel, Zeit und Budget zusammen.\n    text@en: Keeps goal, time and budget together.\n  - name: Beispielperson B\n    name@en: Sample person B\n    role: Fachbereich\n    role@en: Business expert\n    text: Sorgt dafür, dass alles fachlich stimmt.\n    text@en: Makes sure everything is right for the business.\n  - name: Beispielperson C\n    name@en: Sample person C\n    role: Technik\n    role@en: Technology\n    text: Baut und betreibt die Plattform.\n    text@en: Builds and runs the platform."
+    },
+    {
+      "id": "kundenstimme",
+      "layout": "bigtext",
+      "title": "„Früher haben wir eine Woche auf den Bericht gewartet. Heute liegt er abends im Portal – und wir können **am nächsten Morgen** weiterarbeiten.“",
+      "titleEn": "“We used to wait a week for the report. Today it is in the portal in the evening – and we can carry on **the next morning**.”",
+      "usage": "WANN: Eine längere Kundenstimme, groß gesetzt – ohne Foto, wenn keins freigegeben ist. Nur echte Aussagen verwenden.",
+      "usageEn": "WHEN: A longer customer voice, set large – without a photo if none is approved. Use real statements only.",
+      "script": "layout: bigtext\neyebrow: Kundenstimme\neyebrow@en: Customer voice\ntext: „Früher haben wir eine Woche auf den Bericht gewartet. Heute liegt er abends im Portal – und wir können **am nächsten Morgen** weiterarbeiten.“\ntext@en: “We used to wait a week for the report. Today it is in the portal in the evening – and we can carry on **the next morning**.”\nsource: Betriebsleitung, Beispielkunde Maschinenbau\nsource@en: Plant management, sample customer in mechanical engineering"
+    },
+    {
+      "id": "ausblick",
+      "layout": "prose",
+      "title": "Was als Nächstes kommt.",
+      "titleEn": "What comes next.",
+      "usage": "WANN: Ausblick oder nächste Schritte als Text mit Terminen im Kasten.",
+      "usageEn": "WHEN: Outlook or next steps as text with dates in the box.",
+      "script": "layout: prose\neyebrow: Ausblick\neyebrow@en: Outlook\ntitle: Was als Nächstes kommt.\ntitle@en: What comes next.\nheadline: side\ncolumns: 1\nbody: |\n  Nach dem Rollout an allen Standorten wollen wir die Daten nutzen: Welche Anfragen häufen sich wo? Welche Termine lassen sich besser planen?\n  Dafür bauen wir im nächsten Jahr eine Auswertung auf, die allen Teams offensteht.\nasidetitle: Nächste Termine\nasidetitle@en: Next dates\naside: |\n  - Q3: Rollout Welle 2\n  - Q4: Auswertung live\n  - Q1: Review mit allen Standorten\naside@en: |\n  - Q3: Rollout wave 2\n  - Q4: Analytics live\n  - Q1: Review with all sites"
+    },
+    {
+      "id": "leitsatz-mit-symbol",
+      "layout": "statement",
+      "title": "Menschliches Verständnis leitet, was wir gestalten.",
+      "titleEn": "Human understanding guides what we create.",
+      "usage": "WANN: Schlusssatz oder Haltung mit Symbol – die Pointe (accent) kommt auf den nächsten Klick.",
+      "usageEn": "WHEN: A closing line or stance with a symbol – the punchline (accent) comes on the next click.",
+      "script": "layout: statement\nicon: sparkle\neyebrow: Unsere Haltung\neyebrow@en: Our stance\ntext: Menschliches Verständnis leitet, was wir gestalten.\ntext@en: Human understanding guides what we create.\naccent: KI unterstützt, wie wir arbeiten.\naccent@en: AI supports how we work."
+    },
+    {
+      "id": "abschluss",
+      "layout": "closing",
+      "title": "Danke.",
+      "titleEn": "Thank you.",
+      "usage": "WANN: Letzte Folie – ein klarer Aufruf statt nur „Fragen?“. chips als nächste Schritte.",
+      "usageEn": "WHEN: Last slide – a clear call to action instead of just “Questions?”. chips as next steps.",
+      "script": "layout: closing\ntitle: Danke.\ntitle@en: Thank you.\nsubtitle: Lasst uns anfangen.\nsubtitle@en: Let’s get started.\nlead: Die Entscheidung heute macht den Rollout im dritten Quartal möglich.\nlead@en: Today’s decision makes the rollout in the third quarter possible.\nchips: Freigabe | Team benennen | Kick-off im Juli\nchips@en: Approval | Name the team | Kick-off in July\ncontacts:\n  - vorname.nachname@example.com"
+    },
+    {
+      "id": "naechste-schritte",
+      "layout": "checklist",
+      "title": "Wer macht was bis wann.",
+      "titleEn": "Who does what by when.",
+      "usage": "WANN: Verbindliche Aufgaben am Ende eines Termins. title = was, text = wer, tag = bis wann; state zeigt den Status.",
+      "usageEn": "WHEN: Binding tasks at the end of a meeting. title = what, text = who, tag = by when; state shows the status.",
+      "script": "layout: checklist\neyebrow: Nächste Schritte\neyebrow@en: Next steps\ntitle: Wer macht was bis wann.\ntitle@en: Who does what by when.\nitems:\n  - title: Pilot auswerten\n    title@en: Evaluate the pilot\n    text: Bericht an die Geschäftsführung\n    text@en: Report to management\n    state: done\n    tag: erledigt\n    tag@en: done\n  - title: Budget freigeben\n    title@en: Approve the budget\n    text: Lenkungskreis\n    text@en: Steering committee\n    state: next\n    tag: 15. Mai\n    tag@en: 15 May\n  - title: Partner auswählen\n    title@en: Select a partner\n    text: Einkauf und IT\n    text@en: Procurement and IT\n    tag: 30. Juni\n    tag@en: 30 June\n  - title: Datenschutz klären\n    title@en: Clarify data protection\n    text: Gutachten steht noch aus\n    text@en: Assessment still pending\n    state: risk\n    tag: offen\n    tag@en: open"
+    },
+    {
+      "id": "ansprechpartner",
+      "layout": "people",
+      "title": "Wir sind für Sie da.",
+      "titleEn": "We are here for you.",
+      "usage": "WANN: Kontakte zum Schluss. Fotos im Bearbeiten-Modus auf die Avatare ziehen, sonst stehen Initialen.",
+      "usageEn": "WHEN: Contacts at the end. Drag photos onto the avatars in edit mode, otherwise initials are shown.",
+      "script": "layout: people\neyebrow: Ihre Ansprechpartner\neyebrow@en: Your contacts\ntitle: Wir sind für Sie da.\ntitle@en: We are here for you.\nitems:\n  - name: Vorname Nachname\n    name@en: First name Last name\n    role: Projektleitung\n    role@en: Project lead\n    text: vorname.nachname@example.com\n  - name: Vorname Nachname\n    name@en: First name Last name\n    role: Technik\n    role@en: Technology\n    text: vorname.nachname@example.com\n  - name: Vorname Nachname\n    name@en: First name Last name\n    role: Vertrieb\n    role@en: Sales\n    text: vorname.nachname@example.com"
+    },
+    {
+      "id": "werte",
+      "layout": "icongrid",
+      "title": "Vier Werte, die uns leiten.",
+      "titleEn": "Four values that guide us.",
+      "usage": "WANN: Werte, Prinzipien oder Leitlinien. Vier Kacheln mit Icon und einem Satz.",
+      "usageEn": "WHEN: Values, principles or guidelines. Four tiles with an icon and one sentence.",
+      "script": "layout: icongrid\neyebrow: Wie wir arbeiten\neyebrow@en: How we work\ntitle: Vier Werte, die uns leiten.\ntitle@en: Four values that guide us.\nitems:\n  - icon: verified\n    title: Verlässlich\n    title@en: Reliable\n    text: Wir halten, was wir zusagen.\n    text@en: We keep our promises.\n  - icon: speed\n    title: Schnell\n    title@en: Fast\n    text: Entscheidungen in Tagen, nicht Monaten.\n    text@en: Decisions in days, not months.\n  - icon: handshake\n    title: Partnerschaftlich\n    title@en: Collaborative\n    text: Mit Kunden, nicht nur für sie.\n    text@en: With customers, not just for them.\n  - icon: lab\n    title: Neugierig\n    title@en: Curious\n    text: Wir probieren Neues aus.\n    text@en: We try new things."
+    },
+    {
+      "id": "zum-mitnehmen",
+      "layout": "bullets",
+      "title": "Drei Dinge, die bleiben sollen.",
+      "titleEn": "Three things to remember.",
+      "usage": "WANN: Kernbotschaften vor dem Abschluss wiederholen. Höchstens drei, Klick für Klick.",
+      "usageEn": "WHEN: Repeat the key messages before closing. Three at most, click by click.",
+      "script": "layout: bullets\neyebrow: Zum Mitnehmen\neyebrow@en: Key takeaways\ntitle: Drei Dinge, die bleiben sollen.\ntitle@en: Three things to remember.\nitems:\n  - icon: speed\n    title: Neun statt 21 Tage\n    title@en: Nine instead of 21 days\n    text: Der Pilot hat es gezeigt.\n    text@en: The pilot has proven it.\n  - icon: euro\n    title: Amortisiert in 18 Monaten\n    title@en: Pays back in 18 months\n    text: Bei vorsichtiger Rechnung.\n    text@en: On a conservative estimate.\n  - icon: flag\n    title: Entscheidung bis Mai\n    title@en: Decision by May\n    text: Damit der Rollout im Herbst startet.\n    text@en: So the rollout starts in autumn."
+    },
+    {
+      "id": "call-to-action",
+      "layout": "statement",
+      "title": "Lassen Sie uns im Juni starten.",
+      "titleEn": "Let us start in June.",
+      "usage": "WANN: Der Aufruf am Ende: eine klare Bitte oder Entscheidung, die Pointe auf den nächsten Klick.",
+      "usageEn": "WHEN: The call at the end: one clear request or decision, the punchline on the next click.",
+      "script": "layout: statement\nicon: rocket\neyebrow: Unser Vorschlag\neyebrow@en: Our proposal\ntext: Lassen Sie uns im Juni starten.\ntext@en: Let us start in June.\naccent: Mit drei Standorten und klaren Zielen.\naccent@en: With three sites and clear goals."
+    },
+    {
+      "id": "fragen-danke",
+      "layout": "closing",
+      "title": "Danke.",
+      "titleEn": "Thank you.",
+      "usage": "WANN: Abschluss mit Kontaktdaten und Hinweisen. Icons der Kontakte ergeben sich aus E-Mail, Telefon oder Web-Adresse.",
+      "usageEn": "WHEN: Closing with contact details and notes. Contact icons follow from email, phone or web address.",
+      "script": "layout: closing\ntitle: Danke.\ntitle@en: Thank you.\nsubtitle: Ihre Fragen – jetzt oder später.\nsubtitle@en: Your questions – now or later.\ncontacts:\n  - title: vorname.nachname@example.com\n  - title: +49 000 0000-000\n  - title: www.example.com\nchips: Folien zum Nachlesen | Kontakt aufnehmen\nchips@en: Slides to read later | Get in touch"
+    }
+  ]
+}

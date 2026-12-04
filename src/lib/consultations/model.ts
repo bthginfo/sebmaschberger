@@ -1,6 +1,8 @@
 import {z} from 'zod';
+import type {AppointmentSlot} from './format';
+// Zod-free display helpers live in format.ts for the public booking widget.
+export {appointmentText,appointmentZone,type AppointmentSlot} from './format';
 
-export const appointmentZone = 'Europe/Berlin';
 export const slotInput = z.object({
   time:z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/u),
   minutes:z.number().int().min(15).max(90).multipleOf(5),
@@ -23,7 +25,6 @@ export const manageBooking = z.discriminatedUnion('action',[
   z.object({action:z.literal('change'),key,version:z.number().int().positive(),slotId:z.uuid()}).strict(),
 ]);
 
-export type AppointmentSlot = { id:string; start:string; minutes:number; sample?:boolean };
 export type AppointmentDelivery = 'pending'|'sent'|'unconfigured'|'failed';
 export type Appointment = {
   id:string; slot:AppointmentSlot; name:string; email:string; language:'de'|'en'; createdAt:string;
@@ -42,13 +43,6 @@ export function futureSlots(store:AppointmentStore,now=Date.now()) {
 export function overlaps(first:AppointmentSlot,second:AppointmentSlot) {
   const a=Date.parse(first.start),b=Date.parse(second.start);
   return a < b + second.minutes*60000 && b < a + first.minutes*60000;
-}
-
-export function appointmentText(slot:AppointmentSlot,language:'de'|'en') {
-  return new Intl.DateTimeFormat(language==='de'?'de-DE':'en-GB',{
-    timeZone:appointmentZone,weekday:'short',day:'numeric',month:'short',year:'numeric',
-    hour:'2-digit',minute:'2-digit',timeZoneName:'short',
-  }).format(new Date(slot.start));
 }
 
 export function appointmentManagePath(language:'de'|'en') {

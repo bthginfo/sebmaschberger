@@ -1,0 +1,205 @@
+{
+  "theme": "product",
+  "category": "Produkt & Technik",
+  "categoryEn": "Product & technology",
+  "templates": [
+    {
+      "id": "bild-mit-text",
+      "layout": "media",
+      "title": "Arbeiten auf dem Tablet.",
+      "titleEn": "Working on a tablet.",
+      "usage": "WANN: Screenshot, Foto oder Produktbild mit Text. frame: browser oder phone rahmt das Bild.",
+      "usageEn": "WHEN: Screenshot, photo or product picture with text. frame: browser or phone frames the image.",
+      "script": "layout: media\neyebrow: Die Anwendung\neyebrow@en: The application\ntitle: Arbeiten auf dem Tablet.\ntitle@en: Working on a tablet.\nlead: Alles, was vor Ort gebraucht wird – und nichts mehr.\nlead@en: Everything needed on site – and nothing more.\nframe: browser\nurl: app.example.com\nimage: Screenshot der Service-App auf dem Tablet\nimage@en: Screenshot of the service app on a tablet\ncaption: Platzhalter – im Bearbeiten-Modus ein Bild hineinziehen.\ncaption@en: Placeholder – drag an image in while editing.\nitems:\n  - title: Offline-fähig\n    title@en: Works offline\n  - title: Fotos direkt im Auftrag\n    title@en: Photos right in the order\n  - title: Unterschrift auf dem Gerät\n    title@en: Signature on the device"
+    },
+    {
+      "id": "ui-mockup",
+      "layout": "custom",
+      "title": "Ohne Screenshot.",
+      "titleEn": "Without a screenshot.",
+      "usage": "WANN: Software zeigen, für die es (noch) keinen Screenshot gibt. Ein animierter Mauszeiger führt eine Aktion aus.",
+      "usageEn": "WHEN: Show software that has no screenshot (yet). An animated cursor performs an action.",
+      "script": "layout: custom\neyebrow: Produkte zeigen\neyebrow@en: Show products\ntitle: Ohne Screenshot.\ntitle@en: Without a screenshot.\nsubtitle: Die Oberfläche ist selbst gebaut.\nsubtitle@en: The interface is built right here.\nhtml: |\n  <div class=\"x-wrap\">\n    <div class=\"kn-browser x-app\" data-at=\"0\" data-fx=\"left\">\n      <div class=\"kn-browser-bar\"><i></i><i></i><i></i><span>auftraege.example.com</span></div>\n      <div class=\"x-ui\">\n        <aside><b></b><i class=\"is-on\"></i><i></i><i></i></aside>\n        <main>\n          <header><strong><span data-lang=\"de\">Aufträge</span><span data-lang=\"en\">Orders</span></strong><span class=\"x-btn\"><span data-lang=\"de\">+ Neuer Auftrag</span><span data-lang=\"en\">+ New order</span></span></header>\n          <div class=\"x-row\"><span><span data-lang=\"de\">Angebot 1042 · Musterkunde</span><span data-lang=\"en\">Offer 1042 · Sample customer</span></span><em class=\"x-ok\"><span data-lang=\"de\">freigegeben</span><span data-lang=\"en\">approved</span></em></div>\n          <div class=\"x-row is-target\"><span><span data-lang=\"de\">Projektplan Q3 · Entwurf</span><span data-lang=\"en\">Project plan Q3 · Draft</span></span><em class=\"x-open\"><span data-lang=\"de\">offen</span><span data-lang=\"en\">open</span></em><em class=\"x-ok x-after\"><span data-lang=\"de\">freigegeben</span><span data-lang=\"en\">approved</span></em><span class=\"x-mini\"><span data-lang=\"de\">Freigeben</span><span data-lang=\"en\">Approve</span></span></div>\n          <div class=\"x-row\"><span><span data-lang=\"de\">Schulung Team Nord · Termin</span><span data-lang=\"en\">Training team north · Date</span></span><em class=\"x-open\"><span data-lang=\"de\">offen</span><span data-lang=\"en\">open</span></em></div>\n          <div class=\"x-row\"><span><span data-lang=\"de\">Rechnung 2207 · Versand</span><span data-lang=\"en\">Invoice 2207 · Dispatch</span></span><em class=\"x-ok\"><span data-lang=\"de\">freigegeben</span><span data-lang=\"en\">approved</span></em></div>\n        </main>\n        <div class=\"x-toast\"><span data-lang=\"de\">Auftrag freigegeben</span><span data-lang=\"en\">Order approved</span></div>\n        <svg class=\"x-cursor\" viewBox=\"0 0 24 24\" width=\"34\" height=\"34\" aria-hidden=\"true\"><path d=\"M5 3l14 8-6.2 1.6L16 20l-2.6 1.2-3.2-7.4L5 18z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg>\n      </div>\n    </div>\n    <ul class=\"kn-checklist x-points\">\n      <li data-at=\"1\"><i data-icon=\"layers\"></i><span><strong><span data-lang=\"de\">Aus Bausteinen</span><span data-lang=\"en\">From building blocks</span></strong><span data-lang=\"de\">Browser-Rahmen, Zeilen, Status – alles HTML.</span><span data-lang=\"en\">Browser frame, rows, status – all HTML.</span></span></li>\n      <li data-at=\"1\" style=\"--d:120ms\"><i data-icon=\"motion\"></i><span><strong><span data-lang=\"de\">Mit Interaktion</span><span data-lang=\"en\">With interaction</span></strong><span data-lang=\"de\">Der Mauszeiger klickt, der Status springt um.</span><span data-lang=\"en\">The cursor clicks, the status flips.</span></span></li>\n      <li data-at=\"1\" style=\"--d:240ms\"><i data-icon=\"edit\"></i><span><strong><span data-lang=\"de\">Jederzeit änderbar</span><span data-lang=\"en\">Editable any time</span></strong><span data-lang=\"de\">Texte im Bearbeiten-Modus anklicken.</span><span data-lang=\"en\">Click texts in edit mode.</span></span></li>\n    </ul>\n  </div>\nbuilds: 2\ncss: |\n  .x-wrap { position: relative; display: grid; grid-template-columns: 1000px minmax(0, 1fr); gap: 70px; align-items: center; height: 100%; }\n  .x-app { height: 480px; }\n  .x-ui { position: relative; display: grid; grid-template-columns: 64px 1fr; height: calc(100% - 46px); }\n  .x-ui aside { display: grid; align-content: start; justify-items: center; gap: 16px; padding-top: 18px; background: var(--kn-paper-ink); }\n  .x-ui aside b { width: 30px; height: 30px; margin-bottom: 8px; border-radius: 8px; background: linear-gradient(135deg, var(--kn-brand), var(--kn-accent-strong)); }\n  .x-ui aside i { width: 24px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.24); }\n  .x-ui aside i.is-on { background: var(--kn-accent); }\n  .x-ui main { padding: 26px 30px; }\n  .x-ui header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }\n  .x-ui header strong { font-size: 24px; }\n  .x-btn { padding: 9px 16px; border-radius: 4px; background: var(--kn-brand); color: #fff; font-size: 14px; }\n  .x-row { position: relative; display: flex; align-items: center; gap: 14px; margin-bottom: 10px; padding: 16px 18px; border: 1px solid var(--kn-paper-line); border-radius: 6px; background: #fff; font-size: 17px; }\n  .x-row > span:first-child { flex: 1; }\n  .x-row em { padding: 4px 10px; border-radius: 999px; font-size: 14px; font-style: normal; font-weight: 500; }\n  .x-ok { background: color-mix(in srgb, var(--kn-paper-green) 12%, transparent); color: var(--kn-paper-green); }\n  .x-open { background: color-mix(in srgb, var(--kn-paper-amber) 10%, transparent); color: var(--kn-paper-amber); }\n  .x-mini { padding: 7px 12px; border-radius: 4px; background: var(--kn-brand); color: #fff; font-size: 14px; }\n  .x-row .x-after { position: absolute; right: 112px; opacity: 0; }\n  .x-toast { position: absolute; right: 24px; bottom: 22px; padding: 12px 18px; border-left: 4px solid var(--kn-paper-green); border-radius: 4px; background: color-mix(in srgb, var(--kn-paper-green) 8%, #fff); color: var(--kn-paper-green); font-size: 15px; opacity: 0; transform: translateY(12px); }\n  .x-cursor { position: absolute; top: 0; left: 0; z-index: 3; opacity: 0; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35)); }\n  .x-app.is-in .x-cursor { animation: x-cursor 7s var(--ease) 0.8s infinite both; }\n  .x-app.is-in .x-row.is-target .x-open { animation: x-hide 7s 0.8s infinite both; }\n  .x-app.is-in .x-row.is-target .x-after { animation: x-show 7s 0.8s infinite both; }\n  .x-app.is-in .x-toast { animation: x-toast 7s var(--ease) 0.8s infinite both; }\n  @keyframes x-cursor { 0% { opacity: 0; transform: translate(700px, 380px); } 10% { opacity: 1; } 30%, 40% { transform: translate(902px, 168px); } 43% { transform: translate(902px, 168px) scale(0.85); } 46%, 100% { opacity: 1; transform: translate(902px, 168px); } }\n  @keyframes x-hide { 0%, 44% { opacity: 1; } 47%, 100% { opacity: 0; } }\n  @keyframes x-show { 0%, 44% { opacity: 0; } 47%, 100% { opacity: 1; } }\n  @keyframes x-toast { 0%, 46% { opacity: 0; transform: translateY(12px); } 52%, 100% { opacity: 1; transform: none; } }\n  .x-points strong { display: block; margin-bottom: 4px; }"
+    },
+    {
+      "id": "code-fenster",
+      "layout": "code",
+      "title": "So sieht der Prompt aus.",
+      "titleEn": "This is the prompt.",
+      "usage": "WANN: Code, Prompts, Konfigurationen. Zeilen mit >> erscheinen in der Akzentfarbe, mit ++ grün.",
+      "usageEn": "WHEN: Code, prompts, configurations. Lines starting with >> appear in the accent colour, with ++ green.",
+      "script": "layout: code\neyebrow: Unter der Haube\neyebrow@en: Under the hood\ntitle: So sieht der Prompt aus.\ntitle@en: This is the prompt.\nlead: Ein Code- oder Prompt-Fenster mit hervorgehobenen Zeilen.\nlead@en: A code or prompt window with highlighted lines.\nfile: prompt.md\ncode: |\n  Du bist Service-Assistent.\n  >> Fasse den Projektbericht in drei Sätzen zusammen.\n  Nenne offene Punkte mit Fundstelle.\n  ++ Antworte auf Deutsch."
+    },
+    {
+      "id": "netz-hintergrund",
+      "layout": "custom",
+      "title": "Netz hintergrund",
+      "titleEn": "Netz hintergrund",
+      "usage": "WANN: Kapitelstart oder Statement mit animiertem Netzwerk (Canvas, läuft live), bleed: yes = ganze Folie.",
+      "usageEn": "WHEN: Chapter start or statement with an animated network (canvas, runs live), bleed: yes = full slide.",
+      "script": "layout: custom\nbleed: yes\nhtml: |\n  <canvas class=\"x-net\" width=\"1920\" height=\"1080\" aria-hidden=\"true\"></canvas>\n  <div class=\"x-hero\">\n    <p class=\"x-tag\" data-at=\"0\"><span data-lang=\"de\">Kapitel 04 · Vernetzung</span><span data-lang=\"en\">Chapter 04 · Connectivity</span></p>\n    <h2 class=\"kn-hero-title\" data-at=\"0\" style=\"--d:120ms\"><span><span data-lang=\"de\">Alles verbunden.</span><span data-lang=\"en\">All connected.</span></span><span class=\"kn-muted\"><span data-lang=\"de\">In Echtzeit.</span><span data-lang=\"en\">In real time.</span></span></h2>\n    <p class=\"kn-lead\" data-at=\"0\" style=\"--d:320ms\"><span data-lang=\"de\">Ein lebendiger Hintergrund für Kapitelstarts und große Aussagen.</span><span data-lang=\"en\">A living background for chapter starts and big statements.</span></p>\n  </div>\ncss: |\n  .x-net { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: radial-gradient(75% 85% at 72% 34%, #000 45%, transparent 85%); }\n  .x-hero { position: absolute; bottom: 150px; left: 140px; max-width: 1180px; }\n  .x-tag { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 26px; color: var(--kn-accent); font-size: 17px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }\n  .x-tag::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; }\njs: |\n  const canvas = kit.$('.x-net');\n  const ctx = canvas.getContext('2d');\n  let seed = 11;\n  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;\n  const points = Array.from({ length: 90 }, () => ({ x: rand() * 1920, y: rand() * 1080, vx: (rand() - 0.5) * 22, vy: (rand() - 0.5) * 22 }));\n  function draw() {\n    ctx.clearRect(0, 0, 1920, 1080);\n    for (let i = 0; i < points.length; i += 1) {\n      for (let j = i + 1; j < points.length; j += 1) {\n        const d = Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y);\n        if (d > 210) continue;\n        ctx.strokeStyle = kit.rgba('--kn-accent', (1 - d / 210) * 0.55);\n        ctx.beginPath();\n        ctx.moveTo(points[i].x, points[i].y);\n        ctx.lineTo(points[j].x, points[j].y);\n        ctx.stroke();\n      }\n    }\n    ctx.fillStyle = kit.rgba('--kn-accent-pale', 0.9);\n    for (const p of points) {\n      ctx.beginPath();\n      ctx.arc(p.x, p.y, 2.4, 0, Math.PI * 2);\n      ctx.fill();\n    }\n  }\n  draw();\n  kit.loop((t, dt) => {\n    for (const p of points) {\n      p.x += p.vx * dt;\n      p.y += p.vy * dt;\n      if (p.x < 0 || p.x > 1920) p.vx *= -1;\n      if (p.y < 0 || p.y > 1080) p.vy *= -1;\n    }\n    draw();\n  });"
+    },
+    {
+      "id": "kartenfaecher",
+      "layout": "custom",
+      "title": "Ein Stapel wird zum Fächer.",
+      "titleEn": "A stack becomes a fan.",
+      "usage": "WANN: Drei Ebenen, die sich auf Klick auffächern; die letzte Karte hebt sich hervor.",
+      "usageEn": "WHEN: Three layers that fan out on click; the last card stands out.",
+      "script": "layout: custom\neyebrow: Drei Ebenen\neyebrow@en: Three layers\ntitle: Ein Stapel wird zum Fächer.\ntitle@en: A stack becomes a fan.\nsubtitle: Die dritte Karte ist der Punkt.\nsubtitle@en: The third card is the point.\nhtml: |\n  <div class=\"x-fan\" data-at=\"1\" data-fx=\"none\" data-overlap>\n    <div class=\"kn-card is-solid x-fan-card\" style=\"--i:0\"><span class=\"kn-icon-tile\"><i data-icon=\"database\"></i></span><h3><span data-lang=\"de\">Daten</span><span data-lang=\"en\">Data</span></h3><p><span data-lang=\"de\">Einmal erfasst, überall verfügbar.</span><span data-lang=\"en\">Captured once, available everywhere.</span></p></div>\n    <div class=\"kn-card is-solid x-fan-card\" style=\"--i:1\"><span class=\"kn-icon-tile\"><i data-icon=\"hub\"></i></span><h3><span data-lang=\"de\">Plattform</span><span data-lang=\"en\">Platform</span></h3><p><span data-lang=\"de\">Verbindet Teams, Standorte und Systeme.</span><span data-lang=\"en\">Connects teams, sites and systems.</span></p></div>\n    <div class=\"kn-card is-solid x-fan-card is-key\" style=\"--i:2\" data-at=\"2\" data-fx=\"none\"><span class=\"kn-icon-tile is-solid\"><i data-icon=\"sparkle\"></i></span><h3><span data-lang=\"de\">Wirkung</span><span data-lang=\"en\">Impact</span></h3><p><span data-lang=\"de\">Schnellere Berichte, zufriedenere Kunden.</span><span data-lang=\"en\">Faster reports, happier customers.</span></p></div>\n  </div>\ncss: |\n  .x-fan { position: absolute; top: 60px; left: 50%; width: 420px; height: 300px; transform: translateX(-50%); }\n  .x-fan-card { position: absolute; inset: 0; transform: translate(calc(var(--i) * 16px), calc(var(--i) * -16px)); transition: transform 1.1s var(--ease-spring), border-color 0.6s, box-shadow 0.6s; }\n  .x-fan.is-in .x-fan-card { transform: translateX(calc((var(--i) - 1) * 390px)) rotate(calc((var(--i) - 1) * 6deg)); }\n  .x-fan.is-in .x-fan-card.is-key.is-in { transform: translateX(390px) rotate(6deg) translateY(-34px) scale(1.05); border-color: var(--kn-accent); box-shadow: 0 40px 90px -30px rgba(var(--kn-blue-rgb), 0.8); }"
+    },
+    {
+      "id": "funktionsraster",
+      "layout": "icongrid",
+      "title": "Alles drin, was der Arbeitsalltag braucht.",
+      "titleEn": "Everything everyday work needs.",
+      "usage": "WANN: Viele Funktionen oder Leistungen kompakt. 6–12 Kacheln; das Icon tauscht man im Bearbeiten-Modus per Klick aus der Icon-Bibliothek.",
+      "usageEn": "WHEN: Many features or services in a compact grid. 6–12 tiles; swap icons in edit mode with one click from the icon library.",
+      "script": "layout: icongrid\neyebrow: Funktionen\neyebrow@en: Features\ntitle: Alles drin, was der Arbeitsalltag braucht.\ntitle@en: Everything everyday work needs.\nitems:\n  - icon: calendar\n    title: Planung\n    title@en: Planning\n    text: Termine in Sekunden\n    text@en: Appointments in seconds\n  - icon: devices\n    title: Mobil\n    title@en: Mobile\n    text: Auch ohne Netz\n    text@en: Works offline\n  - icon: camera\n    title: Fotos\n    title@en: Photos\n    text: Direkt im Bericht\n    text@en: Straight into the report\n  - icon: checklist\n    title: Checklisten\n    title@en: Checklists\n    text: Je Auftragsart vorbereitet\n    text@en: Prepared per order type\n  - icon: shield\n    title: Sicher\n    title@en: Secure\n    text: Daten in der EU\n    text@en: Data in the EU\n  - icon: api\n    title: Schnittstellen\n    title@en: Interfaces\n    text: Offene API\n    text@en: Open API\n  - icon: chart\n    title: Auswertung\n    title@en: Analytics\n    text: Live-Dashboards\n    text@en: Live dashboards\n  - icon: language\n    title: Mehrsprachig\n    title@en: Multilingual\n    text: 12 Sprachen\n    text@en: 12 languages"
+    },
+    {
+      "id": "systemlandschaft",
+      "layout": "tree",
+      "title": "Eine Plattform, vier Module.",
+      "titleEn": "One platform, four modules.",
+      "usage": "WANN: Aufbau eines Produkts oder einer Systemlandschaft. Der Kern oben, Module darunter, features als Unterpunkte.",
+      "usageEn": "WHEN: Structure of a product or a system landscape. Core on top, modules below, features as sub-points.",
+      "script": "layout: tree\neyebrow: Architektur\neyebrow@en: Architecture\ntitle: Eine Plattform, vier Module.\ntitle@en: One platform, four modules.\ncore: Serviceplattform\ncore@en: Service platform\ncoreicon: hub\ncenterlabel: Ein Login, eine Datenbasis\ncenterlabel@en: One login, one data base\nitems:\n  - icon: calendar\n    title: Planung\n    title@en: Planning\n    features: Termine | Ressourcen\n  - icon: devices\n    title: Erfassung\n    title@en: Capture\n    features: Checklisten | Fotos | Offline\n  - icon: doc\n    title: Bericht\n    title@en: Report\n    features: Vorlagen | Freigabe\n  - icon: chart\n    title: Analyse\n    title@en: Analytics\n    features: Dashboards | Export"
+    },
+    {
+      "id": "technologie-stack",
+      "layout": "icongrid",
+      "title": "Bewährte Bausteine statt Eigenbau.",
+      "titleEn": "Proven building blocks instead of custom code.",
+      "usage": "WANN: Technische Bausteine für ein fachliches Publikum – ein Begriff und ein Satz pro Kachel.",
+      "usageEn": "WHEN: Technical building blocks for a business audience – one term and one sentence per tile.",
+      "script": "layout: icongrid\neyebrow: Technik\neyebrow@en: Technology\ntitle: Bewährte Bausteine statt Eigenbau.\ntitle@en: Proven building blocks instead of custom code.\ncolumns: 3\nitems:\n  - icon: cloud\n    title: Cloud in der EU\n    title@en: EU cloud\n    text: Rechenzentren in Frankfurt\n    text@en: Data centres in Frankfurt\n  - icon: database\n    title: Datenbank\n    title@en: Database\n    text: Verschlüsselt und gesichert\n    text@en: Encrypted and backed up\n  - icon: key\n    title: Anmeldung\n    title@en: Sign-in\n    text: Single Sign-on\n    text@en: Single sign-on\n  - icon: api\n    title: API\n    title@en: API\n    text: REST und Webhooks\n    text@en: REST and webhooks\n  - icon: robot\n    title: KI-Assistent\n    title@en: AI assistant\n    text: Entwürfe für Berichte\n    text@en: Drafts for reports\n  - icon: phone\n    title: Apps\n    title@en: Apps\n    text: iOS, Android, Web\n    text@en: iOS, Android, web"
+    },
+    {
+      "id": "partner-logos",
+      "layout": "icongrid",
+      "title": "Gemeinsam mit starken Partnern.",
+      "titleEn": "Together with strong partners.",
+      "usage": "WANN: Partner, Kunden oder Referenzen als Wortmarken. Ohne icon wird der Name groß gesetzt; echte Logos als Element mit Bild ergänzen.",
+      "usageEn": "WHEN: Partners, customers or references as wordmarks. Without icon the name is set large; add real logos as image elements.",
+      "script": "layout: icongrid\neyebrow: Partner\neyebrow@en: Partners\ntitle: Gemeinsam mit starken Partnern.\ntitle@en: Together with strong partners.\ncolumns: 4\nitems:\n  - title: Partner A\n  - title: Partner B\n  - title: Partner C\n  - title: Partner D\n  - title: Partner E\n  - title: Partner F\n  - title: Partner G\n  - title: Partner H"
+    },
+    {
+      "id": "preismodelle",
+      "layout": "options",
+      "title": "Drei Pakete, ein Ziel.",
+      "titleEn": "Three packages, one goal.",
+      "usage": "WANN: Preise oder Leistungspakete. highlight hebt das empfohlene Paket hervor, badge ändert das Etikett. Beispielpreise.",
+      "usageEn": "WHEN: Prices or service packages. highlight emphasises the recommended package, badge changes the label. Sample prices.",
+      "script": "layout: options\neyebrow: Preise\neyebrow@en: Pricing\ntitle: Drei Pakete, ein Ziel.\ntitle@en: Three packages, one goal.\nhighlight: 2\nbadge: Beliebt\nbadge@en: Popular\nitems:\n  - title: Basis\n    title@en: Basic\n    value: 49 € / Monat\n    value@en: €49 / month\n    text: Für einzelne Standorte.\n    text@en: For single sites.\n    features: 1 Standort | 5 Nutzer | E-Mail-Support\n    features@en: 1 site | 5 users | Email support\n  - title: Business\n    title@en: Business\n    value: 149 € / Monat\n    value@en: €149 / month\n    text: Für wachsende Teams.\n    text@en: For growing teams.\n    features: 5 Standorte | 50 Nutzer | Telefon-Support | Schnittstellen\n    features@en: 5 sites | 50 users | Phone support | Interfaces\n  - title: Enterprise\n    title@en: Enterprise\n    value: auf Anfrage\n    value@en: on request\n    text: Für Konzerne.\n    text@en: For corporations.\n    features: Unbegrenzt | Eigene Cloud | Fester Ansprechpartner\n    features@en: Unlimited | Private cloud | Dedicated contact"
+    },
+    {
+      "id": "sicherheit-datenschutz",
+      "layout": "checklist",
+      "title": "Sicher von Anfang an.",
+      "titleEn": "Secure from day one.",
+      "usage": "WANN: Anforderungen, die erfüllt sind – Sicherheit, Compliance, Abnahmekriterien. Der Fortschritt wird automatisch gezählt.",
+      "usageEn": "WHEN: Requirements that are met – security, compliance, acceptance criteria. Progress is counted automatically.",
+      "script": "layout: checklist\neyebrow: Sicherheit und Datenschutz\neyebrow@en: Security and privacy\ntitle: Sicher von Anfang an.\ntitle@en: Secure from day one.\nitems:\n  - title: Daten bleiben in der EU\n    title@en: Data stays in the EU\n    text: Rechenzentren in Deutschland\n    text@en: Data centres in Germany\n    state: done\n  - title: Verschlüsselt übertragen und gespeichert\n    title@en: Encrypted in transit and at rest\n    state: done\n  - title: Rollen und Rechte je Standort\n    title@en: Roles and rights per site\n    state: done\n  - title: Regelmäßige Penetrationstests\n    title@en: Regular penetration tests\n    text: Nächster Test im Q3\n    text@en: Next test in Q3\n    state: next"
+    },
+    {
+      "id": "release-notes",
+      "layout": "prose",
+      "title": "Was ist neu.",
+      "titleEn": "What’s new.",
+      "usage": "WANN: Release Notes, Änderungen oder Neuerungen – Zwischenüberschriften mit ###, Punkte mit „- “.",
+      "usageEn": "WHEN: Release notes, changes or news – subheadings with ###, points with “- ”.",
+      "script": "layout: prose\neyebrow: Version 2.4\neyebrow@en: Version 2.4\ntitle: Was ist neu.\ntitle@en: What’s new.\ncolumns: 2\nbody: |\n  ### Neu\n  - Freigabe direkt in der Plattform\n  - Fotos mit Markierungen im Bericht\n  - Statusanzeige im Kundenportal\n  ### Verbessert\n  - Offline-Modus synchronisiert schneller\n  - Suche findet auch Notizen\n  ### Behoben\n  - Doppelte Einträge beim Import\n  - Zeitzone in Berichten\nbody@en: |\n  ### New\n  - Approval directly in the platform\n  - Photos with markings in the report\n  - Status display in the customer portal\n  ### Improved\n  - Offline mode syncs faster\n  - Search also finds notes\n  ### Fixed\n  - Duplicate entries on import\n  - Time zone in reports"
+    },
+    {
+      "id": "app-screen",
+      "layout": "device",
+      "title": "Jeder Antrag. Ein Blick.",
+      "titleEn": "Every request. One glance.",
+      "usage": "WANN: Eine App-Funktion zeigen, ohne Screenshot – der Screen im Phone entsteht aus Text (rightitems = Zeilen mit Status).",
+      "usageEn": "WHEN: Show an app feature without a screenshot – the phone screen is built from text (rightitems = rows with status).",
+      "script": "layout: device\neyebrow: Neu in der App\neyebrow@en: New in the app\ntitle: Jeder Antrag. Ein Blick.\ntitle@en: Every request. One glance.\nlead: Der Status ist immer sichtbar – auch unterwegs.\nlead@en: The status is always visible – on the go, too.\nitems:\n  - icon: eye\n    title: Status auf einen Blick\n    title@en: Status at a glance\n  - icon: mail\n    title: Nachricht bei jeder Änderung\n    title@en: Notified of every change\n  - icon: bolt\n    title: Nächsten Schritt direkt antippen\n    title@en: Tap the next step directly\nicon: apps\nscreen: Meine Anträge\nscreen@en: My requests\nrightitems:\n  - title: Kontozugang\n    title@en: Account access\n    text: seit 2 Tagen\n    text@en: for 2 days\n    value: In Prüfung\n    value@en: In review\n  - title: Laptop\n    text: gestern\n    text@en: yesterday\n    value: Genehmigt\n    value@en: Approved\n  - title: Parkplatz\n    title@en: Parking\n    text: heute\n    text@en: today\n    value: Wartet\n    value@en: Waiting\ncta: Neuer Antrag\ncta@en: New request"
+    },
+    {
+      "id": "web-anwendung",
+      "layout": "device",
+      "title": "Alle Aufträge an einem Ort.",
+      "titleEn": "All orders in one place.",
+      "usage": "WANN: Eine Web-Anwendung im Browser zeigen – Liste mit Status-Pillen, Farben folgen dem Wort (freigegeben, Verzug, geplant).",
+      "usageEn": "WHEN: Show a web application in a browser – a list with status pills, colours follow the word (released, overdue, planned).",
+      "script": "layout: device\nframe: browser\neyebrow: Auftragsportal\neyebrow@en: Order portal\ntitle: Alle Aufträge an einem Ort.\ntitle@en: All orders in one place.\nitems:\n  - icon: filter\n    title: Nach Fälligkeit sortiert\n    title@en: Sorted by due date\n  - icon: warning\n    title: Verzug sofort sichtbar\n    title@en: Delays visible at once\n  - icon: download\n    title: Berichte mit einem Klick\n    title@en: Reports in one click\nurl: portal.example.com\nicon: dashboard\nscreen: Aufträge · Standort Nord\nscreen@en: Orders · North site\nstatus: 4 offen\nstatus@en: 4 open\nrightitems:\n  - icon: building\n    title: Relaunch Website\n    title@en: Website relaunch\n    text: fällig am 12. März\n    text@en: due 12 March\n    value: Geplant\n    value@en: Planned\n  - icon: team\n    title: Workshop Vertrieb\n    title@en: Sales workshop\n    text: Team vor Ort\n    text@en: Team on site\n    value: In Prüfung\n    value@en: In review\n  - icon: doc\n    title: Jahresbericht\n    title@en: Annual report\n    text: Bericht liegt vor\n    text@en: Report available\n    value: Freigegeben\n    value@en: Released\n  - icon: tools\n    title: Umzug Lager\n    title@en: Warehouse move\n    text: seit 9 Tagen überfällig\n    text@en: 9 days overdue\n    value: Verzug\n    value@en: Overdue\ncta: Auftrag anlegen\ncta@en: New order"
+    },
+    {
+      "id": "app-onboarding",
+      "layout": "device",
+      "title": "In drei Minuten startklar.",
+      "titleEn": "Ready in three minutes.",
+      "usage": "WANN: Einrichtung oder Onboarding in wenigen Schritten – Phone links (side: left), Schritte mit Status.",
+      "usageEn": "WHEN: Setup or onboarding in a few steps – phone on the left (side: left), steps with status.",
+      "script": "layout: device\nside: left\neyebrow: Onboarding\ntitle: In drei Minuten startklar.\ntitle@en: Ready in three minutes.\nlead: Neue Kolleginnen und Kollegen richten die App selbst ein – ohne Ticket und ohne Schulungstermin.\nlead@en: New colleagues set up the app themselves – no ticket, no training date.\nitems:\n  - icon: userCheck\n    title: Mit dem Firmenkonto anmelden\n    title@en: Sign in with the company account\n  - icon: download\n    title: Vorlagen für den Standort laden\n    title@en: Load templates for the site\n  - icon: checkCircle\n    title: Ersten Auftrag starten\n    title@en: Start the first order\nicon: rocket\nscreen: Willkommen, Lea\nscreen@en: Welcome, Lea\nstatus: 2 von 3\nstatus@en: 2 of 3\nrightitems:\n  - title: Konto verbinden\n    title@en: Connect account\n    value: Erledigt\n    value@en: Done\n  - title: Standort wählen\n    title@en: Choose site\n    value: Erledigt\n    value@en: Done\n  - title: Vorlagen laden\n    title@en: Load templates\n    value: Läuft\n    value@en: In progress\ncta: Weiter\ncta@en: Continue"
+    },
+    {
+      "id": "plattform-bausteine",
+      "layout": "kit",
+      "title": "Einmal gebaut, überall genutzt.",
+      "titleEn": "Built once, used everywhere.",
+      "usage": "WANN: Wiederverwendung zeigen – gemeinsame Bausteine links, die Produkte rechts nutzen genau diese Teile.",
+      "usageEn": "WHEN: Show reuse – shared building blocks on the left, the products on the right use exactly these parts.",
+      "script": "layout: kit\neyebrow: Plattform\neyebrow@en: Platform\ntitle: Einmal gebaut, überall genutzt.\ntitle@en: Built once, used everywhere.\nleft: Gemeinsame Bausteine\nleft@en: Shared building blocks\nright: In jeder Anwendung\nright@en: In every application\nitems:\n  - title: Status\n    text: Freigegeben\n    text@en: Released\n    visual: pill\n  - title: Aktion\n    title@en: Action\n    text: Bericht öffnen\n    text@en: Open report\n    visual: button\n  - title: Suche\n    title@en: Search\n    text: Auftrag suchen\n    text@en: Find order\n    visual: input\nrightitems:\n  - icon: dashboard\n    title: Auftragsportal\n    title@en: Order portal\n    text: Relaunch Website\n    text@en: Website relaunch\n  - icon: person\n    title: Kundenportal\n    title@en: Customer portal\n    text: Angebot 2027\n    text@en: Offer 2027\n  - icon: phone\n    title: Mobile App\n    text: Termin Halle 2\n    text@en: Visit hall 2"
+    },
+    {
+      "id": "mockup-macbook",
+      "layout": "mockup",
+      "title": "Das Portal auf einen Blick.",
+      "titleEn": "The portal at a glance.",
+      "usage": "WANN: Eine Web-Anwendung zeigen – Screenshot im MacBook (float: no stoppt das Schweben).",
+      "usageEn": "WHEN: Show a web application – screenshot in a MacBook (float: no stops the floating).",
+      "script": "layout: mockup\neyebrow: Web-Anwendung\neyebrow@en: Web application\ntitle: Das Portal auf einen Blick.\ntitle@en: The portal at a glance.\nlead: Screenshot auf den Bildschirm ziehen – er sitzt sofort im MacBook und schwebt sanft.\nlead@en: Drag a screenshot onto the screen – it sits in the MacBook right away and floats gently.\nitems:\n  - device: laptop\n    image: Screenshot der Web-Anwendung\n    image@en: Screenshot of the web application"
+    },
+    {
+      "id": "mockup-macbook-phone",
+      "layout": "mockup",
+      "title": "Ein Portal. Jedes Gerät.",
+      "titleEn": "One portal. Every device.",
+      "usage": "WANN: Desktop und Mobil zusammen – MacBook mit Phone davor.",
+      "usageEn": "WHEN: Desktop and mobile together – MacBook with a phone in front.",
+      "script": "layout: mockup\neyebrow: Ein Produkt, zwei Bildschirme\neyebrow@en: One product, two screens\ntitle: Ein Portal. Jedes Gerät.\ntitle@en: One portal. Every device.\nlead: Kunden starten am Schreibtisch und verfolgen den Status unterwegs.\nlead@en: Customers start at their desk and follow the status on the go.\nitems:\n  - device: laptop\n    image: Screenshot Desktop\n  - device: phone\n    image: Screenshot Mobil\n    image@en: Screenshot mobile"
+    },
+    {
+      "id": "mockup-tablet",
+      "layout": "mockup",
+      "title": "Arbeiten mit dem Tablet – auch offline.",
+      "titleEn": "Work with the tablet – offline, too.",
+      "usage": "WANN: Eine Tablet-Anwendung zeigen – Tablet quer mit Text und Chips.",
+      "usageEn": "WHEN: Show a tablet application – landscape tablet with text and chips.",
+      "script": "layout: mockup\neyebrow: Vor Ort\neyebrow@en: On site\ntitle: Arbeiten mit dem Tablet – auch offline.\ntitle@en: Work with the tablet – offline, too.\nlead: Fotos, Notizen und Unterschrift landen direkt im Bericht.\nlead@en: Photos, notes and signature go straight into the report.\nchips: Offline | Fotos im Bericht | Unterschrift vor Ort\nchips@en: Offline | Photos in the report | Signature on site\nitems:\n  - device: tablet\n    image: Screenshot der Tablet-App\n    image@en: Screenshot of the tablet app"
+    },
+    {
+      "id": "mockup-tablet-phone",
+      "layout": "mockup",
+      "title": "Dieselben Daten, wo immer Sie sind.",
+      "titleEn": "The same data, wherever you are.",
+      "usage": "WANN: Tablet und Phone zusammen, Geräte links (side: left).",
+      "usageEn": "WHEN: Tablet and phone together, devices on the left (side: left).",
+      "script": "layout: mockup\nside: left\neyebrow: Im Büro und unterwegs\neyebrow@en: In the office and on the go\ntitle: Dieselben Daten, wo immer Sie sind.\ntitle@en: The same data, wherever you are.\nlead: Änderungen auf dem Tablet sind Sekunden später auf dem Phone.\nlead@en: Changes on the tablet appear on the phone seconds later.\nitems:\n  - device: tablet\n    image: Screenshot Tablet\n  - device: phone\n    image: Screenshot Phone"
+    },
+    {
+      "id": "mockup-app-screens",
+      "layout": "mockup",
+      "title": "Die App in drei Schritten.",
+      "titleEn": "The app in three steps.",
+      "usage": "WANN: Ein Ablauf in einer App – drei Phones nebeneinander mit Bildunterschrift.",
+      "usageEn": "WHEN: A flow in an app – three phones side by side with captions.",
+      "script": "layout: mockup\neyebrow: Mobile App\ntitle: Die App in drei Schritten.\ntitle@en: The app in three steps.\nitems:\n  - device: phone\n    image: Screenshot Anmeldung\n    image@en: Screenshot sign-in\n    caption: 1 · Anmelden\n    caption@en: 1 · Sign in\n  - device: phone\n    image: Screenshot Auswahl\n    image@en: Screenshot selection\n    caption: 2 · Auftrag wählen\n    caption@en: 2 · Choose order\n  - device: phone\n    image: Screenshot Bericht\n    image@en: Screenshot report\n    caption: 3 · Bericht senden\n    caption@en: 3 · Send report"
+    },
+    {
+      "id": "mockup-responsive",
+      "layout": "mockup",
+      "title": "Eine Oberfläche für jeden Bildschirm.",
+      "titleEn": "One interface for every screen.",
+      "usage": "WANN: Responsives Design zeigen – MacBook, Tablet und Phone zusammen.",
+      "usageEn": "WHEN: Show responsive design – MacBook, tablet and phone together.",
+      "script": "layout: mockup\neyebrow: Responsive Design\ntitle: Eine Oberfläche für jeden Bildschirm.\ntitle@en: One interface for every screen.\nlead: Vom Monitor im Büro bis zum Phone auf der Baustelle – alles aus einem Design System.\nlead@en: From the office monitor to the phone on site – all from one design system.\nitems:\n  - device: laptop\n    image: Screenshot Desktop\n  - device: tablet\n    image: Screenshot Tablet\n  - device: phone\n    image: Screenshot Phone"
+    }
+  ]
+}

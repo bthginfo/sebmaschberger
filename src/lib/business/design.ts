@@ -1,4 +1,7 @@
 import {z} from 'zod';
+import {buttonInk,contrast} from './design-defaults';
+// Zod-free defaults and colour helpers live in design-defaults.ts for the public storefront.
+export {buttonInk,contrast,defaultDocumentDesign} from './design-defaults';
 
 const color=z.string().regex(/^#[0-9a-f]{6}$/i,'Bitte eine Farbe im Format #123456 verwenden.');
 const copy=z.string().trim().max(500).refine(value=>value.split('\n').length<=6,'Bitte höchstens sechs Textzeilen verwenden.');
@@ -10,9 +13,6 @@ export const documentDesignSchema=z.object({
  footer:copy,paymentNote:copy,buttonRadius:z.number().int().min(0).max(20),
 }).strict().superRefine((value,ctx)=>{if(contrast(value.ink,value.paper)<4.5)ctx.addIssue({code:'custom',message:'Text und Papier brauchen einen höheren Kontrast.',path:['ink']});});
 export type DocumentDesign=z.infer<typeof documentDesignSchema>;
-export const defaultDocumentDesign=(brandName='Ihr Unternehmen',accent='#8b613b'):DocumentDesign=>({brandName,layout:'editorial',font:'outfit',accent:/^#[a-f\d]{6}$/i.test(accent)?accent:/^#[a-f\d]{3}$/i.test(accent)?'#'+accent.slice(1).split('').map(c=>c+c).join(''):'#315f4d',ink:'#2c2118',paper:'#fffaf4',emailBackground:'#ede2d5',logoDataUrl:'',logoWidth:114,logoAlign:'left',footer:'',paymentNote:'Vielen Dank für die gute Zusammenarbeit.',buttonRadius:12});
-export function contrast(a:string,b:string){const luminance=(hex:string)=>{const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;};const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
-export const buttonInk=(accent:string)=>contrast(accent,'#ffffff')>=4.5?'#ffffff':'#102333';
 export function logoBytes(design:Pick<DocumentDesign,'logoDataUrl'>):Uint8Array|null {
  if(!design.logoDataUrl)return null;
  const encoded=design.logoDataUrl.split(',')[1];let bytes:Uint8Array;try{bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));}catch{throw new Error('Das Logo ist kein geprüftes PNG.');}

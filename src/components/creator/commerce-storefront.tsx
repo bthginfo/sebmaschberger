@@ -7,7 +7,7 @@ import type {CheckoutResult,CommerceInventory} from '@/lib/commerce/contracts';
 import {ContentLink,EditableImage,EditableText,SiteInteractionContext} from '@/components/site/editable';
 import {useSectionHeadingLevel} from '@/components/site/heading-level';
 import {CheckoutAttemptLimitError,clearCheckoutAttempt,markCheckoutAttemptSubmitted,prepareCheckoutAttempt,readCheckoutAttempt,saveCheckoutAttempt,type CheckoutAttempt} from '@/lib/commerce/checkout-attempt';
-import {buttonInk,defaultDocumentDesign} from '@/lib/business/design';
+import {buttonInk,defaultDocumentDesign} from '@/lib/business/design-defaults';
 import {quoteCommerce,DELIVERY_COUNTRIES} from '@/lib/commerce/pricing';
 import {categorySlug,productCopy,productSlug,shopSearchPath,shopSearchPathEn} from '@/lib/commerce/route-pages';
 import {TEMPLATE_CONTENT_ID} from '@/lib/route-template-keys';

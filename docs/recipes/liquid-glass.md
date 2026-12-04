@@ -14,8 +14,9 @@ Unter **Einstellungen → Gestaltung → Look & räumliche Tiefe** ist der Stil 
 
 ## Gestaltung und Bewegung
 
-- Inhalt liegt vor einem festen dekorativen Hintergrund. Lichtnebel bewegen sich sehr langsam; Sterne sind eine alternative Hintergrundwahl. Der Vordergrund scrollt nativ.
-- Rahmen, Schatten und transparente Flächen erzeugen die Tiefe. Überschriften bleiben klar, Kontraste ausreichend und primäre Aktionen erkennbar.
+- Inhalt liegt vor einem festen Lichtfeld aus mehreren farbigen Lichtquellen. Lichtnebel bewegen sich sehr langsam; Sterne sind eine alternative Hintergrundwahl. Der Vordergrund scrollt nativ.
+- Tiefe entsteht aus geschichteten Glasflächen: Die Navigation schwebt als Glaskapsel, Karten, Kennzahlen, Ablauf, Leistungsliste, Projektgalerie, FAQ, Abschlussaufruf und Fußbereich liegen auf transluzenten Flächen mit heller Oberkante, leichtem Glanz und tiefem Schatten. Die primäre Aktion leuchtet als helle Kapsel, sekundäre Aktionen sind gläserne Kapseln. Bilder erhalten eine Lichtkante.
+- Überschriften bleiben klar, Kontraste ausreichend und primäre Aktionen erkennbar. Bei „Transparenz reduzieren“ werden alle Glasflächen deckend und ohne Unschärfe, bei „Mehr Kontrast“ verstärken sich die Kanten.
 - Stärke, Tempo, Scrolltiefe, Einblenddauer und Interaktionsfeedback sind im CMS bearbeitbar. Jeder Abschnitt behält seine eigene Einblend-Einstellung. Explizite Abschnitts- und Eintragsfarben haben Vorrang.
 - Im Editor steht die Bewegung still. „Bewegung reduzieren“ stoppt Dekoration und Einblendanimationen. Die Website bietet eine Textoption zum Pausieren im Fußbereich.
 - Touch-Feedback braucht keine Maus. Die wichtigsten Übergänge auch auf einem Smartphone prüfen; Hover allein ist kein Funktionsnachweis.
@@ -24,6 +25,6 @@ Planeten, Weltraummotive und 3D gehören zum jeweiligen Auftrag. Die neutrale Op
 
 ## Umsetzung und Prüfung
 
-Die gemeinsame Konfiguration liegt in `src/lib/liquid-glass.mjs`; Typ und striktes Schema ergänzen `types.ts` und `validation.ts`. `LiquidGlassEditor` schreibt ausschließlich den Entwurf. `SiteView` setzt das Opt-in-Attribut; `LiquidGlassLayer` wird nur für den gewählten Stil geladen. Die Hintergrundebene nutzt Sticky innerhalb des Container-Query-Rahmens, damit sie auch in der CMS-Vorschau korrekt hinter dem Inhalt bleibt. Alle Gestaltungsregeln in `src/styles/liquid-glass.css` sind darauf begrenzt. Die Abschnittsrenderer werden in CMS und öffentlicher Website gemeinsam verwendet.
+Die gemeinsame Konfiguration liegt in `src/lib/liquid-glass.mjs`; Typ und striktes Schema ergänzen `types.ts` und `validation.ts`. `LiquidGlassEditor` schreibt ausschließlich den Entwurf. `SiteView` setzt das Opt-in-Attribut; `LiquidGlassLayer` wird nur für den gewählten Stil geladen. Die Hintergrundebene nutzt Sticky innerhalb des Container-Query-Rahmens, damit sie auch in der CMS-Vorschau korrekt hinter dem Inhalt bleibt. Alle Gestaltungsregeln in `src/styles/liquid-glass.css` sind darauf begrenzt; das Stylesheet lädt nur, solange Liquid Glass, ein Präsentationsprofil oder der Fotoatlas aktiv ist (`src/components/site/aesthetic-styles.ts`). Die Abschnittsrenderer werden in CMS und öffentlicher Website gemeinsam verwendet.
 
 Prüfen: Typecheck, Tests und Production-Build; Standardseite ohne Glas-Attribut; Generator mit und ohne Stil; CMS-Auswahl, Speichern, Neuladen, getrennte Veröffentlichung; eigene Abschnittsfarben; Desktop, Smartphone, Tastatur, Pause, reduzierte Bewegung und tatsächliche Hintergrundtiefe. Die sichtbaren Inhalte und die wichtigsten Aktionen bleiben vollständig im CMS bearbeitbar.

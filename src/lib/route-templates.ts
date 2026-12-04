@@ -60,11 +60,18 @@ export function applyRouteTemplate(
   const token = (value: string, fallback: string) => value
     ? value.replaceAll('{{titel}}', page.title).replaceAll('{{beschreibung}}', page.seo.description)
     : fallback;
+  // Share texts follow the SEO fields: a filled template field wins (with the page's tokens), an empty one keeps the
+  // page's own share text. Without share texts on either side the page keeps none.
+  const share = layout.seo.share || page.seo.share ? {
+    title: token(layout.seo.share?.title?.trim() ?? '', page.seo.share?.title ?? ''),
+    description: token(layout.seo.share?.description?.trim() ?? '', page.seo.share?.description ?? '')
+  } : undefined;
   const seo = {
     ...page.seo, title: token(layout.seo.title, page.seo.title),
     description: token(layout.seo.description, page.seo.description),
     image: layout.seo.image || page.seo.image,
-    noindex: page.seo.noindex === true || layout.seo.noindex === true
+    noindex: page.seo.noindex === true || layout.seo.noindex === true,
+    ...(share ? { share } : {})
   };
   const sections = layout.sections.length ? layout.sections.flatMap(section => {
     if (section.id === TEMPLATE_CONTENT_ID) return bindContent(section);

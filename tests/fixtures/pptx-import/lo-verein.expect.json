@@ -1,0 +1,80 @@
+[
+ {
+  "best": [
+   "title"
+  ],
+  "ok": [],
+  "why": "Titelfolie"
+ },
+ {
+  "best": [
+   "agenda"
+  ],
+  "ok": [],
+  "why": "Tagesordnung, nummeriert"
+ },
+ {
+  "best": [
+   "bullets"
+  ],
+  "ok": [
+   "cards",
+   "icongrid",
+   "text",
+   "prose"
+  ],
+  "why": "Aufzählung"
+ },
+ {
+  "best": [
+   "table"
+  ],
+  "ok": [],
+  "why": "Kassenbericht als Tabelle"
+ },
+ {
+  "best": [
+   "columns"
+  ],
+  "ok": [
+   "chart",
+   "line"
+  ],
+  "why": "Säulendiagramm"
+ },
+ {
+  "best": [
+   "timeline"
+  ],
+  "ok": [
+   "checklist"
+  ],
+  "why": "Termine mit Datum"
+ },
+ {
+  "best": [
+   "chapter"
+  ],
+  "ok": [],
+  "why": "Abschnitt"
+ },
+ {
+  "best": [
+   "people",
+   "bullets"
+  ],
+  "ok": [
+   "cards",
+   "textcols",
+   "qa"
+  ],
+  "why": "Kandidierende ohne Fotos"
+ },
+ {
+  "best": [
+   "closing"
+  ],
+  "ok": [],
+  "why": "Dank und Kontakt"
+ }
+]

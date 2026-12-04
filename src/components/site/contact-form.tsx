@@ -8,7 +8,8 @@ import {SiteInteractionContext} from './editable';
 import type {ContactFormCopy, SiteLanguage} from '@/lib/types';
 import {readContactContext} from '@/lib/contact-context';
 import {reportConfirmedOutcome} from '@/lib/analytics/client';
-export function ContactForm({ editable = false,copy,informal=false,kind,language="de" }: { editable?: boolean;copy?:ContactFormCopy;informal?:boolean;language?:SiteLanguage;kind?:'partnership' }) {
+/** `askPhone`: the optional callback number is asked only when the site itself can be reached by phone. */
+export function ContactForm({ editable = false,copy,informal=false,kind,language="de",askPhone=true }: { editable?: boolean;copy?:ContactFormCopy;informal?:boolean;language?:SiteLanguage;kind?:'partnership';askPhone?:boolean }) {
   const {isolated}=useContext(SiteInteractionContext);
   const english = language === "en";
   const t = (de: string, en: string) => english ? en : de;
@@ -49,9 +50,9 @@ export function ContactForm({ editable = false,copy,informal=false,kind,language
       const response = await fetch("/api/contact", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: data.get("name"), email: data.get("email"), phone: data.get("phone"),
+          name: data.get("name"), email: data.get("email"), phone: data.get("phone") ?? "",
           subject: data.get("subject"), message: data.get("message"), kind,
-          consent: data.get("consent") === "on", website: data.get("website") ?? "", startedAt,
+          consent: data.get("consent") === "on", website: data.get("website") ?? "", elapsedMs: Date.now() - startedAt,
         }),
       });
       const result = await response.json().catch(() => ({}));
@@ -84,7 +85,7 @@ export function ContactForm({ editable = false,copy,informal=false,kind,language
     <fieldset disabled={editable || status === "sending"}>
       <div className="ws-form-row"><label htmlFor={`${id}-name`}><span>{copy?.nameLabel||t(informal?"Dein Name":"Ihr Name", "Your name")} <span aria-hidden="true">*</span></span><input ref={nameField} id={`${id}-name`} name="name" autoComplete="name" required maxLength={150} placeholder={t("Vor- und Nachname", "First and last name")} /></label>
         <label htmlFor={`${id}-email`}><span>{t("E-Mail-Adresse", "Email address")} <span aria-hidden="true">*</span></span><input id={`${id}-email`} name="email" type="email" autoComplete="email" required maxLength={254} placeholder={t("name@beispiel.de", "name@example.com")} /></label></div>
-      <div className="ws-form-row"><label htmlFor={`${id}-phone`}><span>{t("Telefon", "Phone")} <span className="ws-optional">(optional)</span></span><input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" maxLength={80} placeholder={t("Für einen Rückruf", "For a callback")} /></label>
+      <div className={askPhone?"ws-form-row":"ws-form-row ws-form-row--single"}>{askPhone && <label htmlFor={`${id}-phone`}><span>{t("Telefon", "Phone")} <span className="ws-optional">(optional)</span></span><input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" maxLength={80} placeholder={t("Für einen Rückruf", "For a callback")} /></label>}
         <label htmlFor={`${id}-subject`}><span>{copy?.subjectLabel||t(informal?"Dein Vorhaben":"Ihr Anliegen", "Subject")} <span aria-hidden="true">*</span></span><input ref={subjectField} id={`${id}-subject`} name="subject" required maxLength={200} placeholder={t("Worum geht es?", "What’s it about?")} /></label></div>
       <label htmlFor={`${id}-message`}><span>{copy?.messageLabel||t(informal?"Deine Nachricht":"Ihre Nachricht", "Your message")} <span aria-hidden="true">*</span></span><textarea ref={messageField} id={`${id}-message`} name="message" rows={4} required minLength={15} maxLength={12000} placeholder={copy?.messagePlaceholder||t(informal?"Erzähl uns kurz von deiner Idee.":"Beschreiben Sie uns Ihr Anliegen in wenigen Sätzen.", "How can we help?")} /></label>
       <div className="ws-honeypot" aria-hidden="true"><label htmlFor={`${id}-website`}>Website<input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" /></label></div>

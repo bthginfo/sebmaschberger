@@ -4,8 +4,7 @@ export type AdminMessage = { message: string; values?: AdminMessageValues };
 export type AdminTranslator = (message: string, values?: AdminMessageValues) => string;
 
 export const ADMIN_LANGUAGE_COOKIE = "ws_admin_language";
-export const REQUEST_LANGUAGE_HEADER = "x-ws-language";
-export const DEFAULT_ADMIN_LANGUAGE: AdminLanguage = "en";
+export const DEFAULT_ADMIN_LANGUAGE: AdminLanguage = "de";
 
 export function parseAdminLanguage(value: unknown): AdminLanguage | undefined {
   return value === "de" || value === "en" ? value : undefined;
@@ -30,11 +29,14 @@ const adminRouteTitles = {
   "/admin/login": { de: "Anmelden", en: "Sign in" },
   "/admin/analytics": { de: "Webanalyse", en: "Web analytics" },
   "/admin/agents": { de: "KI & Agenten", en: "AI & agents" },
+  "/admin/agents/authorize": { de: "Agent freigeben", en: "Authorize agent" },
   "/admin/newsletter": { de: "Newsletter", en: "Newsletter" },
   "/admin/vorlagen": { de: "Vorlagen", en: "Templates" },
   "/admin/sicherheit": { de: "Sicherheit", en: "Security" },
   "/admin/social": { de: "Social-Studio", en: "Social Studio" },
   "/admin/social/planner": { de: "Post-Planer", en: "Post planner" },
+  "/admin/flyers": { de: "Flyer Studio", en: "Flyer Studio" },
+  "/admin/presentations": { de: "Präsentationen", en: "Presentations" },
   "/admin/coach": { de: "Coach Studio", en: "Coach Studio" },
   "/admin/club": { de: "Vereinsverwaltung", en: "Club management" },
 } as const;

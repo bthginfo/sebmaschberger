@@ -9,7 +9,7 @@
 .screenHeader{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:0 36px;border-bottom:1px solid #11152526;font:600 13px/1.3 var(--font-body,'DM Sans'),sans-serif}
 .statusDot{width:8px;height:8px;flex:0 0 auto;background:#111525;border-radius:50%}
 .screenBody{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:20px 32px;align-items:start;padding:28px 36px 24px}
-.heading{max-width:11ch;margin:0;font:700 52px/.91 var(--kc-headline-font,'Barlow Condensed'),sans-serif;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
+.heading{max-width:11ch;margin:0;font:700 52px/.91 var(--kc-headline-font,'Barlow Condensed','Barlow Condensed Fallback'),sans-serif;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
 .text{max-width:37ch;margin:0;font:400 18px/1.6 var(--font-body,'DM Sans'),sans-serif;text-wrap:pretty}
 .reaction{display:flex;align-items:center;gap:20px;grid-column:1/-1}
 .heartButton{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;min-width:154px;padding:10px 16px;border:1px solid #111525;background:#f5f0e7;color:#111525;border-radius:3px;cursor:pointer;font:600 13px/1.3 var(--font-body,'DM Sans'),sans-serif;transition:background 220ms,color 220ms,transform 220ms}
@@ -21,7 +21,7 @@
 .heartIcon{display:inline-flex;position:relative}
 .heartIcon[data-pulse=true]{animation:engagementLike 600ms cubic-bezier(.16,1,.3,1) both}
 .pointer{position:absolute;right:0;bottom:-9px;pointer-events:none;fill:#f5f0e7;color:#111525;filter:drop-shadow(2px 3px 2px #11152540);animation:engagementClick 650ms cubic-bezier(.16,1,.3,1) both}
-.example{max-width:15ch;font:400 10px/1.4 var(--font-body,'DM Sans'),sans-serif;color:#3e444e}
+.example{max-width:15ch;font:400 12px/1.4 var(--font-body,'DM Sans'),sans-serif;color:#3e444e}
 .screenMark{position:absolute;right:25px;bottom:20px;z-index:0;color:#bccf59;opacity:.35;transform:rotate(-13deg);transition:color 400ms}
 .screenMark>svg{width:155px;height:155px}
 .screen:has(.heartButton[aria-pressed=true]) .screenMark{color:#c6e663}
@@ -29,7 +29,7 @@
 .mobile .screen{border-radius:49px}
 .mobile .screenHeader{padding:52px 24px 16px;min-height:104px;font-size:12px}
 .mobile .screenBody{display:block;padding:30px 24px 24px}
-.mobile .heading{max-width:10ch;font-size:64px;line-height:.92;text-wrap:balance}
+.mobile .heading{max-width:100%;font-size:42px;line-height:.96;text-wrap:balance;overflow-wrap:anywhere}
 .mobile .text{margin:24px 0 28px;font-size:19px;line-height:1.55;max-width:25ch}
 .mobile .reaction{align-items:flex-start;flex-direction:column;gap:18px}
 .mobile .heartButton{min-height:72px;min-width:184px;gap:12px;font-size:15px}
