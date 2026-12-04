@@ -66,5 +66,5 @@ test("hidden sections dim only their diagram so the name keeps a readable contra
     assert.doesNotMatch(rule.body, /(?:^|;)\s*(?:color|filter)\s*:/, `no faded text colour on hidden rows: ${rule.selector}`);
   }
   const editor = readFileSync(new URL("../src/components/admin/page-editor.tsx", import.meta.url), "utf8");
-  assert.match(editor, /!candidate\.visible && <small className="cms-section-hidden-note">.*adminText\("Ausgeblendet"\)/, "hidden sections say so in words");
+  assert.match(editor, /\{hidden && <small className="cms-section-hidden-note">.*: adminText\(hidden\)\}/, "hidden sections say so in words");
 });

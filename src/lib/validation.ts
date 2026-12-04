@@ -3,6 +3,7 @@ import { siteStyleSchema } from "./site-style-schema";
 import { CLUB_FIXTURE_MODES, isClubTimeZone } from './club/fixtures';
 import {catalogRuleIssues,DELIVERY_COUNTRIES} from './commerce/pricing';
 import { z } from 'zod';
+import './zod-config';
 import { restaurantMenuPlacementSchema, restaurantMenuSchema } from './restaurant-menu/schema';
 import { reservationPlacementSchema, reservationsSchema } from './reservations/schema';
 import { consentConfigSchema } from './consent/validation';

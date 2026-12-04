@@ -24,6 +24,7 @@ import { languageForSlug } from "@/lib/site-languages";
 import type { VariantSectionProps, VariantSiteProps } from "./types";
 import { NoirSculpture, type SpatialMotion } from "./noir-sculpture";
 import { useSmartHeader } from "../smart-header";
+import { useSiteMenu } from "../site-menu";
 import { SectionHeadingProvider, useSectionHeadingLevel } from "../heading-level";
 
 const aliases: Record<string, string> = {
@@ -64,10 +65,7 @@ function NoirHeader({ site, page, editable }: Pick<VariantSiteProps, "site" | "p
   const toggle = useRef<HTMLButtonElement>(null);
   const id = useId();
   const contact = site.navigation.find(item => /kontakt/.test(item.href));
-  useEffect(() => {
-    if (open && dialog.current && !dialog.current.open) dialog.current.showModal();
-    if (!open && dialog.current?.open) { dialog.current.close(); toggle.current?.focus(); }
-  }, [open]);
+  useSiteMenu({ open, setOpen, editable, dialog, toggle });
   return <>
     <aside className="nr-spine" aria-label="Seitennavigation">
       <ContentLink href="/" editable={editable} className="nr-spine-mark" label={`${site.name} – Startseite`}><span aria-hidden="true">&amp;</span></ContentLink>
@@ -78,9 +76,9 @@ function NoirHeader({ site, page, editable }: Pick<VariantSiteProps, "site" | "p
     <header {...smartHeader} className="nr-header">
       <ContentLink href="/" editable={editable} className="nr-brand"><strong>{site.name}</strong><span>{site.tagline}</span></ContentLink>
       <nav className="nr-header-navigation" aria-label="Hauptnavigation">{site.navigation.map(link => <ContentLink key={link.href} href={link.href} editable={editable} className={link.href.replace(/^\//, "") === page.slug ? "is-current" : ""}>{link.label}</ContentLink>)}</nav>
-      <div className="nr-header-controls">{contact && <ContentLink href={contact.href} editable={editable} className="nr-header-contact" label={contact.label}><ArrowUpRight size={20} /></ContentLink>}<button type="button" className="nr-menu-toggle" ref={toggle} aria-expanded={open} aria-controls={id} onClick={() => setOpen(true)}><span>Menü</span><i /><i /></button></div>
+      <div className="nr-header-controls">{contact && <ContentLink href={contact.href} editable={editable} className="nr-header-contact" label={contact.label}><ArrowUpRight size={20} /></ContentLink>}<button type="button" className="nr-menu-toggle" ref={toggle} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}><span>Menü</span><i /><i /></button></div>
     </header>
-    <dialog ref={dialog} id={id} className="nr-menu" aria-label="Hauptnavigation" onCancel={() => setOpen(false)} onClick={event => { if (event.target === event.currentTarget) setOpen(false); }}>
+    <dialog ref={dialog} id={id} className="nr-menu" data-site-menu="" aria-label="Hauptnavigation" onCancel={() => setOpen(false)} onClick={event => { if (event.target === event.currentTarget) setOpen(false); }}>
       <div className="nr-menu-head"><ContentLink href="/" editable={editable} className="nr-brand"><strong>{site.name}</strong><span>{site.tagline}</span></ContentLink><button type="button" onClick={() => setOpen(false)}>Schließen <X size={23} /></button></div>
       <div className="nr-menu-layout"><nav aria-label="Alle Seiten">{site.navigation.map((link, index) => <a href={safeHref(link.href)} key={link.href} aria-current={link.href.replace(/^\//, "") === page.slug ? "page" : undefined} onClick={event => { if (editable) event.preventDefault(); setOpen(false); }}><span className="nr-menu-number">{serial(index + 1)}</span><span>{link.label}</span><ArrowUpRight size={40} strokeWidth={1} /></a>)}</nav><div className="nr-menu-details"><p>{site.legalName}</p><address>{site.address}<br />{site.postalCode} {site.city}</address>{site.phone && <ContentLink href={phoneHref(site.phone)} editable={editable}>{site.phone}</ContentLink>}<ContentLink href={`mailto:${site.email}`} editable={editable}>{site.email}</ContentLink><div><FooterLegalLinks site={site} editable={editable} /></div></div></div>
       <span className="nr-menu-sculpture" aria-hidden="true">§</span>

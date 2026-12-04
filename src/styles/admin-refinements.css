@@ -97,7 +97,19 @@
 .cms-conflict{flex-wrap:wrap}.cms-conflict>span{flex:1;min-width:200px}.cms-conflict .cms-button,.central-editor-notice .cms-button,.cms-inquiries-page .cms-button,.cms-inquiries-page .cms-inquiry-row{min-height:44px}
 @media(max-width:760px){.cms-inquiry-work :is(input,select,textarea){font-size:16px;min-height:44px}.cms-conflict .cms-button{width:100%}.central-editor-notice .cms-button{flex:1}}
 
-.cms-canvas-editor [data-content-link]{position:relative}
+/* Inside the CMS the website inherits what it inherits on its own page, not the CMS type: the glass shell's letter
+   spacing would otherwise reach every text a design leaves to inheritance. Zero specificity, so the designs still win. */
+:where(.cms-root .ws-site){letter-spacing:normal}
+/* Links are blocks with a link grip in the canvas (ContentLink in editable.tsx); the grip sits on their corner. Zero
+   specificity: a design that positions a link keeps its position. */
+:where(.cms-canvas-editor [data-content-link]){position:relative}
+/* Selection, text outlines and the text cursor on the canvas follow the CMS accent like the toolbars and the hover
+   outline (cms-glass.css), not the starter's green; the cursor takes the text colour, so it stays visible on dark sections. */
+.cms-canvas-editor .ws-site .ws-section-selected{outline-color:var(--cms-accent, #688f36)!important}
+.cms-canvas-editor .ws-site .ws-editable-text{caret-color:currentColor}
+.cms-canvas-editor .ws-site .ws-editable-text:hover{outline-color:var(--cms-accent, #6e9449)}
+.cms-canvas-editor .ws-site .ws-editable-text:focus{outline-color:var(--cms-ring, var(--cms-accent, #6e9449));background:color-mix(in srgb, var(--cms-accent, #6e9449) 9%, transparent)}
+.cms-canvas-editor .ws-site [data-icon-item-id][data-icon-section-id]:focus-visible{outline-color:var(--cms-ring, var(--cms-accent, #6f913a))}
 /* Link grip of buttons and links in the canvas (ContentLink in editable.tsx). It sits inside the design, so colours and
    the icon are pinned against the designs' button rules (a white icon on the white grip looked empty). It sits on the
    link's upper right corner, not on the label, and the link may overflow its box while it carries the grip. */

@@ -1,5 +1,5 @@
 import { cmsTypeface, type CmsTypeface } from "./cms-typefaces";
-import type { SiteConfig, SiteStyleSettings } from "./types";
+import type { SiteStyleSettings } from "./types";
 
 // Site-wide style presets of the CMS design area. Every option is optional and absent by default,
 // so existing websites keep their look until somebody chooses something in “Design”.
@@ -56,22 +56,4 @@ export function siteStyleAttributes(theme: SiteStyleSettings): { data: Record<st
   if (theme.density && theme.density !== "balanced") data["data-ws-density"] = theme.density;
   if (theme.imageStyle && theme.imageStyle !== "natural") data["data-ws-images"] = theme.imageStyle;
   return { data, vars };
-}
-
-type DesignChange = { key: string; label: string };
-const sameJson = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
-
-/** Human summary of what changed in the look of the site, for the publication review. */
-export function designChanges(before: SiteConfig, after: SiteConfig): DesignChange[] {
-  const a = before.theme, b = after.theme;
-  const changes: DesignChange[] = [];
-  if (!sameJson(a.palettes, b.palettes) || a.primary !== b.primary || a.accent !== b.accent || a.background !== b.background) changes.push({ key: "colors", label: "Farben" });
-  if (a.headingFont !== b.headingFont || a.bodyFont !== b.bodyFont || a.font !== b.font) changes.push({ key: "fonts", label: "Schrift" });
-  if ((a.typeScale ?? "balanced") !== (b.typeScale ?? "balanced")) changes.push({ key: "scale", label: "Schriftgröße" });
-  if (a.radius !== b.radius || (a.buttonShape ?? "rounded") !== (b.buttonShape ?? "rounded")) changes.push({ key: "shape", label: "Ecken und Schaltflächen" });
-  if ((a.density ?? "balanced") !== (b.density ?? "balanced")) changes.push({ key: "density", label: "Abstände" });
-  if ((a.imageStyle ?? "natural") !== (b.imageStyle ?? "natural")) changes.push({ key: "images", label: "Bilder" });
-  if (!sameJson(a.logo, b.logo)) changes.push({ key: "logo", label: "Logo" });
-  if ((before.designVariant ?? 1) !== (after.designVariant ?? 1) || (a.aesthetic ?? "standard") !== (b.aesthetic ?? "standard") || !sameJson(a.glass, b.glass)) changes.push({ key: "design", label: "Design" });
-  return changes;
 }

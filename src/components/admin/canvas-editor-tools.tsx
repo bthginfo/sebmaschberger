@@ -34,6 +34,15 @@ type Coordinates = { section?: { top: number; right: number }; item?: { top: num
 type Derived = { label: string; section?: string; settings?: ChromeArea };
 const feeds = new Set(["blog-cards", "blog-editorial", "blog-list"]);
 const heroTypes = new Set(["hero", "editorial-hero", "cinematic-hero", "noir-hero", "navy-hero"]);
+/** The box of an element; for one with display: contents (no box of its own) the box around its children. */
+function boxOf(element: Element): DOMRect {
+  const own = element.getBoundingClientRect();
+  if (own.width || own.height) return own;
+  const boxes = Array.from(element.children, child => boxOf(child)).filter(box => box.width || box.height);
+  if (!boxes.length) return own;
+  const left = Math.min(...boxes.map(box => box.left)), top = Math.min(...boxes.map(box => box.top));
+  return new DOMRect(left, top, Math.max(...boxes.map(box => box.right)) - left, Math.max(...boxes.map(box => box.bottom)) - top);
+}
 
 export function focusSectionText(root: ParentNode | null, sectionId: string, itemId?: string) {
   const selector = `[data-section-id="${CSS.escape(sectionId)}"]${itemId ? ` [data-item-id="${CSS.escape(itemId)}"]` : ""}`;
@@ -70,7 +79,13 @@ export function CanvasEditorTools({ page, onChange, selectedSectionId, onSection
     // section that starts above the visible area stop below it instead of slipping underneath.
     const capsule = container.closest(".cms-preview-stage")?.parentElement?.querySelector<HTMLElement>(":scope > [data-canvas-capsule]")?.getBoundingClientRect();
     const floor = Math.max(topVisible + 9 / scale, capsule && capsule.height && viewport && capsule.top < viewport.top + 80 ? (capsule.bottom - base.top + 8) / scale : 0);
-    const locate = (selector: string, bar: HTMLElement | null, offset: number, preferred?: HTMLElement | null) => { const target = preferred && container.contains(preferred) && preferred.matches(selector) ? preferred : container.querySelector<HTMLElement>(selector); if (!target) return undefined; const rect = target.getBoundingClientRect(); if (rect.bottom < (viewport?.top || 0) || rect.top > (viewport?.bottom || window.innerHeight)) return undefined; const height = bar ? bar.getBoundingClientRect().height / scale : 40; const top = Math.min(Math.max((rect.top - base.top) / scale + offset, floor), (rect.bottom - base.top) / scale - height - 7, bottomVisible - height - 8); const right = Math.max(8, Math.min(container.offsetWidth - 100, (base.right - rect.right) / scale + 9)); return { top: Math.round(Math.max(0, top)), right: Math.round(right) }; };
+    // Headers that lie over the page (overlay headers, liquid glass, the sticky bars of the phone views) keep logo,
+    // navigation and menu button in view: a toolbar or note that would cover them moves below them.
+    const covers = Array.from(container.querySelectorAll<HTMLElement>(".ws-site header, .ws-site nav")).filter(element => !element.closest("[data-section-id], footer") && !element.parentElement?.closest(".ws-site header")).map(element => element.getBoundingClientRect()).filter(box => box.width > 0 && box.height > 0).map(box => ({ top: (box.top - base.top) / scale, bottom: (box.bottom - base.top) / scale, left: (box.left - base.left) / scale, right: (box.right - base.left) / scale }));
+    const clear = (top: number, right: number, height: number, width: number) => { let next = top; for (let round = 0; round < 4; round++) { const start = container.offsetWidth - right - width, end = container.offsetWidth - right; const cover = covers.find(box => box.top < next + height / 2 && box.bottom > next && box.left < end && box.right > start); if (!cover) break; next = cover.bottom + 6; } return Math.round(next); };
+    // The name chip on a section's upper left corner (site.css .ws-section-select) moves below such a header as well.
+    for (const chip of container.querySelectorAll<HTMLElement>("[data-section-id] > .ws-section-select")) { const box = chip.parentElement!.getBoundingClientRect(); const top = (box.top - base.top) / scale + 8, left = (box.left - base.left) / scale + 12; const cover = covers.find(entry => entry.top < top + 12 && entry.bottom > top && entry.left < left + 180 && entry.right > left); const offset = cover ? `${Math.round(cover.bottom - top + 14)}px` : ""; if (chip.style.top !== offset) chip.style.top = offset; }
+    const locate = (selector: string, bar: HTMLElement | null, offset: number, preferred?: HTMLElement | null) => { const target = preferred && container.contains(preferred) && preferred.matches(selector) ? preferred : container.querySelector<HTMLElement>(selector); if (!target) return undefined; const rect = target.getBoundingClientRect(); if (rect.bottom < (viewport?.top || 0) || rect.top > (viewport?.bottom || window.innerHeight)) return undefined; const box = bar?.getBoundingClientRect(); const height = box ? box.height / scale : 40; const width = box ? box.width / scale : 360; const top = Math.min(Math.max((rect.top - base.top) / scale + offset, floor), (rect.bottom - base.top) / scale - height - 7, bottomVisible - height - 8); const right = Math.round(Math.max(8, Math.min(container.offsetWidth - 100, (base.right - rect.right) / scale + 9))); return { top: clear(Math.round(Math.max(0, top)), right, height, width), right }; };
     const section = activeId ? locate(`[data-section-id="${CSS.escape(activeId)}"]`, sectionBar.current, 10) : undefined;
     let entry = activeItem && item && !feeds.has(itemSection?.type || "") && !heroTypes.has(itemSection?.type || "") ? locate(`[data-section-id="${CSS.escape(activeItem.sectionId)}"] [data-item-id="${CSS.escape(activeItem.itemId)}"]`, itemBar.current, 9, hoveredItemElement.current) : undefined;
     if (section && entry && Math.abs(section.top - entry.top) < 43) entry = { ...entry, top: entry.top + ((sectionBar.current?.getBoundingClientRect().height || 40) / scale) + 7 };
@@ -83,7 +98,9 @@ export function CanvasEditorTools({ page, onChange, selectedSectionId, onSection
     const chromeTarget = chrome && chromeElement.current && container.contains(chromeElement.current) ? chromeElement.current : null;
     if (chromeTarget) {
       const rect = chromeTarget.getBoundingClientRect(); const height = (chromeBar.current?.getBoundingClientRect().height || 40) / scale;
-      const anchor = chrome === "header" ? (rect.bottom - base.top) / scale - 4 : (rect.top - base.top) / scale + 10;
+      // The website's menu, opened on the canvas, lies over the top of the page: the toolbar goes below it.
+      const menu = chrome === "header" ? container.querySelector<HTMLElement>(".ws-site dialog[data-site-menu][open]")?.getBoundingClientRect() : undefined;
+      const anchor = chrome === "header" ? (menu ? (menu.bottom - base.top) / scale + 6 : (rect.bottom - base.top) / scale - 4) : (rect.top - base.top) / scale + 10;
       const top = Math.min(Math.max(anchor, floor), bottomVisible - height - 8);
       if (rect.bottom > (viewport?.top || 0) && rect.top < (viewport?.bottom || window.innerHeight)) chromeAt = { top: Math.round(Math.max(0, top)), right: Math.round(Math.max(8, Math.min(container.offsetWidth - 100, (base.right - rect.right) / scale + 9))) };
     }
@@ -91,12 +108,14 @@ export function CanvasEditorTools({ page, onChange, selectedSectionId, onSection
     let derivedAt: { top: number; left: number } | undefined;
     const derivedTarget = derived && derivedElement.current && container.contains(derivedElement.current) ? derivedElement.current : null;
     if (derivedTarget) {
-      const rect = derivedTarget.getBoundingClientRect(); const width = (derivedBar.current?.getBoundingClientRect().width || 260) / scale;
-      if (rect.bottom > (viewport?.top || 0) && rect.top < (viewport?.bottom || window.innerHeight)) derivedAt = { top: Math.round(Math.max(0, Math.min(Math.max((rect.top - base.top) / scale + 6, floor), bottomVisible - 48))), left: Math.round(Math.max(8, Math.min(container.offsetWidth - width - 8, (rect.left - base.left) / scale + 6))) };
+      const rect = boxOf(derivedTarget); const width = (derivedBar.current?.getBoundingClientRect().width || 260) / scale;
+      if (rect.bottom > (viewport?.top || 0) && rect.top < (viewport?.bottom || window.innerHeight)) { const left = Math.round(Math.max(8, Math.min(container.offsetWidth - width - 8, (rect.left - base.left) / scale + 6))); derivedAt = { top: clear(Math.round(Math.max(0, Math.min(Math.max((rect.top - base.top) / scale + 6, floor), bottomVisible - 48))), container.offsetWidth - left - width, 40, width), left }; }
     }
-    const next = { section, item: entry, gap, chrome: chromeAt, derived: derivedAt }; setPositions(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
+    // While the website's menu is open on the canvas, the section tools would lie on top of it; only the header's stay.
+    const menuOpen = Boolean(container.querySelector(".ws-site dialog[data-site-menu][open]"));
+    const next = menuOpen ? { chrome: chromeAt } : { section, item: entry, gap, chrome: chromeAt, derived: derivedAt }; setPositions(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
   }, [activeId, activeItem, item, itemSection?.type, activeSection, lockedKey, chrome, derived]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { const container = root.current; if (!container) return; let frame = 0; const schedule = () => { if (frame) return; frame = requestAnimationFrame(() => { frame = 0; measure(); }); }; const observer = new ResizeObserver(schedule); observer.observe(container); const mutation = new MutationObserver(schedule); mutation.observe(container, { childList: true, subtree: true, characterData: true }); window.addEventListener("resize", schedule); window.addEventListener("scroll", schedule, true); container.addEventListener("load", schedule, true); schedule(); return () => { observer.disconnect(); mutation.disconnect(); window.removeEventListener("resize", schedule); window.removeEventListener("scroll", schedule, true); container.removeEventListener("load", schedule, true); if (frame) cancelAnimationFrame(frame); }; }, [measure, page]);
+  useEffect(() => { const container = root.current; if (!container) return; let frame = 0; const schedule = () => { if (frame) return; frame = requestAnimationFrame(() => { frame = 0; measure(); }); }; const observer = new ResizeObserver(schedule); observer.observe(container); const mutation = new MutationObserver(schedule); mutation.observe(container, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["open"] }); window.addEventListener("resize", schedule); window.addEventListener("scroll", schedule, true); container.addEventListener("load", schedule, true); schedule(); /* The selection capsule above the canvas shifts the page after selecting; measure once more when it has settled. */ const late = window.setTimeout(schedule, 450); return () => { window.clearTimeout(late); observer.disconnect(); mutation.disconnect(); window.removeEventListener("resize", schedule); window.removeEventListener("scroll", schedule, true); container.removeEventListener("load", schedule, true); if (frame) cancelAnimationFrame(frame); }; }, [measure, page]);
   function select(sectionId: string, itemId?: string) { setHoverSection(sectionId); onSectionSelect?.(sectionId); if (itemId) { if (hoveredItemElement.current?.dataset.itemId !== itemId) hoveredItemElement.current = null; const target = { sectionId, itemId }; setActiveItem(target); onItemSelect?.(sectionId, itemId); } }
   function announce(text: string) { setAnnouncement(text); }
   function changeSection(next: Section) { onChange({ ...page, sections: page.sections.map(section => section.id === next.id ? next : section) }); }

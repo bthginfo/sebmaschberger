@@ -73,3 +73,53 @@ test("header, footer and derived parts open the settings area they come from", (
   assert.match(readFileSync("src/components/admin/admin-app.tsx", "utf8"), /<PageEditor onOpenSettings=\{owner \? area => \{ setSettingsEntry\(area\)/);
   assert.match(readFileSync("src/components/admin/section-inspector-controls.tsx", "utf8"), /!section\.visible && <div className="cms-inspector-canvas-hint cms-inspector-canvas-hint--hidden"/);
 });
+
+test("on the canvas the website's menu opens inside the preview; the website keeps its modal menu", () => {
+  const hook = readFileSync("src/components/site/site-menu.ts", "utf8");
+  // The website: a modal dialog over the page. The canvas: a modal dialog would lie over the whole CMS (the top layer
+  // ignores the preview), so the menu opens in place and closes beside it, with Escape and when its button disappears.
+  assert.match(hook, /if \(open && menu && !menu\.open\) \{ if \(editable\) menu\.show\(\); else menu\.showModal\(\); \}/);
+  assert.match(hook, /document\.addEventListener\("pointerdown", closeOutside, true\);/);
+  assert.match(hook, /if \(!toggle\.current\?\.offsetWidth\) setOpen\(false\);/);
+  for (const design of ["immersive", "navy", "noir"]) {
+    const source = readFileSync(`src/components/site/variants/${design}.tsx`, "utf8");
+    assert.match(source, /useSiteMenu\(\{ open, setOpen, editable,/, design);
+    assert.match(source, /<dialog ref=\{\w+\} id=\{id\} className="[\w-]+" data-site-menu=""/, design);
+    assert.doesNotMatch(source, /showModal\(\)/, `${design} opens its menu through useSiteMenu`);
+  }
+  assert.match(css("canvas-editor.css"), /\.ws-site\.ws-site-editable dialog\[data-site-menu\]\[open\] \{ position: absolute; z-index: 60; inset: 0 0 auto;/);
+  // The header's toolbar ("Navigation bearbeiten") moves below the open menu; the section tools step aside.
+  const tools = readFileSync("src/components/admin/canvas-editor-tools.tsx", "utf8");
+  assert.match(tools, /container\.querySelector<HTMLElement>\("\.ws-site dialog\[data-site-menu\]\[open\]"\)/);
+  assert.match(tools, /const next = menuOpen \? \{ chrome: chromeAt \} :/);
+  assert.match(tools, /attributes: true, attributeFilter: \["open"\]/);
+});
+
+test("canvas toolbars and the name chip move below headers that lie over the page and measure again once settled", () => {
+  const tools = readFileSync("src/components/admin/canvas-editor-tools.tsx", "utf8");
+  assert.match(tools, /querySelectorAll<HTMLElement>\("\.ws-site header, \.ws-site nav"\)\)\.filter\(element => !element\.closest\("\[data-section-id\], footer"\)/);
+  assert.match(tools, /return \{ top: clear\(Math\.round\(Math\.max\(0, top\)\), right, height, width\), right \};/);
+  assert.match(tools, /querySelectorAll<HTMLElement>\("\[data-section-id\] > \.ws-section-select"\)/);
+  assert.match(tools, /const rect = boxOf\(derivedTarget\);/, "derived parts with display: contents get their note");
+  assert.match(tools, /const late = window\.setTimeout\(schedule, 450\); return \(\) => \{ window\.clearTimeout\(late\);/);
+});
+
+test("canvas links keep the designs' look and the canvas follows the CMS accent", () => {
+  const refinements = css("admin-refinements.css");
+  assert.match(refinements, /:where\(\.cms-canvas-editor \[data-content-link\]\)\{position:relative\}/);
+  assert.match(refinements, /:where\(\.cms-root \.ws-site\)\{letter-spacing:normal\}/);
+  assert.match(refinements, /\.cms-canvas-editor \.ws-site \.ws-section-selected\{outline-color:var\(--cms-accent, #688f36\)!important\}/);
+  assert.match(refinements, /\.cms-canvas-editor \.ws-site \.ws-editable-text\{caret-color:currentColor\}/);
+  // Links are <div data-content-link> blocks in the canvas: design rules name both, never a bare "a".
+  const bare = (source: string) => {
+    const masked = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(["'])(?:\\.|(?!\1).)*\1/g, "x");
+    return masked.split(/[{}]/).filter((_, index) => index % 2 === 0).map(prelude => prelude.trim()).filter(prelude => prelude && !prelude.startsWith("@") && !prelude.includes(";"))
+      .filter(prelude => /(^|[\s,>+~(])a(?=[.:[\s,>+~)#]|$)/.test(prelude.replaceAll(":where([data-content-link])", "[data-content-link]").replace(/:is\([^()]*data-content-link[^()]*\)/g, "")));
+  };
+  for (const file of ["variant-cinematic-inner.css", "variant-immersive.css", "variant-navy.css", "variant-noir.css", "variant-editorial.css", "visual-sections.css"]) assert.deepEqual(bare(css(file)), [], file);
+});
+
+test("the section list on phones moves the focus to the inspector without reading the released click", () => {
+  const editor = readFileSync("src/components/admin/page-editor.tsx", "utf8");
+  assert.match(editor, /const editor = event\.currentTarget\.closest\("\.cms-editor"\); setMobileTab\("properties"\);\s*requestAnimationFrame\(\(\) => editor\?\.querySelector<HTMLElement>\("\.cms-inspector \.cms-sheet-done"\)\?\.focus\(\{ preventScroll: true \}\)\);/);
+});

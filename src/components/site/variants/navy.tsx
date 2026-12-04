@@ -9,7 +9,7 @@ import { useAdminLanguage } from "@/components/admin/admin-language";
 
 import { useGalleryLightbox } from '../gallery-lightbox';
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronDown, Clock3, Info, Mail, MapPin, Maximize2, Menu, Phone, Plus, Quote, X } from "lucide-react";
 import type { ContentItem, SectionContent, SectionType } from "@/lib/types";
 import { copyrightText, footerConfig } from "@/lib/site-config";
@@ -23,6 +23,7 @@ import { derivedFrom } from "../derived";
 import { SectionHeadingProvider, useSectionHeadingLevel } from "../heading-level";
 import type { VariantSectionProps, VariantSiteProps } from "./types";
 import { useSmartHeader } from "../smart-header";
+import { useSiteMenu } from "../site-menu";
 
 const navyAliases: Partial<Record<SectionType, SectionType>> = { "navy-hero": "hero", "navy-bento": "cards", "navy-service-tabs": "services", "navy-people": "team", "navy-process": "steps", "navy-contact": "contact" };
 export const navyTypes = new Set<SectionType>(["hero", "statement", "services", "team", "split", "contact", "faq", "steps", "stats", "gallery", "richtext", "cta", "cards", "list", "downloads", "quote", "logos", "video", "map", "divider", "timeline", "accordion", "notice", "comparison", "columns", "opening-hours", "navy-hero", "navy-bento", "navy-service-tabs", "navy-people", "navy-process", "navy-contact"]);
@@ -49,16 +50,12 @@ function NavyHeader({ site, page, editable }: VariantSiteProps) {
   const smartHeader = useSmartHeader({ open, disabled: editable });
   const contact = site.navigation.find(item => /\/kontakt(?:$|[?#])/.test(item.href));
   const isCurrent = (href: string) => href.replace(/^\/+|\/+$/g, "") === page.slug.replace(/^\/+|\/+$/g, "");
-  useEffect(() => {
-    const menu = menuRef.current;
-    if (open && menu && !menu.open) menu.showModal();
-    if (!open && menu?.open) { menu.close(); triggerRef.current?.focus(); }
-  }, [open]);
+  useSiteMenu({ open, setOpen, editable, dialog: menuRef, toggle: triggerRef });
   return <header {...smartHeader} className="nv-header"><div className="nv-header-inner">
     <ContentLink href="/" editable={editable} className="nv-brand"><strong>{site.name}</strong><span>{site.tagline}</span></ContentLink>
     <nav className="nv-desktop-nav" aria-label="Hauptnavigation">{site.navigation.filter(item => item !== contact).map((item, index) => <a key={`${item.href}-${index}`} href={safeHref(item.href)} aria-current={isCurrent(item.href) ? "page" : undefined} onClick={editable ? event => event.preventDefault() : undefined}>{item.label}</a>)}</nav>
-    <div className="nv-header-actions">{contact && <ContentLink href={contact.href} editable={editable} className="nv-header-cta">{contact.label}<ArrowUpRight size={18} /></ContentLink>}<button ref={triggerRef} type="button" className="nv-menu-toggle" aria-label="Hauptmenü öffnen" aria-expanded={open} aria-controls={id} onClick={() => setOpen(true)}><Menu size={24} /></button></div>
-    <dialog ref={menuRef} id={id} className="nv-mobile-menu" aria-label="Hauptnavigation" onCancel={() => setOpen(false)} onClick={event => { if (event.target === event.currentTarget) setOpen(false); }}>
+    <div className="nv-header-actions">{contact && <ContentLink href={contact.href} editable={editable} className="nv-header-cta">{contact.label}<ArrowUpRight size={18} /></ContentLink>}<button ref={triggerRef} type="button" className="nv-menu-toggle" aria-label="Hauptmenü öffnen" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}><Menu size={24} /></button></div>
+    <dialog ref={menuRef} id={id} className="nv-mobile-menu" data-site-menu="" aria-label="Hauptnavigation" onCancel={() => setOpen(false)} onClick={event => { if (event.target === event.currentTarget) setOpen(false); }}>
       <div className="nv-menu-panel"><div className="nv-menu-top"><span>{site.name}</span><button type="button" aria-label="Menü schließen" onClick={() => setOpen(false)}><X size={24} /></button></div><nav aria-label="Mobile Hauptnavigation">{site.navigation.map((item, index) => <a key={`${item.href}-${index}`} href={safeHref(item.href)} aria-current={isCurrent(item.href) ? "page" : undefined} onClick={event => { if (editable) event.preventDefault(); setOpen(false); }}>{item.label}<ArrowUpRight size={23} /></a>)}</nav><div className="nv-menu-contact">{site.phone && <ContentLink href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} editable={editable}><Phone size={18} />{site.phone}</ContentLink>}<ContentLink href={`mailto:${site.email}`} editable={editable}><Mail size={18} />{site.email}</ContentLink><address>{site.address}<br />{site.postalCode} {site.city}</address></div></div>
     </dialog>
   </div></header>;

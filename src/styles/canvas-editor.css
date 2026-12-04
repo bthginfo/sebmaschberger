@@ -104,3 +104,8 @@
    (selected section, pointer, focus). An empty symbol slot ("Symbol hinzufügen") is not on the website. */
 .ws-site.ws-site-editable .ws-editable-section:not(.ws-section-selected):not(:hover) .ws-icon-edit-trigger:not(:focus-visible) { border-color: transparent; background: transparent; }
 .ws-site.ws-site-editable .ws-editable-section:not(.ws-section-selected) .ws-icon-edit-empty:not(:focus) { display: none !important; }
+/* The website's menu on the canvas (designs with a menu button): it opens in place (site-menu.ts; a modal dialog would
+   cover the whole CMS), lies over the top of the page inside the preview and dims the page below it. */
+.ws-site.ws-site-editable dialog[data-site-menu][open] { position: absolute; z-index: 60; inset: 0 0 auto; width: 100%; max-width: none; height: auto; min-height: min(100dvh, 760px); max-height: none; margin: 0; box-shadow: 0 0 0 100vmax rgb(3 7 21 / .62); }
+/* The card menu stays a card below the header. */
+.ws-site.ws-site-editable dialog.nv-mobile-menu[data-site-menu][open] { inset: calc(100% + 12px) 0 auto; width: min(100% - 28px, 540px); min-height: 0; margin-inline: auto; }

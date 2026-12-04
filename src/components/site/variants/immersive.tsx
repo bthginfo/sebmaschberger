@@ -9,7 +9,7 @@ import { useAdminLanguage } from "@/components/admin/admin-language";
 
 import { useGalleryLightbox } from '../gallery-lightbox';
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronDown, Mail, MapPin, Minus, Phone, Plus, Search, X } from "lucide-react";
 import type { ContentItem, Section, SectionContent } from "@/lib/types";
 import { ContentDisclosure, ContentLink, EditableImage, EditableText, safeHref, teamEmailLabel } from "../editable";
@@ -25,6 +25,7 @@ import { CinematicContactDock, CinematicScene, CinematicTopicViewport } from "./
 import { SectionHeadingProvider, useSectionHeadingLevel } from "../heading-level";
 import { CinematicInnerSection, cinematicInnerTypes } from "./cinematic-inner";
 import { useSmartHeader } from "../smart-header";
+import { useSiteMenu } from "../site-menu";
 import { HeroComposition } from "./hero-compositions";
 
 const cinematicTypes = new Set(["hero", "cinematic-hero", "statement", "kinetic-statement", "services", "focus-finder", "team", "portrait-rail", "steps", "stacked-panels", "cta", "contact-dock", "contact", "faq", "accordion", "split", "gallery"]);
@@ -51,12 +52,12 @@ function ImmersiveHeader({ site, page, editable, overlay }: VariantSiteProps & {
   const [open, setOpen] = useState(false); const menu = useRef<HTMLDialogElement>(null); const toggle = useRef<HTMLButtonElement>(null); const id = useId();
   const smartHeader = useSmartHeader({ open, disabled: editable });
   const contact = site.navigation.find(item => /kontakt/.test(item.href));
-  useEffect(() => { const dialog = menu.current; if (open && dialog && !dialog.open) dialog.showModal(); if (!open && dialog?.open) { dialog.close(); toggle.current?.focus(); } }, [open]);
+  useSiteMenu({ open, setOpen, editable, dialog: menu, toggle });
   return <header {...smartHeader} className={`iv-header ${overlay ? "iv-header--overlay" : ""}`}>
     <div className="iv-reading-progress" aria-hidden="true"><span /></div>
     <ContentLink href="/" editable={editable} className="iv-brand"><strong>{site.name}</strong><span>{site.tagline}</span></ContentLink>
-    <div className="iv-header-right">{contact && <ContentLink href={contact.href} editable={editable} className="iv-header-appointment">{contact.label}<ArrowUpRight size={17} /></ContentLink>}<button type="button" ref={toggle} aria-expanded={open} aria-controls={id} aria-label="Menü öffnen" className="iv-menu-toggle" onClick={() => setOpen(true)}><span>Menü</span><i /><i /></button></div>
-    <dialog ref={menu} id={id} className="iv-menu" aria-label="Hauptnavigation" onCancel={() => setOpen(false)}>
+    <div className="iv-header-right">{contact && <ContentLink href={contact.href} editable={editable} className="iv-header-appointment">{contact.label}<ArrowUpRight size={17} /></ContentLink>}<button type="button" ref={toggle} aria-expanded={open} aria-controls={id} aria-label="Menü öffnen" className="iv-menu-toggle" onClick={() => setOpen(!open)}><span>Menü</span><i /><i /></button></div>
+    <dialog ref={menu} id={id} className="iv-menu" data-site-menu="" aria-label="Hauptnavigation" onCancel={() => setOpen(false)}>
       <div className="iv-menu-top"><ContentLink href="/" editable={editable} className="iv-brand"><strong>{site.name}</strong><span>{site.tagline}</span></ContentLink><button type="button" aria-label="Menü schließen" onClick={() => setOpen(false)}>Schließen<X size={23} /></button></div>
       <div className="iv-menu-body"><nav aria-label="Hauptnavigation">{site.navigation.map(item => <a href={safeHref(item.href)} aria-current={item.href.replace(/^\//, "") === page.slug.replace(/^\//, "") ? "page" : undefined} key={item.href} onClick={event => { if (editable) event.preventDefault(); setOpen(false); }}><span>{item.label}</span><ArrowUpRight strokeWidth={1} /></a>)}</nav><div className="iv-menu-contact"><p>{site.legalName}</p><address>{site.address}<br />{site.postalCode} {site.city}</address>{site.phone && <ContentLink href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} editable={editable}>{site.phone}</ContentLink>}<ContentLink href={`mailto:${site.email}`} editable={editable}>{site.email}</ContentLink></div></div>
       <div className="iv-menu-bottom"><span>{site.tagline}</span><div><FooterLegalLinks site={site} editable={editable} /></div></div>

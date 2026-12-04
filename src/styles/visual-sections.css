@@ -151,7 +151,7 @@
   transition: transform .28s var(--ws-motion-ease);
 }
 
-.ws-visual-section .ws-inline-link:hover svg, .ws-showcase-copy .ws-actions a:hover svg {
+.ws-visual-section .ws-inline-link:hover svg, .ws-showcase-copy .ws-actions :is(a,:where([data-content-link])):hover svg {
   transform: translate(3px, -2px);
 }
 

@@ -157,6 +157,8 @@
   .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; border-radius: 18px; }
   .filters > button { flex-direction: column; justify-content: center; gap: 3px; min-height: 48px; padding: 4px 6px; border-radius: 15px; font-size: 13px; line-height: 1.15; text-align: center; }
   .filters .count { min-width: 0; padding: 0; background: transparent; color: var(--cms-muted, #5e6068); }
+  /* The pressed chip is lighter in dark mode; the count keeps 4.5:1 on it. */
+  .filters > button[aria-pressed="true"] .count { color: var(--cms-ink-2, #3a3b40); }
   .grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .card { display: grid; grid-template-columns: 76px minmax(0, 1fr); }
   .card > .sketch { height: auto; min-height: 96px; margin: 8px 0 8px 8px; padding: 5px; gap: 2px; }

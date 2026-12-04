@@ -15,9 +15,15 @@ export function AdminLogin({ siteName = 'Website', teamLogin, accentStyle, retur
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setBusy(true); setError('');
+    event.preventDefault();
+    // A password manager may fill the fields before the page is interactive, so the form values count.
+    const form = new FormData(event.currentTarget);
+    const value = String(form.get('password') || password), user = String(form.get('username') || login).trim();
+    if (team && !user) { setError('Bitte geben Sie Ihren Benutzernamen ein.'); return; }
+    if (!value) { setError('Bitte geben Sie Ihr Passwort ein.'); return; }
+    setBusy(true); setError('');
     try {
-      await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password, login: team ? login : undefined }) });
+      await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password: value, login: team ? user : undefined }) });
       window.location.assign(returnTo ?? '/admin');
     } catch (error) { setError(errorMessage(error)); setBusy(false); }
   }
@@ -36,7 +42,7 @@ export function AdminLogin({ siteName = 'Website', teamLogin, accentStyle, retur
           <IconButton label={visible ? adminText("Passwort verbergen") : adminText("Passwort anzeigen")} onClick={() => setVisible(!visible)}>{visible ? <EyeOff size={18} /> : <Eye size={18} />}</IconButton>
         </span></Field>
         {error && <Notice tone="error">{adminText(error)}</Notice>}
-        <Button type="submit" variant="primary" busy={busy} disabled={!password || team && !login.trim()}>{adminText("Anmelden")}</Button>
+        <Button type="submit" variant="primary" busy={busy}>{adminText("Anmelden")}</Button>
       </form>
       <button className="cms-text-link" type="button" disabled={busy} onClick={() => { setTeam(!team); setPassword(''); setError(''); }}>{team ? adminText("Als Inhaber anmelden") : adminText("Mit Teamzugang anmelden")}</button>
       <a href="/" className="cms-text-link">{adminText("Zur öffentlichen Website")}</a>

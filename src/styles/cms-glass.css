@@ -445,8 +445,9 @@
 .cms-app--glass .cms-editor--glass .cms-device-switch > button:not([aria-pressed="true"]) > span { display: none; }
 .cms-app--glass .cms-editor--glass .cms-page-choice .cms-select { min-width: 0; }
 @media (min-width: 761px) {
-  /* The lead keeps the size of its buttons and a 120 px page picker; the draft status takes the remaining squeeze. */
-  .cms-app--glass .cms-editor--glass .cms-editor-lead { min-width: auto; }
+  /* The lead keeps the size of its buttons and a 120 px page picker. The picker gives way first; the draft status only
+     shortens once the picker has reached its floor (1.58.3: the lead shrinks 1000 times faster, no fixed status cap). */
+  .cms-app--glass .cms-editor--glass .cms-editor-lead { min-width: auto; flex-shrink: 1000; }
   .cms-app--glass .cms-editor--glass .cms-page-choice .cms-select-wrap { min-width: 120px; max-width: 240px; }
 }
 .cms-app--glass .cms-editor--glass .cms-editor-save:disabled { width: 40px; padding: 0; justify-content: center; background: transparent; }
@@ -613,7 +614,7 @@
   .cms-app--glass .cms-editor--glass .cms-editor-panes[data-outline="closed"] { grid-template-columns: 0 minmax(0, 1fr) 320px; }
   .cms-app--glass .cms-editor--glass .cms-editor-panes[data-inspector="closed"] { grid-template-columns: 240px minmax(0, 1fr) 0; }
   .cms-app--glass .cms-editor--glass .cms-device-switch > button > span { display: none; }
-  .cms-app--glass .cms-editor--glass .cms-editor-subbar > [role="status"] { max-width: 18ch; overflow: hidden; text-overflow: ellipsis; }
+  .cms-app--glass .cms-editor--glass .cms-editor-subbar > [role="status"] { max-width: none; overflow: hidden; text-overflow: ellipsis; }
   .cms-app--glass .cms-editor-menu > span { display: none; }
   .cms-app--glass .cms-editor-menu { padding: 0; width: 40px; justify-content: center; }
 }
@@ -1130,3 +1131,33 @@
   .cms-app--glass .cms-editor--glass .cms-editor-subbar { flex-wrap: wrap; row-gap: 0; }
   .cms-app--glass .cms-editor--glass .cms-editor-subbar > .cms-editor-template-note { order: 3; flex: 1 0 100%; padding: 0 4px 4px; }
 }
+
+/* 1.58.3 · Dark appearance and glass: no light islands or low-contrast leftovers from fixed colours. */
+.cms-app--glass .cms-dashboard :is(.cms-dashboard-inbox-empty, .cms-dashboard-inbox-empty p) { color: var(--cms-muted); }
+.cms-app--glass .cms-dashboard [class*="allDone"] { color: var(--cms-success); }
+.cms-app--glass :is(.cms-blog-feature-status, .cms-blog-feature-status--enabled) { background: var(--cms-surface); color: var(--cms-muted); box-shadow: var(--cms-shadow-1); }
+.cms-app--glass .cms-blog-feature-status > div { color: var(--cms-muted); }
+.cms-app--glass .cms-blog-feature-status strong { color: var(--cms-ink); }
+.cms-app--glass .cms-blog-manager > .cms-empty { background: var(--cms-surface); border: 0; border-radius: var(--cms-r-lg); box-shadow: var(--cms-shadow-1); color: var(--cms-muted); }
+.cms-app--glass .cms-blog-manager > .cms-empty :is(h2, h3) { color: var(--cms-ink); }
+/* Image backdrops (empty pictures, thumbnails, link pages) as calm fills instead of light green patches. */
+.cms-app--glass :is(.cms-image-preview, .cms-media-thumb, .cms-asset-preview, .cms-link-page-image, .cms-blog-post-thumb) { background: var(--cms-fill-2); }
+.cms-app--glass :is(.cms-link-page-image, .cms-blog-post-thumb) { color: var(--cms-muted); }
+/* Notifications: a visible close button, and the text sits next to its status dot instead of in the middle. */
+.cms-app--glass .cms-toast .cms-icon-button { color: var(--cms-ink-2); }
+.cms-app--glass .cms-toast .cms-icon-button:hover { background: var(--cms-fill); color: var(--cms-ink); }
+.cms-app--glass .cms-toast > span:first-of-type { flex: 1 1 auto; }
+/* Inquiry filters: the larger glass type needs the selects to size to their longest option. */
+.cms-app--glass .cms-inquiry-toolbar .cms-select-wrap { width: auto; min-width: 160px; }
+/* Sign-in: "Mit Teamzugang anmelden" is a button; it reads as a link like "Zur öffentlichen Website", with room between both. */
+.cms-login.cms-app--glass .cms-login-panel > button.cms-text-link { background: none; border: 0; padding: 0; min-height: 24px; margin-right: 18px; font: inherit; font-size: 13px; font-weight: 550; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cms-login.cms-app--glass .cms-login-panel > button.cms-text-link:disabled { opacity: .6; cursor: default; }
+/* Narrow phones (320 px): the tab bar takes a little more width so "Übersicht" and "Website" stay whole at 12 px. */
+@media (max-width: 360px) {
+  .cms-app--glass .cms-mobile-dock { inset: auto 8px max(10px, env(safe-area-inset-bottom)); padding: 4px; }
+  .cms-app--glass .cms-mobile-dock > button { letter-spacing: -.01em; padding-inline: 0; }
+}
+/* Settings: the search input fills its field, and the intro under each area title uses the workspace grey (the old
+   green measured 3.5:1 on the dark surface). */
+.cms-app--glass .cms-settings-search input { align-self: stretch; }
+.cms-app--glass .cms-settings-section-header p { color: var(--cms-muted); }

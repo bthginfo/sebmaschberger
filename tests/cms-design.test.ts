@@ -4,7 +4,9 @@ import { readFileSync } from "node:fs";
 import content from "./fixtures/starter-content.json";
 import { CMS_DARK_CANVAS, CMS_FALLBACK_ACCENT, CMS_LIGHT_CANVAS, brandCandidates, cmsAccentVariables, contrast, deriveCmsAccent, hexToOklch } from "../src/lib/cms-accent";
 import { buttonTextFor, checkPalette, dominantColors, fixPalette, paletteProposals } from "../src/lib/brand-palette";
-import { FONT_PAIRINGS, currentPairing, designChanges, siteStyleAttributes } from "../src/lib/site-style";
+import { FONT_PAIRINGS, currentPairing, siteStyleAttributes } from "../src/lib/site-style";
+import { designChanges } from "../src/lib/design-changes";
+import { paletteFor } from "../src/lib/theme";
 import { siteStyleSchema } from "../src/lib/site-style-schema";
 import { websiteSchema } from "../src/lib/validation";
 import type { WebsiteContent } from "../src/lib/types";
@@ -108,4 +110,22 @@ test("the admin stylesheet keeps the accessibility switches of the glass materia
   const css = readFileSync(new URL("../src/styles/cms-glass.css", import.meta.url), "utf8");
   for (const query of ["prefers-reduced-transparency: reduce", "prefers-contrast: more", "prefers-reduced-motion: reduce", "prefers-color-scheme: dark", "forced-colors: active"]) assert.ok(css.includes(query), query);
   assert.ok(!/font-size:\s*(?:[0-9]|1[01])px/.test(css), "no admin text below 12 px");
+});
+
+test("the publication review names only real design changes", () => {
+  const before = structuredClone(content) as WebsiteContent;
+  // The saved draft comes back in schema order, the published version in database (JSONB) key order.
+  const reordered = JSON.parse(JSON.stringify(before.config), (_key, value) => value && typeof value === "object" && !Array.isArray(value) ? Object.fromEntries(Object.entries(value).reverse()) : value);
+  assert.deepEqual(designChanges(before.config, reordered), [], "key order is no change");
+  const spelled = structuredClone(before.config);
+  spelled.theme.primary = spelled.theme.primary.toUpperCase();
+  assert.deepEqual(designChanges(before.config, spelled), [], "the spelling of a colour is no change");
+  const written = structuredClone(before.config);
+  written.theme.palettes = { ...written.theme.palettes, 3: paletteFor(before.config, 3) };
+  assert.deepEqual(designChanges(before.config, written), [], "writing out a design's default palette is no change");
+  written.theme.palettes = { ...written.theme.palettes, 3: { ...paletteFor(before.config, 3), accent: "#123456" } };
+  assert.deepEqual(designChanges(before.config, written).map(change => change.label), ["Farben"]);
+  // The public renderer keeps the review code out of its bundle.
+  assert.doesNotMatch(readFileSync(new URL("../src/lib/site-style.ts", import.meta.url), "utf8"), /designChanges|publication-changes/);
+  assert.match(readFileSync(new URL("../src/components/admin/publication-review.tsx", import.meta.url), "utf8"), /!equal\(previous\.get\(section\.id\), section\) \? "changed"/);
 });

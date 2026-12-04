@@ -277,7 +277,7 @@
 .cms-icon-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 4px; background: #f6f8f1; padding: 8px; margin-top: 8px; border-radius: 6px; }
 .cms-icon-grid .cms-button { grid-column: 1/-1; }
 .cms-seo-preview { padding: 15px; border-radius: 6px; background: #f7f9f3; font-size: 12px; }
-.cms-seo-preview span { font-size: 12px; color: #648158; display: block; margin-bottom: 8px; overflow-wrap: anywhere; }
+.cms-seo-preview span { font-size: 12px; color: #56704b; display: block; margin-bottom: 8px; overflow-wrap: anywhere; }
 .cms-seo-preview strong { color: #304f98; font-size: 13px; font-weight: 500; line-height: 1.4; display: block; }
 .cms-seo-preview p { color: #5e6c58; margin: 7px 0 0; }
 .cms-social-image { width: 100%; aspect-ratio: 1.91; object-fit: cover; border-radius: 5px; margin-bottom: 10px; }

@@ -69,7 +69,10 @@ export function publishIssueMessages(content: WebsiteContent): AdminMessage[] {
       if (!section.visible || section.type === 'divider') continue;
       if (section.type === 'scroll-3d' && !config.modules?.scroll3d?.enabled) continue;
       const values = { page: page.title, section: section.name };
-      if (!section.content.heading.trim() && !['quote', 'logos'].includes(section.type)) {
+      // A text section may start without its own heading (the first paragraph of a new post), but not without content.
+      if (section.type === 'richtext') {
+        if (!section.content.heading.trim() && !section.content.text?.trim()) issues.push({ message: '„{page}“, Abschnitt „{section}“: Bitte ergänzen Sie Text oder blenden Sie den Abschnitt aus.', values });
+      } else if (!section.content.heading.trim() && !['quote', 'logos'].includes(section.type)) {
         issues.push({ message: '„{page}“, Abschnitt „{section}“: Bitte ergänzen Sie eine Überschrift.', values });
       }
       if (section.type === 'announcement' && !section.content.text?.trim() && !section.content.subheading?.trim()) {

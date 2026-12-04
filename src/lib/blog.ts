@@ -46,6 +46,19 @@ export function hydrateBlogSections(page: PageContent, content: WebsiteContent, 
   };
 }
 
+/**
+ * Why the website leaves out a section that the editor still shows, in the words of the section list and the inspector;
+ * undefined while the website shows it. Same rule as hydrateBlogSections and the public BlogFeed: a list of posts needs
+ * the posts switched on and, except on the overview of all posts, at least one published post.
+ */
+export function sectionHiddenReason(section: Section, content: Pick<WebsiteContent, 'config' | 'posts'>): 'Ausgeblendet' | 'Beiträge sind ausgeschaltet' | 'Noch kein veröffentlichter Beitrag' | undefined {
+  if (!section.visible) return 'Ausgeblendet';
+  if (!BLOG_SECTION_TYPES.has(section.type)) return undefined;
+  if (!(content.config.blog ?? defaultBlog).enabled) return 'Beiträge sind ausgeschaltet';
+  if (section.id !== 'blog-feed' && !(content.posts ?? []).some(post => post.status === 'published')) return 'Noch kein veröffentlichter Beitrag';
+  return undefined;
+}
+
 export function blogIndexPage(content: WebsiteContent, preview = false): PageContent {
   const config = content.config.blog ?? defaultBlog;
   const section: Section = {

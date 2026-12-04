@@ -136,3 +136,17 @@ Prüfung für 1.58.2 am 3. Dezember 2026 (Post-Planer auf Tablets, Coach-Editor 
 | Kopfzeile des Coach-Editors bei 320, 360 und 412 px | Rückgängig/Wiederholen 36 × 44 px bei 320 px, 40 × 44 px ab 360 px (vorher 24 × 35 und 27 × 35 px); Zeile ohne Überlauf |
 | Sprachwahl im Coach-Editor bei 360 px | nur „EN“ sichtbar; Antippen schaltet auf Englisch („Undo“), danach steht dort „DE“ |
 | `npm run typecheck`, `npm test` (745 Tests), `npm run build` | bestanden |
+
+Prüfung für 1.58.3 am 4. Dezember 2026 (Abgleich mit den Fehlerbehebungen der übrigen CMS), lokaler Produktions-Build auf Port 3102 mit `.data/`, SMTP aus, Chromium über Playwright bei 1440 × 900, 390 × 844 und 320 × 568 (Touch), hell und dunkel:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Seitenleiste, Übersicht, Seitenübersicht, Editor mit gewähltem Abschnitt und Einstellungen in sechs Kombinationen | kein seitliches Scrollen; Navigationszeilen 44 px; Tab-Leiste bei 320 px mit ganzen Beschriftungen (12 px); Einleitung der Einstellungsbereiche im dunklen Modus grau statt grün |
+| Editorleiste bei 1024, 1280 und 1440 px | keine Überschneidung von Seitenauswahl, Vorschaugröße, Status und Aktionen; „Seiteneinstellungen und SEO“ liegt oben (`elementFromPoint`); Seitenauswahl 121/141/142 px |
+| Suchvorschau und Teilen-Vorschau | zeigen `localhost:3102` (Website-Adresse aus den Einstellungen) statt „ihre-domain.de“ |
+| Menü der Website auf der Leinwand (Fotobühne, Noir, Navy; Handy-Vorschau am Desktop und am Handy) | öffnet in der Vorschau (`show()`, nicht modal), bleibt innerhalb der Leinwand; Tippen daneben schließt es |
+| Beitragsliste bei ausgeschalteten Beiträgen | Seitenaufbau „Nicht auf der Website · Beiträge sind ausgeschaltet“, Inspektor mit „Beiträge öffnen“ |
+| Dialog „Neue Seite anlegen“ im dunklen Modus | helle Schrift auf dunklem Glas, Eingabefelder dunkel |
+| Einstellungen | Suchfeld 42 px (Handy 44 px), Eingabe in voller Höhe; 10 px zwischen Standard-Vorschaubild und Hinweis |
+| `npm run verify:local -- http://localhost:3102` | Login, Herkunftsschutz, Entwurf, Konfliktschutz, Veröffentlichung/Cache, Kontaktpostfach und Export erfolgreich |
+| `npm run typecheck`, `npm test` (759 Tests), `npm run build` | bestanden |
