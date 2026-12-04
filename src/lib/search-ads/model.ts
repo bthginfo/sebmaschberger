@@ -6,6 +6,19 @@ const path = z.string().trim().max(15).regex(/^[a-z0-9-]*$/u);
 const landing = z.string().url().refine(value => new URL(value).protocol === 'https:');
 const keyword = z.object({ term: z.string().trim().min(1).max(100).regex(/^[^\[\]"\r\n]+$/u), match: z.enum(['Phrase','Exact']) }).strict();
 const groupId = z.string().regex(/^[a-z0-9-]+$/u);
+const words = (term: string) => term.toLowerCase().split(/\s+/u).filter(Boolean);
+// Google Ads drops a search when it contains a phrase-match exclusion in the same order, or equals an exact-match exclusion.
+// A keyword that an exclusion would drop can never show an ad, so the planner reports it.
+export function blockingNegative(negative: { term: string; match: 'Phrase' | 'Exact' }[], term: string) {
+  const query = words(term);
+  return negative.find(entry => {
+    const blocked = words(entry.term);
+    if (!blocked.length) return false;
+    if (entry.match === 'Exact') return blocked.join(' ') === query.join(' ');
+    for (let start = 0; start + blocked.length <= query.length; start++) if (blocked.every((word, offset) => query[start + offset] === word)) return true;
+    return false;
+  });
+}
 const group = z.object({
   id: groupId, name: z.string().trim().min(1).max(90), intent: z.string().trim().max(350), landing,
   path1: path, path2: path, headlines: z.array(headline).min(3).max(15), descriptions: z.array(description).min(2).max(4),
@@ -30,6 +43,12 @@ export const campaignSchema = z.object({
       const key = keyword.term.toLowerCase().replace(/\s+/gu,' ');
       if (seen.has(key)) context.addIssue({ code: 'custom', message: 'Doppeltes Suchwort: ' + keyword.term, path: ['groups', index, 'keywords'] });
       seen.add(key);
+    }
+  });
+  campaign.groups.forEach((entry, index) => {
+    for (const keyword of entry.keywords) {
+      const negative = blockingNegative(campaign.negative, keyword.term);
+      if (negative) context.addIssue({ code: 'custom', message: 'Der Ausschluss „' + negative.term + '“ blockiert das Keyword „' + keyword.term + '“.', path: ['groups', index, 'keywords'] });
     }
   });
   const launchIds = campaign.launch?.groupIds;

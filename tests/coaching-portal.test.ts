@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { appleRows } from '../src/lib/coaching-portal/apple';
 import { addDays, daysBetween, emptyPlan, visiblePlan } from '../src/lib/coaching-portal/model';
 import { seedCampaign, updateEarlierDraft } from '../src/lib/search-ads/seed';
-import { adsRows, campaignSchema, keywordRows, launchSubset } from '../src/lib/search-ads/model';
+import { adsRows, blockingNegative, campaignSchema, keywordRows, launchSubset } from '../src/lib/search-ads/model';
+import content from '../src/data/content.json';
 
 test('Apple Health import selects a daily step source and merges overlapping asleep intervals', () => {
   const rows=appleRows([
@@ -59,4 +60,29 @@ test('the revised Search draft expands unchanged groups and preserves custom edi
   assert.equal(next.campaign.groups[0].keywords[0].term,'persönliches coaching vor der arbeit');
   assert.ok(next.campaign.groups.slice(1).every(group=>group.keywords.length===100));
   assert.equal(updateEarlierDraft(next),next);
+});
+
+test('no exclusion blocks a keyword of the campaign, and the planner rejects one that would', () => {
+  const campaign=seedCampaign();
+  for (const group of campaign.groups) for (const keyword of group.keywords) assert.equal(blockingNegative(campaign.negative,keyword.term),undefined,keyword.term);
+  assert.equal(blockingNegative([{term:'coach werden',match:'Phrase'}],'online fitness coach werden')?.term,'coach werden');
+  assert.equal(blockingNegative([{term:'coach werden',match:'Phrase'}],'wieder fit werden coach'),undefined);
+  assert.equal(blockingNegative([{term:'fitness coach',match:'Exact'}],'fitness coach online'),undefined);
+  const edited=structuredClone(campaign);
+  edited.negative.push({term:'online fitness',match:'Phrase'});
+  const result=campaignSchema.safeParse(edited);
+  assert.equal(result.success,false);
+  assert.match(result.error?.issues[0].message??'',/Ausschluss „online fitness“ blockiert/u);
+});
+
+test('ads and keywords only promise what the landing pages offer and link to published pages', () => {
+  const campaign=seedCampaign();
+  const pages=new Set(content.pages.map(page=>'/'+page.slug));
+  const landings=[...campaign.groups.map(group=>group.landing),...campaign.sitelinks.map(link=>link.landing)];
+  for (const landing of landings) assert.ok(pages.has(new URL(landing).pathname),landing);
+  const copy=campaign.groups.flatMap(group=>[...group.keywords.map(keyword=>keyword.term),...group.headlines,...group.descriptions]);
+  assert.deepEqual(copy.filter(text=>/video|chat|\bapps?\b|telefon|rezept|garantie/iu.test(text)),[]);
+  assert.ok(campaign.groups.every(group=>group.headlines.includes('Kostenloses Erstgespräch')&&group.headlines.includes('IFBB Elite Pro als Coach')));
+  assert.ok(campaign.setup.includes('Displaynetzwerk und Suchnetzwerk-Partner ausschalten'));
+  assert.ok(campaign.setup.includes('utm_source=google&utm_medium=cpc'));
 });

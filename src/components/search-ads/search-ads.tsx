@@ -17,6 +17,12 @@ function parseKeywords(lines:string):CampaignGroup['keywords']{
     return {term:line.replace(/^["\[]|["\]]$/gu,'').trim(),match:exact?'Exact':'Phrase'};
   });
 }
+// Google shows the domain and both display paths above the headlines, not the full landing URL.
+function displayUrl(group:CampaignGroup){
+  let host=group.landing;
+  try{host=new URL(group.landing).hostname.replace(/^www\./u,'');}catch{/* keep the typed value while it is incomplete */}
+  return [host,group.path1,group.path2].filter(Boolean).join(' › ');
+}
 function download(name:string,contents:string){
   const href=URL.createObjectURL(new Blob([contents],{type:'text/csv;charset=utf-8'}));
   const a=document.createElement('a');a.href=href;a.download=name;a.click();
@@ -121,7 +127,7 @@ export function SearchAds(){
               <Field label="Zielseite"><Input type="url" value={group.landing} onChange={event=>updateGroup({landing:event.target.value})}/></Field>
               <div className={styles.fields}><Field label="Anzeigepfad 1"><Input maxLength={15} value={group.path1} onChange={event=>updateGroup({path1:event.target.value})}/></Field>
               <Field label="Anzeigepfad 2"><Input maxLength={15} value={group.path2} onChange={event=>updateGroup({path2:event.target.value})}/></Field></div>
-              <div className={ads.adPreview}><small>Variantenansicht · Suche</small><p>{group.landing}</p><h3>{group.headlines.slice(0,3).join(' · ')}</h3><span>{group.descriptions[0]}</span></div>
+              <div className={ads.adPreview}><small>Variantenansicht · Suche</small><p>{displayUrl(group)}</p><h3>{group.headlines.slice(0,3).join(' | ')}</h3><span>{group.descriptions.slice(0,2).join(' ')}</span></div>
             </div>
           </Section>
           <Section title="Überschriften" action={<Button quiet onClick={()=>void copy(group.headlines.join('\n'),'Überschriften')}><Copy size={16}/> Kopieren</Button>}>

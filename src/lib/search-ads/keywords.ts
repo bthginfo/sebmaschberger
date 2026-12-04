@@ -12,7 +12,7 @@ fitness coaching von zuhause online
 fitness coaching online mit ernährungsplan
 individueller trainingsplan mit online coach
 online fitness coach mit betreuung
-online fitnesscoaching mit videofeedback
+online fitness coaching mit feedback
 fitnesscoach mit individueller beratung
 online fitness coaching trainingsplan erstellen lassen
 fitness coaching mit persönlichem check in
@@ -21,8 +21,8 @@ fitness coach für training und essen
 trainer online für fitness und ernährung
 individuelle fitness betreuung für anfänger
 online fitnesscoach für normalen alltag
-online fitness coaching ohne diätzwang
-online fitness coaching ohne wettkampf
+online fitness coaching ohne kalorienzählen
+online fitness coach für den alltag
 deutsches online fitness coaching für männer
 online coach für nachhaltige fitness
 persönlich fit werden online coaching
@@ -32,7 +32,7 @@ fitness coach mit plan und rückmeldung
 fitnesscoaching mit fortschrittskontrolle
 online coach mit anpassbaren trainingszeiten
 fit werden mit online begleitung männer
-fitness coaching über video und chat
+fitness coaching online auf deutsch
 fitness coach mit persönlichem kontakt
 fit werden mit trainings und ernährungscoach
 online fitnesscoach mit wochenplanung
@@ -66,7 +66,7 @@ fitnesscoach mit individuellem plan online
 online fitness coaching für langfristigen muskelaufbau
 betreutes fitnessprogramm online für männer
 online fitness coaching plan mit übungsanleitungen
-fitnesscoach für trainingsfeedback im chat
+fitnesscoach mit regelmäßigem feedback
 online fitness coaching ohne gerätezwang
 fit werden online mit klarer struktur
 fitness betreuung für männer nach trainingsstand
@@ -119,7 +119,7 @@ trainingsplan studio ab 40 mit trainer
 2 mal krafttraining ab 30 coaching
 krafttraining drei tage pro woche männer ab 30 coach
 krafttrainer für männer 30 plus buchen
-krafttraining ab 30 mit videos und coach
+krafttraining ab 30 mit persönlichem coach
 krafttraining ab 35 trainingsberatung online
 fit und kräftig ab 40 mit anleitung
 trainingsroutine für kraft ab 30 coach
@@ -159,7 +159,7 @@ online ernährungsberatung für männer buchen
 ernährungsberatung männer erstgespräch
 was kostet ernährungscoaching online für männer
 einkaufsplanung ernährungscoach für männer
-ernährungsberatung für männer einfache rezepte
+ernährungsberatung für männer einfache mahlzeiten
 online ernährungsberatung für männer mit beruf
 ernährungscoaching für männer nach essgewohnheiten
 termin für ernährungsberatung online männer
@@ -189,7 +189,7 @@ ernährungsplan mit einkaufsliste coaching männer
 ernährungscoaching männer mit check in
 ernährungscoaching ab 40 online männer
 ausgewogene ernährung für männer mit coach
-ernährungsberatung mit alltagsrezepten online
+ernährungsberatung ohne kalorien zählen online
 nachhaltige essgewohnheiten coaching für männer
 routinen beim essen lernen mit ernährungscoach
 ernährung coach für männer die selten kochen
@@ -204,7 +204,7 @@ ernährungscoaching für sporteinsteiger männer
 sporternährung beratung für freizeitsportler männer
 essen für sport und beruf planen coach
 kocheinstieg mit ernährungscoach für männer
-ernährungsberatung ohne komplizierte rezepte
+ernährungsberatung ohne komplizierte regeln
 ernährungscoaching mit gerichten für die familie
 ernährung planen für volle arbeitstage beratung
 mittagessen für die arbeit planen mit coach
@@ -390,8 +390,8 @@ personal training online kosten
 personal trainer online preis pro monat
 online personal trainer für männer erstgespräch
 online personal training 1 zu 1 buchen
-personal training per video für männer
-personal trainer per videocall für krafttraining
+personal training online für männer ab 30
+personal trainer online für krafttraining zuhause
 individuelle personal trainer betreuung online
 personal trainer trainingsprogramm online erstellen lassen
 personal training online bei trainingsanfängern
@@ -406,10 +406,10 @@ online persönlicher fitness trainer für männer
 personal trainer für männer im krafttraining online buchen
 online personal training termin vereinbaren
 personal trainer online und zuhause mit kurzhanteln
-personal trainer krafttraining über video buchen
+personal trainer krafttraining online anfragen
 personal training mit persönlicher ansprechperson online
 online personal training mit festen check ins
-personal trainer online trainingsplan mit videoanleitungen
+personal trainer online mit individuellem trainingsplan
 online personal trainer einzelbetreuung fitness
 personal training für den einstieg online buchen
 krafttraining personal training gespräch online
@@ -427,13 +427,13 @@ personal trainer online für mehr kraft und fitness
 online personal training für alltag und bewegung
 personal trainer online trainingslog feedback
 online personal training trainingstechnik und plan
-fitness personal training per video für einsteiger
-personal trainer per app und chat für männer
+online personal training für einsteiger
+online personal trainer mit check ins
 online personal training mit geführtem trainingsplan
-trainer online mit individueller technikkorrektur
+trainer online mit individuellem feedback
 personal trainer online für ganzkörpertraining
 online personal trainer training im eigenen tempo
-persönlicher trainer für männer per video
+persönlicher trainer für männer online
 personal training für männer digital mit rückmeldung
 personal trainer online für körpergewichtsübungen
 online personal training mit übungsalternativen
@@ -445,21 +445,21 @@ persönliches training mit individueller wochenplanung online
 personal trainer online für trainingszusammenstellung
 trainingsstand online mit personal trainer einschätzen
 personal training online plan für studioanfänger
-personal trainer zuhause mit betreuung über video
+personal trainer für zuhause mit online betreuung
 personal trainer 1 zu 1 krafttraining online
 personal training für männer mit übungen zuhause
-online personal trainer über telefon und app
+online personal trainer auf deutsch
 personal trainer für alltagskraft remote
 personal training für männer mit trainingsbegleitung online
 personal trainer für trainingsfragen online
 personal trainer mit anleitung für grundübungen online
 personal training für männer mit wenig trainingserfahrung online
 personal trainer deutschland remote buchen
-personal trainer live beratung fitness online
+personal trainer beratung fitness online
 online personal training ohne studiovertrag
 persönliches krafttraining und ernährungsplanung online
 digitaler personal trainer für männer mit feedback
 online personal trainer training an equipment anpassen
-personal trainer krafttraining für männer mit videoanalyse
+personal trainer krafttraining für männer mit feedback
 `,
 } as const;
