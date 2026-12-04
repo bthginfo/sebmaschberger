@@ -1,6 +1,49 @@
 {
   "schemaVersion": 1,
-  "website": "https://sebmaschberger-coaching.vercel.app",
+  "website": "https://sebmaschberger.com",
+  "domain": {
+    "primary": "sebmaschberger.com",
+    "redirects": [
+      {
+        "from": "www.sebmaschberger.com",
+        "to": "sebmaschberger.com",
+        "status": 308
+      }
+    ],
+    "previewAddress": "https://sebmaschberger-coaching.vercel.app",
+    "dns": {
+      "provider": "Host Europe",
+      "nameservers": [
+        "ns17.domaincontrol.com",
+        "ns18.domaincontrol.com"
+      ],
+      "records": [
+        {
+          "type": "A",
+          "name": "@",
+          "value": "216.150.1.1"
+        },
+        {
+          "type": "CNAME",
+          "name": "www",
+          "value": "2ec53e8ee67a4e53.vercel-dns-016.com"
+        }
+      ],
+      "previousRecords": [
+        {
+          "type": "A",
+          "name": "@",
+          "value": "198.202.211.1"
+        },
+        {
+          "type": "CNAME",
+          "name": "www",
+          "value": "cdn.webflow.com"
+        }
+      ],
+      "connectedAt": "2026-12-04"
+    }
+  },
   "github": {
     "repository": "bthginfo/sebmaschberger",
     "productionBranch": "main",

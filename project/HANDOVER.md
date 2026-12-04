@@ -1,6 +1,6 @@
 # Sebastian Maschberger · Coaching
 
-[Vercel-Vorschau](https://sebmaschberger-coaching.vercel.app) · [CMS](https://sebmaschberger-coaching.vercel.app/admin)
+[Website](https://sebmaschberger.com) · [CMS](https://sebmaschberger.com/admin) · [Vercel-Adresse](https://sebmaschberger-coaching.vercel.app)
 
 Das persönliche Erstpasswort liegt in `.data/vercel-admin-access.json`. Im CMS lässt es sich unter Team & Zugänge ändern. Die Datei ist vom Repository ausgeschlossen.
 
