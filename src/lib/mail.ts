@@ -14,6 +14,7 @@ import { decrypt } from './security';
 import type { EmailTemplates, Inquiry, SmtpSettings } from './types';
 import {commerceEmail, type CommerceMailDetails} from './commerce/email';
 import {withdrawalReceipt} from './commerce/withdrawal';
+import {replyAddress,replyTarget} from './mail-reply';
 
 function blockedAddress(address:string):boolean{
   if(address.includes(':'))return /^(::|::1$|f[cd]|fe[89ab])/i.test(address)||address.startsWith('::ffff:');
@@ -27,7 +28,7 @@ export async function validateSmtpHost(settings:SmtpSettings):Promise<string>{
   if(!addresses.length||addresses.some(a=>blockedAddress(a.address)))throw new AppError('Dieser Mailserver kann nicht verwendet werden.');
   return (addresses.find(address=>address.family===4)||addresses[0]).address;
 }
-async function transport(settings:SmtpSettings){const address=await validateSmtpHost(settings);return nodemailer.createTransport({host:address,port:settings.port,secure:settings.secure,requireTLS:!settings.secure,disableFileAccess:true,disableUrlAccess:true,auth:settings.user?{user:settings.user,pass:decrypt(settings.password||'')}:undefined,connectionTimeout:8000,greetingTimeout:8000,socketTimeout:12000,tls:{servername:settings.host,minVersion:'TLSv1.2',rejectUnauthorized:true}});}
+async function transport(settings:SmtpSettings){const address=await validateSmtpHost(settings),replyTo=replyAddress(settings);return nodemailer.createTransport({host:address,port:settings.port,secure:settings.secure,requireTLS:!settings.secure,disableFileAccess:true,disableUrlAccess:true,auth:settings.user?{user:settings.user,pass:decrypt(settings.password||'')}:undefined,connectionTimeout:8000,greetingTimeout:8000,socketTimeout:12000,tls:{servername:settings.host,minVersion:'TLSv1.2',rejectUnauthorized:true}},replyTo?{replyTo}:{});}
 export async function newsletterMailReady(){
  const {smtp}=await cachedSettings();
  return Boolean(process.env.SMTP_ENABLED!=='false'&&smtp.enabled&&smtp.host&&smtp.from);
@@ -46,7 +47,8 @@ export async function notifyInquiry(inquiry:Inquiry,supplied?:{smtp:SmtpSettings
  const {smtp,siteUrl,emailTemplates}=supplied||await cachedSettings();if(!smtp.enabled)return'not-configured';const [mail,business]=await Promise.all([transport(smtp),getBusinessSettings()]);
  const values={brand:business.design.brandName,createdAt:new Date(inquiry.createdAt).toLocaleString('de-DE',{timeZone:'Europe/Berlin'}),inquiryId:inquiry.id,adminUrl:siteUrl.replace(/\/$/,'')+'/admin'};
  const subject=renderEmailTemplate(business.templates.contactSubject||emailTemplates?.contactSubject||defaultEmailTemplates.contactSubject,values).replace(/[\r\n]+/g,' '),text=renderEmailTemplate(business.templates.contactBody||emailTemplates?.contactBody||defaultEmailTemplates.contactBody,values),logo=logoBytes(business.design);
- await mail.sendMail({from:smtp.from,to:smtp.to,subject,text,html:brandedEmail({subject,heading:'Eine neue Anfrage ist da.',body:text,actionLabel:'Anfrage im CMS ansehen',actionUrl:values.adminUrl,design:business.design,logoSrc:logo?'cid:brand-logo':undefined,footer:[business.profile.name,business.profile.address,business.profile.email].filter(Boolean).join('\n')}),attachments:logo?[{filename:'logo.png',content:Buffer.from(logo),contentType:'image/png',cid:'brand-logo'}]:[]});return'sent';
+ const answer=replyTarget(inquiry.email);
+ await mail.sendMail({from:smtp.from,to:smtp.to,...(answer?{replyTo:answer}:{}),subject,text,html:brandedEmail({subject,heading:'Eine neue Anfrage ist da.',body:text,actionLabel:'Anfrage im CMS ansehen',actionUrl:values.adminUrl,design:business.design,logoSrc:logo?'cid:brand-logo':undefined,footer:[business.profile.name,business.profile.address,business.profile.email].filter(Boolean).join('\n')}),attachments:logo?[{filename:'logo.png',content:Buffer.from(logo),contentType:'image/png',cid:'brand-logo'}]:[]});return'sent';
 }
 export async function sendTestMail(to?:string):Promise<void>{
  const {smtp}=await cachedSettings();
@@ -88,12 +90,13 @@ export async function sendWithdrawalReceipt(inquiry:Inquiry):Promise<'sent'|'not
   return 'sent';
 }
 
-export async function sendReservationMail(message: { to: string; subject: string; text: string; html?: string }) {
+export async function sendReservationMail(message: { to: string; subject: string; text: string; html?: string; replyTo?: string }) {
   const { smtp } = await cachedSettings();
   if (process.env.SMTP_ENABLED === 'false' || !smtp.enabled) throw new AppError('Der E-Mail-Versand ist nicht eingerichtet.', 503);
   const mail = await transport(smtp);
   try {
-    const result = await mail.sendMail({ from: smtp.from, ...message });
+    const { replyTo, ...rest } = message, answer = replyTarget(replyTo);
+    const result = await mail.sendMail({ from: smtp.from, ...rest, ...(answer ? { replyTo: answer } : {}) });
     if (!result.accepted?.length) throw new AppError('Der Mailserver hat die Nachricht abgewiesen.', 502);
   } finally { mail.close(); }
 }

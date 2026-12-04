@@ -22,6 +22,13 @@ const config: NextConfig = {
     '/api/mcp': ['./src/lib/presentation-studio/kit/**/*', './src/lib/presentation-studio/*.mjs', './src/lib/presentation-studio/brands/site/**/*', './src/assets/flyer-fonts/**/*'],
   },
   images: { remotePatterns: [{ protocol: 'https', hostname: '**.public.blob.vercel-storage.com' }], formats: ['image/avif', 'image/webp'] },
+  // The partner page was removed in December 2026. Old links (Instagram bio, bookmarks) land on the start page.
+  async redirects() {
+    return [
+      { source: '/partner', destination: '/', permanent: true },
+      { source: '/en/partners', destination: '/en', permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: '/:path*', headers: [

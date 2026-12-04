@@ -77,7 +77,8 @@
     "storeId": "store_0eMGk8is6BXQngJV"
   },
   "review": {
-    "indexing": false,
+    "indexing": true,
+    "indexingSince": "2026-12-04",
     "checkout": false,
     "sampleStorefront": true
   },

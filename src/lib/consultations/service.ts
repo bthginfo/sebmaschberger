@@ -80,17 +80,17 @@ async function notify(item:Appointment,secret:string,kind:'booked'|'changed'|'ca
       const hostHeading=kind==='booked'?'Ein neuer Termin wurde gebucht.':kind==='changed'?'Ein Termin wurde umgebucht.':'Ein Termin wurde abgesagt.';
       const guestBody=(english?'Hello ':'Hallo ')+item.name+',\n\n'+guestHeading+'\n'+appointmentText(item.slot,item.language)+' · '+item.slot.minutes+' min';
       const hostBody=hostHeading+'\n\n'+appointmentText(item.slot,'de')+' · '+item.slot.minutes+' Min.\n'+item.name+'\n'+item.email;
-      async function send(to:string,heading:string,body:string,actionLabel:string,actionUrl:string,language:'de'|'en'):Promise<AppointmentDelivery>{
+      async function send(to:string,heading:string,body:string,actionLabel:string,actionUrl:string,language:'de'|'en',replyTo?:string):Promise<AppointmentDelivery>{
         if(!to)return 'unconfigured';
         const subject=business.design.brandName+' · '+heading;
         try {
-          await sendReservationMail({to,subject,text:body+'\n\n'+actionUrl,html:brandedEmail({subject,heading,body,actionLabel,actionUrl,design:business.design,language})});
+          await sendReservationMail({to,subject,text:body+'\n\n'+actionUrl,html:brandedEmail({subject,heading,body,actionLabel,actionUrl,design:business.design,language}),replyTo});
           return 'sent';
         } catch { return 'failed'; }
       }
       const [guest,host]=await Promise.all([
         send(item.email,guestHeading,guestBody,english?'Manage your appointment':'Termin verwalten',guestLink,item.language),
-        send(settings.smtp.to,hostHeading,hostBody,'Termine im CMS öffnen',settings.siteUrl.replace(/\/$/u,'')+'/admin/termine','de'),
+        send(settings.smtp.to,hostHeading,hostBody,'Termine im CMS öffnen',settings.siteUrl.replace(/\/$/u,'')+'/admin/termine','de',item.email),
       ]);
       outcomes.guest=guest;
       outcomes.host=host;
