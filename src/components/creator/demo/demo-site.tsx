@@ -3,7 +3,8 @@ import {useEffect,useState} from 'react';
 import {isolateWebsiteMedia} from '@/lib/isolated-media';
 import type {WebsiteContent} from '@/lib/types';
 import {ContentLink,SiteInteractionContext} from '@/components/site/editable';
-import {CreatorPublicSiteView} from '@/components/creator/creator-public-site';
+// Like a public creator page: the creator entry and its stylesheets load beside the renderer, not as part of it.
+import {PublicSiteClient} from '@/components/site/public-site-client';
 import {demoStorageKey,readDemoState} from '@/lib/creator/demo-state';
 export function DemoCreatorSite({initialContent,pageSlug}:{initialContent:WebsiteContent;pageSlug:string}){
  const [content,setContent]=useState(()=>isolateWebsiteMedia(initialContent));
@@ -18,5 +19,5 @@ export function DemoCreatorSite({initialContent,pageSlug}:{initialContent:Websit
  },[initialContent,key]);
  useEffect(()=>{if(window.parent!==window)window.parent.postMessage({type:'ws:demo-location',key,path:location.pathname+location.search+location.hash},location.origin);},[key,pageSlug]);
  const page=content.pages.find(p=>p.slug===pageSlug);
- return page?<SiteInteractionContext.Provider value={{isolated:true,localMediaOnly:true}}><CreatorPublicSiteView page={page} site={content.config}/></SiteInteractionContext.Provider>:<main className="system-page"><div><h1>Diese Demo-Seite ist noch nicht verfügbar.</h1><p>Veröffentliche deinen lokalen Entwurf im Demo-CMS oder kehre zum Beispiel zurück.</p><ContentLink href={initialContent.config.modules?.creator?.demoBasePath}>Zur Beispielwebsite</ContentLink></div></main>;
+ return page?<SiteInteractionContext.Provider value={{isolated:true,localMediaOnly:true}}><PublicSiteClient page={page} site={content.config}/></SiteInteractionContext.Provider>:<main className="system-page"><div><h1>Diese Demo-Seite ist noch nicht verfügbar.</h1><p>Veröffentliche deinen lokalen Entwurf im Demo-CMS oder kehre zum Beispiel zurück.</p><ContentLink href={initialContent.config.modules?.creator?.demoBasePath}>Zur Beispielwebsite</ContentLink></div></main>;
 }

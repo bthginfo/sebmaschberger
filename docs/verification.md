@@ -226,3 +226,26 @@ Lighthouse 12 mobil (`--form-factor=mobile`, Chromium 1243 headless, simulierte 
 | Skripte übertragen | 218,2 kB, 13 Dateien | 194,1 kB, 13 Dateien |
 
 Rund 148 kB der Skripte sind React und der Client von Next.js. Sie bleiben, solange der Renderer der öffentlichen Seite (`SiteView`) eine Client-Komponente ist; eine Aufteilung in Server-Komponenten ist nicht Teil dieser Version. Nicht geändert: globale Stylesheets (Reihenfolge mit `project.css`), seltene Zweige im Abschnitts-Renderer, `sizes` für Porträt-Hero, eingebettete Hero-Varianten und Bilder im Fließtext. Nicht geprüft: Messung an einer Live-Domain und mit angewandter Drosselung, Vercel-Bildoptimierung, Blob-Bilder, Seiten mit Terminbuchung, Newsletter, Bildbühne oder Fotogeschichte im Browser (die Startinhalte enthalten sie nicht; abgedeckt durch `tests/public-bundle-boundaries.test.ts`).
+
+Prüfung für 1.58.8 am 5. Dezember 2026 (Starter-Update: Konflikte lesen und lösen; Creator-Einstieg vom Seiten-Renderer getrennt), lokale Produktions-Builds mit `.data`, SMTP aus: 1.58.6 auf Port 4586, 1.58.7 auf Port 4587, dieser Stand auf Port 4588, jeweils mit denselben Inhalten; dazu 1.58.7 und dieser Stand mit aktiviertem Creator-Modul auf den Ports 4597 und 4598:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Stylesheets je Seite, übertragen (Chromium, CDP) | siehe Tabelle unten; 1.58.8 gleicht 1.58.7 bis auf 0,01 kB |
+| Stylesheets im HTML des Servers / im DOM nach dem Laden | Startseite 2 / 2, `/kontakt` 3 / 3; mit Creator-Modul 6 / 6. Kein Stylesheet kommt erst nach der Hydration |
+| 9 öffentliche Seiten bei 390 und 1440 px, reduzierte Bewegung, Bildschirmfotos der ganzen Seite gegen 1.58.7 | 18 von 18 mit 0 abweichenden Pixeln; keine Konsolen- oder Netzwerkfehler |
+| Creator-Modul: `/`, `/videos`, `/demo/creator` bei 390 und 1440 px gegen 1.58.7 | 6 Stylesheets, 86,14 kB (vorher 86,15 kB); 8 von 8 Fotos pixelgleich. `/videos` bei 390 px wich im ersten Lauf ab (Ersatzschrift beim ersten Besuch), zwei Wiederholungen pixelgleich |
+| Versuchsaufbau: drei zusätzliche Stylesheets, importiert unter `site-view.tsx`, Creator-Modul nicht aktiv | vorher ein gemeinsamer Chunk mit den Stylesheets von Social, Shop und Commerce (122 kB entpackt); nachher eigener Chunk (78,7 kB), Social, Shop und Commerce getrennt (58,4 kB) und auf der Seite nicht geladen |
+| `experimental.cssChunking: 'graph'` | verworfen: fasst `contact-feedback.css` mit Stylesheets der Verwaltung zusammen oder teilt die Creator-Stylesheets in 12 bis 18 Anfragen |
+| CMS, „Startseite bearbeiten“ bei 1440 und 390 px | 39 bearbeitbare Textfelder und 3 Bildschaltflächen wie in 1.58.7; Tippen in die Überschrift kommt an; keine Konsolenfehler (nicht gespeichert) |
+| `scripts/apply-starter-release.mjs` im Klon einer Website mit eigenen Änderungen, 1.58.6 → 1.58.7 | 4 Konflikte; `--check`, `--diff`, `--diff <Datei>`, `--take`, `--continue` und `--abort` durchlaufen; Zeile zu `project/origin.json` nennt alten und neuen Stand |
+| dasselbe in einem Klon des Starters auf Stand 1.58.6 | 45 Dateien übernommen, 0 Konflikte, kein Hinweis auf fehlende Importe |
+| `npm run typecheck`, `npm test`, `npm run build` | bestanden |
+
+| Seite | 1.58.6 | 1.58.7 | 1.58.8 | ungenutzt (1.58.6 / 1.58.7 / 1.58.8, entpackt) |
+| --- | --- | --- | --- | --- |
+| Startseite | 5 Dateien, 37,76 kB | 2 Dateien, 33,57 kB | 2 Dateien, 33,58 kB | 151,1 kB von 170,8 / 145,3 von 165,3 / unverändert |
+| `/kontakt` | 5 Dateien, 37,76 kB | 3 Dateien, 34,71 kB | 3 Dateien, 34,71 kB | 152,9 kB von 170,8 / 148,3 von 166,4 / unverändert |
+| `/impressum` | 5 Dateien, 37,76 kB | 2 Dateien, 33,57 kB | 2 Dateien, 33,58 kB | 158,7 kB von 170,8 / 153,0 von 165,3 / unverändert |
+
+Der Starter selbst lädt seit 1.58.7 weniger CSS als in 1.58.6. Mehr wurde es nur in Websites, die unter `site-view.tsx` eigene Stylesheets importieren: `creator-public-site.tsx` importierte den Seiten-Renderer direkt nach den Creator-Stylesheets, Turbopack fasste die Nachbarn zu einem Chunk zusammen. Seit 1.58.8 bekommt der Creator-Einstieg den Renderer als Eigenschaft; `tests/public-bundle-boundaries.test.ts` hält das fest. Nicht geändert: globale Stylesheets für nachgeladene Teile (Blog-Liste, Personen und Themen, Lightbox, Bildabschnitte, Design-Rahmen; zusammen rund 13,6 kB übertragen) bleiben in `globals.css`, weil ein Verschieben ihre Reihenfolge gegenüber `project.css` und den Stilvorgaben ändert. Nicht geprüft: Messung an einer Live-Domain, ein Neuaufbau einer bestehenden Website mit dieser Version, Build mit webpack, Seiten mit Terminbuchung, Newsletter, Bildbühne oder Fotogeschichte im Browser, `--abort` bei Dateien mit CRLF-Zeilenenden.

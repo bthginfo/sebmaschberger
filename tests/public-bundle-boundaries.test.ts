@@ -5,6 +5,8 @@ import path from 'node:path';
 
 // Guards what every public page downloads: design and creator stylesheets load only where they are
 // used, and validation libraries stay out of the public JavaScript.
+// starter-defaults: Client-Einstiege mit zod, Ersatzschrift für Barlow Condensed und Cache-Kopfzeilen der Starter-Dateien; mit eigenen Einstiegen oder Schriften anpassen
+// starter-defaults-entries: @/lib/zod-csp
 const root = new URL('../', import.meta.url).pathname;
 const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
 const walk = (dir: string): string[] => readdirSync(path.join(root, dir)).flatMap(name => {
@@ -126,6 +128,17 @@ test('creator stylesheets reach only sites with the creator module', () => {
   assert.deepEqual(creatorCss, [], 'public pages without the creator module must not load creator CSS');
   assert(dynamicImports(read('src/components/site/public-site-client.tsx')).includes('@/components/creator/creator-public-site'));
   assert(staticImports(read('src/components/creator/creator-public-site.tsx')).includes('./creator-critical-styles'));
+});
+
+test('the creator entry is loaded on demand only and does not contain the page renderer', () => {
+  // Stylesheets that belong to two entries are merged with their neighbours. A stylesheet imported in or below
+  // site-view.tsx (a website's own section) sat right behind the creator styles while the creator entry imported the
+  // renderer, and every page of a website without the creator module then downloaded shop, social and commerce styles.
+  const creator = staticGraph('src/components/creator/creator-public-site.tsx');
+  assert(!creator.files.has('src/components/site/site-view.tsx'), 'creator-public-site.tsx gets the renderer as a prop (View)');
+  const sources = walk('src').filter(file => /\.(tsx?|mjs)$/.test(file));
+  const importers = sources.filter(file => staticImports(read(file)).some(specifier => resolve(file, specifier) === 'src/components/creator/creator-public-site.tsx'));
+  assert.deepEqual(importers, [], 'creator-public-site.tsx is loaded with import() only');
 });
 
 test('zod stays out of the public JavaScript', () => {
