@@ -74,6 +74,8 @@ export const adminModuleEnglish: Readonly<Record<string, string>> = {
   "Ausgewähltes Bild": "Selected image",
   "Bild ändern": "Change image",
   "Bildbeschreibung (Alternativtext)": "Image description (alt text)",
+  "Originaldatei ausliefern": "Deliver the original file",
+  "Für Bildschirmfotos und Grafiken mit feiner Schrift: Die Website lädt genau diese Datei und keine verkleinerte Fassung.": "For screenshots and graphics with fine text: the website loads exactly this file and no reduced version.",
   "Beschreiben Sie kurz, was zu sehen ist. Das hilft Menschen mit Sehbehinderung und Suchmaschinen.": "Briefly describe what the image shows. This helps people with visual impairments and search engines.",
   "Bildfokus": "Image focal point",
   "Bildunterschrift": "Caption",

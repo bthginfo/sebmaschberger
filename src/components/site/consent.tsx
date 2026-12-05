@@ -12,7 +12,8 @@ import { consentBanner, type ConsentScriptCategory, type PublicConsentScripts } 
 import { mountConsentScripts } from "@/lib/consent/runtime";
 import { safeHref, SiteInteractionContext } from "./editable";
 
-export const consentEvent = "hp:consent-settings";
+import { consentEvent } from "./consent-event";
+export { consentEvent };
 export { readConsent, consentChangedEvent };
 
 export type PublishedConsent = {

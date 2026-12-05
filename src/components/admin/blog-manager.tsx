@@ -12,6 +12,8 @@ import { defaultBlog } from "@/lib/site-config";
 import { normalizeSlug } from "@/lib/slug";
 import { createSection, sectionLibrary } from "@/lib/section-library";
 import { SiteView } from "@/components/site/site-view";
+// Editor versions of text, picture and link fields for the preview (registered on import, never part of the public page).
+import "@/components/site/editing";
 import type { DesignVariant } from "@/components/site/preview-switcher";
 import { ArrowDown, ArrowLeft, ArrowUp, Button, Check, Copy, EmptyState, EyeOff, Field, IconButton, Input, Layers3, Modal, Notice, Plus, SearchField, Select, Settings2, Textarea, Toggle, Trash2, clone, errorMessage, formatDate, newId } from "./admin-ui";
 import { ImageEditor } from "./media-manager";

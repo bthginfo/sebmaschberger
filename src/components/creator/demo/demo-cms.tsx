@@ -1,4 +1,5 @@
 "use client";
+import '@/lib/zod-csp';
 import '@/styles/admin.css';
 import '@/styles/canvas-editor.css';
 import '@/styles/admin-refinements.css';

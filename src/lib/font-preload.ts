@@ -4,13 +4,20 @@ import type { SiteConfig } from './types';
 
 /**
  * One preload per typeface a page really sets its text in. All faces are the files in public/cms-fonts; globals.css
- * and cms-typefaces.css name the same addresses, so a preloaded file is the one the stylesheet uses.
+ * and cms-typefaces.css name the same addresses (including ?v=), so a preloaded file is the one the stylesheet uses.
  *
  * The root layout preloads nothing: a website set in Manrope used to download DM Sans as well (37 kB at high
  * priority on every page) and found Manrope only after its stylesheets. The public page preloads the faces of its
  * design; CMS, members area and the other workspace pages keep DM Sans.
  */
-const fontFile = (typeface: CmsTypeface) => `/cms-fonts/${typeface}-latin-wght-normal.woff2`;
+/**
+ * Names the content of the font files in public/cms-fonts. Addresses with ?v= are cached for a year (immutable, see
+ * next.config.ts); the plain addresses of earlier versions keep working and stay cached for a day. Whoever replaces a
+ * font file sets the new value here and in the url()s of globals.css and cms-typefaces.css; the test in
+ * tests/public-loading.test.ts prints it.
+ */
+export const CMS_FONT_VERSION = 'a4566175';
+const fontFile = (typeface: CmsTypeface) => `/cms-fonts/${typeface}-latin-wght-normal.woff2?v=${CMS_FONT_VERSION}`;
 const known = (value: unknown): value is CmsTypeface => typeof value === 'string' && Object.hasOwn(CMS_TYPEFACES, value);
 
 /** The body and heading faces of a website's design, body first, without duplicates. */

@@ -137,6 +137,42 @@ test('zod stays out of the public JavaScript', () => {
   assert(!creator.packages.has('zod'), `creator pages import zod via ${[...creator.files].filter(file => staticImports(read(file)).includes('zod')).join(', ')}`);
 });
 
+test('visitors never download editor code, the whole icon set or parts their page does not show', () => {
+  const { files } = staticGraph('src/components/site/public-site-view.tsx');
+  const has = (file: string) => files.has(path.join('src', 'components', 'site', file));
+  // Text fields, the picture dialog with upload and media library, and the link chip live in editing-fields.tsx.
+  for (const file of ['editing.tsx', 'editing-fields.tsx', 'content-icon-full.tsx', 'content-icon-set.ts']) assert(!has(file), `${file} must not be a static dependency of the public page`);
+  // The consent dialog with the statistics client, the design chooser and section parts load on demand.
+  for (const file of ['consent.tsx', 'preview-switcher.tsx', 'contact-form.tsx', 'appointment-booking.tsx', 'blog-feed.tsx', 'visual-sections.tsx', 'topic-search.tsx', 'face-row.tsx', 'newsletter-signup.tsx', 'opening-status.tsx', 'variants/hero-compositions.tsx'])
+    assert(!has(file), `${file} must not be a static dependency of the public page`);
+  assert(![...files].some(file => file.endsWith('lib/analytics/client.ts')), 'the statistics client loads with the consent dialog');
+  const editable = read('src/components/site/editable.tsx');
+  assert(dynamicImports(editable).includes('./editing'), 'callers without the editing module still get it');
+  assert.doesNotMatch(code(editable), /<dialog|contentEditable|\/api\/admin|FormData/, 'editor markup belongs in editing-fields.tsx');
+  assert.match(read('src/components/site/editing-fields.tsx'), /registerSiteEditing\(\{ Text: EditableTextEditor, Image: EditableImageEditor, Link: ContentLinkEditor \}\);/);
+  // The CMS has the editor parts in its own bundle, so the preview renders them at once.
+  for (const editor of ['src/components/admin/page-editor.tsx', 'src/components/admin/blog-manager.tsx', 'src/components/admin/design-studio.tsx'])
+    assert(staticImports(read(editor)).includes('@/components/site/editing'), `${editor} imports the editing module`);
+  // Every part the public page loads on demand is registered there under the same name.
+  const registered = read('src/components/site/editing.tsx').match(/registerSectionParts\(\{([^}]+)\}\)/)![1].split(',').map(name => name.trim());
+  const parts = ['src/components/site/site-view.tsx', 'src/components/site/content-icon.tsx'].flatMap(file => [...read(file).matchAll(/sectionPart\("(\w+)", dynamic\(\(\) => import\(/g)].map(match => match[1]));
+  assert(parts.length >= 14);
+  assert.deepEqual([...parts].sort(), [...registered].sort());
+});
+
+test('client bundles keep zod off eval and ship only the German locale', () => {
+  // zod probes `new Function` on first use; a Content-Security-Policy without 'unsafe-eval' (also report-only) logs that.
+  assert.match(read('src/lib/zod-csp.ts'), /config\(\{jitless:true\}\)/);
+  // Client entry points that reach zod: imported by a server file or loaded on demand, outside another entry's bundle.
+  for (const entry of ['src/components/admin/admin-app.tsx', 'src/components/admin/agent-consent.tsx', 'src/components/assistant/assistant-showcase.tsx', 'src/components/creator/demo/demo-cms.tsx', 'src/components/site/newsletter-showcase.tsx', 'src/components/site/proposal-decision.tsx']) {
+    assert(staticGraph(entry).packages.has('zod'), `${entry} reaches zod`);
+    assert.equal(staticImports(read(entry))[0], '@/lib/zod-csp', `${entry} imports zod-csp first`);
+  }
+  const config = read('src/lib/zod-config.ts');
+  assert.match(config, /from 'zod\/v4\/locales\/de\.js'/);
+  assert.doesNotMatch(code(config), /z\.locales/, 'z.locales pulls every language into the browser');
+});
+
 test('Barlow Condensed is not preloaded and swaps in over a size-adjusted fallback', () => {
   const fonts = read('src/app/fonts.ts');
   const barlow = fonts.slice(fonts.indexOf('export const creatorDisplayFont'));

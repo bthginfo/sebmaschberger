@@ -1,7 +1,7 @@
 {
   "template": "https://github.com/bthginfo/website-starter",
-  "version": "1.58.2",
-  "sourceCommit": "b9cc0d056af0b33e3c6a601a61180fc561e12f75",
+  "version": "1.58.7",
+  "sourceCommit": "f8f0b457167eee95e2d7c360601607ed73a9c067",
   "generatedAt": "2026-11-22T09:56:42.672Z",
   "profile": "services"
 }

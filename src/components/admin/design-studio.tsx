@@ -10,6 +10,8 @@ import { checkPalette, dominantColors, fixPalette, paletteProposals, type Palett
 import { BUTTON_SHAPES, DENSITIES, FONT_PAIRINGS, IMAGE_STYLES, RADIUS_PRESETS, TYPE_SCALES, currentPairing, radiusPreset } from "@/lib/site-style";
 import { cmsTypeface } from "@/lib/cms-typefaces";
 import { SiteView } from "@/components/site/site-view";
+// Editor versions of text, picture and link fields for the preview (registered on import, never part of the public page).
+import "@/components/site/editing";
 import { useAdminLanguage } from "./admin-language";
 import { Button, Field, IconButton, Input, Notice, Select, Toggle } from "./admin-ui";
 import { ColorField } from "./color-field";

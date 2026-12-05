@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { EditableImage, EditableText } from "../src/components/site/editable";
+import "../src/components/site/editing-fields";
 import { OpeningStatus } from "../src/components/site/opening-status";
 import { derivedFrom } from "../src/components/site/derived";
 
@@ -49,7 +50,7 @@ test("canvas grips use the CMS colours, sit on the corner and show only where th
   assert.match(refinements, /\.ws-editable-section:not\(\.ws-section-selected\):not\(:hover\):not\(:focus-within\) \.cms-canvas-link\{visibility:hidden!important\}/);
   assert.match(refinements, /\.ws-image-editable--compact > \.ws-image-edit-button--compact\{/);
   assert.match(refinements, /\.ws-image-edit-button > svg\{[^}]*color:inherit!important;stroke:currentColor!important/);
-  assert.match(readFileSync("src/components/site/editable.tsx", "utf8"), /setCompact\(width > 0 && \(width < 170 \|\| height < 90\)\)/);
+  assert.match(readFileSync("src/components/site/editing-fields.tsx", "utf8"), /setCompact\(width > 0 && \(width < 170 \|\| height < 90\)\)/);
   const canvas = css("canvas-editor.css");
   assert.match(canvas, /\.ws-editable-section:not\(\.ws-section-selected\) :is\(\.ws-editable-text\[data-placeholder\]:not\(:focus\), \[data-content-link\]:has\(> \.ws-editable-text\[data-placeholder\]:not\(:focus\)\), \.ws-image-editable:has\(> \.ws-image-empty\)\) \{ display: none !important; \}/);
   // Editor-only stylesheets: never part of the public pages.

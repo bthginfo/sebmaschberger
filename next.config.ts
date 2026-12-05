@@ -3,6 +3,7 @@ import type { NextConfig } from 'next';
 // Files from /public keep their names across deployments, so only versioned names may be cached
 // for good: a "-v2" in the file or folder name (aperture-v1.mp4, atelier-v2/film.mp4) or a ?v= query.
 // Everything else can be replaced in place and is reused for a day, then refreshed in the background.
+// The typefaces in /cms-fonts are requested with ?v=<content version> (src/lib/font-preload.ts) and so cached for good.
 // Paths must end in a file extension, so CMS pages (slugs without dots) never match.
 const publicAssetDirs = 'assets|cms-fonts|media|placeholders|social-studio|workspace-app';
 const publicAsset = `/:dir(${publicAssetDirs})/:file(.+\\.\\w+)`;

@@ -1,4 +1,5 @@
 "use client";
+import '@/lib/zod-csp';
 
 import {useEffect,useId,useRef,useState,type CSSProperties} from 'react';
 import {ArrowUpRight,Check,FilePlus2,Lightbulb,MessageSquareText,RotateCcw,SquarePen,Undo2,Waypoints} from 'lucide-react';

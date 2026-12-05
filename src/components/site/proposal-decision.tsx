@@ -1,4 +1,5 @@
 "use client";
+import '@/lib/zod-csp';
 import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { proposalZone, type ProposalView } from '@/lib/proposals/model';

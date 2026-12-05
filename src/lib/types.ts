@@ -12,7 +12,8 @@ export type CreatorTool = typeof CREATOR_TOOLS[number];
 export type DesignVariant=1|2|3|4|5;
 export type SectionType = typeof SECTION_TYPES[number];
 export type ImagePosition = "0% 0%" | "50% 0%" | "100% 0%" | "0% 50%" | "50% 50%" | "100% 50%" | "0% 100%" | "50% 100%" | "100% 100%";
-export interface ImageValue { srcSet?:string;sizes?:string;width?:number;height?:number;src: string; alt: string; position: ImagePosition; caption?: string }
+/** `original`: the public page delivers this picture from its own file only, without narrower versions (src/lib/responsive-image.ts). */
+export interface ImageValue { srcSet?:string;sizes?:string;width?:number;height?:number;original?:boolean;src: string; alt: string; position: ImagePosition; caption?: string }
 export type CreatorHeroPreset = "gaming"|"beauty"|"fitness"|"food"|"travel"|"fashion"|"music"|"tech"|"lifestyle"|"art";
 export type CreatorPlatform = "instagram"|"tiktok"|"youtube"|"twitch"|"spotify"|"discord";
 export interface CommerceProduct { id:string;slug:string;title:string;description:string;titleEn?:string;descriptionEn?:string;sample?:boolean;kind:"physical"|"digital"|"service";groupId?:string;taxRuleId?:string;priceCents:number;image?:ImageValue;variants?:string[];stock?:number;active:boolean }

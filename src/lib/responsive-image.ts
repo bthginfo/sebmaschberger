@@ -4,6 +4,8 @@ import type { ImageValue } from './types';
  * Photos in the public page get a `srcset` from the image optimizer of Next.js (/_next/image), so a phone loads a
  * picture of its own width instead of the full upload. Only pictures without their own `srcSet` are touched, the `src`
  * stays the original file, and the CMS editor never sees these addresses (the public page adds them while rendering).
+ * A picture marked `original: true` is left alone, and a renderer can switch a slot off (`responsive={false}` on
+ * EditableImage).
  *
  * Widths are four of the optimizer's default `deviceSizes`; a site that changes `images.deviceSizes`, uses a custom
  * loader or sets `images.unoptimized` turns this off with WS_RESPONSIVE_IMAGES=0.
@@ -46,7 +48,8 @@ export function withResponsiveImages<T>(value: T, env: Record<string, string | u
     if (!node || typeof node !== 'object') return node;
     const record = node as Record<string, unknown>;
     if (isImage(record)) {
-      const srcSet = record.srcSet ? undefined : responsiveSrcSet(record.src, typeof record.width === 'number' ? record.width : undefined, env);
+      // `original` (CMS: "Originaldatei ausliefern") keeps a picture out: screenshots with fine text stay sharp.
+      const srcSet = record.srcSet || record.original === true ? undefined : responsiveSrcSet(record.src, typeof record.width === 'number' ? record.width : undefined, env);
       return srcSet ? { ...record, srcSet } : node;
     }
     let copy: Record<string, unknown> | undefined;
@@ -58,3 +61,18 @@ export function withResponsiveImages<T>(value: T, env: Record<string, string | u
   };
   return visit(value) as T;
 }
+
+// `sizes` for the picture slots of design 1 (src/components/site/site-view.tsx). Without `sizes` a browser assumes the
+// full screen width and a desktop loads the largest version for a third-width column. The values are upper bounds
+// with room for pictures cropped to their box (object-fit: cover); phones keep the full width as before.
+/** A slot across the content width (panorama hero, first gallery picture). */
+export const SIZES_WIDE = '(max-width: 600px) 100vw, (max-width: 1500px) 92vw, 1424px';
+/** A slot beside text (split section, statistics photo, further gallery pictures, timeline). */
+export const SIZES_HALF = '(max-width: 600px) 100vw, (max-width: 1500px) 55vw, 825px';
+/** A slot in a grid of `columns` equal columns (team, cards, columns); grids show two columns on tablets. */
+export function gridSizes(columns: number): string {
+  const share = Math.min(50, Math.round(130 / Math.max(1, Math.round(columns) || 1)));
+  return `(max-width: 600px) 100vw, (max-width: 1100px) 50vw, (max-width: 1500px) ${share}vw, ${Math.round(share * 15)}px`;
+}
+/** The slot's `sizes`, unless the picture brings its own (authored `sizes` beside an own `srcSet` stay in charge). */
+export const slotSizes = (image: Pick<ImageValue, 'sizes'> | undefined, sizes: string) => image?.sizes ? undefined : sizes;

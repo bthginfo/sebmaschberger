@@ -2,34 +2,10 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight, Check, PanelsTopLeft, X } from "lucide-react";
-
 import type { DesignVariant } from "@/lib/types";
-export type { DesignVariant } from "@/lib/types";
+// The active design is kept in ./design-variant.ts; this file is only the chooser of the review phase and loads on demand.
+export { useDesignVariant, type DesignVariant } from "./design-variant";
 const variantNames = ["Panorama", "Neue Perspektive", "Klare Haltung", "Schwarz auf Weiß", "Navy"];
-const storageKey = "ws-design-review-v1";
-const readVariant = (value: unknown): DesignVariant | null => value === "1" || value === 1 ? 1 : value === "2" || value === 2 ? 2 : value === "3" || value === 3 ? 3 : value === "4" || value === 4 ? 4 : value === "5" || value === 5 ? 5 : null;
-
-export function useDesignVariant(variant?: DesignVariant, editable = false, configuredVariant?: DesignVariant): [DesignVariant, (next: DesignVariant) => void] {
-  const defaultVariant = readVariant(configuredVariant) ?? readVariant(process.env.NEXT_PUBLIC_SITE_VARIANT) ?? 1;
-  const [active, setActive] = useState<DesignVariant>(variant ?? defaultVariant);
-  useEffect(() => {
-    if (variant) { setActive(variant); return; }
-    if (editable || process.env.NEXT_PUBLIC_DESIGN_REVIEW === "false") { setActive(defaultVariant); return; }
-    let persisted: string | null = null;
-    try { persisted = localStorage.getItem(storageKey); } catch { /* The URL works when local storage is unavailable. */ }
-    const fromUrl = readVariant(new URLSearchParams(window.location.search).get("design"));
-    const next = fromUrl ?? readVariant(persisted) ?? defaultVariant;
-    setActive(next);
-    if (fromUrl) { try { localStorage.setItem(storageKey, String(fromUrl)); } catch { /* Optional persistence. */ } }
-  }, [variant, editable, defaultVariant]);
-  function change(next: DesignVariant) {
-    setActive(next);
-    try { localStorage.setItem(storageKey, String(next)); } catch { /* Optional persistence. */ }
-    const url = new URL(window.location.href); url.searchParams.set("design", String(next));
-    window.history.replaceState(window.history.state, "", url);
-  }
-  return [active, change];
-}
 
 export function DesignReviewSwitcher({ variant, onChange }: { variant: DesignVariant; onChange: (next: DesignVariant) => void }) {
   const [open, setOpen] = useState(false);

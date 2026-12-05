@@ -1,4 +1,5 @@
 "use client";
+import '@/lib/zod-csp';
 
 import { AdminLanguageSwitch, useAdminLanguage } from "./admin-language";
 import { DEFAULT_ADMIN_LANGUAGE, parseAdminLanguage, type AdminMessage } from "@/lib/admin-i18n/locale";

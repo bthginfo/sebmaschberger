@@ -1,4 +1,5 @@
 "use client";
+import '@/lib/zod-csp';
 
 import {useEffect,useRef} from 'react';
 import {mountNewsletterShowcase} from '@/lib/workspace/newsletter-showcase';

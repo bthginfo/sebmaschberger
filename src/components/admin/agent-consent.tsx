@@ -1,4 +1,5 @@
 "use client";
+import '@/lib/zod-csp';
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { MCP_OAUTH_LIFETIMES, MCP_SCOPE_LABELS, type McpOAuthLifetime, type McpScope } from "@/lib/agents/model";

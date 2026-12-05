@@ -16,6 +16,8 @@ import { useEffect, useId, useRef, useMemo, useState, type ReactNode } from "rea
 import { Monitor, Smartphone, Tablet, Undo2, Redo2, History, Globe, FilePlus2, Settings2, ArrowLeft, Ellipsis, PanelLeft, Save, Download, Menu, Palette, Check, Maximize2, LayoutGrid } from "lucide-react";
 import { useSheetGesture } from "./sheet-gesture";
 import { SiteView } from "@/components/site/site-view";
+// Editor versions of text, picture and link fields for the preview (registered on import, never part of the public page).
+import "@/components/site/editing";
 import { RestaurantMenuManager } from "./restaurant-menu-manager";
 import type { MenuSelection } from "@/lib/restaurant-menu/model";
 import { createSection, sectionLibrary } from "@/lib/section-library";

@@ -196,3 +196,33 @@ Lighthouse 12 mobil (`--form-factor=mobile`, Chromium 1243 headless), Startseite
 | Übertragung vor dem LCP: Schriften / Bilder | 63 kB / 216 kB | 25 kB / 46 kB |
 
 Der simulierte LCP rechnet alles mit, was im ungedrosselten Messlauf vor dem ersten Bild fertig war. Lokal und auf den Live-Seiten sind das auch alle Skripte der Seite (218 kB übertragen, 13 Dateien); ohne sie läge der simulierte LCP dieser Seite bei 2,1 s. Schriften und Bilder erklären deshalb nur einen Teil. Nicht geändert: Skriptmenge der öffentlichen Seite, fünf render-blockierende Stylesheets (38 kB). Nicht geprüft: Messung an einer Live-Domain, Vercel-Bildoptimierung (lokal lief die Optimierung von `next start`), Blob-Bilder.
+
+Prüfung für 1.58.7 am 5. Dezember 2026 (weniger JavaScript auf öffentlichen Seiten, Bildbreiten, Starter-Update, Schrift-Cache), lokaler Produktions-Build auf Port 3188 mit `.data`, SMTP aus; Vergleichsstand 1.58.6 als eigener Build auf Port 3187 mit denselben Inhalten:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Startseite, Skripte bis zur Ruhe (Chromium, 390 px) | 13 Dateien, 194,1 kB übertragen (602 kB entpackt); vorher 13 Dateien, 218,2 kB (676 kB). Davon laden Einwilligung (7,8 kB) und Design-Umschalter (1,8 kB) erst nach der Hydration |
+| Startseite, Stylesheets | 2 Dateien, 33,6 kB; vorher 5 Dateien, 37,8 kB |
+| `/kontakt` (mit Formular) | 14 Skripte, 199,7 kB, 3 Stylesheets 34,7 kB; vorher 13 Skripte, 218,2 kB, 5 Stylesheets |
+| zod im Bündel der Startseite | weder vorher noch nachher enthalten (Quellzuordnung der Chunks); die CSP-Einstellung und die Sprachdatei betreffen Seiten mit Formularprüfung und das CMS |
+| 9 öffentliche Seiten bei 390 und 1440 px, Bildschirmfotos der ganzen Seite gegen 1.58.6 | 17 von 18 pixelgleich; Startseite 1440 px weicht in einem Foto ab (Drittelspalte lädt 828 statt 1920 Pixel, Platz 594 px). Keine Konsolen- oder Netzwerkfehler. HTML gleich bis auf React-IDs, Suspense-Marken und `sizes` |
+| Gewählte Bildbreiten Startseite: 390 px bei 3× / 1440 px bei 1× | 1200, 1200, 1200 (unverändert) / 1920, 828, 828 (vorher 1920, 828, 1920); keine Fassung schmaler als ihr Platz |
+| CMS, „Startseite bearbeiten“ bei 1440 und 390 px | 39 bearbeitbare Textfelder und 3 Bildschaltflächen wie in 1.58.6; Tippen in die Überschrift kommt an, Bilddialog öffnet; keine Konsolenfehler |
+| `npm run verify:local -- http://localhost:3188` | bestanden (Login, Herkunftsschutz, Entwurf, Konfliktschutz, Veröffentlichung/Cache, Kontaktpostfach, Export) |
+| `scripts/apply-starter-release.mjs` in einem Klon auf Stand 1.58.6 gegen diesen Starter, danach `--abort` | 1.58.6 → 1.58.7: 45 Dateien übernommen, 0 Konflikte, Skript und sein Test nicht kopiert, `tests/public-loading.test.ts` als Test mit Starter-Vorgaben genannt; Ergebnis gleicht 1.58.7 bis auf Paketversion und Werkzeug. `--abort` stellt den Stand davor wieder her (`git status` leer) |
+| `/cms-fonts/manrope-latin-wght-normal.woff2?v=a4566175` / ohne `?v=` | `public, max-age=31536000, immutable` / `public, max-age=86400, stale-while-revalidate=604800` |
+| `npm run typecheck`, `npm test` (786 Tests), `npm run build` | bestanden |
+
+Lighthouse 12 mobil (`--form-factor=mobile`, Chromium 1243 headless, simulierte Drosselung), Startseite wie bei 1.58.6 mit Foto als Titelbild, je 5 Läufe im Wechsel, Median:
+
+| Messung | 1.58.6 | 1.58.7 |
+| --- | --- | --- |
+| LCP | 3,23 s | 2,95 s |
+| FCP | 1,21 s | 0,91 s |
+| TBT | 86 ms | 74 ms |
+| Speed Index | 1,21 s | 1,00 s |
+| Time to Interactive | 3,51 s | 3,09 s |
+| Leistungswert | 93 | 94 |
+| Skripte übertragen | 218,2 kB, 13 Dateien | 194,1 kB, 13 Dateien |
+
+Rund 148 kB der Skripte sind React und der Client von Next.js. Sie bleiben, solange der Renderer der öffentlichen Seite (`SiteView`) eine Client-Komponente ist; eine Aufteilung in Server-Komponenten ist nicht Teil dieser Version. Nicht geändert: globale Stylesheets (Reihenfolge mit `project.css`), seltene Zweige im Abschnitts-Renderer, `sizes` für Porträt-Hero, eingebettete Hero-Varianten und Bilder im Fließtext. Nicht geprüft: Messung an einer Live-Domain und mit angewandter Drosselung, Vercel-Bildoptimierung, Blob-Bilder, Seiten mit Terminbuchung, Newsletter, Bildbühne oder Fotogeschichte im Browser (die Startinhalte enthalten sie nicht; abgedeckt durch `tests/public-bundle-boundaries.test.ts`).

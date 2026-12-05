@@ -8,6 +8,7 @@ import type { VariantSectionProps } from "./types";
 import { ContentIcon } from "../content-icon";
 import { useSectionHeadingLevel } from "../heading-level";
 import { textWithBreaks } from "../text-wrap";
+import { SIZES_WIDE, slotSizes } from "@/lib/responsive-image";
 
 function usePanoramaBindings({ section, onChange, editable }: VariantSectionProps) {
   const content = section.content;
@@ -26,12 +27,12 @@ export function PanoramaHero(props: VariantSectionProps) {
   const ownPortraits = (b.content.items ?? []).filter((item) => item.image);
   const portrait = b.content.items === undefined ? portraits.find((item) => item.image) : ownPortraits[0];
   return <div className={`ws-panorama-hero${portrait ? " ws-panorama-has-person" : ""}`}>
-    <div className="ws-panorama-frame" id={`${section.id}-fotografie`}><EditableImage image={b.content.image} editable={editable} onChange={(image) => b.update("image", image)} priority className="ws-panorama-image" /><div className="ws-panorama-image-shade" aria-hidden="true" /></div>
+    <div className="ws-panorama-frame" id={`${section.id}-fotografie`}><EditableImage image={b.content.image} editable={editable} onChange={(image) => b.update("image", image)} priority className="ws-panorama-image" sizes={slotSizes(b.content.image, SIZES_WIDE)} /><div className="ws-panorama-image-shade" aria-hidden="true" /></div>
     <div className="ws-panorama-title">{b.text("heading", "h1", "ws-panorama-heading")}<span className="ws-panorama-heading ws-panorama-heading-cut" aria-hidden="true">{editable ? b.content.heading : textWithBreaks(b.content.heading)}</span></div>
     {b.content.primaryLabel && <ContentLink href={b.content.primaryHref} editField="primaryHref" editable={editable} className="ws-panorama-mobile-appointment"><EditableText as="span" value={b.content.primaryLabel} editable={editable} onChange={value => b.update("primaryLabel", value)} /><ArrowUpRight size={21} /></ContentLink>}
     <div className="ws-panorama-side-note"><MapPin size={15} /><span>{site.city}</span>{b.content.caption && b.text("caption", "span")}</div>
     <div className="ws-panorama-intro">{b.content.subheading && b.text("subheading", "p", "ws-panorama-subheading")}{b.text("text", "p", "ws-panorama-copy")}{b.actions()}</div>
-    {portrait?.image && <div className="ws-panorama-person" data-item-id={portrait.id}><EditableImage image={portrait.image} editable={editable} className="ws-panorama-person-photo" onChange={(image) => {
+    {portrait?.image && <div className="ws-panorama-person" data-item-id={portrait.id}><EditableImage image={portrait.image} editable={editable} className="ws-panorama-person-photo" sizes={slotSizes(portrait.image, "(max-width: 860px) 60vw, 36vw")} onChange={(image) => {
       const index = (b.content.items ?? []).findIndex((item) => item.id === portrait.id);
       if (index >= 0) b.updateItem(index, "image", image);
       else b.update("items", [{ ...portrait, image }]);

@@ -15,38 +15,50 @@ import { useGalleryLightbox } from './gallery-lightbox';
 import { useContext, useEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from "react";
 import { ArrowDown, ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BriefcaseBusiness, ShoppingBag, Building2, CalendarDays, Check, ChevronDown, Clock3, FileText, HeartHandshake, House, Info, Mail, MapPin, Menu, Minus, Phone, Plus, ShieldCheck, UsersRound, X } from "lucide-react";
 import type { ContentItem, ImageValue, MediaAsset, PageContent, Section, SectionContent, SiteConfig, SiteLanguage } from "@/lib/types";
-import { NewsletterSignup } from "./newsletter-signup";
-import { AppointmentBooking } from "./appointment-booking";
-import { ContactForm } from "./contact-form";
-import { ConsentManager, consentEvent, ExternalMedia, type PublishedConsent } from "./consent";
+import type { PublishedConsent } from "./consent";
+import { consentEvent } from "./consent-event";
+import { ConsentLoader } from "./consent-loader";
+import { sectionPart } from "./section-parts";
 import { siteStyleAttributes } from "@/lib/site-style";
+import { gridSizes, SIZES_HALF, SIZES_WIDE, slotSizes } from "@/lib/responsive-image";
 import { ContentDisclosure, ContentLink, EditableImage, EditableText, safeHref, SiteInteractionContext, SiteMediaContext, teamEmailLabel } from "./editable";
 import { languageForSlug, localizedSite, type TranslationSlugs } from "@/lib/site-languages";
 import { footerConfig, copyrightText } from "@/lib/site-config";
 import { FooterLegalLinks, FooterNavigation } from "./footer-navigation";
 import { PanoramaHero, PanoramaServices } from "./variants/panorama";
-import { BlogFeed } from "./blog-feed";
-import { ContentIcon } from "./content-icon";
-import { OpeningStatus } from "./opening-status";
+import { ContentIcon, PageIconsContext, type PageIcons } from "./content-icon";
 import { derivedFrom } from "./derived";
 import { PageHeadingProvider, SectionHeadingProvider, useSectionHeadingLevel } from "./heading-level";
-import { DesignReviewSwitcher, useDesignVariant, type DesignVariant } from "./preview-switcher";
+import { useDesignVariant, type DesignVariant } from "./design-variant";
 import { liquidGlassSettings } from '@/lib/liquid-glass.mjs';
 import { paletteFor, readableText } from "@/lib/theme";
 import { useSmartHeader } from "./smart-header";
 import { installSiteMotion, sectionEntrance } from "./site-motion";
-import { HeroComposition } from "./variants/hero-compositions";
 import { clubTimelineItems, type PublicClubMatch } from "@/lib/club/fixtures";
 import { ProjectHeroArt } from "./project-hero-art";
-import { ProjectIndex, ProjectStage, SceneSequence, ScrollStory, WorkflowDemo } from "./visual-sections";
 import { projectBrand } from "@/lib/project-brand";
 // Sebastian Maschberger lists no phone number but offers a callback, so his contact form keeps the optional phone field.
 import { ColorModeSwitch } from "./color-mode-switch";
 import { ProjectFinder } from "./project-finder";
 import { CoachingComparison } from "./coaching-comparison";
-import { TopicSearch } from "./topic-search";
-import { FaceRow } from "./face-row";
 import { contactDetailsCopy, pagePeople, type FacePerson } from "@/lib/people-and-topics";
+// Parts only some pages show load with those pages (./section-parts.tsx); the CMS has them in its own bundle.
+const NewsletterSignup = sectionPart("NewsletterSignup", dynamic(() => import("./newsletter-signup").then(module => module.NewsletterSignup)));
+const AppointmentBooking = sectionPart("AppointmentBooking", dynamic(() => import("./appointment-booking").then(module => module.AppointmentBooking)));
+const ContactForm = sectionPart("ContactForm", dynamic(() => import("./contact-form").then(module => module.ContactForm)));
+const ExternalMedia = sectionPart("ExternalMedia", dynamic(() => import("./consent").then(module => module.ExternalMedia)));
+const BlogFeed = sectionPart("BlogFeed", dynamic(() => import("./blog-feed").then(module => module.BlogFeed)));
+const HeroComposition = sectionPart("HeroComposition", dynamic(() => import("./variants/hero-compositions").then(module => module.HeroComposition)));
+const ScrollStory = sectionPart("ScrollStory", dynamic(() => import("./visual-sections").then(module => module.ScrollStory)));
+const SceneSequence = sectionPart("SceneSequence", dynamic(() => import("./visual-sections").then(module => module.SceneSequence)));
+const WorkflowDemo = sectionPart("WorkflowDemo", dynamic(() => import("./visual-sections").then(module => module.WorkflowDemo)));
+const ProjectStage = sectionPart("ProjectStage", dynamic(() => import("./visual-sections").then(module => module.ProjectStage)));
+const ProjectIndex = sectionPart("ProjectIndex", dynamic(() => import("./visual-sections").then(module => module.ProjectIndex)));
+const TopicSearch = sectionPart("TopicSearch", dynamic(() => import("./topic-search").then(module => module.TopicSearch)));
+const OpeningStatus = sectionPart("OpeningStatus", dynamic(() => import("./opening-status").then(module => module.OpeningStatus)));
+const FaceRow = sectionPart("FaceRow", dynamic(() => import("./face-row").then(module => module.FaceRow)));
+// The design chooser of the review phase (NEXT_PUBLIC_DESIGN_REVIEW) is no part of a launched website.
+const DesignReviewSwitcher = dynamic(() => import("./preview-switcher").then(module => module.DesignReviewSwitcher));
 const AssistantShowcase=dynamic(()=>import("@/components/assistant/assistant-showcase").then(module=>module.AssistantShowcase));
 // The newsletter demo builds a sample analytics report (zod-validated); only its section loads it.
 const NewsletterShowcase=dynamic(()=>import("./newsletter-showcase").then(module=>module.NewsletterShowcase));
@@ -90,9 +102,14 @@ export interface SiteViewProps {
   onEditMenu?: (selection: MenuSelection) => void;
   /** People of face rows, keyed by section id, from the pages the rows link to (src/lib/people-and-topics.ts). */
   people?: Record<string, FacePerson[]>;
+  /** Published pages only: the drawings of the icons the page names (src/lib/page-icons.ts). */
+  icons?: PageIcons;
 }
 
-export function SiteView(props:SiteViewProps){return !props.site.modules?.creator?.enabled&&props.site.modules?.commerce?<CreatorCartProvider site={props.site}><SiteViewBody {...props}/></CreatorCartProvider>:<SiteViewBody {...props}/>;}
+export function SiteView(props:SiteViewProps){
+  const body=!props.site.modules?.creator?.enabled&&props.site.modules?.commerce?<CreatorCartProvider site={props.site}><SiteViewBody {...props}/></CreatorCartProvider>:<SiteViewBody {...props}/>;
+  return props.icons&&!props.editable?<PageIconsContext.Provider value={props.icons}>{body}</PageIconsContext.Provider>:body;
+}
 function SiteViewBody({ cartHref, consent, creatorComponents, page: authoredPage, site: baseSite, translations, editable = false, selectedSectionId, readOnlySectionIds, onSectionSelect, onSectionChange: updateAuthoredSection, onEditMenu, variant, media, people }: SiteViewProps) {
   const { t: adminText } = useAdminLanguage();
   const language = languageForSlug(authoredPage.slug);
@@ -181,7 +198,7 @@ function SiteViewBody({ cartHref, consent, creatorComponents, page: authoredPage
           aria-current={language === code ? "page" : undefined} aria-label={`${code.toUpperCase()}, ${code === "en" ? "English" : "Deutsch"}`}>{code.toUpperCase()}</a>)}
       </nav>
     : null;
-  if(site.modules?.creator?.enabled)return <SiteMediaContext.Provider value={media}><PageHeadingProvider firstSectionId={firstHeadingId} readOnlySectionIds={readOnlySectionIds}><div ref={rootRef} className={`ws-site creator-site${editable?' ws-site-editable':''}`} lang={language} data-cms-style-scope={appearanceId} style={siteStyle} {...styleChoices.data}>{appearance && <style>{appearance}</style>}{languageLinks}<CreatorLayout {...variantProps}/>{!editable&&<ConsentManager site={baseSite} language={language} published={consent} />}</div></PageHeadingProvider></SiteMediaContext.Provider>;
+  if(site.modules?.creator?.enabled)return <SiteMediaContext.Provider value={media}><PageHeadingProvider firstSectionId={firstHeadingId} readOnlySectionIds={readOnlySectionIds}><div ref={rootRef} className={`ws-site creator-site${editable?' ws-site-editable':''}`} lang={language} data-cms-style-scope={appearanceId} style={siteStyle} {...styleChoices.data}>{appearance && <style>{appearance}</style>}{languageLinks}<CreatorLayout {...variantProps}/>{!editable&&<ConsentLoader site={baseSite} language={language} published={consent} />}</div></PageHeadingProvider></SiteMediaContext.Provider>;
   return <SiteMediaContext.Provider value={media}><PageHeadingProvider firstSectionId={firstHeadingId} readOnlySectionIds={readOnlySectionIds}><div ref={rootRef} className={`ws-site ws-design-${activeVariant}${editable ? " ws-site-editable" : ""}`} lang={language} data-site-aesthetic={activeVariant === 1 && site.theme.aesthetic !== "standard" ? site.theme.aesthetic : undefined} data-glass-motion={glass ? glassSettings.enabled ? "on" : "off" : undefined} data-glass-feedback={glass ? String(glassSettings.enabled && glassSettings.feedback && !editable) : undefined} data-project={projectBrand} data-brand-scheme={readableText(palette.background) === "#ffffff" ? "dark" : "light"} data-page-key={page.translationKey} data-design-version={activeVariant} data-presentation={activeVariant === 1 ? site.theme.presentation : undefined} data-cms-style-scope={appearanceId} style={siteStyle} {...styleChoices.data}>{appearance && <style>{appearance}</style>}
     {activeVariant === 1 && (Boolean(site.theme.aesthetic && site.theme.aesthetic !== "standard") || Boolean(site.theme.presentation)) && <AestheticStyles />}
     {glass && <LiquidGlassLayer settings={glassSettings} editable={editable} language={language} />}
@@ -195,7 +212,7 @@ function SiteViewBody({ cartHref, consent, creatorComponents, page: authoredPage
     </Main>
     <SiteFooter site={site} editable={editable} language={language} />
     </>}
-    {!editable && <ConsentManager site={baseSite} language={language} published={consent} />}
+    {!editable && <ConsentLoader site={baseSite} language={language} published={consent} />}
     {!editable && process.env.NEXT_PUBLIC_SHOW_LAYOUT_EXPLORER === "1" && <DesignReviewSwitcher variant={activeVariant} onChange={changeVariant} />}
   </div></PageHeadingProvider></SiteMediaContext.Provider>;
 }
@@ -269,8 +286,9 @@ export function SectionRenderer({ section, pageSections = [], site, language = "
   const text = (key: "heading" | "subheading" | "text" | "quote" | "attribution" | "caption", as: "h1" | "h2" | "h3" | "p" | "div" | "span" | "blockquote" = "p", className = "") => <EditableText as={key === "heading" ? headingLevel : as} value={c[key]} editable={editable} className={className} onChange={(value) => update(key, value)} label={`${key === "heading" ? "Überschrift" : "Text"} bearbeiten`} />;
   const heading = (className = "ws-section-heading") => text("heading", section.type === "hero" ? "h1" : "h2", className);
   const itemText = (item: ContentItem, index: number, key: "title" | "text" | "label" | "meta", as: "h3" | "p" | "span" = "p", className = "") => <EditableText as={as} value={item[key]} editable={editable} onChange={(value) => updateItem(index, key, value)} className={className} />;
-  const image = (className = "", priority = false) => <EditableImage image={c.image} editable={editable} onChange={(value) => update("image", value)} className={className} priority={priority} />;
-  const itemImage = (item: ContentItem, index: number, className = "") => <EditableImage image={item.image} editable={editable} onChange={(value) => updateItem(index, "image", value)} className={className} />;
+  const image = (className = "", priority = false, sizes?: string) => <EditableImage image={c.image} editable={editable} onChange={(value) => update("image", value)} className={className} priority={priority} sizes={sizes && slotSizes(c.image, sizes)} />;
+  // Item pictures sit in the grid of the section (team, cards, columns) unless a slot names its own width.
+  const itemImage = (item: ContentItem, index: number, className = "", sizes = gridSizes(collectionColumns(d.columns, c.items?.length ?? 0))) => <EditableImage image={item.image} editable={editable} onChange={(value) => updateItem(index, "image", value)} className={className} sizes={slotSizes(item.image, sizes)} />;
   const actions = (className = "") => c.primaryLabel || c.secondaryLabel || editable ? <div className={`ws-actions ${className}`}>
     {(c.primaryLabel || editable) && <ContentLink href={c.primaryHref} editField="primaryHref" editable={editable} className="ws-button ws-button-primary"><EditableText as="span" value={c.primaryLabel} editable={editable} onChange={(value) => update("primaryLabel", value)} /><ArrowUpRight size={20} /></ContentLink>}
     {c.secondaryLabel && <ContentLink href={c.secondaryHref} editField="secondaryHref" editable={editable} className="ws-text-button"><EditableText as="span" value={c.secondaryLabel} editable={editable} onChange={(value) => update("secondaryLabel", value)} /><ArrowRight size={18} /></ContentLink>}
@@ -459,7 +477,7 @@ export function SectionRenderer({ section, pageSections = [], site, language = "
       {item.tags?.length ? <div className="ws-person-tags">{item.tags.map((tag, i) => <EditableText as="span" value={tag} editable={editable} key={i} onChange={(value) => updateItem(index, "tags", item.tags!.map((entry, n) => n === i ? value : entry))} />)}</div> : null}
       {(item.email || item.phone) && <div className="ws-person-contact">{item.email && <ContentLink href={`mailto:${item.email}`} editable={editable} label={teamEmailLabel(item)}><Mail size={17} /><span>{item.label === "Sekretariat" ? "Sekretariat: " : ""}{item.email}</span></ContentLink>}{item.phone && <ContentLink href={`tel:${item.phone.replace(/[^+\d]/g, "")}`} editable={editable}><Phone size={16} />{item.phone}</ContentLink>}</div>}
     </article>)}</div>{actions("ws-section-bottom-actions")}</>; break;
-    case "split": body = <div className={`ws-split-layout ws-image-${d.imageSide}`}>{image("ws-split-image")}<div className="ws-split-copy">{heading()}{c.subheading && text("subheading", "p", "ws-section-subheading")}{text("text", "p", "ws-split-text")}{items.length > 0 && <ul className="ws-split-facts">{items.map((item, index) => <li key={item.id} data-item-id={item.id}><ContentIcon name={item.icon} editable={editable} itemId={item.id} sectionId={section.id} /><div>{itemText(item, index, "title", "h3")}{itemText(item, index, "text")}</div></li>)}</ul>}{actions()}</div></div>; break;
+    case "split": body = <div className={`ws-split-layout ws-image-${d.imageSide}`}>{image("ws-split-image", false, SIZES_HALF)}<div className="ws-split-copy">{heading()}{c.subheading && text("subheading", "p", "ws-section-subheading")}{text("text", "p", "ws-split-text")}{items.length > 0 && <ul className="ws-split-facts">{items.map((item, index) => <li key={item.id} data-item-id={item.id}><ContentIcon name={item.icon} editable={editable} itemId={item.id} sectionId={section.id} /><div>{itemText(item, index, "title", "h3")}{itemText(item, index, "text")}</div></li>)}</ul>}{actions()}</div></div>; break;
     case "contact": body = <>{intro("ws-contact-intro")}{site.modules?.consultations?.enabled&&
       (editable?<p>{adminText("Freie Termine erscheinen hier aus dem CMS.")}</p>:<AppointmentBooking language={language}/>)}<div className={site.phone || site.email || site.address ? "ws-contact-layout" : "ws-contact-layout seb-contact-single"}>{(site.phone || site.email || site.address) && <div className="ws-contact-info" {...derivedFrom(editable, "Telefon, E-Mail, Anschrift und Öffnungszeiten kommen aus den Einstellungen.", { settings: "contact" })}>
       {site.phone && <ContentLink href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} editable={editable} className="ws-contact-phone"><Phone size={23} /><span>{site.phone}</span><ArrowUpRight size={22} /></ContentLink>}
@@ -473,20 +491,20 @@ export function SectionRenderer({ section, pageSections = [], site, language = "
     case "stats": {
       // With a picture (1.55) the numbers form a bento beside a photo tile; without one the markup stays as before.
       const numbers = <dl className="ws-stats">{items.map((item, index) => <div key={item.id} data-item-id={item.id}><dt>{itemText(item, index, "text", "span")}</dt><dd>{itemText(item, index, "title", "span")}</dd>{(item.meta || editable) && <dd className="ws-stats-note">{itemText(item, index, "meta", "span")}</dd>}</div>)}</dl>;
-      body = <>{intro()}{c.image?.src ? <div className="ws-stats-bento">{image("ws-stats-photo")}{numbers}</div> : numbers}</>; break;
+      body = <>{intro()}{c.image?.src ? <div className="ws-stats-bento">{image("ws-stats-photo", false, SIZES_HALF)}{numbers}</div> : numbers}</>; break;
     }
-    case "gallery": body = <>{intro()}<div className="ws-gallery">{(c.images ?? []).map((entry, index) => <EditableImage key={index} image={entry} editable={editable} className="ws-gallery-image" caption onOpen={button => gallery.openImage(index, button)} onChange={(value) => update("images", c.images!.map((current, i) => index === i ? value : current))} />)}</div>{actions()}{!editable && gallery.lightbox}</>; break;
+    case "gallery": body = <>{intro()}<div className="ws-gallery">{(c.images ?? []).map((entry, index) => <EditableImage key={index} image={entry} editable={editable} className="ws-gallery-image" sizes={slotSizes(entry, index === 0 ? SIZES_WIDE : SIZES_HALF)} caption onOpen={button => gallery.openImage(index, button)} onChange={(value) => update("images", c.images!.map((current, i) => index === i ? value : current))} />)}</div>{actions()}{!editable && gallery.lightbox}</>; break;
     case "richtext": body = <div className="ws-richtext"><header className="ws-richtext-header">{heading()}{c.subheading && text("subheading", "p", "ws-section-subheading")}{c.image && image("ws-richtext-image")}{actions()}</header><div className="ws-richtext-reading">{text("text", "div", "ws-richtext-body")}{items.map((item, index) => <article key={item.id} data-item-id={item.id} className="ws-richtext-block">{itemText(item, index, "title", "h3")}{itemText(item, index, "text", "p")}{details(item, index)}{item.href && <ContentLink href={item.href} editField="href" editItemId={item.id} editable={editable} className="ws-inline-link">{item.label || item.href}<ArrowUpRight size={16} /></ContentLink>}</article>)}</div></div>; break;
     case "cta": body = <div className="ws-cta-layout"><div>{heading("ws-cta-heading")}{text("text", "p", "ws-cta-text")}</div>{actions("ws-cta-actions")}</div>; break;
     case "affiliate-links": case "cards": body = <>{intro()}<div className="ws-editorial-cards">{items.map((item, index) => <article key={item.id} data-item-id={item.id} className="ws-editorial-card">{section.type === "affiliate-links" && partnerMarker(item) && <p className="seb-sponsor-label">{partnerMarker(item)}</p>}{item.image ? itemImage(item, index) : <span className="ws-editorial-card-icon"><ContentIcon name={item.icon} size={29} editable={editable} itemId={item.id} sectionId={section.id} /></span>}{itemText(item, index, "meta", "span", "ws-card-meta")}{itemText(item, index, "title", "h3")}{itemText(item, index, "text")}{details(item, index)}{item.href && <ContentLink href={item.href} editField="href" editItemId={item.id} editable={editable} className="ws-inline-link" sponsored={section.type === "affiliate-links" && item.tags?.some(tag => tag === "affiliate" || tag === "partner-code")} target={section.type === "affiliate-links" ? "_blank" : undefined}>{item.label || (language === "en" ? "Read more" : "Weiterlesen")}<ArrowUpRight size={18} /></ContentLink>}</article>)}</div>{actions()}</>; break;
     case "list": body = <>{intro()}<ul className="ws-content-list">{items.map((item, index) => <li key={item.id} data-item-id={item.id}><span className="ws-list-check"><ContentIcon name={item.icon || "check"} size={21} editable={editable} itemId={item.id} sectionId={section.id} /></span><div>{itemText(item, index, "title", "h3")}{itemText(item, index, "text")}{details(item, index)}</div>{item.href && <ContentLink href={item.href} editField="href" editItemId={item.id} editable={editable} label={item.label || `${item.title} öffnen`} className="ws-list-arrow"><ArrowUpRight size={24} /></ContentLink>}</li>)}</ul>{actions()}</>; break;
     case "downloads": body = <>{intro()}<div className="ws-downloads">{items.map((item, index) => <article key={item.id} data-item-id={item.id}><span className="ws-download-file"><FileText size={28} /></span><div>{itemText(item, index, "title", "h3")}{itemText(item, index, "text")}{itemText(item, index, "meta", "span", "ws-download-meta")}</div><ContentLink href={item.href} editField="href" editItemId={item.id} editable={editable} className="ws-download-button" label={`${item.label || "Herunterladen"} – ${item.title}`} download><ArrowDownToLine size={22} /><span>{item.label || "Herunterladen"}</span></ContentLink></article>)}</div></>; break;
-    case "quote": body = <figure className="ws-quote">{c.image && image("ws-quote-portrait")}<div>{c.heading && heading("ws-quote-heading")}{text("quote", "blockquote", "ws-quote-text")}<figcaption>{text("attribution", "span", "ws-quote-attribution")}{c.text && text("text", "span", "ws-quote-caption")}</figcaption></div></figure>; break;
-    case "logos": body = <>{intro()}<div className="ws-logos">{(c.images ?? []).map((entry, index) => <EditableImage key={`image-${index}`} image={entry} editable={editable} className="ws-logo-image" onChange={(value) => update("images", c.images!.map((current, i) => index === i ? value : current))} />)}{items.map((item, index) => <div key={item.id} data-item-id={item.id}>{item.image ? itemImage(item, index, "ws-logo-image") : itemText(item, index, "title", "h3")}{item.image && itemText(item, index, "title", "p")}{itemText(item, index, "text", "p")}{item.href && <ContentLink href={item.href} editField="href" editItemId={item.id} editable={editable} label={`${item.label || "Zur Website"} – ${item.title}`} className="ws-inline-link">{item.label || "Zur Website"}<ArrowUpRight size={15} /></ContentLink>}</div>)}</div></>; break;
+    case "quote": body = <figure className="ws-quote">{c.image && image("ws-quote-portrait", false, "(max-width: 600px) 60vw, 36vw")}<div>{c.heading && heading("ws-quote-heading")}{text("quote", "blockquote", "ws-quote-text")}<figcaption>{text("attribution", "span", "ws-quote-attribution")}{c.text && text("text", "span", "ws-quote-caption")}</figcaption></div></figure>; break;
+    case "logos": body = <>{intro()}<div className="ws-logos">{(c.images ?? []).map((entry, index) => <EditableImage key={`image-${index}`} image={entry} editable={editable} className="ws-logo-image" sizes={slotSizes(entry, "(max-width: 600px) 50vw, 300px")} onChange={(value) => update("images", c.images!.map((current, i) => index === i ? value : current))} />)}{items.map((item, index) => <div key={item.id} data-item-id={item.id}>{item.image ? itemImage(item, index, "ws-logo-image", "(max-width: 600px) 50vw, 300px") : itemText(item, index, "title", "h3")}{item.image && itemText(item, index, "title", "p")}{itemText(item, index, "text", "p")}{item.href && <ContentLink href={item.href} editField="href" editItemId={item.id} editable={editable} label={`${item.label || "Zur Website"} – ${item.title}`} className="ws-inline-link">{item.label || "Zur Website"}<ArrowUpRight size={15} /></ContentLink>}</div>)}</div></>; break;
     case "video": body = <>{intro()}<ExternalMedia kind="video" url={c.videoUrl} title={c.heading} editable={editable} language={language} poster={c.image?.src ? image("seb-video-poster") : undefined} />{text("caption", "p", "ws-media-caption")}</>; break;
     case "map": body = <div className="ws-map-layout"><div>{heading()}{text("text", "p", "ws-section-text")}<address className="ws-map-address" {...derivedFrom(editable, "Die Anschrift kommt aus den Einstellungen.", { settings: "contact" })}>{site.address}<br />{site.postalCode} {site.city}</address>{actions()}</div><ExternalMedia kind="map" address={c.mapAddress || `${site.legalName}, ${site.address}, ${site.postalCode} ${site.city}`} url={c.videoUrl} title={c.heading} editable={editable} /></div>; break;
     case "divider": body = <div className="ws-divider">{c.heading && heading("ws-divider-heading")}<hr />{text("text", "p")}</div>; break;
-    case "timeline": body = <>{intro()}<ol className="ws-timeline">{items.map((item, index) => <li key={item.id} data-item-id={item.id}><div className="ws-timeline-date">{itemText(item, index, item.meta ? "meta" : "title", "span")}</div><span className="ws-timeline-dot" aria-hidden="true" /><div className="ws-timeline-content">{item.meta && itemText(item, index, "title", "h3")}{itemText(item, index, "text")}{(item.image || editable) && itemImage(item, index, "ws-timeline-image")}{details(item, index)}</div></li>)}</ol>{actions("ws-section-bottom-actions")}</>; break;
+    case "timeline": body = <>{intro()}<ol className="ws-timeline">{items.map((item, index) => <li key={item.id} data-item-id={item.id}><div className="ws-timeline-date">{itemText(item, index, item.meta ? "meta" : "title", "span")}</div><span className="ws-timeline-dot" aria-hidden="true" /><div className="ws-timeline-content">{item.meta && itemText(item, index, "title", "h3")}{itemText(item, index, "text")}{(item.image || editable) && itemImage(item, index, "ws-timeline-image", SIZES_HALF)}{details(item, index)}</div></li>)}</ol>{actions("ws-section-bottom-actions")}</>; break;
     case "announcement": body = <div className="ws-announcement">
       <span className="ws-announcement-icon" aria-hidden="true"><CalendarDays size={22} strokeWidth={1.6} /></span>
       <div className="ws-announcement-copy">{c.subheading && text("subheading", "p", "ws-announcement-period")}{heading("ws-announcement-heading")}{c.text && text("text", "p", "ws-announcement-text")}</div>
