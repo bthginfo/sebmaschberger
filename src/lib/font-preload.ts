@@ -1,0 +1,34 @@
+import { preload } from 'react-dom';
+import { CMS_TYPEFACES, type CmsTypeface } from './cms-typefaces';
+import type { SiteConfig } from './types';
+
+/**
+ * One preload per typeface a page really sets its text in. All faces are the files in public/cms-fonts; globals.css
+ * and cms-typefaces.css name the same addresses, so a preloaded file is the one the stylesheet uses.
+ *
+ * The root layout preloads nothing: a website set in Manrope used to download DM Sans as well (37 kB at high
+ * priority on every page) and found Manrope only after its stylesheets. The public page preloads the faces of its
+ * design; CMS, members area and the other workspace pages keep DM Sans.
+ */
+const fontFile = (typeface: CmsTypeface) => `/cms-fonts/${typeface}-latin-wght-normal.woff2`;
+const known = (value: unknown): value is CmsTypeface => typeof value === 'string' && Object.hasOwn(CMS_TYPEFACES, value);
+
+/** The body and heading faces of a website's design, body first, without duplicates. */
+export function siteFontFiles(theme: Pick<SiteConfig['theme'], 'font' | 'bodyFont' | 'headingFont'>): string[] {
+  const base: CmsTypeface = theme.font === 'manrope' ? 'manrope' : 'dm-sans';
+  const body = known(theme.bodyFont) ? theme.bodyFont : base;
+  // Without a chosen pairing, headings are set in Manrope unless the design is DM Sans throughout (site-view.tsx).
+  const heading = known(theme.headingFont) ? theme.headingFont : theme.font === 'dm-sans' ? body : 'manrope';
+  return [...new Set([body, heading])].map(fontFile);
+}
+
+const preloadFont = (href: string) => preload(href, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
+
+export function preloadSiteFonts(config: Pick<SiteConfig, 'theme'>) {
+  for (const href of siteFontFiles(config.theme)) preloadFont(href);
+}
+
+/** CMS, members area, Coach Studio, shared presentations, checkout and appointment pages: DM Sans, as before. */
+export function preloadWorkspaceFont() {
+  preloadFont(fontFile('dm-sans'));
+}

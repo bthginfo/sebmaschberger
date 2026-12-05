@@ -6,6 +6,7 @@ import {publishedContent} from '@/lib/content';
 import {staffLogin} from '@/lib/team/model';
 import {brandCandidates, cmsAccentVariables, deriveCmsAccent} from '@/lib/cms-accent';
 import {consentReturnPath} from '@/lib/agents/oauth';
+import {databaseReadOnly} from '@/lib/db';
 
 export function generateMetadata() {
   return adminMetadata('/admin/login');
@@ -20,5 +21,5 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const siteName = config?.name;
   const accentStyle = cmsAccentVariables(deriveCmsAccent(config ? brandCandidates(config.theme, config.designVariant ?? 1) : []));
   const login = staffLogin.safeParse(query.konto);
-  return <AdminLogin siteName={siteName} accentStyle={accentStyle} teamLogin={login.success ? login.data : undefined} returnTo={returnTo} />;
+  return <AdminLogin siteName={siteName} accentStyle={accentStyle} teamLogin={login.success ? login.data : undefined} returnTo={returnTo} unavailable={databaseReadOnly()} />;
 }

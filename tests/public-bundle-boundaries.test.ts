@@ -137,7 +137,7 @@ test('zod stays out of the public JavaScript', () => {
   assert(!creator.packages.has('zod'), `creator pages import zod via ${[...creator.files].filter(file => staticImports(read(file)).includes('zod')).join(', ')}`);
 });
 
-test('only the default design’s body face is preloaded; Barlow Condensed swaps in over a size-adjusted fallback', () => {
+test('Barlow Condensed is not preloaded and swaps in over a size-adjusted fallback', () => {
   const fonts = read('src/app/fonts.ts');
   const barlow = fonts.slice(fonts.indexOf('export const creatorDisplayFont'));
   assert.match(barlow, /preload:false/);

@@ -170,3 +170,29 @@ Prüfung für 1.58.5 am 4. Dezember 2026 (Grenzen des KI-Zugangs nach der Sicher
 | `presentation_create` aus einer Gliederung | angelegt; Eingabe zählt gegen das Tageskontingent (`mcp-write-kb`) |
 | Passwort der Inhaberin geändert | Antwort `agentKeysEnded: 2`; der Schlüssel antwortet danach mit 401; Schalter bleibt an, beide Schlüssel widerrufen im Verlauf |
 | `npm run typecheck`, `npm test` (764 Tests), `npm run build` | bestanden |
+
+Prüfung für 1.58.6 am 5. Dezember 2026 (Starter-Versionen übernehmen, Vorschau ohne Datenbank, Ladezeit auf Telefonen), lokaler Produktions-Build auf Port 3186 mit `.data`, SMTP aus:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `scripts/apply-starter-release.mjs` in einem Klon auf Stand 1.58.3 gegen diesen Starter | 1.58.3 → 1.58.5: 19 Dateien übernommen, `package.json`/`package-lock.json` ohne Änderung (nur Version), 0 Konflikte; Ergebnis gleicht 1.58.5 bis auf die Paketversion |
+| Build mit `VERCEL=1 VERCEL_ENV=preview` ohne `DATABASE_URL` | bestanden, alle Seiten vorgerendert; kein `.data` angelegt |
+| Derselbe Build gestartet: `/`, `/leistungen`, `/kontakt`, `/sitemap.xml` | 200 mit den Startinhalten |
+| `/admin` → `/admin/login`; `POST /api/admin/login`; `GET /api/admin/bootstrap` | Hinweis statt Formular; 503 mit der Vorschau-Meldung; 401 |
+| Production ohne Datenbank (`VERCEL_ENV=production`, Test in eigenem Prozess) | weiter 503 „Für die veröffentlichte Website ist DATABASE_URL erforderlich.“ |
+| Kopf der Startseite (Gestaltung in Manrope) | ein Font-Preload (`/cms-fonts/manrope-latin-wght-normal.woff2`), bisher DM Sans vorgeladen und Manrope erst nach den Stylesheets angefragt |
+| Titelbild und Bild im vierten Abschnitt (WebP 1600 px, 110 und 106 kB) | über `srcset` als AVIF 828 px: 21 und 24 kB |
+| `npm run typecheck`, `npm test` (778 Tests), `npm run build` | bestanden |
+
+Lighthouse 12 mobil (`--form-factor=mobile`, Chromium 1243 headless), Startseite der Startinhalte mit Foto als Titelbild (`/placeholders/visual-starter/fassade.webp`) und einem Foto im vierten Abschnitt, je 5 Läufe, Median, vorher (1.58.5) und nachher mit denselben Daten:
+
+| Messung | 1.58.5 | 1.58.6 |
+| --- | --- | --- |
+| LCP, simulierte Drosselung (Standard) | 3,47 s | 3,23 s |
+| FCP, simulierte Drosselung | 1,67 s | 1,21 s |
+| TBT, simulierte Drosselung | 120 ms | 87 ms |
+| LCP, angewandte Drosselung (`--throttling-method=devtools`) | 2,37 s | 2,03 s |
+| FCP, angewandte Drosselung | 2,06 s | 2,03 s |
+| Übertragung vor dem LCP: Schriften / Bilder | 63 kB / 216 kB | 25 kB / 46 kB |
+
+Der simulierte LCP rechnet alles mit, was im ungedrosselten Messlauf vor dem ersten Bild fertig war. Lokal und auf den Live-Seiten sind das auch alle Skripte der Seite (218 kB übertragen, 13 Dateien); ohne sie läge der simulierte LCP dieser Seite bei 2,1 s. Schriften und Bilder erklären deshalb nur einen Teil. Nicht geändert: Skriptmenge der öffentlichen Seite, fünf render-blockierende Stylesheets (38 kB). Nicht geprüft: Messung an einer Live-Domain, Vercel-Bildoptimierung (lokal lief die Optimierung von `next start`), Blob-Bilder.

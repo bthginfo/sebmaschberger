@@ -6,7 +6,7 @@ import { AdminLanguageSwitch, useAdminLanguage } from "./admin-language";
 import { useState, type FormEvent } from "react";
 import { Button, Eye, EyeOff, Field, IconButton, Input, Notice, ShieldCheck, api, errorMessage } from "./admin-ui";
 
-export function AdminLogin({ siteName = 'Website', teamLogin, accentStyle, returnTo }: { siteName?: string; teamLogin?: string; accentStyle?: Record<string, string>; returnTo?: string }) {
+export function AdminLogin({ siteName = 'Website', teamLogin, accentStyle, returnTo, unavailable = false }: { siteName?: string; teamLogin?: string; accentStyle?: Record<string, string>; returnTo?: string; unavailable?: boolean }) {
   const { t: adminText } = useAdminLanguage();
   const [team, setTeam] = useState(Boolean(teamLogin));
   const [login, setLogin] = useState(teamLogin ?? '');
@@ -35,7 +35,7 @@ export function AdminLogin({ siteName = 'Website', teamLogin, accentStyle, retur
       <h1>{adminText("Ihre Website.")}<br />{adminText("Alles an einem Ort.")}</h1>
       <p>{team ? adminText("Melden Sie sich mit Ihrem persönlichen Zugang an.") : adminText("Melden Sie sich mit Ihrem Inhaber-Passwort an.")}</p>
       {returnTo && <Notice>{adminText("Nach der Anmeldung geht es weiter zur Freigabe für den KI-Agenten.")}</Notice>}
-      <form onSubmit={submit}>
+      {unavailable ? <Notice>{adminText("Diese Vorschau läuft ohne Datenbank und zeigt die Startinhalte. Anmelden und Speichern sind hier nicht möglich.")}</Notice> : <><form onSubmit={submit}>
         {team && <Field label={adminText("Benutzername")}><Input name="username" required autoComplete="username" maxLength={64} value={login} onChange={event => setLogin(event.target.value)} /></Field>}
         <Field label={adminText("Passwort")}><span className="cms-password">
           <Input required type={visible ? 'text' : 'password'} name="password" autoComplete="current-password" autoFocus={!team || Boolean(teamLogin)} value={password} onChange={event => setPassword(event.target.value)} />
@@ -44,7 +44,7 @@ export function AdminLogin({ siteName = 'Website', teamLogin, accentStyle, retur
         {error && <Notice tone="error">{adminText(error)}</Notice>}
         <Button type="submit" variant="primary" busy={busy}>{adminText("Anmelden")}</Button>
       </form>
-      <button className="cms-text-link" type="button" disabled={busy} onClick={() => { setTeam(!team); setPassword(''); setError(''); }}>{team ? adminText("Als Inhaber anmelden") : adminText("Mit Teamzugang anmelden")}</button>
+      <button className="cms-text-link" type="button" disabled={busy} onClick={() => { setTeam(!team); setPassword(''); setError(''); }}>{team ? adminText("Als Inhaber anmelden") : adminText("Mit Teamzugang anmelden")}</button></>}
       <a href="/" className="cms-text-link">{adminText("Zur öffentlichen Website")}</a>
     </section>
     <p className="cms-login-note">{adminText("Verwaltung für Ihre Website")}</p>

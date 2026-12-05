@@ -90,6 +90,9 @@ test('agent writes count against a daily quota and stop at 150 presentations; a 
  assert.match(route,/await changePassword\(verified,await hashPassword\(values\.newPassword\),session\.accountId\);\n(?:[^\n]*\/\/[^\n]*\n)+\s*const agentKeysEnded=await \(await import\('@\/lib\/server\/agents\/access-store'\)\)\.agentAccess\.revokeAll\(session\.accountId\?\?'admin'\);\n\s*return json\(\{ok:true,agentKeysEnded\}\);/);
  assert.match(source('src/components/admin/site-settings.tsx'),/agentKeysEnded > 0 \? " " \+ t\("Alle KI-Verbindungen und API-Schlüssel wurden getrennt\./);
  assert.match(source('src/lib/server/agents/oauth.ts'),/if\(process\.env\.VERCEL\)throw new Error\('AUTH_SECRET fehlt oder ist zu kurz/);
+ // The local fallback is one value per process (globalThis), not one per loaded copy of the module (dev server bundles).
+ assert.match(source('src/lib/server/agents/oauth.ts'),/return fallbackSecrets\.wsOauthFallbackSecret\?\?=randomBytes\(32\)/);
+ assert.doesNotMatch(source('src/lib/server/agents/oauth.ts'),/^const processSecret=/m);
  const mcp=source('src/app/api/mcp/route.ts');
  assert.match(mcp,/limitCall:grant=>limited\(async\(\)=>\{await rateLimit\('mcp-call:'\+grant\.keyId,60,60\);await rateLimit\('mcp-day:'\+grant\.keyId,2000,86400\);\}\)/);
 });

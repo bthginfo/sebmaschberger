@@ -2,7 +2,7 @@ import { z } from 'zod';
 import {revalidateTag} from 'next/cache';
 import {revalidatePublishedSite} from '@/lib/publishing-cache';
 import { checkPassword, createSession, ensureCmsSessionHint, logout, requireAdmin, changePassword } from '@/lib/auth';
-import { AppError, databaseConfigured, defaultSettings, deleteRecord, getAdminSnapshot, getDraftStamp, getQueryCount, getRecord, getSettings, getState, listInquiries, listMedia, publicSettings, publish, rateLimit, restoreRevision, saveDraft, saveSnapshots, setRecord, updateExistingRecord } from '@/lib/db';
+import { AppError, databaseConfigured, databaseReadOnly, PREVIEW_READ_ONLY_MESSAGE, defaultSettings, deleteRecord, getAdminSnapshot, getDraftStamp, getQueryCount, getRecord, getSettings, getState, listInquiries, listMedia, publicSettings, publish, rateLimit, restoreRevision, saveDraft, saveSnapshots, setRecord, updateExistingRecord } from '@/lib/db';
 import { handler, ipKey, json, readJson, sameOrigin } from '@/lib/http';
 import { encrypt, hashPassword } from '@/lib/security';
 import { settingsSchema, websiteSchema } from '@/lib/validation';
@@ -37,6 +37,7 @@ const route=handler(async(request:Request)=>{
   const method=request.method;
   if(method!=='GET')sameOrigin(request);
   if(action==='login'&&method==='POST'){
+    if(databaseReadOnly())throw new AppError(PREVIEW_READ_ONLY_MESSAGE,503);
     const {password,login}=z.object({password:z.string().min(1).max(1000),login:staffLogin.optional()}).strict().parse(await readJson(request,3000));
     await rateLimit(ipKey(request,'login'),8,15*60);
     const verified=await checkPassword(password,login);

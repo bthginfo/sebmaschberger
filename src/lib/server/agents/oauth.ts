@@ -70,9 +70,12 @@ const registeredClientId=/^mcpc_[a-f0-9]{32}$/;
  * The server secret (AUTH_SECRET) for keys that must not follow from stored data alone; without one (local development), a
  * random value per process. On Vercel a missing or short secret is an error: every instance would pick its own value, and
  * consent proofs and refresh replays would fail at random.
+ *
+ * The fallback lives on globalThis, not in this module: the dev server can load this file once per route bundle, and the
+ * consent page and its decision route would otherwise each draw their own value and reject each other's proofs.
  */
-const processSecret=randomBytes(32).toString('base64url');
-export const oauthServerSecret=()=>{const value=process.env.AUTH_SECRET;if(value&&value.length>=32)return value;if(process.env.VERCEL)throw new Error('AUTH_SECRET fehlt oder ist zu kurz (mindestens 32 Zeichen).');return processSecret;};
+const fallbackSecrets=globalThis as typeof globalThis&{wsOauthFallbackSecret?:string};
+export const oauthServerSecret=()=>{const value=process.env.AUTH_SECRET;if(value&&value.length>=32)return value;if(process.env.VERCEL)throw new Error('AUTH_SECRET fehlt oder ist zu kurz (mindestens 32 Zeichen).');return fallbackSecrets.wsOauthFallbackSecret??=randomBytes(32).toString('base64url');};
 /** AES-256-GCM with a key from the refresh token that was just replaced and the server secret; the grant id is bound as associated data. */
 const sealKey=(refreshToken:string)=>createHmac('sha256','cms-mcp-oauth-replay-v1\0'+oauthServerSecret()).update(refreshToken).digest();
 function seal(refreshToken:string,keyId:string,value:unknown){

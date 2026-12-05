@@ -4,9 +4,11 @@ import {publishedContent} from '@/lib/content';
 import {WITHDRAWAL_PATH} from '@/lib/commerce/withdrawal';
 import {CommerceReceipt} from '@/components/creator/commerce-receipt';
 import styles from '@/components/creator/commerce.module.css';
+import { preloadWorkspaceFont } from '@/lib/font-preload';
 export const metadata:Metadata={title:'Bestellstatus',robots:{index:false,follow:false},referrer:'no-referrer'};
 export const dynamic='force-dynamic';
 export default async function Receipt({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
+  preloadWorkspaceFont();
   const params=await searchParams;const id=typeof params.order==='string'?params.order.slice(0,100):'',key=typeof params.key==='string'?params.key.slice(0,100):'';
   try{
     const [initial,consumerSales]=await Promise.all([

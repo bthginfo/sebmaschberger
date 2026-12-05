@@ -3,6 +3,7 @@ import { AdminLanguageProvider } from '@/components/admin/admin-language-provide
 import { readAdminLanguagePreferences } from '@/lib/admin-i18n/server';
 import { WorkspaceWorkerRegistration } from '@/components/workspace-app/worker-registration';
 import { requireClubPage } from '@/lib/club/enabled';
+import { preloadWorkspaceFont } from '@/lib/font-preload';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
@@ -15,6 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function MembersLayout({ children }: { children: React.ReactNode }) {
   await requireClubPage();
+  preloadWorkspaceFont();
   const language = await readAdminLanguagePreferences();
   return <AdminLanguageProvider scope="members" initialWorkspaceLanguage={language.workspaceLanguage} initialPreferredLanguage={language.preferredLanguage}><WorkspaceWorkerRegistration scope="member" />{children}</AdminLanguageProvider>;
 }

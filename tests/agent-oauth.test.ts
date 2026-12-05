@@ -775,3 +775,18 @@ test('client metadata documents: failed fetches are cached for 30 seconds',async
  assert.equal(lookups,4);
  await assert.rejects(()=>fetchClientMetadataDocument('https://10.0.0.1/x',options),/host name/);assert.equal(lookups,4);
 });
+
+test('without AUTH_SECRET every copy of the module uses the same fallback secret of the process',async()=>{
+ const saved={secret:process.env.AUTH_SECRET,vercel:process.env.VERCEL};
+ try{
+  delete process.env.AUTH_SECRET;delete process.env.VERCEL;
+  const first=await import('../src/lib/server/agents/oauth');
+  const value=first.oauthServerSecret();
+  assert.ok(value.length>=32);assert.equal(first.oauthServerSecret(),value);
+  assert.equal((globalThis as {wsOauthFallbackSecret?:string}).wsOauthFallbackSecret,value);
+  process.env.VERCEL='1';assert.throws(()=>first.oauthServerSecret(),/AUTH_SECRET fehlt oder ist zu kurz/);
+  process.env.AUTH_SECRET='short';assert.throws(()=>first.oauthServerSecret(),/AUTH_SECRET fehlt oder ist zu kurz/);
+ }finally{
+  for(const [key,old] of [['AUTH_SECRET',saved.secret],['VERCEL',saved.vercel]] as const){if(old===undefined)delete process.env[key];else process.env[key]=old;}
+ }
+});

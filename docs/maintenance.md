@@ -27,6 +27,8 @@ Bei älteren Projekten `--from <ursprünglicher Starter-Commit>` ergänzen. Der 
 
 In der Vorschau `git diff --cached`, `npm ci` und `npm run check` ausführen. Mit einer eigenen Testumgebung und synthetischen Anfragen prüfen. Anschließend einen Update-Branch anlegen und die geprüften Änderungen committen. Bei Bedarf kann der Commit wie jede Git-Änderung zurückgenommen werden. Datenbankmigrationen und Freigabe gesondert durchführen.
 
+Für das Übernehmen einzelner Versionen direkt im Repository der Website siehe [Starter-Version übernehmen](starter-update.md).
+
 ## Sicherung und Wiederherstellung
 
 Im sauber gespeicherten Kundenprojekt eine Passphrase mit mindestens 16 Zeichen über eine geschützte Umgebungsvariable `WS_BACKUP_PASSPHRASE` bereitstellen. Archiv und Passphrase getrennt aufbewahren.

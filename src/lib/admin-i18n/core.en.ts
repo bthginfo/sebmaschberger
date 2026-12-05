@@ -1362,6 +1362,7 @@ export const adminCoreEnglish: Readonly<Record<string, string>> = {
   "Blogbeiträge benötigen eindeutige Adressen und IDs.": "Posts need unique addresses and IDs.",
   "Die Website ist noch nicht eingerichtet.": "The website has not been set up yet.",
   "Die Datenbank ist noch nicht eingerichtet.": "The database has not been set up yet.",
+  "Diese Vorschau läuft ohne Datenbank und zeigt die Startinhalte. Anmelden und Speichern sind hier nicht möglich.": "This preview runs without a database and shows the starter content. Signing in and saving are not available here.",
   "Alles erledigt. Gerade braucht nichts Ihre Aufmerksamkeit.": "All done. Nothing needs your attention right now.",
   "Als Datei sichern": "Save as file",
   "Als erledigt markieren": "Mark as done",
