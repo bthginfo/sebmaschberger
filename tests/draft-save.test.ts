@@ -6,6 +6,7 @@ import { registerHooks } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import fixture from "./fixtures/starter-content.json";
 import { signDraft } from "../src/lib/draft-merge";
 import type { BlogPost, CmsState, WebsiteContent } from "../src/lib/types";
 
@@ -117,7 +118,9 @@ before(async () => {
   const { hashPassword } = await import("../src/lib/security");
   process.env.ADMIN_INITIAL_PASSWORD_HASH = await hashPassword("entwurf-test-passwort");
   db = await import("../src/lib/db");
-  await db.getState();
+  // The cases name pages of the starter's neutral content; a website's own content has other pages.
+  const initial = await db.getState();
+  await db.saveDraft(structuredClone(fixture) as unknown as WebsiteContent, initial.revision);
   route = await import("../src/app/api/admin/[...action]/route");
   draftSave = await import("../src/lib/server/draft-save");
   owner = await signIn("owner");
@@ -473,7 +476,9 @@ test("publishing stays strict: exactly the reviewed revision, also after a merge
   assert.equal((await save(other, retitle(other, "kontakt", "Kontakt, nach der Prüfung"))).status, 200);
   const refused = await call("POST", "publish", { revision: reviewed.revision }, owner);
   assert.equal(refused.status, 409);
-  assert.notEqual(heading((await db.getState()).published, "kontakt"), "Kontakt, nach der Prüfung");
+  // The published version is still the website's own first import; it may not have this page at all.
+  const before = (await db.getState()).published.pages.find(item => item.id === "kontakt");
+  assert.notEqual(before?.sections[0]?.content.heading, "Kontakt, nach der Prüfung");
   const current = await load();
   const published = await call("POST", "publish", { revision: current.revision }, owner);
   assert.equal(published.status, 200);

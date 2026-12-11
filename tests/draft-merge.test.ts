@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import seed from "../src/data/content.json";
+// The starter's neutral content, not the website's own: the cases name its pages.
+import seed from "./fixtures/starter-content.json";
 import {
   canonicalJson,
   draftConflictMessage,

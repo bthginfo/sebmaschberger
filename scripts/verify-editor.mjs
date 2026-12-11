@@ -33,13 +33,15 @@ let api;
 let original;
 let changed = false;
 
-/** Text of the public home page's headline, read without a browser cache. */
-async function publicHeadline() {
+/** Whether the public home page shows the text, read without a browser cache. */
+async function publicShows(text) {
   const html = await (await fetch(new URL('/?' + Date.now(), base), { signal: AbortSignal.timeout(30000) })).text();
-  return (/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? '')
+  return html
+    .replace(/<script[\s\S]*?<\/script>/g, ' ')
     .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
     .replace(/\s+/g, ' ')
-    .trim();
+    .includes(text);
 }
 
 try {
@@ -75,14 +77,26 @@ try {
 
     const marker = `Editorprüfung ${device.name} ${Date.now().toString(36)}.`;
     await step('Überschrift auf der Arbeitsfläche ändern', async () => {
-      await page.goto(new URL('/admin?view=editor&page=home', base).href, { waitUntil: 'networkidle' });
-      const headline = page.locator('.ws-site h1[contenteditable="true"]').first();
+      // The start page is the one without a slug; a website may have given it another id than "home".
+      const home = original.draft.pages.find(entry => entry.slug === '')?.id ?? 'home';
+      await page.goto(new URL(`/admin?view=editor&page=${encodeURIComponent(home)}`, base).href, {
+        waitUntil: 'networkidle',
+      });
+      // The first heading that is edited in place; a website with its own opening may keep the text in a child of
+      // the heading, or offer only other texts of the page there.
+      await page.locator('.ws-site [contenteditable="true"]').first().waitFor({ state: 'attached', timeout: 30000 });
+      const headings = page.locator(
+        '.ws-site :is(h1, h2)[contenteditable="true"], .ws-site :is(h1, h2) [contenteditable="true"]',
+      );
+      const headline = (
+        (await headings.count()) ? headings : page.locator('.ws-site section [contenteditable="true"]')
+      ).first();
       await headline.waitFor({ state: 'visible', timeout: 30000 });
       await headline.scrollIntoViewIfNeeded();
       await headline.click();
       await page.keyboard.press('ControlOrMeta+A');
       await page.keyboard.type(marker);
-      assert.equal((await headline.innerText()).trim(), marker);
+      assert.equal((await headline.textContent()).trim(), marker);
     });
 
     await step('Entwurf speichern', async () => {
@@ -92,7 +106,7 @@ try {
       await page.getByText('Der Entwurf wurde gespeichert.').first().waitFor({ timeout: 30000 });
       const state = (await api('bootstrap')).data.state;
       assert.match(JSON.stringify(state.draft.pages.find(entry => entry.slug === '')), new RegExp(marker));
-      assert.notEqual(await publicHeadline(), marker, 'Ein gespeicherter Entwurf ist noch nicht öffentlich.');
+      assert.equal(await publicShows(marker), false, 'Ein gespeicherter Entwurf ist noch nicht öffentlich.');
     });
 
     await step('Prüfen und veröffentlichen', async () => {
@@ -106,13 +120,13 @@ try {
 
     await step('Öffentliche Seite zeigt die Änderung', async () => {
       const deadline = Date.now() + 15000;
-      let shown = '';
+      let shown = false;
       do {
-        shown = await publicHeadline();
-        if (shown === marker) break;
+        shown = await publicShows(marker);
+        if (shown) break;
         await new Promise(resolve => setTimeout(resolve, 500));
       } while (Date.now() < deadline);
-      assert.equal(shown, marker);
+      assert.equal(shown, true, 'Die veröffentlichte Startseite zeigt den geänderten Text.');
     });
 
     assert.deepEqual(errors, [], `${device.name}: Fehler im Browser`);

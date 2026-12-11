@@ -456,3 +456,17 @@ claude.ai, ChatGPT, Gemini und Copilot verbinden sich ohne festen Schlüssel mit
 - **Bildcache:** Optimierte Bilder bleiben 31 Tage im Cache (`minimumCacheTTL`).
 
 **Bestehende Websites:** Keine Schemaänderung, keine Migration, keine neue Umgebungsvariable. Eigene Skripte von Drittanbietern im CMS oder Mitgliederbereich brauchen das `nonce`-Attribut (`headers().get('content-security-policy')` im Server-Teil) oder müssen von einem Skript mit Nonce geladen werden; Client-Einstiege mit zod importieren zuerst `@/lib/zod-csp`. Eine eigene `proxy.ts` oder `middleware.ts` der Website mit der neuen Datei zusammenführen und den Matcher auf die beiden Bereiche begrenzt lassen. Messwerte in [Prüfung](verification.md).
+
+## Prüfungen in Websites mit eigenen Inhalten, Handy-Menü, Formularfelder, Mitglieder-Anmeldung · 1.59.2
+
+- **Tests unabhängig vom Inhalt der Website:** Die Tests zu Entwurf und Zusammenführung, Seitenübersicht, Änderungen vor der Veröffentlichung, Suchhinweisen, Suchstandard, Teilen-Vorschau und Präsentations-Studio lesen `tests/fixtures/starter-content.json` statt `src/data/content.json`. Sie bestehen damit auch, wenn eine Website ihren Erstimport ersetzt hat. Die beiden Generator-Tests in `tests/starter-feature-policy.test.ts` laufen nur im Starter (ohne `project/origin.json`). Der Linktest in `tests/content.test.ts` lässt eigene Routen unter `src/app/` und Dateien in `public/` als Ziel gelten.
+- **ESLint:** Skripte unter `project/` gelten als Node-Skripte (`console`, `process`).
+- **`npm run verify:editor`:** findet die erste bearbeitbare Überschrift auch in einem eigenen Einstieg (Text in einem Kindelement, eigene Abschnittstypen) und prüft die Veröffentlichung am Text der öffentlichen Startseite.
+- **Handy-Menü:** Ein offenes Menü hält die Seite nur, solange die Menü-Schaltfläche sichtbar ist. Wird das Handy gedreht oder das Fenster verbreitert und erscheint die volle Navigation, scrollt die Seite wieder (`src/components/site/smart-header.ts`).
+- **Worker im CMS:** Die Skript-Richtlinie von `/admin` und `/members` erlaubt Worker aus `blob:`-Adressen (`worker-src 'self' blob:`). Der Video-Export des Social Studios (mediabunny) startet solche Hilfs-Worker, etwa bei Clips mit Transparenz; mit `worker-src 'self'` aus 1.59.1 wurden sie blockiert. Skripte bleiben auf den Nonce beschränkt.
+- **Tests und entfernte Module:** `tests/admin-bundle-boundaries.test.ts` und `tests/media-upload-prepare.test.ts` prüfen Dateien des Flyer Studios und der Studio-Lader nur, wenn sie vorhanden sind.
+- **Starter-Update:** `apply-starter-release.mjs` legt `.prettierrc` und `.prettierignore` an, wenn die Website sie noch nicht hat (Meldung „neu · fehlte in der Website“). Eigene Fassungen bleiben unverändert.
+- **Kontaktformular:** Die Markierung ungültiger Felder mischt sich mit der Textfarbe des Abschnitts (`--ws-invalid`) und bleibt auf dunklen und farbigen Abschnitten lesbar; das fokussierte ungültige Feld behält die kräftigere Linie.
+- **Mitglieder-Anmeldung:** Die Schaltfläche „Passwort anzeigen“ verdeckt auf dem Handy den Rahmen des Feldes nicht mehr; die Hover-Rückmeldung gibt es nur mit Maus.
+
+**Bestehende Websites:** Keine Schemaänderung, keine Migration, keine neue Umgebungsvariable. Eigene Anpassungen an den genannten Tests können entfallen (`--take starter tests/<datei>`). Messwerte in [Prüfung](verification.md).

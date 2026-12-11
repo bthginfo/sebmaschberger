@@ -291,3 +291,16 @@ Dieselbe Richtlinie zusammen mit dem Stand 1.59.0 (Bereiche und englische Texte 
 | `npm run verify:local -- http://localhost:3111`, `npm run verify:editor -- http://localhost:3111` | bestanden (Desktop und Smartphone) |
 | `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test` (923 Tests), `npm run build` | bestanden, ESLint ohne Fehler (19 Hinweise) |
 | Anmeldung in zwei Schritten (TOTP, Notfallcodes) | nur über `tests/second-factor.test.ts` und `tests/admin-login-limits.test.ts`; Einrichtung und Anmeldung mit Code in diesem Lauf nicht im Browser geprüft |
+
+Prüfung für 1.59.2 am 11. Dezember 2026, lokaler Produktions-Build mit `.data`, Chromium über Playwright bei 1280 × 800 und 390 × 844:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test` (925 Tests), `npm run build`, `node scripts/build-login-css.mjs --check` | bestanden, ESLint ohne Fehler (19 Hinweise) |
+| `npm run verify:local -- http://localhost:3530`, `npm run verify:editor -- http://localhost:3530` | bestanden (Desktop und Smartphone) |
+| 21 erreichbare CMS-Ansichten nach Anmeldung über das Formular | 0 `securitypolicyviolation`, 0 Konsolenfehler |
+| Worker aus einer `blob:`-Adresse auf `/admin/login` | läuft (`worker-src 'self' blob:`); mit dem Stand 1.59.1 blockiert (`worker-src blob`) |
+| Handy-Menü bei 390 px öffnen, Fenster auf 1280 px verbreitern, zurück auf 390 px | Seite gesperrt, scrollt bei 1280 px wieder (600 px per Mausrad), bei 390 px wieder gesperrt; mit dem Stand 1.59.1 blieb sie bei 1280 px gesperrt |
+| Jede Testdatei einzeln, Änderungszeit und Dateizahl von `.data` davor und danach | keine Testdatei schreibt in `.data` |
+| Tests und `verify:editor` in fünf Websites mit eigenen Inhalten (zwei Künstlerseiten, Vereinsplattform, zwei Unternehmensseiten) auf dem Stand 1.59.1 | 17 bis 22 Fehlschläge je Website kamen aus Annahmen über den Erstimport; dieselben Tests laufen in diesem Stand mit `tests/fixtures/starter-content.json` |
+| Video-Export des Social Studios mit einem Clip mit Transparenz, Mitglieder-Anmeldung auf dem Handy, Safari und iOS | in diesem Lauf nicht im Browser geprüft |

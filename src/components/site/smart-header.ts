@@ -15,8 +15,16 @@ export function useSmartHeader({
     if (!lockScroll || !open || disabled) return;
     const root = document.documentElement;
     const previous = root.style.overflow;
-    root.style.overflow = "hidden";
+    // Only while the menu button is on screen: a phone turned on its side or a widened window shows the full
+    // navigation instead, and the page has to scroll again although the menu still counts as open.
+    const apply = () => {
+      const toggle = ref.current?.querySelector<HTMLElement>("[aria-expanded]");
+      root.style.overflow = !toggle || toggle.getClientRects().length ? "hidden" : previous;
+    };
+    apply();
+    window.addEventListener("resize", apply);
     return () => {
+      window.removeEventListener("resize", apply);
       root.style.overflow = previous;
     };
   }, [lockScroll, open, disabled]);

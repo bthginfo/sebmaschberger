@@ -14,7 +14,7 @@ import {
   titleFits,
   titleSnippet,
 } from "../src/lib/search-readiness.mjs";
-// This project keeps its own seed; these checks use the neutral starter pages (tests/fixtures/starter-content.json).
+// Starter features are tested against the frozen neutral starter content, so the cases also hold in a website with its own.
 import source from "./fixtures/starter-content.json";
 import type { BlogPost, PageContent, Section, WebsiteContent } from "../src/lib/types";
 

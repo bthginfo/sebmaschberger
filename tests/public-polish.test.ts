@@ -32,7 +32,10 @@ test("an open phone menu holds the page and scrolls by itself", () => {
   const view = read("src/components/site/site-view.tsx");
   const styles = read("src/styles/site.css");
   assert.match(hook, /if \(!lockScroll \|\| !open \|\| disabled\) return;/, "never in the editor, only while open");
-  assert.match(hook, /const previous = root\.style\.overflow;[\s\S]{0,120}root\.style\.overflow = previous;/);
+  assert.match(hook, /const previous = root\.style\.overflow;[\s\S]{0,900}root\.style\.overflow = previous;/);
+  // A widened window shows the full navigation; the page scrolls again while the menu button is off screen.
+  assert.match(hook, /toggle\.getClientRects\(\)\.length \? "hidden" : previous/);
+  assert.match(hook, /addEventListener\("resize", apply\)[\s\S]{0,120}removeEventListener\("resize", apply\)/);
   assert.match(view, /useSmartHeader\(\{ open, disabled: editable, lockScroll: true \}\)/);
   assert.match(
     styles,

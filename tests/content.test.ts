@@ -226,7 +226,17 @@ test("initial local pictures, PDF links and internal page links have real target
               relative === "cms" || demo.pages.some((p: { slug: string }) => p.slug === relative),
               `Missing demo page: ${entry}`,
             );
-          } else assert(slugs.has(url.pathname), `Missing page: ${entry}`);
+          } else {
+            // A CMS page, a route of the website's own under src/app, or a file it serves from public/.
+            const appPage = path.join(process.cwd(), "src/app", url.pathname, "page.tsx");
+            const publicFile = path.resolve(process.cwd(), "public", "." + decodeURIComponent(url.pathname));
+            assert(
+              slugs.has(url.pathname) ||
+                existsSync(appPage) ||
+                (existsSync(publicFile) && statSync(publicFile).isFile()),
+              `Missing page: ${entry}`,
+            );
+          }
         } else inspect(entry);
       }
   };

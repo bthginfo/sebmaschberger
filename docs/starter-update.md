@@ -8,7 +8,7 @@ Im Stammordner der Website, mit sauberem Git-Stand:
 
 ```sh
 node ../website-starter/scripts/apply-starter-release.mjs ../website-starter
-node ../website-starter/scripts/apply-starter-release.mjs https://github.com/<konto>/website-starter.git --to 1.59.1
+node ../website-starter/scripts/apply-starter-release.mjs https://github.com/<konto>/website-starter.git --to 1.59.2
 ```
 
 Das Argument ist der Ordner eines Starter-Checkouts oder dessen Git-Adresse. Eine Adresse wird in einen temporären Ordner geholt und danach gelöscht. Das Skript läuft aus dem Starter und wird nicht in die Website kopiert. Liegt dort eine ältere Kopie von `scripts/apply-starter-release.mjs` oder `tests/apply-starter-release.test.ts`, bleibt sie bei einem Lauf unverändert. `--remove-old-copy` löscht beide und merkt die Löschung vor.
@@ -105,7 +105,7 @@ node ../website-starter/scripts/apply-starter-release.mjs --take starter src/app
 node ../website-starter/scripts/apply-starter-release.mjs --check                               # nichts mehr offen?
 node ../website-starter/scripts/apply-starter-release.mjs --continue                            # Version eintragen
 npm install && npm run typecheck && npm test && npm run build
-git commit -m "Starter 1.59.1"
+git commit -m "Starter 1.59.2"
 ```
 
 Solange Konfliktmarken oder ungelöste Dateien vorhanden sind, verweigert das Skript einen weiteren Lauf. Mit `--mode commits` hält der Lauf nach dem ersten Commit mit Konflikten an; nach dem Lösen und Committen geht es mit dem genannten `--from <Commit>` weiter, die Version wird am Ende eingetragen.

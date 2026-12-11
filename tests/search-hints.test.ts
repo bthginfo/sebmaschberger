@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-// This project keeps its own seed; these checks use the neutral starter pages (tests/fixtures/starter-content.json).
+// Starter features are tested against the frozen neutral starter content, so the cases also hold in a website with its own.
 import content from "./fixtures/starter-content.json";
 import { websiteSchema } from "../src/lib/validation";
 import { searchHints, searchResultAdvice } from "../src/lib/publish-hints";

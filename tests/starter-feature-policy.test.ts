@@ -15,7 +15,9 @@ import { availableSectionLibrary, createSection } from "../src/lib/section-libra
 import { publishIssues } from "../src/lib/publish-check";
 import { scroll3dStops } from "../src/lib/scroll-3d";
 
-const projectAlreadyGenerated = existsSync(path.join(process.cwd(), "project/origin.json"));
+// New sites come only from the neutral starter: a generated website refuses to scaffold another one.
+const generatedProject =
+  existsSync("project/origin.json") && "generated customer project: new sites come only from the neutral starter";
 
 test("every scaffold feature has a maintained activation guide and an accepted CLI flag", async () => {
   const modules = Object.values(manifest.activation.modules);
@@ -36,7 +38,7 @@ test("every scaffold feature has a maintained activation guide and an accepted C
 
 test(
   "club generation adds only its own module and links; published links disappear when the module is disabled",
-  { skip: projectAlreadyGenerated },
+  { skip: generatedProject },
   async t => {
     const root = await mkdtemp(path.join(tmpdir(), "starter-club-test-"));
     t.after(() => rm(root, { recursive: true, force: true }));
@@ -64,36 +66,32 @@ test(
   },
 );
 
-test(
-  "opt-in 3D stories keep their chapter design through CMS validation",
-  { skip: projectAlreadyGenerated },
-  async t => {
-    const root = await mkdtemp(path.join(tmpdir(), "starter-scroll-3d-test-"));
-    t.after(() => rm(root, { recursive: true, force: true }));
-    const output = path.join(root, "portfolio");
-    await createSite({
-      sourceRoot: process.cwd(),
-      outputDir: output,
-      profile: "portfolio",
-      brief: { projectName: "Design Studio", modules: { scroll3d: true } },
-    });
-    const content = websiteSchema.parse(JSON.parse(await readFile(path.join(output, "src/data/content.json"), "utf8")));
-    assert.deepEqual(content.config.modules, { scroll3d: { enabled: true } });
-    assert(availableSectionLibrary(content.config).some(entry => entry.type === "scroll-3d"));
-    assert(!content.pages.some(page => page.sections.some(section => section.type === "scroll-3d")));
+test("opt-in 3D stories keep their chapter design through CMS validation", { skip: generatedProject }, async t => {
+  const root = await mkdtemp(path.join(tmpdir(), "starter-scroll-3d-test-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const output = path.join(root, "portfolio");
+  await createSite({
+    sourceRoot: process.cwd(),
+    outputDir: output,
+    profile: "portfolio",
+    brief: { projectName: "Design Studio", modules: { scroll3d: true } },
+  });
+  const content = websiteSchema.parse(JSON.parse(await readFile(path.join(output, "src/data/content.json"), "utf8")));
+  assert.deepEqual(content.config.modules, { scroll3d: { enabled: true } });
+  assert(availableSectionLibrary(content.config).some(entry => entry.type === "scroll-3d"));
+  assert(!content.pages.some(page => page.sections.some(section => section.type === "scroll-3d")));
 
-    const scene = createSection("scroll-3d");
-    scene.design.scroll3dLength = 1.4;
-    scene.content.items![1].scroll3d!.start = 80;
-    assert.deepEqual(scroll3dStops(scene.content.items!), [0, 0.4, 0.8]);
-    content.pages[0].sections.push(scene);
-    const saved = websiteSchema.parse(content).pages[0].sections.at(-1)!;
-    assert.deepEqual(saved, scene);
-    assert.deepEqual(publishIssues(content), []);
+  const scene = createSection("scroll-3d");
+  scene.design.scroll3dLength = 1.4;
+  scene.content.items![1].scroll3d!.start = 80;
+  assert.deepEqual(scroll3dStops(scene.content.items!), [0, 0.4, 0.8]);
+  content.pages[0].sections.push(scene);
+  const saved = websiteSchema.parse(content).pages[0].sections.at(-1)!;
+  assert.deepEqual(saved, scene);
+  assert.deepEqual(publishIssues(content), []);
 
-    scene.content.items![0].scroll3d!.start = 90;
-    assert(publishIssues(content).some(issue => issue.includes("aufsteigend")));
-    content.config.modules!.scroll3d!.enabled = false;
-    assert.deepEqual(publishIssues(content), []);
-  },
-);
+  scene.content.items![0].scroll3d!.start = 90;
+  assert(publishIssues(content).some(issue => issue.includes("aufsteigend")));
+  content.config.modules!.scroll3d!.enabled = false;
+  assert.deepEqual(publishIssues(content), []);
+});

@@ -30,7 +30,7 @@ test("the policy allows scripts by nonce and never by inline or eval in producti
   const policy = workspaceContentSecurityPolicy("abc123");
   assert.equal(
     policy,
-    "script-src 'self' 'nonce-abc123' 'strict-dynamic'; worker-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'",
+    "script-src 'self' 'nonce-abc123' 'strict-dynamic'; worker-src 'self' blob:; base-uri 'self'; object-src 'none'; frame-ancestors 'none'",
   );
   assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
   assert.match(

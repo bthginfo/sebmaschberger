@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Metadata } from "next";
-// This project keeps its own seed; these checks use the neutral starter pages (tests/fixtures/starter-content.json).
+// Starter features are tested against the frozen neutral starter content, so the cases also hold in a website with its own.
 import seedContent from "./fixtures/starter-content.json";
 import { defaultBlog } from "../src/lib/site-config";
 import { createSection } from "../src/lib/section-library";

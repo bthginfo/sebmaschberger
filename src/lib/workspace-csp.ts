@@ -19,8 +19,10 @@ export function workspaceContentSecurityPolicy(
   return [
     // React rebuilds server error stacks with eval in development only.
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${development ? " 'unsafe-eval'" : ""}${inlineScriptHashes.map(hash => ` '${hash}'`).join("")}`,
-    // The service worker of the installable app and the PDF preview's worker are files of this origin.
-    "worker-src 'self'",
+    // The service worker of the installable app and the PDF preview's worker are files of this origin. The video
+    // export of the Social Studio (mediabunny) starts helper workers from blob: addresses, for example for clips
+    // with transparency; only a script that already runs with the nonce can create one.
+    "worker-src 'self' blob:",
     "base-uri 'self'",
     "object-src 'none'",
     "frame-ancestors 'none'",

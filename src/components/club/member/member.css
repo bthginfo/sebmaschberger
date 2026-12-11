@@ -429,6 +429,13 @@
   min-height: 38px;
   width: 38px;
   border-color: transparent;
+  /* The button lies inside the field: a filled 44 px touch area would cover the field's border. */
+  background: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .club-member-password .club-member-icon-button:hover {
+    background: var(--club-paper);
+  }
 }
 .club-member-auth-form > .club-member-button {
   justify-content: space-between;

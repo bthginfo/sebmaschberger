@@ -113,8 +113,11 @@ test("the workspace frame holds no area: each one is fetched when it is opened",
   const browser = staticGraph("src/components/admin/admin-app.tsx").files;
   assert(![...browser].some(file => file.endsWith(".json")), "the frame bundles no data file");
   // The four studios keep their own loaders (tests/flyer-studio-module.test.ts and the other module tests).
-  for (const loader of ["social-studio", "flyer-studio", "presentation-studio", "post-planner"])
-    assert(files.has(`src/components/admin/${loader}-loader.tsx`), loader);
+  // A website that removed a studio has neither the loader nor its test.
+  for (const loader of ["social-studio", "flyer-studio", "presentation-studio", "post-planner"]) {
+    const file = `src/components/admin/${loader}-loader.tsx`;
+    if (existsSync(path.join(root, file))) assert(files.has(file), loader);
+  }
   assert.match(read("src/components/admin/cms-assistant-loader.tsx"), /import\("\.\/cms-assistant"\)/);
 });
 
@@ -177,7 +180,7 @@ test("areas of switched-off modules are not fetched ahead of time", () => {
 test("the English dictionaries are reached through import() only", () => {
   const catalogue = "src/lib/admin-i18n/workspace.en.ts";
   const dictionaries = walk("src/lib/admin-i18n").filter(file => file.endsWith(".en.ts"));
-  assert(dictionaries.length >= 6, dictionaries.join(", "));
+  assert(dictionaries.includes(catalogue), dictionaries.join(", "));
   const sources = walk("src").filter(file => /\.(tsx?|mjs)$/.test(file));
   const lazy = new Set<string>();
   for (const file of sources) {
@@ -203,6 +206,7 @@ test("the English dictionaries are reached through import() only", () => {
     ["src/components/admin/flyers/i18n.ts", "@/lib/admin-i18n/flyers.en"],
     ["src/components/admin/presentations/i18n.ts", "@/lib/admin-i18n/presentations.en"],
   ]) {
+    if (!existsSync(path.join(root, file))) continue;
     assert(dynamicImports(read(file)).includes(specifier), file);
     assert.match(read(file), /englishCatalogue\(/, file);
   }

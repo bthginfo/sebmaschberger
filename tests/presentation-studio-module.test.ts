@@ -1501,11 +1501,8 @@ test("typed text counts as unsaved before it is committed, and leaving always as
 
 test("new presentations start in the website's language: German unless the site has English texts and puts them first", async () => {
   const { studioLanguage } = await import("../src/lib/site-languages");
-  const { seedContent } = await import("../src/data/seed");
-  // The starter's seed says "en" for the order of two languages, but has German pages and no English site texts.
-  assert.equal(seedContent.config.defaultWebsiteLanguage, "en");
-  assert.equal(seedContent.config.locales?.en, undefined);
-  assert.equal(studioLanguage(seedContent.config), "de");
+  // "en" for the order of two languages, but German pages and no English site texts: the studio stays German.
+  assert.equal(studioLanguage({ defaultWebsiteLanguage: "en" }), "de");
   const copy = { tagline: "", navigation: [], footerText: "", openingHours: [] };
   assert.equal(studioLanguage({ defaultWebsiteLanguage: "en", locales: { en: copy } }), "en");
   assert.equal(studioLanguage({ defaultWebsiteLanguage: "de", locales: { en: copy } }), "de");
@@ -1513,6 +1510,13 @@ test("new presentations start in the website's language: German unless the site 
 
   await setModule(true);
   const store = await import("../src/lib/presentations/store");
+  // The same case in the stored draft, whatever languages the website's own content starts with.
+  const initial = await db.getState();
+  const original = structuredClone(initial.draft.config);
+  const german = structuredClone(initial.draft);
+  german.config.defaultWebsiteLanguage = "en";
+  delete german.config.locales;
+  await db.saveDraft(german, initial.revision);
   const overview = await call(admin, "GET", "/api/admin/presentations", undefined, { session: owner });
   assert.equal(overview.body.language, "de", "the overview tells the dialog which language to preselect");
   const created = await store.createPresentation({ title: "Ohne Sprachwahl", source: "blank" }, ownerActor);
@@ -1535,7 +1539,7 @@ test("new presentations start in the website's language: German unless the site 
   } finally {
     const now = await db.getState();
     const back = structuredClone(now.draft);
-    delete back.config.locales;
+    back.config = original;
     await db.saveDraft(back, now.revision);
   }
 

@@ -1089,12 +1089,20 @@
   box-shadow: 0 2px 0 var(--ws-ink);
 }
 /* After the first attempt to send, a field that still lacks a valid entry is marked where it stands. */
+/* The red leans towards the text colour of the band, so it stays legible on dark and on light sections. */
+.ws-contact-form {
+  --ws-invalid: color-mix(in srgb, #d92d20 70%, currentColor);
+}
 .ws-contact-form :is(input:not([type="checkbox"]), textarea):user-invalid {
-  border-color: #b3261e;
-  box-shadow: 0 1px 0 #b3261e;
+  border-color: var(--ws-invalid);
+  box-shadow: 0 1px 0 var(--ws-invalid);
+}
+/* The field being corrected keeps the heavier line of the focused field. */
+.ws-contact-form :is(input:not([type="checkbox"]), textarea):user-invalid:focus {
+  box-shadow: 0 2px 0 var(--ws-invalid);
 }
 .ws-contact-form input[type="checkbox"]:user-invalid {
-  outline: 2px solid #b3261e;
+  outline: 2px solid var(--ws-invalid);
   outline-offset: 2px;
 }
 .ws-contact-form input::placeholder,
