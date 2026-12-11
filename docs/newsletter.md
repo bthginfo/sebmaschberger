@@ -15,4 +15,6 @@ Der Hintergrundversand nutzt die Vercel Queue dieser Website und deren bestehend
 
 Die Webanalyse zeigt zusammengefasste Newsletter-Anmeldungen, Bestätigungen, Abmeldungen und vom Mailserver angenommene Nachrichten im gewählten Zeitraum. Ausgaben haben einen Abmeldelink. Das Modul speichert keine personalisierte Lese- oder Klickstatistik. Kampagnenparameter sind optional und werden ausschließlich für Links zur eigenen Website ergänzt. Website-Besuche zählen in der Webanalyse nach Zustimmung zu Statistik.
 
+Im Editor einer Ausgabe bleiben Meldungen beim Speichern im Blick. Ein entfernter Inhaltsblock lässt sich über **Entfernten Block wiederherstellen** zurückholen, solange die Ausgabe geöffnet ist. Adressen in Bild- und Button-Blöcken beginnen mit `https://` oder, für eine eigene Seite, mit `/`.
+
 Der Baustein **Newsletter und Webanalyse · Vorschau** verwendet Beispieldaten. Er zeigt weder Kundendaten noch schaltet er die Statistik oder den Versand ein.

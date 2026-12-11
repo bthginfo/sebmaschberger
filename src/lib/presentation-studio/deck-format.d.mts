@@ -1,9 +1,21 @@
 /** Types of deck-format.mjs (the deck script format shared by engine, build and server). */
 export type DeckValue = string | DeckItem[] | undefined;
-export interface DeckItem { [key: string]: string | undefined }
-export interface DeckSlide { layout: string; [key: string]: unknown }
-export interface Deck { meta: Record<string, unknown>; slides: DeckSlide[] }
-export interface DeckIssue { slide: number; layout: string; used: string }
+export interface DeckItem {
+  [key: string]: string | undefined;
+}
+export interface DeckSlide {
+  layout: string;
+  [key: string]: unknown;
+}
+export interface Deck {
+  meta: Record<string, unknown>;
+  slides: DeckSlide[];
+}
+export interface DeckIssue {
+  slide: number;
+  layout: string;
+  used: string;
+}
 export const LAYOUT_NAMES: readonly string[];
 export const SLIDE_KEYS: Set<string>;
 export const ITEM_KEYS: Set<string>;

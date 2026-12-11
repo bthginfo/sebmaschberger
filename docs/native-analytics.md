@@ -8,7 +8,7 @@ Neu eingerichtete Starter-Projekte beginnen mit aktiver Webanalyse und einer Auf
 
 Die Statistik-Kategorie wird automatisch in der Datenschutzauswahl erreichbar. Der Absatz auf `/datenschutz` wird automatisch aus dem gespeicherten Modulzustand ergänzt; eine individuelle Datenschutzerklärung bleibt bestehen. Auch nach dem Ausschalten erklärt der Absatz verbleibende Daten. Next.js revalidiert die Datenschutzseite nach Änderungen.
 
-Messung und Statistikkennungen beginnen ausschließlich nach ausdrücklicher Zustimmung. Eine frühere allgemeine Zustimmung erlaubt den neuen Statistik-Zweck nicht automatisch. Aktivierung, erneute Aktivierung und geänderte Aufbewahrung erneuern die Statistik-Auswahl. **Datenschutzeinstellungen** bleiben auf jeder öffentlichen Seite erreichbar. Widerruf stoppt die Messung, bricht Requests ab und entfernt die Kennungen; Änderungen in anderen Tabs werden berücksichtigt.
+Messung und Statistikkennungen beginnen ausschließlich nach ausdrücklicher Zustimmung. Eine frühere allgemeine Zustimmung erlaubt den neuen Statistik-Zweck nicht automatisch. Aktivierung, erneute Aktivierung und geänderte Aufbewahrung erneuern die Statistik-Auswahl. Die Auswahl bleibt auf jeder öffentlichen Seite erreichbar: über **Cookie-Einstellungen** im Footer, ohne diesen Button über den Eintrag **Datenschutzeinstellungen** unter der Seite. Widerruf stoppt die Messung, bricht Requests ab und entfernt die Kennungen; Änderungen in anderen Tabs werden berücksichtigt.
 
 ## Auswertungen
 

@@ -7,7 +7,15 @@ export type DerivedSettings = "contact" | "navigation";
  * (CanvasEditorTools shows the note and a button to the source). `label` is a German CMS text with an English entry in
  * src/lib/admin-i18n/core.en.ts. Returns no attributes on the website.
  */
-export function derivedFrom(editable: boolean | undefined, label: string, source: { section?: string; settings?: DerivedSettings } = {}): Record<`data-${string}`, string> {
+export function derivedFrom(
+  editable: boolean | undefined,
+  label: string,
+  source: { section?: string; settings?: DerivedSettings } = {},
+): Record<`data-${string}`, string> {
   if (!editable) return {};
-  return { "data-cms-source": label, ...(source.section ? { "data-cms-source-section": source.section } : {}), ...(source.settings ? { "data-cms-source-settings": source.settings } : {}) };
+  return {
+    "data-cms-source": label,
+    ...(source.section ? { "data-cms-source-section": source.section } : {}),
+    ...(source.settings ? { "data-cms-source-settings": source.settings } : {}),
+  };
 }

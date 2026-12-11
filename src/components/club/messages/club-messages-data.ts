@@ -32,8 +32,10 @@ export async function messageRequest<T>(
 
 export function requestProblem(error: unknown, t: MessageText, fallback: string) {
   if (!(error instanceof ClubMessageRequestError)) return fallback;
-  if (error.status === 401) return t("Deine Sitzung ist abgelaufen. Melde dich erneut an.", "Your session expired. Sign in again.");
-  if (error.status === 403 || error.status === 404) return t("Darauf hast du derzeit keinen Zugriff.", "You don’t currently have access to this.");
+  if (error.status === 401)
+    return t("Deine Sitzung ist abgelaufen. Melde dich erneut an.", "Your session expired. Sign in again.");
+  if (error.status === 403 || error.status === 404)
+    return t("Darauf hast du derzeit keinen Zugriff.", "You don’t currently have access to this.");
   if (error.status === 429) return t("Versuche es in einem Moment erneut.", "Try again in a moment.");
   return fallback;
 }
@@ -47,13 +49,22 @@ const roleNames: Record<ClubRole, readonly [string, string]> = {
 
 export type AudienceOption = { key: string; name: string; audience: ClubAudience };
 
-export function audienceOptions(choices: ClubMessageChoices | undefined, t: MessageText): Record<AudienceKind, AudienceOption[]> {
+export function audienceOptions(
+  choices: ClubMessageChoices | undefined,
+  t: MessageText,
+): Record<AudienceKind, AudienceOption[]> {
   return {
     person: (choices?.people ?? []).map(({ id, name }) => ({
-      key: id, name: id === "cms-owner" ? t("Vereinsbüro", "Club office") : name, audience: { kind: "person", id },
+      key: id,
+      name: id === "cms-owner" ? t("Vereinsbüro", "Club office") : name,
+      audience: { kind: "person", id },
     })),
     team: (choices?.teams ?? []).map(({ id, name }) => ({ key: id, name, audience: { kind: "team", id } })),
-    role: (choices?.roles ?? []).map(role => ({ key: role, name: t(...roleNames[role]), audience: { kind: "role", role } })),
+    role: (choices?.roles ?? []).map(role => ({
+      key: role,
+      name: t(...roleNames[role]),
+      audience: { kind: "role", role },
+    })),
     club: choices?.club ? [{ key: "club", name: t("Gesamter Verein", "Whole club"), audience: { kind: "club" } }] : [],
   };
 }
@@ -63,7 +74,15 @@ export function replySubject(subject: string) {
 }
 
 export function initials(name: string) {
-  return name.trim().split(/\s+/).slice(0, 2).map(part => Array.from(part)[0]).join("").toLocaleUpperCase() || "·";
+  return (
+    name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map(part => Array.from(part)[0])
+      .join("")
+      .toLocaleUpperCase() || "·"
+  );
 }
 
 export function messageName(id: string, name: string, t: MessageText) {

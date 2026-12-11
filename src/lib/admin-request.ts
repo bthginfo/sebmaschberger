@@ -18,13 +18,21 @@ export function createSessionGate(): SessionGate {
   let handler: Reauthenticate | null = null;
   let pending: Promise<boolean> | null = null;
   return {
-    register(next) { handler = next; },
+    register(next) {
+      handler = next;
+    },
     reauthenticate() {
       if (!handler) return Promise.resolve(false);
-      pending ??= handler().catch(() => false).finally(() => { pending = null; });
+      pending ??= handler()
+        .catch(() => false)
+        .finally(() => {
+          pending = null;
+        });
       return pending;
     },
-    get available() { return handler !== null; },
+    get available() {
+      return handler !== null;
+    },
   };
 }
 

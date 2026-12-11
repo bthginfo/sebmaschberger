@@ -7,7 +7,12 @@ import type { PresentationStudioProps } from "./presentations/presentation-studi
 
 function Loading() {
   const { t } = useAdminLanguage();
-  return <section className="cms-empty" style={{ flex: 1 }} role="status" aria-live="polite"><LoaderCircle className="cms-spin" size={24} aria-hidden="true" /><p>{t("Präsentationen werden geöffnet …")}</p></section>;
+  return (
+    <section className="cms-empty" style={{ flex: 1 }} role="status" aria-live="polite">
+      <LoaderCircle className="cms-spin" size={24} aria-hidden="true" />
+      <p>{t("Präsentationen werden geöffnet …")}</p>
+    </section>
+  );
 }
 
 /** Kept outside the ordinary admin bundle: no studio host, dialogs or texts are loaded until the switched-on

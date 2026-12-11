@@ -21,9 +21,14 @@ export function cmsTypeface(value: unknown): string | undefined {
 }
 
 export const CMS_ELEMENT_COLORS = [
-  "headingColor", "cardBackground", "buttonBackground", "buttonTextColor", "secondaryLinkColor", "iconColor",
+  "headingColor",
+  "cardBackground",
+  "buttonBackground",
+  "buttonTextColor",
+  "secondaryLinkColor",
+  "iconColor",
 ] as const;
-export type CmsElementColor = typeof CMS_ELEMENT_COLORS[number];
+export type CmsElementColor = (typeof CMS_ELEMENT_COLORS)[number];
 export type CmsAppearance = Partial<Record<CmsElementColor, string>> & {
   background?: string;
   textColor?: string;

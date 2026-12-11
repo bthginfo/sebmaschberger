@@ -7,7 +7,7 @@
    offers: { connected (an AI connected to the CMS may write presentations), manage (this person may connect one),
    site (the website's name for the example sentences), download (the host exports the offline file) }.
 
-   Studio → host:  kn:ready { version, protocol, brand, title, slides, assets } · kn:dirty { dirty } · kn:bye (page hidden)
+   Studio → host:  kn:ready { version, protocol, brand, title, slides, assets } · kn:dirty { dirty } (also while a text is being typed) · kn:bye (page hidden)
                    kn:reload                                                (conflict banner: take the stored version, answered with kn:remote resolved)
                    kn:navigate { to: 'agents', anchor? }                    ("KI verbinden": the host opens its AI connections; the frame never navigates)
                    kn:download { format: 'html' }                           (the host runs its own export: offline file for AIs that read files)
@@ -79,6 +79,13 @@ function hostDirty() {
   if (!HOST.on || HOST.dirty === S.dirty) return;
   HOST.dirty = S.dirty;
   hostPost({ type: 'kn:dirty', dirty: S.dirty });
+}
+
+/** Typing in a text counts as unsaved at once, so the host warns before the page is left and saves before it closes the studio. */
+function hostTyping() {
+  if (!HOST.on || HOST.readonly || HOST.dirty === true) return;
+  HOST.dirty = true;
+  hostPost({ type: 'kn:dirty', dirty: true });
 }
 
 /** Where this person is: the host turns it into presence for the others (it decides how often that reaches the server). */

@@ -1,25 +1,33 @@
 "use client";
 
-// Texts of the Flyer Studio. German source texts are the keys (as everywhere in the CMS); the English dictionary sits
-// in its own file so it loads with the studio's chunk only, not with every CMS page.
+// Texts of the Flyer Studio. German source texts are the keys (as everywhere in the CMS). The English dictionary sits
+// in its own file and is requested when the studio is shown in English: not with every CMS page, and not at all in German.
 
 import { useCallback } from "react";
 import { useAdminLanguage } from "../admin-language";
-import { interpolateAdminMessage, type AdminLanguage, type AdminMessageValues } from "@/lib/admin-i18n/locale";
-import { adminFlyerEnglish } from "@/lib/admin-i18n/flyers.en";
+import { interpolateAdminMessage, type AdminMessageValues } from "@/lib/admin-i18n/locale";
+import { englishCatalogue, englishText, useEnglishCatalogue } from "@/lib/admin-i18n/catalogue";
 
 export type FlyerText = (message: string, values?: AdminMessageValues) => string;
 
-export function flyerText(language: AdminLanguage, fallback: FlyerText = interpolateAdminMessage): FlyerText {
-  return (message, values) => language === "en" && Object.hasOwn(adminFlyerEnglish, message) ? interpolateAdminMessage(adminFlyerEnglish[message], values) : fallback(message, values);
-}
+const english = englishCatalogue(() => import("@/lib/admin-i18n/flyers.en").then(module => [module.adminFlyerEnglish]));
 
 export function useFlyerText() {
   const { language, t: adminText } = useAdminLanguage();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const t = useCallback<FlyerText>(flyerText(language, adminText), [language, adminText]);
+  // Suspends once while the dictionary is fetched; the studio's loading state covers that moment.
+  const dictionaries = useEnglishCatalogue(english, language);
+  const t = useCallback<FlyerText>(
+    (message, values) => {
+      const text = englishText(dictionaries, message);
+      return text === undefined ? adminText(message, values) : interpolateAdminMessage(text, values);
+    },
+    [dictionaries, adminText],
+  );
   const locale = language === "en" ? "en-GB" : "de-DE";
   /** Numbers with at most one decimal in the CMS language ("2,5" / "2.5"). */
-  const number = useCallback((value: number, digits = 1) => new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value), [locale]);
+  const number = useCallback(
+    (value: number, digits = 1) => new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value),
+    [locale],
+  );
   return { t, language, locale, number };
 }

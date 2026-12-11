@@ -20,15 +20,22 @@ export function ConsentLoader(props: Props) {
   useEffect(() => {
     if (loaded) return;
     // A click on "Cookie-Einstellungen" before the dialog is there is kept and repeated once it listens.
-    const remember = () => { reopen.current = true; setRequested(true); };
+    const remember = () => {
+      reopen.current = true;
+      setRequested(true);
+    };
     window.addEventListener(consentEvent, remember);
     return () => window.removeEventListener(consentEvent, remember);
   }, [loaded]);
   useEffect(() => {
-    if (loaded || !needed && !requested) return;
+    if (loaded || (!needed && !requested)) return;
     let active = true;
-    void import("./consent").then(module => { if (active) setManager(() => module.ConsentManager); });
-    return () => { active = false; };
+    void import("./consent").then(module => {
+      if (active) setManager(() => module.ConsentManager);
+    });
+    return () => {
+      active = false;
+    };
   }, [loaded, needed, requested]);
   useEffect(() => {
     if (!loaded || !reopen.current) return;

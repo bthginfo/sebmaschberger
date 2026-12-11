@@ -1,4 +1,4 @@
-import type { ClubAppearance } from './appearance-model';
+import type { ClubAppearance } from "./appearance-model";
 
 export const CLUB_ROLES = ["member", "coach", "board", "admin"] as const;
 export type ClubRole = (typeof CLUB_ROLES)[number];
@@ -104,7 +104,7 @@ export interface ClubPlayItem {
   access: ClubPlayAccess;
   href: string;
   canAssign: boolean;
-  copy?: Record<'de' | 'en', { title: string; description: string }>;
+  copy?: Record<"de" | "en", { title: string; description: string }>;
 }
 
 export interface ClubInvite {
@@ -128,5 +128,12 @@ export interface ClubWorkspace {
   invites: ClubInvite[];
   mailAvailable: boolean;
   appearance: ClubAppearance;
-  capabilities: { manage: boolean; invite: boolean; assign: boolean; news: boolean; design: boolean; coachStudio: boolean };
+  capabilities: {
+    manage: boolean;
+    invite: boolean;
+    assign: boolean;
+    news: boolean;
+    design: boolean;
+    coachStudio: boolean;
+  };
 }

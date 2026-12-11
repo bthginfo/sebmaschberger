@@ -15,8 +15,11 @@ export const scaffoldFeatureModules = Object.freeze({
 export function parseFeatures(value) {
   if (typeof value !== 'string' || !value.trim()) throw new Error('--features benötigt eine Liste von Funktionsnamen.');
   const features = [...new Set(value.split(',').map(entry => entry.trim()))];
-  for (const feature of features) if (!Object.hasOwn(scaffoldFeatureModules, feature)) {
-    throw new Error(`Unbekannte Funktion: ${feature || '(leer)'}. Verfügbar: ${Object.keys(scaffoldFeatureModules).join(', ')}.`);
-  }
+  for (const feature of features)
+    if (!Object.hasOwn(scaffoldFeatureModules, feature)) {
+      throw new Error(
+        `Unbekannte Funktion: ${feature || '(leer)'}. Verfügbar: ${Object.keys(scaffoldFeatureModules).join(', ')}.`,
+      );
+    }
   return features;
 }

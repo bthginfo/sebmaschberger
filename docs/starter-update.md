@@ -8,7 +8,7 @@ Im Stammordner der Website, mit sauberem Git-Stand:
 
 ```sh
 node ../website-starter/scripts/apply-starter-release.mjs ../website-starter
-node ../website-starter/scripts/apply-starter-release.mjs https://github.com/<konto>/website-starter.git --to 1.58.8
+node ../website-starter/scripts/apply-starter-release.mjs https://github.com/<konto>/website-starter.git --to 1.59.1
 ```
 
 Das Argument ist der Ordner eines Starter-Checkouts oder dessen Git-Adresse. Eine Adresse wird in einen temporären Ordner geholt und danach gelöscht. Das Skript läuft aus dem Starter und wird nicht in die Website kopiert. Liegt dort eine ältere Kopie von `scripts/apply-starter-release.mjs` oder `tests/apply-starter-release.test.ts`, bleibt sie bei einem Lauf unverändert. `--remove-old-copy` löscht beide und merkt die Löschung vor.
@@ -24,7 +24,7 @@ Das Argument ist der Ordner eines Starter-Checkouts oder dessen Git-Adresse. Ein
 | `--dry-run` | zeigt, was geschehen würde, und schreibt nichts. Mit `--mode commits` gilt die Anzeige für den ersten Commit sicher, für spätere nur ohne Überschneidungen |
 | `--diff` | zeigt die Konflikte, auch im Probelauf: zuerst je Datei die Zahl der Stellen und Zeilen, dann jede Stelle mit Zeilennummern und drei Zeilen Umgebung |
 | `--diff <Datei>` | zeigt nur diese Datei, ungekürzt |
-| `--json` | gibt das Ergebnis als JSON aus (Schritte, Konflikte, `noise`, `dependents`, `missingImports`, `splits`, `starterTests`, `origin`, `versionPending`) |
+| `--json` | gibt das Ergebnis als JSON aus (Schritte, Konflikte, `noise`, `formatted`, `dependents`, `missingImports`, `splits`, `starterTests`, `origin`, `versionPending`) |
 | `--allow-dirty` | arbeitet auch mit ungespeicherten Änderungen |
 
 Nach einem Lauf, ohne Starter-Angabe:
@@ -63,6 +63,7 @@ Die Ausgabe listet übernommene Dateien (neu, aktualisiert, zusammengeführt, en
 Weitere Listen der Ausgabe:
 
 - „Nur Kommentare, Leerraum oder Anführungszeichen verschieden: Starter-Fassung übernommen“: Stellen in JS-, TS- und CSS-Dateien, an denen sich die Zeilen der Website von denen des Starters (oder von dessen vorherigem Stand) nur in ganzen Kommentarzeilen, Einrückung, Leerzeilen, mehrfachen Leerzeichen, der Art der Anführungszeichen oder dem Semikolon hinter einem bloßen `import "…"` unterscheiden. Sie gelten nicht als Konflikt, die Zeilen des Starters stehen in der Datei, ein Kommentar der Website an dieser Stelle entfällt. Der Vergleich ist eng gefasst: Zeilenumbrüche, Leerzeichen innerhalb einer Zeile (`a=1` und `a = 1`), Kommentare hinter Code, Text in Zeichenketten und alles in Template-Literalen zählen als Unterschied und bleiben ein Konflikt.
+- „Vom Starter neu formatiert: Website-Fassung vor dem Zusammenführen gleich formatiert (Prettier)“: Seit 1.59.0 ist der Quelltext des Starters mit Prettier formatiert. Eine Version, die eine Datei neu formatiert, ändert jede ihrer Zeilen; eigene Anpassungen der Website stoßen dann mit allen zusammen. Entsteht in einer JS-, TS- oder CSS-Datei ein Konflikt, formatiert das Skript deshalb Starter vorher, Website und Starter nachher mit den Regeln der Zielversion (`.prettierrc`, `.prettierignore`) und führt erneut zusammen. Bleibt danach weniger oder nichts offen, gilt dieses Ergebnis: Die Datei der Website ist dann formatiert wie der Starter, eigene Änderungen bleiben erhalten, und nur Stellen, die beide Seiten wirklich geändert haben, tragen noch Marken. Prettier kommt aus dem Starter-Checkout (dort einmal `npm ci` ausführen) oder aus der Website. Ohne Prettier bleibt es beim zeilenweisen Ergebnis.
 - „Sauber übernommen, lädt aber eine Datei mit Konflikt“: Dateien, die ohne Konflikt aktualisiert wurden und eine Konfliktdatei importieren. Sie bauen erst wieder, wenn der Konflikt gelöst ist.
 - „Sauber übernommen, importiert aber etwas, das es in der Website nicht gibt“: neue oder aktualisierte Dateien mit einem relativen oder `@/`-Import auf eine Starter-Datei, die der Website fehlt, etwa weil sie eine Funktion nie übernommen oder entfernt hat. Die Zeile lautet „importiert X, das es in der Website nicht gibt“. Entweder die fehlende Datei aus dem Starter holen (`git -C ../website-starter show <Version-Commit>:<Datei> > <Datei>`) oder den Import in der Website entfernen.
 - „Im Starter aufgeteilte Dateien“: Der Starter hat Code aus einer Datei in eine neue Datei verschoben, und die Website hat die alte Datei verändert. Die Zeile lautet „Eigene Änderungen in X können in die neue Datei Y gehören“ und nennt, wie viele Zeilen gewandert sind und wie viele davon die Website geändert hatte. Eigene Anpassungen an diesen Zeilen von Hand in Y nachziehen; im Konflikt von X die Starter-Seite nehmen. Die Erkennung ist eine Schätzung ab acht gemeinsamen Zeilen.
@@ -104,7 +105,7 @@ node ../website-starter/scripts/apply-starter-release.mjs --take starter src/app
 node ../website-starter/scripts/apply-starter-release.mjs --check                               # nichts mehr offen?
 node ../website-starter/scripts/apply-starter-release.mjs --continue                            # Version eintragen
 npm install && npm run typecheck && npm test && npm run build
-git commit -m "Starter 1.58.8"
+git commit -m "Starter 1.59.1"
 ```
 
 Solange Konfliktmarken oder ungelöste Dateien vorhanden sind, verweigert das Skript einen weiteren Lauf. Mit `--mode commits` hält der Lauf nach dem ersten Commit mit Konflikten an; nach dem Lösen und Committen geht es mit dem genannten `--from <Commit>` weiter, die Version wird am Ende eingetragen.

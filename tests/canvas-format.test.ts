@@ -1,6 +1,10 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { initialTextRole, nextCanvasPercent, updateCanvasAppearance } from "../src/components/admin/canvas-format-model";
+import {
+  initialTextRole,
+  nextCanvasPercent,
+  updateCanvasAppearance,
+} from "../src/components/admin/canvas-format-model";
 import { createSection } from "../src/lib/section-library";
 import { cmsAppearanceCss } from "../src/lib/cms-appearance";
 import { cmsAppearanceSchema } from "../src/lib/cms-appearance-schema";
@@ -52,16 +56,16 @@ test("text roles and size choices reflect the renderer limits and inherited scal
 test("section heading scale stays scoped to headings and resets to the saved section base", () => {
   const section = createSection("statement");
   section.design.fontScale = 1.3;
-  section.design.bodyScale = .9;
+  section.design.bodyScale = 0.9;
   const before = cmsAppearanceCss("canvas", [section]);
   const changed = updateCanvasAppearance(section, undefined, "headingScale", 1.05);
   assert.equal(changed.design.fontScale, 1.3);
-  assert.equal(changed.design.bodyScale, .9);
+  assert.equal(changed.design.bodyScale, 0.9);
   assert.equal(changed.design.headingScale, 1.05);
   const css = cmsAppearanceCss("canvas", [changed]);
-  assert(css.includes('[data-cms-role=heading]){zoom:1.05!important}'));
-  assert(css.includes('[data-cms-role=body]){zoom:0.9!important}'));
-  assert(!css.includes('[data-cms-role=body]){zoom:1.05!important}'));
+  assert(css.includes("[data-cms-role=heading]){zoom:1.05!important}"));
+  assert(css.includes("[data-cms-role=body]){zoom:0.9!important}"));
+  assert(!css.includes("[data-cms-role=body]){zoom:1.05!important}"));
   const reset = updateCanvasAppearance(changed, undefined, "headingScale", undefined);
   assert.deepEqual(reset.design, section.design);
   assert.equal(cmsAppearanceCss("canvas", [reset]), before);

@@ -1,8 +1,8 @@
-import path from 'node:path';
+import path from "node:path";
 
 export function useRemoteDatabase(env: Record<string, string | undefined>): boolean {
   if (!env.DATABASE_URL) return false;
-  if (env.NODE_ENV === 'development' || env.NODE_ENV === 'test') return env.WS_USE_REMOTE_DATABASE === '1';
+  if (env.NODE_ENV === "development" || env.NODE_ENV === "test") return env.WS_USE_REMOTE_DATABASE === "1";
   return true; // Explicit maintenance and migration scripts.
 }
 
@@ -12,7 +12,7 @@ export function useRemoteDatabase(env: Record<string, string | undefined>): bool
  * login is closed. Production is unaffected: without a database it still answers with an error.
  */
 export function previewWithoutDatabase(env: Record<string, string | undefined>): boolean {
-  return Boolean(env.VERCEL) && env.VERCEL_ENV === 'preview' && !env.DATABASE_URL;
+  return Boolean(env.VERCEL) && env.VERCEL_ENV === "preview" && !env.DATABASE_URL;
 }
 
 /**
@@ -29,5 +29,5 @@ export function useLocalMediaStore(env: Record<string, string | undefined>, remo
  * deployments (VERCEL) never use it.
  */
 export function localDataDirectory(env: Record<string, string | undefined> = process.env, cwd = process.cwd()): string {
-  return env.WS_LOCAL_DATA_DIR && !env.VERCEL ? path.resolve(env.WS_LOCAL_DATA_DIR) : path.join(cwd, '.data');
+  return env.WS_LOCAL_DATA_DIR && !env.VERCEL ? path.resolve(env.WS_LOCAL_DATA_DIR) : path.join(cwd, ".data");
 }

@@ -1,7 +1,7 @@
-import { PublishedPage, publishedPageMetadata } from '@/components/site/published-page';
-import { SHOP_SEARCH_SLUG } from '@/lib/route-template-keys';
+import { PublishedPage, publishedPageMetadata } from "@/components/site/published-page";
+import { SHOP_SEARCH_SLUG } from "@/lib/route-template-keys";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export function generateMetadata() {
   return publishedPageMetadata(SHOP_SEARCH_SLUG);
@@ -9,5 +9,5 @@ export function generateMetadata() {
 
 export default async function ShopSearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const { q } = await searchParams;
-  return <PublishedPage path={SHOP_SEARCH_SLUG} query={typeof q === 'string' ? q : ''} />;
+  return <PublishedPage path={SHOP_SEARCH_SLUG} query={typeof q === "string" ? q : ""} />;
 }

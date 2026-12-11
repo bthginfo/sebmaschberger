@@ -345,6 +345,8 @@ function startEdit(el, x, y, caret = 'point') {
   el.addEventListener('keydown', onEditKey);
   el.addEventListener('blur', onEditBlur);
   el.addEventListener('paste', onEditPaste);
+  // The deck only changes when the edit is committed: the host has to know about typed text before that.
+  el.addEventListener('input', hostTyping);
 }
 
 function onEditKey(event) {
@@ -393,6 +395,7 @@ function commitActiveEdit(cancel = false) {
   el.removeEventListener('keydown', onEditKey);
   el.removeEventListener('blur', onEditBlur);
   el.removeEventListener('paste', onEditPaste);
+  el.removeEventListener('input', hostTyping);
   el.contentEditable = 'false';
   el.classList.remove('is-editing');
   const slide = DECK.slides[S.index];
@@ -416,6 +419,8 @@ function commitActiveEdit(cancel = false) {
       }
     }
   }
+  // Typed and left as it was (or cancelled): the host hears that nothing is unsaved after all.
+  hostDirty();
   show(S.index, 0, false);
 }
 

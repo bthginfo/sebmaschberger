@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const focusable = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex="0"]';
+const focusable =
+  'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex="0"]';
 
 export function useCoachFocus() {
   const [active, setActive] = useState(false);
@@ -25,9 +26,12 @@ export function useCoachFocus() {
     setActive(true);
     const element = surface.current;
     if (element?.requestFullscreen && document.fullscreenEnabled) {
-      void element.requestFullscreen().then(() => {
-        if (!wanted.current && document.fullscreenElement === element) return document.exitFullscreen();
-      }).catch(() => {});
+      void element
+        .requestFullscreen()
+        .then(() => {
+          if (!wanted.current && document.fullscreenElement === element) return document.exitFullscreen();
+        })
+        .catch(() => {});
     }
   }, []);
 
@@ -59,10 +63,14 @@ export function useCoachFocus() {
         return;
       }
       if (event.key !== "Tab") return;
-      const controls = Array.from(element!.querySelectorAll<HTMLElement>(focusable)).filter((control) => {
+      const controls = Array.from(element!.querySelectorAll<HTMLElement>(focusable)).filter(control => {
         const collapsed = control.closest("details:not([open])");
-        return control.tabIndex >= 0 && control.getClientRects().length > 0 && !control.closest('[inert], [aria-hidden="true"]') &&
-          (!collapsed || collapsed.querySelector(":scope > summary") === control);
+        return (
+          control.tabIndex >= 0 &&
+          control.getClientRects().length > 0 &&
+          !control.closest('[inert], [aria-hidden="true"]') &&
+          (!collapsed || collapsed.querySelector(":scope > summary") === control)
+        );
       });
       const first = controls[0];
       const last = controls.at(-1);

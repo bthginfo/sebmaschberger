@@ -18,12 +18,16 @@ type Props = Omit<ComponentPropsWithoutRef<"div">, "children" | "dangerouslySetI
 export function CoachMotionPitch({ play, time, locale, ...props }: Props) {
   const pitch = useRef<HTMLDivElement>(null);
   const phase = frameAt(play, time);
-  const svg = useMemo(() => renderCoachBoard(play, 0, {
-    frameIndex: phase,
-    variant: "play",
-    routes: true,
-    locale,
-  }), [locale, phase, play]);
+  const svg = useMemo(
+    () =>
+      renderCoachBoard(play, 0, {
+        frameIndex: phase,
+        variant: "play",
+        routes: true,
+        locale,
+      }),
+    [locale, phase, play],
+  );
 
   useLayoutEffect(() => {
     if (pitch.current) paintCoachBoard(pitch.current, play, time);

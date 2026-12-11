@@ -16,4 +16,20 @@ import { FaceRow } from "./face-row";
 import { OpeningStatus } from "./opening-status";
 import { FullContentIcon } from "./content-icon-full";
 
-registerSectionParts({ NewsletterSignup, AppointmentBooking, ContactForm, ExternalMedia, BlogFeed, HeroComposition, ScrollStory, SceneSequence, WorkflowDemo, ProjectStage, ProjectIndex, TopicSearch, FaceRow, OpeningStatus, FullContentIcon });
+registerSectionParts({
+  NewsletterSignup,
+  AppointmentBooking,
+  ContactForm,
+  ExternalMedia,
+  BlogFeed,
+  HeroComposition,
+  ScrollStory,
+  SceneSequence,
+  WorkflowDemo,
+  ProjectStage,
+  ProjectIndex,
+  TopicSearch,
+  FaceRow,
+  OpeningStatus,
+  FullContentIcon,
+});

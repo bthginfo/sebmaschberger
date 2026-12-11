@@ -52,7 +52,9 @@ const internalPath = (href: string) => {
 };
 
 function navigationLinks(content: WebsiteContent, language: SiteLanguage): readonly NavItem[] {
-  return language === "en" ? content.config.locales?.en?.navigation ?? content.config.navigation : content.config.navigation;
+  return language === "en"
+    ? (content.config.locales?.en?.navigation ?? content.config.navigation)
+    : content.config.navigation;
 }
 
 export function isMultilingual(pages: readonly Pick<PageContent, "slug">[]) {
@@ -68,7 +70,11 @@ function counterpart(page: PageContent, pages: readonly PageContent[]): PageOver
 }
 
 /** Status, navigation, language and search notes for every page of the current draft, in editor order. */
-export function pageOverviewEntries(input: { content: WebsiteContent; saved: WebsiteContent; published: WebsiteContent }): PageOverviewEntry[] {
+export function pageOverviewEntries(input: {
+  content: WebsiteContent;
+  saved: WebsiteContent;
+  published: WebsiteContent;
+}): PageOverviewEntry[] {
   const { content, saved, published } = input;
   const pages = content.pages;
   const live = new Map(published.pages.map(page => [page.id, page]));
@@ -94,13 +100,22 @@ export function pageOverviewEntries(input: { content: WebsiteContent; saved: Web
     const check = searchSnippetCheck(page, pages);
     const [first, ...rest] = check.issues;
     return {
-      page, path, language, home: homeSlugs.has(page.slug), publication, hidden,
+      page,
+      path,
+      language,
+      home: homeSlugs.has(page.slug),
+      publication,
+      hidden,
       unsaved: !equal(stored.get(page.id), page),
       sections: page.sections.length,
       hiddenSections: page.sections.filter(section => !section.visible).length,
       inNavigation: [...addresses].some(address => navigation[language].has(address)),
       translation: multilingual ? counterpart(page, pages) : undefined,
-      seo: check.noindex ? { state: "noindex" } : first ? { state: "issue", more: rest.length, ...first } : { state: "ok" },
+      seo: check.noindex
+        ? { state: "noindex" }
+        : first
+          ? { state: "issue", more: rest.length, ...first }
+          : { state: "ok" },
       publicPath: before && !hidden ? publishedPagePath(before.slug, livePaths) : undefined,
     };
   });
@@ -127,21 +142,37 @@ function localSlug(entry: PageOverviewEntry) {
  * Homepages first, then per language the top-level pages and one group per area: a page whose address
  * has further pages below it (for example /leistungen and /leistungen/beratung) or a shared first segment.
  */
-export function groupPageOverview(entries: readonly PageOverviewEntry[]): { home: PageOverviewEntry[]; groups: PageOverviewGroup[] } {
-  const home = entries.filter(entry => entry.home).sort((a, b) => (a.language === b.language ? 0 : a.language === "de" ? -1 : 1));
+export function groupPageOverview(entries: readonly PageOverviewEntry[]): {
+  home: PageOverviewEntry[];
+  groups: PageOverviewGroup[];
+} {
+  const home = entries
+    .filter(entry => entry.home)
+    .sort((a, b) => (a.language === b.language ? 0 : a.language === "de" ? -1 : 1));
   const rest = entries.filter(entry => !entry.home);
   const groups: PageOverviewGroup[] = [];
   for (const language of ["de", "en"] as const) {
     const own = rest.filter(entry => entry.language === language);
     if (!own.length) continue;
-    const prefixes = new Set(own.map(localSlug).filter(slug => slug.includes("/")).map(slug => slug.split("/")[0]));
+    const prefixes = new Set(
+      own
+        .map(localSlug)
+        .filter(slug => slug.includes("/"))
+        .map(slug => slug.split("/")[0]),
+    );
     const general: PageOverviewGroup = { id: language + ":", language, entries: [] };
     const areas = new Map<string, PageOverviewGroup>();
     for (const entry of own) {
       const segment = localSlug(entry).split("/")[0];
-      if (!prefixes.has(segment)) { general.entries.push(entry); continue; }
+      if (!prefixes.has(segment)) {
+        general.entries.push(entry);
+        continue;
+      }
       let area = areas.get(segment);
-      if (!area) { area = { id: language + ":" + segment, language, segment, entries: [] }; areas.set(segment, area); }
+      if (!area) {
+        area = { id: language + ":" + segment, language, segment, entries: [] };
+        areas.set(segment, area);
+      }
       if (localSlug(entry) === segment) area.parent = entry;
       else area.entries.push(entry);
     }
@@ -163,6 +194,14 @@ export function searchTerms(query: string) {
 }
 
 function normalizeSearch(value: string) {
-  return value.toLocaleLowerCase("de").replaceAll("ä", "ae").replaceAll("ö", "oe").replaceAll("ü", "ue").replaceAll("ß", "ss")
-    .normalize("NFKD").replace(/\p{Mark}/gu, "").replace(/[^\p{Letter}\p{Number}]+/gu, " ").trim();
+  return value
+    .toLocaleLowerCase("de")
+    .replaceAll("ä", "ae")
+    .replaceAll("ö", "oe")
+    .replaceAll("ü", "ue")
+    .replaceAll("ß", "ss")
+    .normalize("NFKD")
+    .replace(/\p{Mark}/gu, "")
+    .replace(/[^\p{Letter}\p{Number}]+/gu, " ")
+    .trim();
 }

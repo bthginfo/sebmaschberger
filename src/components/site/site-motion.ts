@@ -2,16 +2,46 @@ import type { SectionType } from "@/lib/types";
 
 // These scenes have their own timelines or handle interactive media and forms.
 const dedicatedMotion = new Set<SectionType>([
-  "hero", "showcase-hero", "editorial-hero", "cinematic-hero", "noir-hero", "navy-hero",
-  "scroll-story", "scene-sequence", "workflow-demo", "project-stage", "project-index", "editorial-index", "topic-search",
-  "motion-story", "scroll-3d", "stacked-panels", "case-deck", "image-curtain", "portrait-rail",
-  "creator-hero", "creator-hero-stack", "creator-scroll-story", "creator-lens", "creator-orbit",
-  "creator-remix", "creator-engagement", "creator-journey", "creator-demo",
-  "restaurant-menu", "reservation", "contact", "navy-contact", "map", "video", "assistant-showcase",
+  "hero",
+  "showcase-hero",
+  "editorial-hero",
+  "cinematic-hero",
+  "noir-hero",
+  "navy-hero",
+  "scroll-story",
+  "scene-sequence",
+  "workflow-demo",
+  "project-stage",
+  "project-index",
+  "editorial-index",
+  "topic-search",
+  "motion-story",
+  "scroll-3d",
+  "stacked-panels",
+  "case-deck",
+  "image-curtain",
+  "portrait-rail",
+  "creator-hero",
+  "creator-hero-stack",
+  "creator-scroll-story",
+  "creator-lens",
+  "creator-orbit",
+  "creator-remix",
+  "creator-engagement",
+  "creator-journey",
+  "creator-demo",
+  "restaurant-menu",
+  "reservation",
+  "contact",
+  "navy-contact",
+  "map",
+  "video",
+  "assistant-showcase",
 ]);
 
 const copy = ".ws-section-intro, h2, .ws-statement-aside, .ws-cta-text, .ws-section-text";
-const cards = "article[data-item-id], li[data-item-id], figure[data-item-id], .ws-person, .ws-editorial-card, .ws-blog-card";
+const cards =
+  "article[data-item-id], li[data-item-id], figure[data-item-id], .ws-person, .ws-editorial-card, .ws-blog-card";
 const excluded = "button, [role='tablist'], [role='tabpanel'], details, form, [aria-hidden='true']";
 
 export function sectionEntrance(type: SectionType, animation: "none" | "reveal" | "parallax", editable?: boolean) {
@@ -33,20 +63,23 @@ export function installSiteMotion(root: HTMLElement) {
     targets.clear();
   }
 
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting || preference.matches) continue;
-      observer.unobserve(entry.target);
-      const target = targets.get(entry.target);
-      if (!target) continue;
-      if (target.kind === "legacy") entry.target.classList.add("ws-in-view");
-      else {
-        const element = entry.target as HTMLElement;
-        element.style.setProperty("--ws-enter-delay", target.order * 36 + "ms");
-        element.dataset.wsEntered = target.kind;
+  const observer = new IntersectionObserver(
+    entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || preference.matches) continue;
+        observer.unobserve(entry.target);
+        const target = targets.get(entry.target);
+        if (!target) continue;
+        if (target.kind === "legacy") entry.target.classList.add("ws-in-view");
+        else {
+          const element = entry.target as HTMLElement;
+          element.style.setProperty("--ws-enter-delay", target.order * 36 + "ms");
+          element.dataset.wsEntered = target.kind;
+        }
       }
-    }
-  }, { threshold: .06 });
+    },
+    { threshold: 0.06 },
+  );
 
   function connect() {
     observer.disconnect();
@@ -61,10 +94,16 @@ export function installSiteMotion(root: HTMLElement) {
       for (const node of nodes) {
         if (node.closest("[data-ws-section-entrance]") !== section || node.closest(excluded)) continue;
         const isCard = node.matches(cards);
-        if (node.parentElement?.closest(cards) || !isCard && node.parentElement?.closest(copy)) continue;
+        if (node.parentElement?.closest(cards) || (!isCard && node.parentElement?.closest(copy))) continue;
         const rect = node.getBoundingClientRect();
         // Initial text, media and focused content stay fully visible while hydration completes.
-        if (!rect.width || !rect.height || rect.top < view!.innerHeight || node.contains(root.ownerDocument.activeElement)) continue;
+        if (
+          !rect.width ||
+          !rect.height ||
+          rect.top < view!.innerHeight ||
+          node.contains(root.ownerDocument.activeElement)
+        )
+          continue;
         targets.set(node, { kind: isCard ? "card" : "copy", order: isCard ? cardOrder++ % 4 : 0 });
       }
     }

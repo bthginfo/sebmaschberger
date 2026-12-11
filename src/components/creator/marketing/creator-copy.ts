@@ -23,5 +23,11 @@ export function itemCopy(item: ContentItem) {
 }
 
 export function updateCreatorItem(section: Section, index: number, patch: Partial<ContentItem>): Section {
-  return { ...section, content: { ...section.content, items: section.content.items?.map((item, n) => n === index ? { ...item, ...patch } : item) } };
+  return {
+    ...section,
+    content: {
+      ...section.content,
+      items: section.content.items?.map((item, n) => (n === index ? { ...item, ...patch } : item)),
+    },
+  };
 }

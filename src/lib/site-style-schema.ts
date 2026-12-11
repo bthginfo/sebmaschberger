@@ -14,11 +14,16 @@ export const siteStyleSchema = z.object({
   buttonShape: z.enum(["rounded", "pill", "square"]).optional(),
   density: z.enum(["compact", "balanced", "airy"]).optional(),
   imageStyle: z.enum(["natural", "rounded", "framed"]).optional(),
-  logo: z.object({
-    url: z.string().max(2048).regex(/^(?:\/(?!\/)|https:\/\/)/, "Bitte ein Bild aus der Mediathek wählen."),
-    alt: z.string().max(300),
-    showName: z.boolean().optional(),
-  }).optional(),
+  logo: z
+    .object({
+      url: z
+        .string()
+        .max(2048)
+        .regex(/^(?:\/(?!\/)|https:\/\/)/, "Bitte ein Bild aus der Mediathek wählen."),
+      alt: z.string().max(300),
+      showName: z.boolean().optional(),
+    })
+    .optional(),
   brandColor: hex.optional(),
   paletteStyle: z.enum(["clear", "soft", "vivid", "dark"]).optional(),
 });

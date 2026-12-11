@@ -52,7 +52,13 @@ export function isHexColor(value: unknown): value is string {
 
 export function normalizeHex(value: string): string {
   const raw = value.trim().replace("#", "").toLowerCase();
-  const full = raw.length === 3 ? raw.split("").map(character => character + character).join("") : raw;
+  const full =
+    raw.length === 3
+      ? raw
+          .split("")
+          .map(character => character + character)
+          .join("")
+      : raw;
   return "#" + full;
 }
 
@@ -61,8 +67,8 @@ function hexToRgb(hex: string): [number, number, number] {
   return [0, 2, 4].map(index => parseInt(value.slice(index, index + 2), 16) / 255) as [number, number, number];
 }
 
-const toLinear = (channel: number) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-const fromLinear = (channel: number) => channel <= 0.0031308 ? channel * 12.92 : 1.055 * channel ** (1 / 2.4) - 0.055;
+const toLinear = (channel: number) => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+const fromLinear = (channel: number) => (channel <= 0.0031308 ? channel * 12.92 : 1.055 * channel ** (1 / 2.4) - 0.055);
 
 export function hexToOklch(hex: string): Oklch {
   const [r, g, b] = hexToRgb(hex).map(toLinear);
@@ -73,12 +79,13 @@ export function hexToOklch(hex: string): Oklch {
   const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
   const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
   const c = Math.sqrt(A * A + B * B);
-  const h = c < 1e-4 ? 0 : (Math.atan2(B, A) * 180 / Math.PI + 360) % 360;
+  const h = c < 1e-4 ? 0 : ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360;
   return { l: L, c, h };
 }
 
 function oklchToLinear({ l: L, c, h }: Oklch): [number, number, number] {
-  const A = c * Math.cos(h * Math.PI / 180), B = c * Math.sin(h * Math.PI / 180);
+  const A = c * Math.cos((h * Math.PI) / 180),
+    B = c * Math.sin((h * Math.PI) / 180);
   const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3;
   const m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3;
   const s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
@@ -95,9 +102,20 @@ const inGamut = (rgb: number[]) => rgb.every(channel => channel >= -1e-4 && chan
 export function oklchToHex(color: Oklch): string {
   let { c } = color;
   let rgb = oklchToLinear({ ...color, c });
-  for (let step = 0; step < 40 && !inGamut(rgb); step++) { c *= 0.92; rgb = oklchToLinear({ ...color, c }); }
-  return "#" + rgb.map(channel => Math.round(Math.min(1, Math.max(0, fromLinear(Math.min(1, Math.max(0, channel))))) * 255)
-    .toString(16).padStart(2, "0")).join("");
+  for (let step = 0; step < 40 && !inGamut(rgb); step++) {
+    c *= 0.92;
+    rgb = oklchToLinear({ ...color, c });
+  }
+  return (
+    "#" +
+    rgb
+      .map(channel =>
+        Math.round(Math.min(1, Math.max(0, fromLinear(Math.min(1, Math.max(0, channel))))) * 255)
+          .toString(16)
+          .padStart(2, "0"),
+      )
+      .join("")
+  );
 }
 
 export function relativeLuminance(hex: string): number {
@@ -144,7 +162,9 @@ function tokensFor(seed: Oklch, scheme: "light" | "dark"): CmsAccentTokens {
     let fill = { l: clamp(seed.l, 0.42, 0.56), c: chroma, h };
     fill = nudge(fill, -1, hex => contrast(hex, "#ffffff") >= 4.6 && contrast(hex, CMS_LIGHT_CANVAS) >= 3.2, 0.2);
     const accent = oklchToHex(fill);
-    const text = oklchToHex(nudge(fill, -1, hex => contrast(hex, LIGHT_SURFACE) >= 4.8 && contrast(hex, CMS_LIGHT_CANVAS) >= 4.6, 0.2));
+    const text = oklchToHex(
+      nudge(fill, -1, hex => contrast(hex, LIGHT_SURFACE) >= 4.8 && contrast(hex, CMS_LIGHT_CANVAS) >= 4.6, 0.2),
+    );
     return {
       accent,
       accentHover: oklchToHex({ ...fill, l: fill.l - 0.05 }),
@@ -165,7 +185,9 @@ function tokensFor(seed: Oklch, scheme: "light" | "dark"): CmsAccentTokens {
   const on = oklchToHex({ l: 0.2, c: Math.min(chroma * 0.4, 0.04), h });
   fill = nudge(fill, 1, hex => contrast(hex, on) >= 4.8 && contrast(hex, CMS_DARK_CANVAS) >= 3.2, 0.95);
   const accent = oklchToHex(fill);
-  const text = oklchToHex(nudge(fill, 1, hex => contrast(hex, DARK_SURFACE) >= 4.8 && contrast(hex, CMS_DARK_CANVAS) >= 4.6, 0.97));
+  const text = oklchToHex(
+    nudge(fill, 1, hex => contrast(hex, DARK_SURFACE) >= 4.8 && contrast(hex, CMS_DARK_CANVAS) >= 4.6, 0.97),
+  );
   return {
     accent,
     accentHover: oklchToHex({ ...fill, l: Math.min(0.92, fill.l + 0.05) }),
@@ -190,12 +212,28 @@ export function deriveCmsAccent(candidates: readonly (string | undefined)[]): Cm
   const brand = candidates.find((value): value is string => typeof value === "string" && usableBrandColor(value));
   const from = brand ? normalizeHex(brand) : CMS_FALLBACK_ACCENT;
   const seed = hexToOklch(from);
-  return { source: brand ? "brand" : "fallback", from, hue: Math.round(seed.h), light: tokensFor(seed, "light"), dark: tokensFor(seed, "dark") };
+  return {
+    source: brand ? "brand" : "fallback",
+    from,
+    hue: Math.round(seed.h),
+    light: tokensFor(seed, "light"),
+    dark: tokensFor(seed, "dark"),
+  };
 }
 
 const tokenNames: Record<keyof CmsAccentTokens, string> = {
-  accent: "accent", accentHover: "accent-hover", accentPressed: "accent-pressed", onAccent: "on-accent", accentText: "accent-text",
-  tint: "accent-tint", tintStrong: "accent-tint-strong", ring: "ring", glow: "accent-glow", wash: "accent-wash", canvas: "canvas", surface: "surface-tint",
+  accent: "accent",
+  accentHover: "accent-hover",
+  accentPressed: "accent-pressed",
+  onAccent: "on-accent",
+  accentText: "accent-text",
+  tint: "accent-tint",
+  tintStrong: "accent-tint-strong",
+  ring: "ring",
+  glow: "accent-glow",
+  wash: "accent-wash",
+  canvas: "canvas",
+  surface: "surface-tint",
 };
 
 /** CSS custom properties for the admin root: `--cms-l-*` (light) and `--cms-d-*` (dark). */
@@ -209,7 +247,17 @@ export function cmsAccentVariables(palette: CmsAccentPalette): Record<string, st
 }
 
 /** The colours of a site that represent its brand, most important first. */
-export function brandCandidates(theme: { brandColor?: string; primary?: string; accent?: string; palettes?: Partial<Record<number, { primary?: string; accent?: string }>> }, variant = 1): string[] {
+export function brandCandidates(
+  theme: {
+    brandColor?: string;
+    primary?: string;
+    accent?: string;
+    palettes?: Partial<Record<number, { primary?: string; accent?: string }>>;
+  },
+  variant = 1,
+): string[] {
   const palette = theme.palettes?.[variant];
-  return [theme.brandColor, palette?.primary, theme.primary, palette?.accent, theme.accent].filter((value): value is string => isHexColor(value));
+  return [theme.brandColor, palette?.primary, theme.primary, palette?.accent, theme.accent].filter(
+    (value): value is string => isHexColor(value),
+  );
 }

@@ -1,6 +1,6 @@
 // Additional search terms for the six ad groups. Each line is an editable keyword.
 export const additionalKeywords = {
-  'online-coaching': `
+  "online-coaching": `
 persönlicher fitness coach für männer
 online fitness coach kosten
 fitness coaching online preis
@@ -77,7 +77,7 @@ fitness mentor für persönliches online coaching
 fitnesscoaching online mit individueller wochenroutine
 online fitness coaching mit anpassbarem wochenplan
 `,
-  'maenner-ab-30': `
+  "maenner-ab-30": `
 kraftsport coaching über 30
 krafttraining coach für männer ab 35
 krafttrainer für männer über 40
@@ -154,7 +154,7 @@ krafttrainingsberatung für männer 35 bis 45
 krafttraining zuhause für männer 40 plus mit coach
 krafttraining langsam steigern ab 40 mit coach
 `,
-  'ernaehrung': `
+  ernaehrung: `
 online ernährungsberatung für männer buchen
 ernährungsberatung männer erstgespräch
 was kostet ernährungscoaching online für männer
@@ -231,7 +231,7 @@ ernährungsberatung für männer nach persönlichem ziel
 ernährungsberatung männer mit wunsch nach weniger snacken
 ernährungscoaching für männer mahlzeiten für schichtdienst
 `,
-  'wiedereinstieg': `
+  wiedereinstieg: `
 wieder anfangen mit krafttraining nach jahren mit coach
 online trainingsbegleitung nach sportpause
 wiedereinstieg ins fitnessstudio mit trainer
@@ -308,7 +308,7 @@ gym einstieg nach mitgliedschaftspause trainer
 trainer für routinen nach unterbrochenem training
 coaching für rückkehr in regelmäßiges training
 `,
-  'job-familie': `
+  "job-familie": `
 fitness coach für vollzeit berufstätige männer
 online fitness coach für beruf und familie
 training um die arbeitszeiten planen mit coach
@@ -385,7 +385,7 @@ sportlich bleiben trotz vollem kalender online coach
 kurze ganzkörpereinheiten für männer mit job coach
 trainingsberatung für väter und schichtarbeit
 `,
-  'personal-training': `
+  "personal-training": `
 personal training online kosten
 personal trainer online preis pro monat
 online personal trainer für männer erstgespräch

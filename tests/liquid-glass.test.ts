@@ -23,21 +23,39 @@ test("Liquid Glass preserves authored content and other palettes until explicitl
 
 test("CMS glass settings validate bounds and reject arbitrary fields", () => {
   assert.deepEqual(liquidGlassSchema.parse(defaultLiquidGlass), defaultLiquidGlass);
-  for (const patch of [{ intensity: -1 }, { speed: 101 }, { depth: 200 }, { revealDuration: 2 }, { background: "script" }, { script: "arbitrary" }]) assert.equal(liquidGlassSchema.safeParse({ ...defaultLiquidGlass, ...patch }).success, false);
+  for (const patch of [
+    { intensity: -1 },
+    { speed: 101 },
+    { depth: 200 },
+    { revealDuration: 2 },
+    { background: "script" },
+    { script: "arbitrary" },
+  ])
+    assert.equal(liquidGlassSchema.safeParse({ ...defaultLiquidGlass, ...patch }).success, false);
   const config = applyLiquidGlass((structuredClone(content) as WebsiteContent).config);
   config.theme.glass = { ...defaultLiquidGlass, background: "space", enabled: false, speed: 23 };
   assert.deepEqual(websiteSchema.parse({ ...content, config }).config.theme.glass, config.theme.glass);
 });
 
 test("Liquid Glass styles stay inside the opt-in and respect transparency, contrast and motion preferences", () => {
-  const css = readFileSync(new URL("../src/styles/liquid-glass.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const css = readFileSync(new URL("../src/styles/liquid-glass.css", import.meta.url), "utf8").replace(
+    /\/\*[\s\S]*?\*\//g,
+    "",
+  );
   const scope = '.ws-site[data-site-aesthetic="liquid-glass"]';
-  const selectors = [...css.matchAll(/(?:^|[{}])\s*([^{}@]+?)\s*\{/g)].map(match => match[1].trim())
+  const selectors = [...css.matchAll(/(?:^|[{}])\s*([^{}@]+?)\s*\{/g)]
+    .map(match => match[1].trim())
     .filter(selector => selector && !/^(from|to|\d+%)$/.test(selector));
   assert(selectors.length > 20);
-  for (const selector of selectors) for (const part of selector.split(/,(?![^()]*\))/)) {
-    assert(part.trim().startsWith(scope), `unscoped selector: ${part.trim()}`);
-  }
-  for (const query of ["prefers-reduced-transparency: reduce", "prefers-contrast: more", "prefers-reduced-motion: reduce"]) assert(css.includes(query), query);
+  for (const selector of selectors)
+    for (const part of selector.split(/,(?![^()]*\))/)) {
+      assert(part.trim().startsWith(scope), `unscoped selector: ${part.trim()}`);
+    }
+  for (const query of [
+    "prefers-reduced-transparency: reduce",
+    "prefers-contrast: more",
+    "prefers-reduced-motion: reduce",
+  ])
+    assert(css.includes(query), query);
   assert.match(css, /backdrop-filter: var\(--lg-blur\)/);
 });

@@ -7,7 +7,9 @@ export function previewHost(siteUrl?: string): string {
     try {
       const url = new URL(siteUrl);
       if (url.protocol === "https:" || url.protocol === "http:") return url.host;
-    } catch { /* not an address */ }
+    } catch {
+      /* not an address */
+    }
   }
   return typeof window === "undefined" ? "" : window.location.host;
 }

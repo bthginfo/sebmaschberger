@@ -28,7 +28,8 @@ function minifier() {
   if (flag('--no-minify')) return null;
   try {
     const esbuild = createRequire(import.meta.url)('esbuild');
-    return code => esbuild.transformSync(code, { minify: true, charset: 'utf8', legalComments: 'none', target: 'es2022' }).code;
+    return code =>
+      esbuild.transformSync(code, { minify: true, charset: 'utf8', legalComments: 'none', target: 'es2022' }).code;
   } catch {
     console.warn('esbuild nicht gefunden – Engine wird nicht verkleinert.');
     return null;
@@ -51,5 +52,8 @@ const kb = bytes => `${(bytes / 1024).toFixed(0)} KB`;
 console.log(`${result.brand.runtime.name}: ${out} (${kb(result.sizes.total)}, script-src sha256-${result.hash})`);
 if (flag('--report')) {
   for (const [part, bytes] of Object.entries(result.sizes)) console.log(`  ${part.padEnd(8)} ${kb(bytes)}`);
-  for (const c of result.brand.contrast) console.log(`  ${c.ratio >= c.min ? 'ok  ' : 'LOW '} ${c.mode.padEnd(5)} ${c.role.padEnd(13)} ${c.ratio.toFixed(2)} (min ${c.min})`);
+  for (const c of result.brand.contrast)
+    console.log(
+      `  ${c.ratio >= c.min ? 'ok  ' : 'LOW '} ${c.mode.padEnd(5)} ${c.role.padEnd(13)} ${c.ratio.toFixed(2)} (min ${c.min})`,
+    );
 }

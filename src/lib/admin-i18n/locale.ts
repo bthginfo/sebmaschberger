@@ -17,7 +17,8 @@ export function isAdminPath(pathname: string): boolean {
 export function interpolateAdminMessage(message: string, values?: AdminMessageValues): string {
   if (!values) return message;
   return message.replace(/\{(\w+)\}/g, (placeholder, name: string) =>
-    Object.hasOwn(values, name) ? String(values[name]) : placeholder);
+    Object.hasOwn(values, name) ? String(values[name]) : placeholder,
+  );
 }
 
 const baseTitles = {
@@ -42,7 +43,8 @@ const adminRouteTitles = {
 } as const;
 
 export function adminPageTitle(pathname: string, language: AdminLanguage): string {
-  if (pathname.startsWith("/admin/club/")) return `${adminRouteTitles["/admin/club"][language]} · ${baseTitles[language]}`;
+  if (pathname.startsWith("/admin/club/"))
+    return `${adminRouteTitles["/admin/club"][language]} · ${baseTitles[language]}`;
   if (pathname.startsWith("/admin/coach/")) {
     return language === "en" ? "Edit tactic · Coach Studio" : "Taktik bearbeiten · Coach Studio";
   }

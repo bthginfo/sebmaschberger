@@ -1,25 +1,33 @@
-import 'server-only';
-import { neon } from '@neondatabase/serverless';
-import { AppError, getRecord, setRecord, listRecords, deleteRecord, mutateRecord, databaseConfigured } from '@/lib/db';
+import "server-only";
+import { neon } from "@neondatabase/serverless";
+import { AppError, getRecord, setRecord, listRecords, deleteRecord, mutateRecord, databaseConfigured } from "@/lib/db";
 
-const remote = process.env.PORTAL_DATABASE_URL && (process.env.NODE_ENV === 'production' || process.env.WS_USE_REMOTE_PORTAL === '1')
-  ? neon(process.env.PORTAL_DATABASE_URL) : undefined;
+const remote =
+  process.env.PORTAL_DATABASE_URL && (process.env.NODE_ENV === "production" || process.env.WS_USE_REMOTE_PORTAL === "1")
+    ? neon(process.env.PORTAL_DATABASE_URL)
+    : undefined;
 let initialized: Promise<unknown> | undefined;
 function ready() {
   if (!remote) return;
   initialized ??= remote`CREATE TABLE IF NOT EXISTS coaching_records (
     bucket text NOT NULL, id text NOT NULL, data jsonb NOT NULL, seq bigint NOT NULL DEFAULT 0,
     changed timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(bucket,id)
-  )`.catch(error => { initialized = undefined; throw error; });
+  )`.catch(error => {
+    initialized = undefined;
+    throw error;
+  });
   return initialized;
 }
 export function portalConfigured() {
-  return Boolean(remote || process.env.NODE_ENV !== 'production' ||
-    (process.env.PORTAL_USE_PRIVATE_SITE_STORE === '1' && databaseConfigured()));
+  return Boolean(
+    remote ||
+    process.env.NODE_ENV !== "production" ||
+    (process.env.PORTAL_USE_PRIVATE_SITE_STORE === "1" && databaseConfigured()),
+  );
 }
 function localBucket(bucket: string) {
-  if (!portalConfigured()) throw new AppError('Das Coaching-Portal wird gerade eingerichtet.', 503);
-  return 'coaching-portal-' + bucket;
+  if (!portalConfigured()) throw new AppError("Das Coaching-Portal wird gerade eingerichtet.", 503);
+  return "coaching-portal-" + bucket;
 }
 export async function read<T>(bucket: string, id: string): Promise<T | null> {
   if (!remote) return getRecord<T>(localBucket(bucket), id);
@@ -30,7 +38,8 @@ export async function read<T>(bucket: string, id: string): Promise<T | null> {
 export async function list<T>(bucket: string, limit = 300): Promise<T[]> {
   if (!remote) return (await listRecords<T>(localBucket(bucket))).slice(0, limit);
   await ready();
-  const rows = await remote`SELECT data FROM coaching_records WHERE bucket=${bucket} ORDER BY changed DESC,id LIMIT ${limit}`;
+  const rows =
+    await remote`SELECT data FROM coaching_records WHERE bucket=${bucket} ORDER BY changed DESC,id LIMIT ${limit}`;
   return rows.map(row => row.data as T);
 }
 export async function save<T>(bucket: string, id: string, data: T) {

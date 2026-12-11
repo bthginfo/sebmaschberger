@@ -8,26 +8,32 @@ export function modelSequence(url: string, { story = false } = {}): StudioSequen
     async prepare({ scene, camera, model }) {
       const asset = await model(url, true);
       const clip = story
-        ? asset.animations.find(animation => animation.name === "Story")
-          ?? asset.animations.find(animation => animation.name !== "Ambient")
+        ? (asset.animations.find(animation => animation.name === "Story") ??
+          asset.animations.find(animation => animation.name !== "Ambient"))
         : asset.animations[0];
       if (!clip || !Number.isFinite(clip.duration) || clip.duration <= 0) {
         throw new Error("Eine 3D-Szene benötigt eine Animation.");
       }
       const mixer = new AnimationMixer(asset.scene);
       mixer.clipAction(clip).setLoop(LoopOnce, 1).play();
-      const ambientClip = story ? asset.animations.find(animation => animation.name === "Ambient" && animation.duration > 0) : undefined;
+      const ambientClip = story
+        ? asset.animations.find(animation => animation.name === "Ambient" && animation.duration > 0)
+        : undefined;
       const ambientMixer = ambientClip && new AnimationMixer(asset.scene);
       if (ambientMixer && ambientClip) ambientMixer.clipAction(ambientClip).play();
       asset.scene.traverse(node => {
         if (node instanceof Mesh) node.castShadow = node.receiveShadow = true;
       });
-      const authoredCamera = asset.cameras.find(node => node instanceof PerspectiveCamera) as PerspectiveCamera | undefined;
+      const authoredCamera = asset.cameras.find(node => node instanceof PerspectiveCamera) as
+        PerspectiveCamera | undefined;
       const bounds = new Box3().setFromObject(asset.scene);
       const center = bounds.getCenter(new Vector3());
       const dimensions = bounds.getSize(new Vector3());
       const extent = Math.max(0.01, dimensions.x, dimensions.y, dimensions.z);
-      const floor = new Mesh(new PlaneGeometry(extent * 16, extent * 16), new ShadowMaterial({ opacity: 0.18, depthWrite: false }));
+      const floor = new Mesh(
+        new PlaneGeometry(extent * 16, extent * 16),
+        new ShadowMaterial({ opacity: 0.18, depthWrite: false }),
+      );
       floor.rotation.x = -Math.PI / 2;
       floor.position.set(center.x, bounds.min.y - extent * 0.002, center.z);
       floor.receiveShadow = true;

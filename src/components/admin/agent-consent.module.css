@@ -1,22 +1,120 @@
 /* Consent page of the MCP agent access (/admin/agents/authorize), on the panel of the sign-in page. */
-.panel { width: min(480px, 100%); }
-.facts { display: grid; gap: 10px; margin: 0 0 18px; padding: 14px 16px; border-radius: 16px; background: var(--cms-fill, #f1f4ee); }
-.facts > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 2px 12px; align-items: baseline; }
-.facts dt { color: var(--cms-muted); font-size: 12px; }
-.facts dd { margin: 0; min-width: 0; display: grid; gap: 2px; color: var(--cms-ink); font-size: 14px; overflow-wrap: anywhere; }
-.facts small { color: var(--cms-muted); font-size: 12px; }
-.lead { margin: 0 0 14px; line-height: 1.5; }
-.host { font-size: 20px; letter-spacing: -.01em; overflow-wrap: anywhere; }
-.unconfirmed { color: var(--cms-danger, #b42318); font-size: 12px; font-weight: 600; }
-.confirm { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; margin: 8px 0 4px; padding: 12px 14px; border-radius: 14px; background: var(--cms-fill, #f1f4ee); color: var(--cms-ink); font-size: 14px; line-height: 1.45; cursor: pointer; }
-.confirm input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--cms-accent, currentColor); }
-.back { line-height: 1.5; overflow-wrap: anywhere; }
-.arming[data-armed="true"] { visibility: hidden; }
-.uri { font-size: 12px; color: var(--cms-muted); overflow-wrap: anywhere; }
-.form { display: grid; gap: 4px; }
-.scopes { border: 0; margin: 0 0 8px; padding: 0; display: grid; gap: 2px; }
-.scopes > legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--cms-ink); }
-.note { color: var(--cms-muted); font-size: 12px; line-height: 1.6; margin: 6px 0 2px; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-.actions > * { flex: 1 1 10rem; min-height: 46px; }
-@media (max-width: 520px) { .facts > div { grid-template-columns: 1fr; } }
+.panel {
+  width: min(480px, 100%);
+}
+.facts {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--cms-fill, #f1f4ee);
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 2px 12px;
+  align-items: baseline;
+}
+.facts dt {
+  color: var(--cms-muted);
+  font-size: 12px;
+}
+.facts dd {
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  color: var(--cms-ink);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.facts small {
+  color: var(--cms-muted);
+  font-size: 12px;
+}
+.lead {
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+.host {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.unconfirmed {
+  color: var(--cms-danger, #b42318);
+  font-size: 12px;
+  font-weight: 600;
+}
+.confirm {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  margin: 8px 0 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--cms-fill, #f1f4ee);
+  color: var(--cms-ink);
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.confirm input {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--cms-accent, currentColor);
+}
+.back {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.arming[data-armed="true"] {
+  visibility: hidden;
+}
+.uri {
+  font-size: 12px;
+  color: var(--cms-muted);
+  overflow-wrap: anywhere;
+}
+.form {
+  display: grid;
+  gap: 4px;
+}
+.scopes {
+  border: 0;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.scopes > legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cms-ink);
+}
+.note {
+  color: var(--cms-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 6px 0 2px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.actions > * {
+  flex: 1 1 10rem;
+  min-height: 46px;
+}
+@media (max-width: 520px) {
+  .facts > div {
+    grid-template-columns: 1fr;
+  }
+}

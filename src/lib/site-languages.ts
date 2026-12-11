@@ -18,6 +18,14 @@ export function localizedSite(site: SiteConfig, language: SiteLanguage): SiteCon
   };
 }
 
+/**
+ * The language a studio starts new work in. `defaultWebsiteLanguage` only says which of two languages comes first and
+ * is "en" in the starter's seed, so a website without English site texts is German whatever that field holds.
+ */
+export function studioLanguage(site: Pick<SiteConfig, "defaultWebsiteLanguage" | "locales">): SiteLanguage {
+  return site.defaultWebsiteLanguage === "en" && site.locales?.en ? "en" : "de";
+}
+
 type TranslationPage = Pick<PageContent, "slug" | "translationKey">;
 export type TranslationSlugs = Partial<Record<SiteLanguage, string>>;
 
@@ -26,7 +34,10 @@ export function hasBilingualHomepage(pages: readonly Pick<PageContent, "slug">[]
   return slugs.has("") && slugs.has("en") && !slugs.has("de");
 }
 
-export function websiteHomeSlug(site: Pick<SiteConfig, "defaultWebsiteLanguage">, pages: readonly Pick<PageContent, "slug">[]) {
+export function websiteHomeSlug(
+  site: Pick<SiteConfig, "defaultWebsiteLanguage">,
+  pages: readonly Pick<PageContent, "slug">[],
+) {
   if (!hasBilingualHomepage(pages)) return "";
   return site.defaultWebsiteLanguage === "de" ? "de" : "en";
 }
@@ -39,8 +50,9 @@ export function translationSlugs(page: TranslationPage, pages: readonly Translat
   const language = languageForSlug(page.slug);
   const slugs: TranslationSlugs = { [language]: page.slug };
   if (page.translationKey) {
-    const alternate = pages.find(candidate =>
-      candidate.translationKey === page.translationKey && languageForSlug(candidate.slug) !== language);
+    const alternate = pages.find(
+      candidate => candidate.translationKey === page.translationKey && languageForSlug(candidate.slug) !== language,
+    );
     if (alternate) slugs[languageForSlug(alternate.slug)] = alternate.slug;
   }
   return slugs;
@@ -54,9 +66,17 @@ export function languageSwitchSlugs(page: TranslationPage, pages: readonly Trans
   return slugs;
 }
 
-export function languageUrls(page: PageContent, pages: readonly PageContent[], base: string, defaultLanguage: SiteLanguage = "en"): Record<string, string> | undefined {
+export function languageUrls(
+  page: PageContent,
+  pages: readonly PageContent[],
+  base: string,
+  defaultLanguage: SiteLanguage = "en",
+): Record<string, string> | undefined {
   if (page.seo.noindex) return undefined;
-  const available = translationSlugs(page, pages.filter(candidate => !candidate.seo.noindex));
+  const available = translationSlugs(
+    page,
+    pages.filter(candidate => !candidate.seo.noindex),
+  );
   if (available.de === undefined || available.en === undefined) return undefined;
   const bilingual = hasBilingualHomepage(pages);
   const de = base + publishedPagePath(available.de, bilingual);

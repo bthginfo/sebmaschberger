@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 import { useAdminLanguage } from "@/components/admin/admin-language";
 import type { WorkspaceCopy, WorkspacePanel } from "@/lib/workspace/panel";
 
@@ -16,22 +16,28 @@ export function WorkspaceAssistant() {
   }, [language, t]);
   useEffect(() => {
     let mounted = true;
-    void import('@/lib/assistant/workspace-panel').then(({ mountWorkspaceAssistant }) => {
-      if (!mounted || !root.current) return;
-      panel.current = mountWorkspaceAssistant(root.current, copy.current);
-      setStatus("ready");
-    }).catch(() => {
-      if (mounted) setStatus("failed");
-    });
+    void import("@/lib/assistant/workspace-panel")
+      .then(({ mountWorkspaceAssistant }) => {
+        if (!mounted || !root.current) return;
+        panel.current = mountWorkspaceAssistant(root.current, copy.current);
+        setStatus("ready");
+      })
+      .catch(() => {
+        if (mounted) setStatus("failed");
+      });
     return () => {
       mounted = false;
       panel.current?.dispose();
       panel.current = null;
     };
   }, []);
-  return <>
-    {status === "loading" && <p role="status">{t("Arbeitsbereich wird geladen …")}</p>}
-    {status === "failed" && <p role="alert">{t("Der Arbeitsbereich konnte nicht geladen werden. Öffnen Sie den Assistenten erneut.")}</p>}
-    <div className="workspace-assistant" ref={root} />
-  </>;
+  return (
+    <>
+      {status === "loading" && <p role="status">{t("Arbeitsbereich wird geladen …")}</p>}
+      {status === "failed" && (
+        <p role="alert">{t("Der Arbeitsbereich konnte nicht geladen werden. Öffnen Sie den Assistenten erneut.")}</p>
+      )}
+      <div className="workspace-assistant" ref={root} />
+    </>
+  );
 }

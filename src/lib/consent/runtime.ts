@@ -55,7 +55,10 @@ function appendTrustedScript(item: ConsentScript, signal: AbortSignal): Promise<
       signal.removeEventListener("abort", cancel);
       resolve();
     };
-    const cancel = () => { script.remove(); finish(); };
+    const cancel = () => {
+      script.remove();
+      finish();
+    };
     script.async = false;
     script.addEventListener("load", finish, { once: true });
     script.addEventListener("error", finish, { once: true });
@@ -79,7 +82,9 @@ function makeSandbox(items: readonly ConsentScript[], language: SiteLanguage) {
     return source ? [{ kind: item.kind, source }] : [];
   });
   const payload = JSON.stringify({ sources, context })
-    .replaceAll("<", "\\u003c").replaceAll("\u2028", "\\u2028").replaceAll("\u2029", "\\u2029");
+    .replaceAll("<", "\\u003c")
+    .replaceAll("\u2028", "\\u2028")
+    .replaceAll("\u2029", "\\u2029");
   const frame = document.createElement("iframe");
   frame.setAttribute("sandbox", "allow-scripts");
   frame.setAttribute("aria-hidden", "true");

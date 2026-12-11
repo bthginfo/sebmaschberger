@@ -13,7 +13,14 @@ import styles from "./scroll-3d.module.css";
 const noMotion = "(prefers-reduced-motion: reduce), (max-height: 420px)";
 const emptyChapters: NonNullable<SectionContent["items"]> = [];
 
-export function Scroll3d({ section, language, editable, enabled, onChange, actions }: {
+export function Scroll3d({
+  section,
+  language,
+  editable,
+  enabled,
+  onChange,
+  actions,
+}: {
   section: Section;
   language: string;
   editable: boolean;
@@ -25,9 +32,12 @@ export function Scroll3d({ section, language, editable, enabled, onChange, actio
   const { t } = useAdminLanguage();
   const heading = useSectionHeadingLevel(section.id);
   const chapters = content.items ?? emptyChapters;
-  const stops = useMemo(() => scroll3dStops(chapters) ?? Array.from(
-    { length: chapters.length + 1 }, (_, index) => index / (chapters.length + 1),
-  ), [chapters]);
+  const stops = useMemo(
+    () =>
+      scroll3dStops(chapters) ??
+      Array.from({ length: chapters.length + 1 }, (_, index) => index / (chapters.length + 1)),
+    [chapters],
+  );
   const model = content.motionModel ? motionStoryModelUrl(content.motionModel) : motionStoryStudioModel;
   const poster = content.image ?? (content.motionModel ? undefined : motionStoryStudioPoster);
   const path = useRef<HTMLDivElement>(null);
@@ -53,10 +63,14 @@ export function Scroll3d({ section, language, editable, enabled, onChange, actio
   const chapterLabel = language === "de" ? "Kapitel der 3D-Story" : "3D story chapters";
   const introLabel = language === "de" ? "Einstieg" : "Introduction";
 
-  useEffect(() => { player.current?.pause(paused); }, [paused]);
+  useEffect(() => {
+    player.current?.pause(paused);
+  }, [paused]);
 
   useEffect(() => {
-    const node = stage.current, art = canvas.current, runway = path.current;
+    const node = stage.current,
+      art = canvas.current,
+      runway = path.current;
     if (!running || !model || !node || !art || !runway) return;
     const preference = matchMedia(noMotion);
     let stopped = false;
@@ -92,35 +106,44 @@ export function Scroll3d({ section, language, editable, enabled, onChange, actio
         if (node) vicinity.observe(node);
       }
     }
-    const vicinity = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || preference.matches || loaded) return;
-      loaded = true;
-      vicinity.disconnect();
-      setStatus("loading");
-      void Promise.all([import("./studio/studio-runtime"), import("./studio/model-sequence")]).then(([runtime, sequence]) => {
-        if (stopped) return;
-        player.current = runtime.mountStudio(art, node, sequence.modelSequence(model, { story: true }), {
-          mode: loop ? "loop" : "scroll",
-          motionQuery: noMotion,
-          loopReset: loop ? opacity => resetShade.current?.style.setProperty("opacity", String(opacity)) : undefined,
-          ready(value) {
-            const available = value && !preference.matches;
-            setReady(available);
-            setStatus(available ? "waiting" : "unavailable");
-            if (!available) resetShade.current?.style.setProperty("opacity", "0");
-          },
-          progress(value) {
-            progress.current = value;
-            meter.current?.style.setProperty("--story-progress", String(value));
-            const next = stops.findLastIndex(stop => value >= stop - 0.0001);
-            if (next !== chapter) {
-              chapter = next;
-              setActive(next);
-            }
-          },
-        });
-      }).catch(() => { if (!stopped) setStatus("unavailable"); });
-    }, { rootMargin: "200px 0px" });
+    const vicinity = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || preference.matches || loaded) return;
+        loaded = true;
+        vicinity.disconnect();
+        setStatus("loading");
+        void Promise.all([import("./studio/studio-runtime"), import("./studio/model-sequence")])
+          .then(([runtime, sequence]) => {
+            if (stopped) return;
+            player.current = runtime.mountStudio(art, node, sequence.modelSequence(model, { story: true }), {
+              mode: loop ? "loop" : "scroll",
+              motionQuery: noMotion,
+              loopReset: loop
+                ? opacity => resetShade.current?.style.setProperty("opacity", String(opacity))
+                : undefined,
+              ready(value) {
+                const available = value && !preference.matches;
+                setReady(available);
+                setStatus(available ? "waiting" : "unavailable");
+                if (!available) resetShade.current?.style.setProperty("opacity", "0");
+              },
+              progress(value) {
+                progress.current = value;
+                meter.current?.style.setProperty("--story-progress", String(value));
+                const next = stops.findLastIndex(stop => value >= stop - 0.0001);
+                if (next !== chapter) {
+                  chapter = next;
+                  setActive(next);
+                }
+              },
+            });
+          })
+          .catch(() => {
+            if (!stopped) setStatus("unavailable");
+          });
+      },
+      { rootMargin: "200px 0px" },
+    );
     const sizes = new ResizeObserver(measure);
     if (!editable && !loop) {
       sizes.observe(runway);
@@ -163,58 +186,162 @@ export function Scroll3d({ section, language, editable, enabled, onChange, actio
     onChange?.({ ...section, content: { ...content, [key]: value } });
   }
   function updateChapter(index: number, key: "title" | "text", value: string) {
-    update("items", chapters.map((item, itemIndex) => itemIndex === index ? { ...item, [key]: value } : item));
+    update(
+      "items",
+      chapters.map((item, itemIndex) => (itemIndex === index ? { ...item, [key]: value } : item)),
+    );
   }
 
-  return <>
-    {editable && enabled && <div className={styles.tools}>
-      <button type="button" className={styles.control} aria-pressed={testing} onClick={() => setTesting(!testing)}>
-        {t(testing ? "Test beenden" : "3D testen")}
-      </button>
-      {testing && !playing && status !== "waiting" && <span role="status">{t(status === "loading" ? "3D-Szene lädt …" : "Die 3D-Vorschau ist in diesem Browserfenster nicht verfügbar.")}</span>}
-      {testing && playing && !loop && <input ref={slider} type="range" aria-label={t("Position der 3D-Szene")} min={0} max={1000}
-        step={1} defaultValue={Math.round(progress.current * 1000)}
-        onInput={event => player.current?.seek(Number(event.currentTarget.value) / 1000)} />}
-    </div>}
-    <div className={styles.runway} ref={path} data-scroll-3d-runway data-playing={playing} data-scroll={playing && !editable && !loop} data-loop={loop}
-      style={{ "--story-travel": `${Math.max(1, chapters.length + 1) * (design.scroll3dLength ?? 0.9) * 100}svh` } as CSSProperties}>
-      <div className={styles.stage} ref={stage} data-scroll-3d-stage data-layout={layout} data-intro-layout={initialLayout}
-        data-align={design.align} data-chapter-index={playing ? active : undefined}
-        style={{ "--story-bg": chapterDesign?.background, "--story-fg": chapterDesign?.textColor } as CSSProperties}>
-        <article className={styles.copy} data-scroll-3d-copy data-active={active === 0} inert={playing && active !== 0}
-          tabIndex={playing && active === 0 ? 0 : undefined}>
-          <EditableText className={styles.eyebrow} value={content.subheading} editable={canEdit} onChange={value => update("subheading", value)} />
-          <EditableText as={heading} className={styles.title} value={content.heading} editable={canEdit} onChange={value => update("heading", value)} />
-          <EditableText className={styles.description} value={content.text} editable={canEdit} onChange={value => update("text", value)} />
-        </article>
-        <div className={styles.art} data-scroll-3d-art>
-          {!playing && <EditableImage image={poster} editable={canEdit} onChange={image => update("image", image)}
-            className={styles.poster} sizes="(max-width: 720px) 100vw, 56vw" />}
-          {running && model && <canvas ref={canvas} data-ready={playing} aria-hidden="true" />}
+  return (
+    <>
+      {editable && enabled && (
+        <div className={styles.tools}>
+          <button type="button" className={styles.control} aria-pressed={testing} onClick={() => setTesting(!testing)}>
+            {t(testing ? "Test beenden" : "3D testen")}
+          </button>
+          {testing && !playing && status !== "waiting" && (
+            <span role="status">
+              {t(
+                status === "loading"
+                  ? "3D-Szene lädt …"
+                  : "Die 3D-Vorschau ist in diesem Browserfenster nicht verfügbar.",
+              )}
+            </span>
+          )}
+          {testing && playing && !loop && (
+            <input
+              ref={slider}
+              type="range"
+              aria-label={t("Position der 3D-Szene")}
+              min={0}
+              max={1000}
+              step={1}
+              defaultValue={Math.round(progress.current * 1000)}
+              onInput={event => player.current?.seek(Number(event.currentTarget.value) / 1000)}
+            />
+          )}
         </div>
-        {chapters.map((item, index) => <article className={styles.copy} key={item.id} data-scroll-3d-copy
-          data-item-id={item.id} data-chapter data-active={active === index + 1} inert={playing && active !== index + 1}
-          tabIndex={playing && active === index + 1 ? 0 : undefined}>
-          <EditableText as={heading === "h1" ? "h2" : "h3"} className={styles.title} value={item.title} editable={canEdit}
-            onChange={value => updateChapter(index, "title", value)} />
-          <EditableText className={styles.description} value={item.text} editable={canEdit}
-            onChange={value => updateChapter(index, "text", value)} />
-        </article>)}
-        {loop && <div ref={resetShade} className={styles.loopShade} aria-hidden="true" />}
-        {playing && loop && <button type="button" className={styles.loopControl} aria-pressed={paused} onClick={() => setPaused(!paused)}>
-          {t(paused ? "Abspielen" : "Pause")}
-        </button>}
-        {playing && !loop && chapters.length > 0 && <nav className={styles.navigation} aria-label={chapterLabel}>
-          <div ref={meter} className={styles.progress} aria-hidden="true" />
-          <div className={styles.chapterButtons}>
-            {[introLabel, ...chapters.map(item => item.title)].map((label, index) => <button type="button" key={index}
-              className={styles.control} aria-current={active === index ? "step" : undefined} onClick={() => goTo(index)}>
-              {label}
-            </button>)}
+      )}
+      <div
+        className={styles.runway}
+        ref={path}
+        data-scroll-3d-runway
+        data-playing={playing}
+        data-scroll={playing && !editable && !loop}
+        data-loop={loop}
+        style={
+          {
+            "--story-travel": `${Math.max(1, chapters.length + 1) * (design.scroll3dLength ?? 0.9) * 100}svh`,
+          } as CSSProperties
+        }
+      >
+        <div
+          className={styles.stage}
+          ref={stage}
+          data-scroll-3d-stage
+          data-layout={layout}
+          data-intro-layout={initialLayout}
+          data-align={design.align}
+          data-chapter-index={playing ? active : undefined}
+          style={{ "--story-bg": chapterDesign?.background, "--story-fg": chapterDesign?.textColor } as CSSProperties}
+        >
+          <article
+            className={styles.copy}
+            data-scroll-3d-copy
+            data-active={active === 0}
+            inert={playing && active !== 0}
+            tabIndex={playing && active === 0 ? 0 : undefined}
+          >
+            <EditableText
+              className={styles.eyebrow}
+              value={content.subheading}
+              editable={canEdit}
+              onChange={value => update("subheading", value)}
+            />
+            <EditableText
+              as={heading}
+              className={styles.title}
+              value={content.heading}
+              editable={canEdit}
+              onChange={value => update("heading", value)}
+            />
+            <EditableText
+              className={styles.description}
+              value={content.text}
+              editable={canEdit}
+              onChange={value => update("text", value)}
+            />
+          </article>
+          <div className={styles.art} data-scroll-3d-art>
+            {!playing && (
+              <EditableImage
+                image={poster}
+                editable={canEdit}
+                onChange={image => update("image", image)}
+                className={styles.poster}
+                sizes="(max-width: 720px) 100vw, 56vw"
+              />
+            )}
+            {running && model && <canvas ref={canvas} data-ready={playing} aria-hidden="true" />}
           </div>
-        </nav>}
+          {chapters.map((item, index) => (
+            <article
+              className={styles.copy}
+              key={item.id}
+              data-scroll-3d-copy
+              data-item-id={item.id}
+              data-chapter
+              data-active={active === index + 1}
+              inert={playing && active !== index + 1}
+              tabIndex={playing && active === index + 1 ? 0 : undefined}
+            >
+              <EditableText
+                as={heading === "h1" ? "h2" : "h3"}
+                className={styles.title}
+                value={item.title}
+                editable={canEdit}
+                onChange={value => updateChapter(index, "title", value)}
+              />
+              <EditableText
+                className={styles.description}
+                value={item.text}
+                editable={canEdit}
+                onChange={value => updateChapter(index, "text", value)}
+              />
+            </article>
+          ))}
+          {loop && <div ref={resetShade} className={styles.loopShade} aria-hidden="true" />}
+          {playing && loop && (
+            <button
+              type="button"
+              className={styles.loopControl}
+              aria-pressed={paused}
+              onClick={() => setPaused(!paused)}
+            >
+              {t(paused ? "Abspielen" : "Pause")}
+            </button>
+          )}
+          {playing && !loop && chapters.length > 0 && (
+            <nav className={styles.navigation} aria-label={chapterLabel}>
+              <div ref={meter} className={styles.progress} aria-hidden="true" />
+              <div className={styles.chapterButtons}>
+                {[introLabel, ...chapters.map(item => item.title)].map((label, index) => (
+                  <button
+                    type="button"
+                    key={index}
+                    className={styles.control}
+                    aria-current={active === index ? "step" : undefined}
+                    onClick={() => goTo(index)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </nav>
+          )}
+        </div>
       </div>
-    </div>
-    {actions && <div className={styles.actions}>{actions}</div>}
-  </>;
+      {actions && <div className={styles.actions}>{actions}</div>}
+    </>
+  );
 }

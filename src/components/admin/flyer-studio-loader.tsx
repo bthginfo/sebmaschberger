@@ -7,7 +7,12 @@ import type { FlyerStudioProps } from "./flyers/flyer-studio";
 
 function Loading() {
   const { t } = useAdminLanguage();
-  return <section className="cms-empty" style={{ flex: 1 }} role="status" aria-live="polite"><LoaderCircle className="cms-spin" size={24} aria-hidden="true" /><p>{t("Flyer Studio wird geöffnet …")}</p></section>;
+  return (
+    <section className="cms-empty" style={{ flex: 1 }} role="status" aria-live="polite">
+      <LoaderCircle className="cms-spin" size={24} aria-hidden="true" />
+      <p>{t("Flyer Studio wird geöffnet …")}</p>
+    </section>
+  );
 }
 
 /** Kept outside the ordinary admin bundle: no editor, fonts, templates or PDF code is loaded until the switched-on

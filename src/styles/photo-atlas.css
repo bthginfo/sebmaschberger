@@ -16,13 +16,17 @@
 }
 .ws-site[data-site-aesthetic="photo-atlas"] .ws-brand-name {
   font-weight: 680;
-  letter-spacing: -.045em;
+  letter-spacing: -0.045em;
 }
 .ws-site[data-site-aesthetic="photo-atlas"] .ws-header-contact {
   border-radius: 6px;
   background: var(--ws-ink);
   color: var(--ws-paper);
   min-height: 44px;
+}
+/* The button is filled with the text colour, so its ring takes that colour instead of the button's own text colour. */
+.ws-site[data-site-aesthetic="photo-atlas"] .ws-header-contact:focus-visible {
+  outline-color: var(--ws-ink);
 }
 .ws-site[data-site-aesthetic="photo-atlas"] [data-section-id="home-hero"] {
   width: auto;
@@ -37,7 +41,7 @@
   font-size: calc(clamp(2.7rem, 4.8cqi, 5.4rem) * var(--section-scale));
   font-weight: 555;
   line-height: 1.01;
-  letter-spacing: -.055em;
+  letter-spacing: -0.055em;
 }
 .ws-site[data-site-aesthetic="photo-atlas"] .ws-showcase-lead {
   max-width: 39ch;
@@ -61,22 +65,33 @@
 }
 .ws-site[data-site-aesthetic="photo-atlas"] .ws-project-choices button[aria-pressed="true"] {
   text-decoration: underline;
-  text-underline-offset: .22em;
+  text-underline-offset: 0.22em;
 }
 @container ws-site (width > 860px) {
-  .ws-site[data-site-aesthetic="photo-atlas"] [data-section-id="home-hero"] .ws-showcase-hero[data-layout="split"]:has(.ws-showcase-art) {
+  .ws-site[data-site-aesthetic="photo-atlas"]
+    [data-section-id="home-hero"]
+    .ws-showcase-hero[data-layout="split"]:has(.ws-showcase-art) {
     grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
     gap: clamp(32px, 5.5cqi, 98px);
   }
-  .ws-site[data-site-aesthetic="photo-atlas"] [data-section-id="home-hero"] .ws-showcase-hero[data-layout="split"][data-image-side="right"]:has(.ws-showcase-art) {
+  .ws-site[data-site-aesthetic="photo-atlas"]
+    [data-section-id="home-hero"]
+    .ws-showcase-hero[data-layout="split"][data-image-side="right"]:has(.ws-showcase-art) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.52fr);
   }
   .ws-site[data-site-aesthetic="photo-atlas"] [data-section-id="home-hero"] [data-layout="split"] .ws-showcase-image {
     aspect-ratio: 1.24;
   }
+  /* The text column beside the photograph is narrow. A line break written for a wide headline would leave single
+     words on their own lines, so the lines are balanced instead. */
+  .ws-site[data-site-aesthetic="photo-atlas"] [data-section-id="home-hero"] [data-layout="split"] .ws-showcase-title {
+    white-space: normal;
+  }
 }
 @container ws-site (width <= 860px) {
-  .ws-site[data-site-aesthetic="photo-atlas"] .ws-header-inner { min-height: 62px; }
+  .ws-site[data-site-aesthetic="photo-atlas"] .ws-header-inner {
+    min-height: 62px;
+  }
   .ws-site[data-site-aesthetic="photo-atlas"] [data-section-id="home-hero"] .ws-showcase-hero[data-layout="split"] {
     gap: clamp(20px, 4cqi, 32px);
   }
@@ -102,5 +117,7 @@
 }
 @media (forced-colors: active) {
   .ws-site[data-site-aesthetic="photo-atlas"] .ws-header,
-  .ws-site[data-site-aesthetic="photo-atlas"] .ws-header-contact { border: 1px solid CanvasText; }
+  .ws-site[data-site-aesthetic="photo-atlas"] .ws-header-contact {
+    border: 1px solid CanvasText;
+  }
 }

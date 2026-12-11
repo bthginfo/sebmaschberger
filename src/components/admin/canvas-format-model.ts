@@ -9,7 +9,10 @@ export function initialTextRole(field?: string): TextRole {
 
 /** A missing entry can occur between selection and undo. Never redirect its edit to the section. */
 export function updateCanvasAppearance<K extends keyof CmsAppearance>(
-  section: Section, itemId: string | undefined, key: K, value: CmsAppearance[K],
+  section: Section,
+  itemId: string | undefined,
+  key: K,
+  value: CmsAppearance[K],
 ): Section {
   const item = itemId === undefined ? undefined : section.content.items?.find(entry => entry.id === itemId);
   if (itemId !== undefined && !item) return section;
@@ -26,7 +29,10 @@ export function updateCanvasAppearance<K extends keyof CmsAppearance>(
   const edited = { ...item };
   if (Object.keys(next).length) edited.appearance = next;
   else delete edited.appearance;
-  return { ...section, content: { ...section.content, items: section.content.items!.map(entry => entry === item ? edited : entry) } };
+  return {
+    ...section,
+    content: { ...section.content, items: section.content.items!.map(entry => (entry === item ? edited : entry)) },
+  };
 }
 
 /** The renderer treats an optional 100% value as inherited. Do not strand a stepper at that stop. */

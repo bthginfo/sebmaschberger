@@ -7,19 +7,31 @@ const css = (file: string) => readFileSync(new URL(`../src/${file}`, import.meta
 test("dark appearance: blog, dashboard, settings and notifications use the CMS tokens", () => {
   const glass = css("styles/cms-glass.css");
   for (const rule of [
-    /\.cms-app--glass :is\(\.cms-blog-feature-status, \.cms-blog-feature-status--enabled\) \{ background: var\(--cms-surface\)/,
-    /\.cms-app--glass \.cms-blog-manager > \.cms-empty \{ background: var\(--cms-surface\)/,
-    /\.cms-app--glass \.cms-dashboard \[class\*="allDone"\] \{ color: var\(--cms-success\); \}/,
-    /\.cms-dashboard-inbox-empty p\) \{ color: var\(--cms-muted\); \}/,
-    /\.cms-app--glass :is\(\.cms-image-preview, \.cms-media-thumb, \.cms-asset-preview, \.cms-link-page-image, \.cms-blog-post-thumb\) \{ background: var\(--cms-fill-2\); \}/,
-    /\.cms-app--glass \.cms-toast \.cms-icon-button \{ color: var\(--cms-ink-2\); \}/,
-    /\.cms-app--glass \.cms-toast > span:first-of-type \{ flex: 1 1 auto; \}/,
-    /\.cms-app--glass \.cms-inquiry-toolbar \.cms-select-wrap \{ width: auto; min-width: 160px; \}/,
-    /\.cms-login-panel > button\.cms-text-link \{ background: none; border: 0;/,
-    /\.cms-app--glass \.cms-settings-search input \{ align-self: stretch; \}/,
-    /\.cms-app--glass \.cms-settings-section-header p \{ color: var\(--cms-muted\); \}/,
-  ]) assert.match(glass, rule);
-  assert.match(glass, /@media \(max-width: 360px\) \{\n  \.cms-app--glass \.cms-mobile-dock \{ inset: auto 8px/, "tab bar labels stay whole at 320 px");
-  assert.match(css("components/admin/page-overview.module.css"), /\.filters > button\[aria-pressed="true"\] \.count \{ color: var\(--cms-ink-2, #3a3b40\); \}/);
-  assert.match(css("styles/admin.css"), /\.cms-seo-preview span \{ font-size: 12px; color: #56704b;/, "search preview address at 5.2:1");
+    /\.cms-app--glass :is\(\.cms-blog-feature-status, \.cms-blog-feature-status--enabled\) \{\s+background: var\(--cms-surface\)/,
+    /\.cms-app--glass \.cms-blog-manager > \.cms-empty \{\s+background: var\(--cms-surface\)/,
+    /\.cms-app--glass \.cms-dashboard \[class\*="allDone"\] \{\s+color: var\(--cms-success\);\s+\}/,
+    /\.cms-dashboard-inbox-empty p\) \{\s+color: var\(--cms-muted\);\s+\}/,
+    /\.cms-app--glass\s+:is\(\.cms-image-preview, \.cms-media-thumb, \.cms-asset-preview, \.cms-link-page-image, \.cms-blog-post-thumb\) \{\s+background: var\(--cms-fill-2\);\s+\}/,
+    /\.cms-app--glass \.cms-toast \.cms-icon-button \{\s+color: var\(--cms-ink-2\);\s+\}/,
+    /\.cms-app--glass \.cms-toast > span:first-of-type \{\s+flex: 1 1 auto;\s+\}/,
+    /\.cms-app--glass \.cms-inquiry-toolbar \.cms-select-wrap \{\s+width: auto;\s+min-width: 160px;\s+\}/,
+    /\.cms-login-panel > button\.cms-text-link \{\s+background: none;\s+border: 0;/,
+    /\.cms-app--glass \.cms-settings-search input \{\s+align-self: stretch;\s+\}/,
+    /\.cms-app--glass \.cms-settings-section-header p \{\s+color: var\(--cms-muted\);\s+\}/,
+  ])
+    assert.match(glass, rule);
+  assert.match(
+    glass,
+    /@media \(max-width: 360px\) \{\s+\.cms-app--glass \.cms-mobile-dock \{\s+inset: auto 8px/,
+    "tab bar labels stay whole at 320 px",
+  );
+  assert.match(
+    css("components/admin/page-overview.module.css"),
+    /\.filters > button\[aria-pressed="true"\] \.count \{\s+color: var\(--cms-ink-2, #3a3b40\);\s+\}/,
+  );
+  assert.match(
+    css("styles/admin.css"),
+    /\.cms-seo-preview span \{\s+font-size: 12px;\s+color: #56704b;/,
+    "search preview address at 5.2:1",
+  );
 });

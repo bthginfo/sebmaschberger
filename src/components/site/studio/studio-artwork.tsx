@@ -6,7 +6,19 @@ import { EditableImage } from "../editable";
 import type { StudioPlayer } from "./studio-runtime";
 import styles from "../motion-story.module.css";
 
-export function StudioArtwork({ model, mode, stage, runway, poster, editable, priority, paused, ready, onReady, onChange }: {
+export function StudioArtwork({
+  model,
+  mode,
+  stage,
+  runway,
+  poster,
+  editable,
+  priority,
+  paused,
+  ready,
+  onReady,
+  onChange,
+}: {
   model: string;
   mode: "loop" | "scroll" | "still";
   stage: RefObject<HTMLDivElement | null>;
@@ -28,7 +40,9 @@ export function StudioArtwork({ model, mode, stage, runway, poster, editable, pr
   }, [paused]);
 
   useEffect(() => {
-    const node = stage.current, path = runway.current, art = canvas.current;
+    const node = stage.current,
+      path = runway.current,
+      art = canvas.current;
     if (!node || !path || !art || mode === "still") return;
     let disposed = false;
     let frame = 0;
@@ -54,14 +68,21 @@ export function StudioArtwork({ model, mode, stage, runway, poster, editable, pr
       sizes.observe(path);
       window.addEventListener("scroll", queue, { passive: true });
     }
-    void Promise.all([import("./studio-runtime"), import("./model-sequence")]).then(([runtime, studio]) => {
-      if (disposed) return;
-      player.current = runtime.mountStudio(art, node, studio.modelSequence(model), {
-        mode,
-        ready: value => { onReady(value); measure(); },
+    void Promise.all([import("./studio-runtime"), import("./model-sequence")])
+      .then(([runtime, studio]) => {
+        if (disposed) return;
+        player.current = runtime.mountStudio(art, node, studio.modelSequence(model), {
+          mode,
+          ready: value => {
+            onReady(value);
+            measure();
+          },
+        });
+        player.current.pause(pauseSetting.current);
+      })
+      .catch(() => {
+        if (!disposed) onReady(false);
       });
-      player.current.pause(pauseSetting.current);
-    }).catch(() => { if (!disposed) onReady(false); });
 
     return () => {
       disposed = true;
@@ -74,9 +95,20 @@ export function StudioArtwork({ model, mode, stage, runway, poster, editable, pr
     };
   }, [mode, model, stage, runway, onReady]);
 
-  return <div className={styles.studioArt}>
-    {(!ready || editable) && <EditableImage image={poster} editable={editable} editLabel="Standbild bearbeiten"
-      priority={priority} className={styles.studioPoster} sizes="(max-width: 720px) 54vw, 740px" onChange={onChange} />}
-    <canvas ref={canvas} data-ready={ready} aria-hidden="true" />
-  </div>;
+  return (
+    <div className={styles.studioArt}>
+      {(!ready || editable) && (
+        <EditableImage
+          image={poster}
+          editable={editable}
+          editLabel="Standbild bearbeiten"
+          priority={priority}
+          className={styles.studioPoster}
+          sizes="(max-width: 720px) 54vw, 740px"
+          onChange={onChange}
+        />
+      )}
+      <canvas ref={canvas} data-ready={ready} aria-hidden="true" />
+    </div>
+  );
 }

@@ -1,8 +1,11 @@
-import { adminMetadata } from '@/lib/admin-i18n/server';
-import {requireOwnerPage} from '@/lib/team/owner-page';
-import {AdminApp} from '@/components/admin/admin-app';
+import { adminMetadata } from "@/lib/admin-i18n/server";
+import { requireOwnerPage } from "@/lib/team/owner-page";
+import { AdminApp } from "@/components/admin/admin-app";
 export function generateMetadata() {
-  return adminMetadata('/admin/analytics');
+  return adminMetadata("/admin/analytics");
 }
 
-export default async function Page(){await requireOwnerPage();return <AdminApp initialView='analytics'/>;}
+export default async function Page() {
+  await requireOwnerPage();
+  return <AdminApp initialView="analytics" />;
+}

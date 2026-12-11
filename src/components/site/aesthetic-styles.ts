@@ -8,4 +8,6 @@
 // come after the brand and win every tie (header, stats, cards). The site always uses liquid glass.
 
 /** Renders nothing; carries the stylesheets above. */
-export function AestheticStyles() { return null; }
+export function AestheticStyles() {
+  return null;
+}

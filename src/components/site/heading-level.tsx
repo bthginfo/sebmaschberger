@@ -2,10 +2,24 @@
 
 import { createContext, useContext, type ReactNode } from "react";
 
-const HeadingHierarchy = createContext<{ firstSectionId: string | null; sectionId?: string; readOnlySectionIds?: readonly string[] }>({ firstSectionId: null });
+const HeadingHierarchy = createContext<{
+  firstSectionId: string | null;
+  sectionId?: string;
+  readOnlySectionIds?: readonly string[];
+}>({ firstSectionId: null });
 
-export function PageHeadingProvider({ firstSectionId, readOnlySectionIds, children }: { firstSectionId: string | null; readOnlySectionIds?: readonly string[]; children: ReactNode }) {
-  return <HeadingHierarchy.Provider value={{ firstSectionId, readOnlySectionIds }}>{children}</HeadingHierarchy.Provider>;
+export function PageHeadingProvider({
+  firstSectionId,
+  readOnlySectionIds,
+  children,
+}: {
+  firstSectionId: string | null;
+  readOnlySectionIds?: readonly string[];
+  children: ReactNode;
+}) {
+  return (
+    <HeadingHierarchy.Provider value={{ firstSectionId, readOnlySectionIds }}>{children}</HeadingHierarchy.Provider>
+  );
 }
 
 export function SectionHeadingProvider({ sectionId, children }: { sectionId: string; children: ReactNode }) {

@@ -14,7 +14,7 @@ Das native optionale Commerce-Modul enthält jetzt Produktgruppen, Dienstleistun
 
 ## Vorschau und Sichtbarkeit
 
-Oben im CMS unter **Shop** lässt sich der veröffentlichte Shop direkt ein- oder ausblenden. Der Schalter übernimmt keine ungespeicherten Inhalte. Unter **Einrichtung** öffnen Sie die Vorschauen für Kasse, Zahlungsstatus, E-Mails und Musterrechnung. Als Beispiel markierte Produkte lassen sich im Warenkorb prüfen. Der Zahlungsendpunkt lehnt sie ab.
+Oben im CMS unter **Shop** lässt sich der veröffentlichte Shop direkt ein- oder ausblenden. Der Schalter übernimmt keine ungespeicherten Inhalte. Unter **Einrichtung** öffnen Sie die Vorschauen für Kasse, Zahlungsstatus, E-Mails und Musterrechnung. Als Beispiel markierte Produkte lassen sich im Warenkorb prüfen. Der Zahlungsendpunkt lehnt sie ab. Im Warenkorb bleibt eine Position stehen, während die Menge neu getippt wird; entfernt wird sie nur über **Entfernen**.
 
 Empfehlungen pflegen Sie im Seiteneditor mit dem Abschnitt **Partner- und Affiliate-Links**. Wählen Sie die passende Kennzeichnung pro Link und prüfen Sie die Zieladresse vor der Veröffentlichung.
 

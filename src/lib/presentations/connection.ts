@@ -14,11 +14,20 @@ type StoredKey = { revokedAt?: unknown; expiresAt?: unknown; scopes?: unknown };
 /** Reads the stored agent settings loosely: a newer or unreadable format counts as "not connected", never as an error. */
 export function connectedIn(control: StoredControl | null | undefined, at = Date.now()) {
   if (!control || control.enabled !== true || !Array.isArray(control.keys)) return false;
-  return (control.keys as StoredKey[]).some(key => key && !key.revokedAt && !(typeof key.expiresAt === "string" && Date.parse(key.expiresAt) <= at)
-    && Array.isArray(key.scopes) && key.scopes.includes("presentations:write"));
+  return (control.keys as StoredKey[]).some(
+    key =>
+      key &&
+      !key.revokedAt &&
+      !(typeof key.expiresAt === "string" && Date.parse(key.expiresAt) <= at) &&
+      Array.isArray(key.scopes) &&
+      key.scopes.includes("presentations:write"),
+  );
 }
 
 export async function aiConnection(siteRole: string): Promise<AiConnection> {
-  const [control, config] = await Promise.all([getRecord<StoredControl>("mcp-control", "main").catch(() => null), getDraftConfig()]);
+  const [control, config] = await Promise.all([
+    getRecord<StoredControl>("mcp-control", "main").catch(() => null),
+    getDraftConfig(),
+  ]);
   return { connected: connectedIn(control), manage: siteRole === "owner", site: config.name || "Website" };
 }

@@ -6,6 +6,7 @@
 - Der freizugebende Commit liegt im eigenen privaten GitHub-Repository. Das zugehörige Vercel-Projekt ist mit diesem Repository verbunden. Produktionsbranch, Build-Verzeichnis und Git-Vorschau sind geprüft.
 - Eigenes Vercel-Projekt, eigenes Neon-Projekt mit bestätigtem Free-Tarif und eigener Datenbank, eigener Blob-Store und unabhängige Schlüssel eingerichtet. Zuordnung ohne Geheimnisse in `project/infrastructure.json` dokumentiert; keine gemeinsame Kundendatenbank und kein geteilter Blob-Store. Preview von Produktionsdaten getrennt halten und keine Kundendatenbanken für Tests verwenden.
 - Erstzugang eingerichtet; Passwortwechsel, Abmeldung, abgelaufene Sitzung, nicht angemeldeter API-Zugriff und unzulässige Schreibherkunft geprüft.
+- Anmeldung in zwei Schritten für den Inhaber-Zugang eingeschaltet (Einstellungen → Zugang) und Notfallcodes getrennt vom Passwort hinterlegt; Anmeldung mit Code einmal geprüft.
 - Entwurf öffentlich unsichtbar, Veröffentlichung sichtbar, Konflikte nachvollziehbar und Wiederherstellung als Entwurf möglich. Medien und Kontaktformular mit Testdaten geprüft.
 - Tatsächlicher Mailversand bei Bedarf geprüft; ohne SMTP bleiben Nachrichten im Postfach. Speicherfrist bewusst gewählt. Geschützten Cleanup-Cron eingerichtet.
 - Canonical, Metadaten, Vorschau-Bilder, Sitemap und strukturierte Daten an finaler Domain prüfen. `NEXT_PUBLIC_DESIGN_REVIEW=false` setzen und neu bauen; danach Indexierbarkeit kontrollieren.

@@ -8,10 +8,15 @@ const profileDesigns = {
     image: 'workshop',
     layout: 'split',
     heroDesign: { theme: 'soft' },
-    intro: 'Wir klären zuerst, was Sie brauchen. Dann planen wir die Arbeit mit Ihnen und bleiben bis zur Übergabe erreichbar.',
+    intro:
+      'Wir klären zuerst, was Sie brauchen. Dann planen wir die Arbeit mit Ihnen und bleiben bis zur Übergabe erreichbar.',
     feature: 'project-stage',
     featureDesign: { theme: 'light', imageSide: 'right' },
-    proof: [['UserRound', 'Feste Ansprechperson'], ['FileText', 'Schriftliches Angebot'], ['MapPin', 'Vor Ort oder per Video']],
+    proof: [
+      ['UserRound', 'Feste Ansprechperson'],
+      ['FileText', 'Schriftliches Angebot'],
+      ['MapPin', 'Vor Ort oder per Video'],
+    ],
     liveStatus: true,
   },
   portfolio: {
@@ -20,7 +25,11 @@ const profileDesigns = {
     image: 'architecture',
     layout: 'panorama',
     intro: 'Ich zeige ausgewählte Arbeiten und die Entscheidungen hinter Material, Form und Bild.',
-    proof: [['Building2', 'Raum'], ['Camera', 'Bild'], ['BookOpen', 'Publikation']],
+    proof: [
+      ['Building2', 'Raum'],
+      ['Camera', 'Bild'],
+      ['BookOpen', 'Publikation'],
+    ],
     feature: 'project-stage',
     featureDesign: { theme: 'light', imageSide: 'left' },
   },
@@ -30,8 +39,13 @@ const profileDesigns = {
     image: 'planning',
     layout: 'split',
     heroDesign: { theme: 'soft', imageSide: 'left' },
-    intro: 'Wir sortieren mit Ihnen die Ausgangslage, machen Optionen vergleichbar und halten fest, womit Sie beginnen können.',
-    proof: [['CalendarCheck2', 'Erstgespräch mit Terminvorschlag'], ['Scale', 'Festpreis oder Tagessatz'], ['FileCheck2', 'Schriftliche Zusammenfassung']],
+    intro:
+      'Wir sortieren mit Ihnen die Ausgangslage, machen Optionen vergleichbar und halten fest, womit Sie beginnen können.',
+    proof: [
+      ['CalendarCheck2', 'Erstgespräch mit Terminvorschlag'],
+      ['Scale', 'Festpreis oder Tagessatz'],
+      ['FileCheck2', 'Schriftliche Zusammenfassung'],
+    ],
     liveStatus: true,
     feature: 'scene-sequence',
     featureDesign: { theme: 'dark', width: 'full' },
@@ -64,12 +78,30 @@ const innerPageMotifs = {
 };
 
 const innerPageIntros = {
-  leistungen: ['Was wir für Sie übernehmen.', 'Vom ersten Gespräch bis zur Übergabe stimmen wir mit Ihnen ab, welche Leistungen zu Ihrem Vorhaben passen.'],
-  'ueber-uns': ['So arbeiten wir.', 'Uns interessiert, wie sich eine Idee im Alltag bewährt. Deshalb sprechen wir früh über die Details, die später den Unterschied machen.'],
-  team: ['Wer an Ihrem Vorhaben arbeitet.', 'Wir klären zu Beginn, wer Ihr Ansprechpartner ist und wer welche Aufgabe übernimmt.'],
-  projekte: ['Arbeiten im Detail.', 'Schauen Sie sich an, wie aus einer Ausgangslage ein Entwurf und daraus eine konkrete Lösung wird.'],
-  ablauf: ['Vom Gespräch zur Übergabe.', 'Sie wissen bei jedem Schritt, was entschieden ist und welche Fragen wir als Nächstes gemeinsam klären.'],
-  kontakt: ['Erzählen Sie uns, was Sie vorhaben.', 'Schreiben Sie uns, worum es geht und wann Sie starten möchten. Wir besprechen mit Ihnen, was als Erstes sinnvoll ist.'],
+  leistungen: [
+    'Was wir für Sie übernehmen.',
+    'Vom ersten Gespräch bis zur Übergabe stimmen wir mit Ihnen ab, welche Leistungen zu Ihrem Vorhaben passen.',
+  ],
+  'ueber-uns': [
+    'So arbeiten wir.',
+    'Uns interessiert, wie sich eine Idee im Alltag bewährt. Deshalb sprechen wir früh über die Details, die später den Unterschied machen.',
+  ],
+  team: [
+    'Wer an Ihrem Vorhaben arbeitet.',
+    'Wir klären zu Beginn, wer Ihr Ansprechpartner ist und wer welche Aufgabe übernimmt.',
+  ],
+  projekte: [
+    'Arbeiten im Detail.',
+    'Schauen Sie sich an, wie aus einer Ausgangslage ein Entwurf und daraus eine konkrete Lösung wird.',
+  ],
+  ablauf: [
+    'Vom Gespräch zur Übergabe.',
+    'Sie wissen bei jedem Schritt, was entschieden ist und welche Fragen wir als Nächstes gemeinsam klären.',
+  ],
+  kontakt: [
+    'Erzählen Sie uns, was Sie vorhaben.',
+    'Schreiben Sie uns, worum es geht und wann Sie starten möchten. Wir besprechen mit Ihnen, was als Erstes sinnvoll ist.',
+  ],
 };
 
 function visualSection(id, type, name, design) {
@@ -91,12 +123,23 @@ export function applyStarterLayout(content, profile, aesthetic = 'standard') {
   const photoAtlas = aesthetic === 'photo-atlas';
   if (photoAtlas) {
     Object.assign(content.config.theme, {
-      aesthetic, primary: '#242925', accent: '#d3dfbe', background: '#f8f7f2', radius: 4, font: 'dm-sans',
+      aesthetic,
+      primary: '#242925',
+      accent: '#d3dfbe',
+      background: '#f8f7f2',
+      radius: 4,
+      font: 'dm-sans',
     });
   }
   const headingTypeface = photoAtlas ? 'dm-sans' : selected.headingTypeface;
   const type = headingTypeface && aesthetic !== 'liquid-glass' ? { headingTypeface } : {};
-  const design = { ...hero.design, ...type, radius: content.config.theme.radius, spacing: 'compact', animation: 'reveal' };
+  const design = {
+    ...hero.design,
+    ...type,
+    radius: content.config.theme.radius,
+    spacing: 'compact',
+    animation: 'reveal',
+  };
   const look = (overrides = {}) => ({ ...design, ...overrides });
   const cta = {
     ...contact,
@@ -108,7 +151,9 @@ export function applyStarterLayout(content, profile, aesthetic = 'standard') {
     type: profile === 'creator' ? 'creator-hero' : 'showcase-hero',
     name: profile === 'creator' ? 'Creator · Auftakt' : 'Bildbühne',
     design: {
-      ...design, heroLayout: selected.layout, ...selected.heroDesign,
+      ...design,
+      heroLayout: selected.layout,
+      ...selected.heroDesign,
       ...(photoAtlas ? { heroLayout: 'split', imageSide: 'left', theme: 'light' } : {}),
       ...(profile === 'portfolio' && aesthetic === 'standard' ? { radius: 0 } : {}),
     },
@@ -118,21 +163,39 @@ export function applyStarterLayout(content, profile, aesthetic = 'standard') {
       image: { ...starterArtwork[selected.image] },
       ...(photoAtlas ? {} : { caption: 'Beispielmotiv' }),
       // Short proof points below the main action and, where availability matters, the opening status on the picture.
-      ...(selected.proof ? { items: selected.proof.map(([icon, title], index) => ({ id: `hero-proof-${index + 1}`, icon, title, text: '' })) } : {}),
+      ...(selected.proof
+        ? {
+            items: selected.proof.map(([icon, title], index) => ({
+              id: `hero-proof-${index + 1}`,
+              icon,
+              title,
+              text: '',
+            })),
+          }
+        : {}),
       ...(selected.liveStatus ? { liveStatus: true } : {}),
     },
   };
 
   if (profile === 'creator') {
-    Object.assign(cover.content, { primaryLabel: 'Inhalte entdecken', primaryHref: '#inhalte', secondaryLabel: 'Media Kit', secondaryHref: '/media-kit' });
+    Object.assign(cover.content, {
+      primaryLabel: 'Inhalte entdecken',
+      primaryHref: '#inhalte',
+      secondaryLabel: 'Media Kit',
+      secondaryHref: '/media-kit',
+    });
     home.sections = [cover, cta];
     return;
   }
 
   const story = selected.feature !== 'project-stage';
-  const featureName = selected.feature === 'scene-sequence' ? 'Szenenwechsel beim Scrollen' : story ? 'Fotogeschichte' : 'Projektgalerie';
-  const feature = visualSection(story ? 'home-story' : 'home-project-stage', selected.feature,
-    featureName, { ...design, spacing: 'normal', ...selected.featureDesign });
+  const featureName =
+    selected.feature === 'scene-sequence' ? 'Szenenwechsel beim Scrollen' : story ? 'Fotogeschichte' : 'Projektgalerie';
+  const feature = visualSection(story ? 'home-story' : 'home-project-stage', selected.feature, featureName, {
+    ...design,
+    spacing: 'normal',
+    ...selected.featureDesign,
+  });
   if (profile === 'services') {
     Object.assign(cover.content, { secondaryLabel: 'So arbeiten wir', secondaryHref: '#home-process' });
   }
@@ -140,12 +203,27 @@ export function applyStarterLayout(content, profile, aesthetic = 'standard') {
     Object.assign(cover.content, { primaryLabel: 'Arbeiten ansehen', primaryHref: '#home-project-stage' });
     // The panorama above shows the staircase; the selected works each bring a subject of their own.
     feature.content.items = [
-      { id: 'fassadenstudie', meta: 'Beispiel · Raum', title: 'Fassadenstudie', image: { ...starterArtwork.facade },
-        text: 'Licht, Linie und Wiederholung: Wie eine gewellte Hülle ein Gebäude ruhig wirken lässt.' },
-      { id: 'keramikserie', meta: 'Beispiel · Objekt', title: 'Keramikserie', image: { ...starterArtwork.ceramics },
-        text: 'Drei Gefäße, eine Glasur: Muster machen Form und Oberfläche greifbar, bevor die Serie entsteht.' },
-      { id: 'materialbibliothek', meta: 'Beispiel · Material', title: 'Materialbibliothek', image: { ...starterArtwork.materials },
-        text: 'Steine, Hölzer und Modelle im Regal: eine Sammlung, aus der Entwürfe ihre Oberflächen wählen.' },
+      {
+        id: 'fassadenstudie',
+        meta: 'Beispiel · Raum',
+        title: 'Fassadenstudie',
+        image: { ...starterArtwork.facade },
+        text: 'Licht, Linie und Wiederholung: Wie eine gewellte Hülle ein Gebäude ruhig wirken lässt.',
+      },
+      {
+        id: 'keramikserie',
+        meta: 'Beispiel · Objekt',
+        title: 'Keramikserie',
+        image: { ...starterArtwork.ceramics },
+        text: 'Drei Gefäße, eine Glasur: Muster machen Form und Oberfläche greifbar, bevor die Serie entsteht.',
+      },
+      {
+        id: 'materialbibliothek',
+        meta: 'Beispiel · Material',
+        title: 'Materialbibliothek',
+        image: { ...starterArtwork.materials },
+        text: 'Steine, Hölzer und Modelle im Regal: eine Sammlung, aus der Entwürfe ihre Oberflächen wählen.',
+      },
     ];
     feature.content.heading = 'Ausgewählte Arbeiten.';
     feature.content.text = 'Drei Beispielprojekte aus Raum, Objekt und Material.';
@@ -163,17 +241,39 @@ export function applyStarterLayout(content, profile, aesthetic = 'standard') {
     feature.content.text = 'Beispielbilder für Geschichten über Handwerk, Garten und Räume.';
     // The magazine above shows the staircase, the workbench and the sketches; the topics bring their own subjects.
     feature.content.items = [
-      { id: 'handwerk', meta: 'Thema · Handwerk', title: 'An der Drehscheibe', image: { ...starterArtwork.pottery },
-        text: 'Hände, Ton und Tempo: wie aus einem Klumpen ein Gefäß wird.' },
-      { id: 'garten', meta: 'Thema · Garten', title: 'Erde und Werkzeug', image: { ...starterArtwork.potting },
-        text: 'Was Pflanzen brauchen und welches Werkzeug sich über Jahre bewährt.' },
-      { id: 'arbeitsraum', meta: 'Thema · Räume', title: 'Ein Platz am Fenster', image: { ...starterArtwork.windowDesk },
-        text: 'Wie Licht, Pflanzen und wenige Möbel einen Arbeitsplatz ruhig machen.' },
+      {
+        id: 'handwerk',
+        meta: 'Thema · Handwerk',
+        title: 'An der Drehscheibe',
+        image: { ...starterArtwork.pottery },
+        text: 'Hände, Ton und Tempo: wie aus einem Klumpen ein Gefäß wird.',
+      },
+      {
+        id: 'garten',
+        meta: 'Thema · Garten',
+        title: 'Erde und Werkzeug',
+        image: { ...starterArtwork.potting },
+        text: 'Was Pflanzen brauchen und welches Werkzeug sich über Jahre bewährt.',
+      },
+      {
+        id: 'arbeitsraum',
+        meta: 'Thema · Räume',
+        title: 'Ein Platz am Fenster',
+        image: { ...starterArtwork.windowDesk },
+        text: 'Wie Licht, Pflanzen und wenige Möbel einen Arbeitsplatz ruhig machen.',
+      },
     ];
     content.posts = [...(content.posts ?? []), ...examplePosts()];
   }
 
-  home.sections = homeSections(profile, { config: content.config, cover, cta, feature, look, blogSlug: content.config.blog.slug });
+  home.sections = homeSections(profile, {
+    config: content.config,
+    cover,
+    cta,
+    feature,
+    look,
+    blogSlug: content.config.blog.slug,
+  });
 
   for (const page of content.pages) {
     if (page === home) continue;
@@ -181,8 +281,15 @@ export function applyStarterLayout(content, profile, aesthetic = 'standard') {
     if (lead?.type !== 'hero') continue;
     const motif = innerPageMotifs[profile]?.[page.slug];
     lead.type = 'showcase-hero';
-    lead.design = { ...lead.design, ...type, radius: design.radius, animation: 'reveal', spacing: 'compact',
-      heroLayout: page.slug === 'projekte' ? 'panorama' : 'split', imageSide: page.slug === 'ueber-uns' ? 'left' : 'right' };
+    lead.design = {
+      ...lead.design,
+      ...type,
+      radius: design.radius,
+      animation: 'reveal',
+      spacing: 'compact',
+      heroLayout: page.slug === 'projekte' ? 'panorama' : 'split',
+      imageSide: page.slug === 'ueber-uns' ? 'left' : 'right',
+    };
     lead.content.image = motif ? { ...starterArtwork[motif] } : undefined;
     lead.content.caption = motif ? 'Beispielmotiv' : undefined;
     if (Object.hasOwn(innerPageIntros, page.slug)) {
@@ -191,19 +298,25 @@ export function applyStarterLayout(content, profile, aesthetic = 'standard') {
     }
 
     if (page.slug === 'projekte') {
-      const gallery = visualSection('projects-gallery', profile === 'portfolio' ? 'project-index' : 'project-stage',
+      const gallery = visualSection(
+        'projects-gallery',
+        profile === 'portfolio' ? 'project-index' : 'project-stage',
         profile === 'portfolio' ? 'Filterbare Projektübersicht' : 'Projektgalerie',
-        { ...design, spacing: 'normal', theme: 'dark', imageSide: 'left', columns: 2 });
+        { ...design, spacing: 'normal', theme: 'dark', imageSide: 'left', columns: 2 },
+      );
       page.sections.splice(1, 1, gallery);
     }
     if (page.slug === 'leistungen' && (profile === 'services' || profile === 'consulting')) {
-      const directory = visualSection('services-cards', 'editorial-index', 'Themenverzeichnis',
-        { ...design, spacing: 'normal', theme: 'soft' });
+      const directory = visualSection('services-cards', 'editorial-index', 'Themenverzeichnis', {
+        ...design,
+        spacing: 'normal',
+        theme: 'soft',
+      });
       if (profile === 'services') {
         directory.type = 'services';
         directory.name = 'Leistungen';
         const icons = ['MessagesSquare', 'Layers', 'Compass'];
-        directory.content.items = directory.content.items.map((item, index) => ({...item, icon: icons[index]}));
+        directory.content.items = directory.content.items.map((item, index) => ({ ...item, icon: icons[index] }));
       }
       page.sections.splice(1, 1, directory);
     }
@@ -214,8 +327,12 @@ export function applyStarterLayout(content, profile, aesthetic = 'standard') {
     }
     if (page.slug === 'ablauf') {
       const workflow = profile === 'consulting';
-      const timeline = visualSection('process-steps', workflow ? 'workflow-demo' : 'scroll-story', workflow ? 'Animierter Ablauf' : 'Fotogeschichte',
-        { ...design, spacing: 'normal', theme: workflow ? 'soft' : 'dark', imageSide: 'left' });
+      const timeline = visualSection(
+        'process-steps',
+        workflow ? 'workflow-demo' : 'scroll-story',
+        workflow ? 'Animierter Ablauf' : 'Fotogeschichte',
+        { ...design, spacing: 'normal', theme: workflow ? 'soft' : 'dark', imageSide: 'left' },
+      );
       // The consulting start page opens with the planning table, so the process page starts in the workshop.
       if (workflow) {
         const [first, second] = timeline.content.items;
@@ -224,4 +341,10 @@ export function applyStarterLayout(content, profile, aesthetic = 'standard') {
       page.sections.splice(1, 1, timeline);
     }
   }
+
+  // Headings share the profile's typeface on every page, also in the sections a profile leaves as they were.
+  if (type.headingTypeface)
+    for (const page of content.pages)
+      for (const section of page.sections)
+        if (section.design && !section.design.headingTypeface) section.design = { ...section.design, ...type };
 }

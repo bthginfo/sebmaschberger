@@ -5,6 +5,8 @@ node_modules/
 !.env.example
 .data/
 .checks/
+# Working copies of parallel agent sessions
+.claude/worktrees/
 *.tsbuildinfo
 test-results/
 playwright-report/

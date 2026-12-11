@@ -6,6 +6,7 @@ import { existsSync } from "node:fs";
 import { readBrand, readKit, withSiteFonts } from "../presentation-studio/kit-files.mjs";
 import { brandFromSiteConfig } from "../presentation-studio/site-brand";
 import { getDraftConfig, getSettings } from "../db";
+import { studioLanguage } from "../site-languages";
 import type { SiteConfig } from "../types";
 import { logoVariants } from "./media";
 import { RESPONSE_BUDGET_BYTES, type PinnedBrandConfig, type PresentationBrand } from "./model";
@@ -30,11 +31,29 @@ export function studioKit(): KitSources {
 /** The part of the design settings a pinned presentation keeps. */
 export function pinnedConfigOf(config: SiteConfig): PinnedBrandConfig {
   const theme = config.theme as unknown as Record<string, unknown>;
-  const keep = ["primary", "accent", "background", "text", "brandColor", "palettes", "bodyFont", "headingFont", "font", "logo"];
+  const keep = [
+    "primary",
+    "accent",
+    "background",
+    "text",
+    "brandColor",
+    "palettes",
+    "bodyFont",
+    "headingFont",
+    "font",
+    "logo",
+  ];
   return {
-    name: config.name, legalName: config.legalName, city: config.city, tagline: config.tagline, email: config.email,
-    defaultWebsiteLanguage: config.defaultWebsiteLanguage === "en" ? "en" : "de", designVariant: config.designVariant,
-    theme: Object.fromEntries(keep.filter(key => theme[key] !== undefined).map(key => [key, structuredClone(theme[key])])),
+    name: config.name,
+    legalName: config.legalName,
+    city: config.city,
+    tagline: config.tagline,
+    email: config.email,
+    defaultWebsiteLanguage: studioLanguage(config),
+    designVariant: config.designVariant,
+    theme: Object.fromEntries(
+      keep.filter(key => theme[key] !== undefined).map(key => [key, structuredClone(theme[key])]),
+    ),
   };
 }
 
@@ -73,8 +92,20 @@ export async function presentationBrand(brand: PresentationBrand) {
 let extras: Partial<BrandInput> | null | undefined;
 function siteExtras(): Partial<BrandInput> | null {
   if (extras === undefined || process.env.NODE_ENV === "development") {
-    const dir = path.join(/* turbopackIgnore: true */ process.cwd(), "src", "lib", "presentation-studio", "brands", "site");
-    try { extras = existsSync(/* turbopackIgnore: true */ path.join(dir, "brand.json")) ? readBrand(dir) : null; } catch (error) { console.error("[presentation-studio] brands/site", error instanceof Error ? error.message : error); extras = null; }
+    const dir = path.join(
+      /* turbopackIgnore: true */ process.cwd(),
+      "src",
+      "lib",
+      "presentation-studio",
+      "brands",
+      "site",
+    );
+    try {
+      extras = existsSync(/* turbopackIgnore: true */ path.join(dir, "brand.json")) ? readBrand(dir) : null;
+    } catch (error) {
+      console.error("[presentation-studio] brands/site", error instanceof Error ? error.message : error);
+      extras = null;
+    }
   }
   return extras;
 }
@@ -92,11 +123,20 @@ export function siteStartDeck(lang: "de" | "en"): string | null {
 function withSiteExtras<T extends BrandInput>(brand: T): T {
   const extras = siteExtras();
   if (!extras) return brand;
-  const texts = { de: { ...(brand.texts?.de ?? {}), ...(extras.texts?.de ?? {}) }, en: { ...(brand.texts?.en ?? {}), ...(extras.texts?.en ?? {}) } };
-  const fonts = extras.fonts && (extras.fonts as BrandInput["fonts"]).sans?.faces?.length ? extras.fonts as BrandInput["fonts"] : brand.fonts;
+  const texts = {
+    de: { ...(brand.texts?.de ?? {}), ...(extras.texts?.de ?? {}) },
+    en: { ...(brand.texts?.en ?? {}), ...(extras.texts?.en ?? {}) },
+  };
+  const fonts =
+    extras.fonts && (extras.fonts as BrandInput["fonts"]).sans?.faces?.length
+      ? (extras.fonts as BrandInput["fonts"])
+      : brand.fonts;
   const logo = extras.logo && (extras.logo as BrandInput["logo"])?.dark ? extras.logo : brand.logo;
   return {
-    ...brand, texts, fonts, logo,
+    ...brand,
+    texts,
+    fonts,
+    logo,
     ...(extras.colors ? { colors: extras.colors } : {}),
     ...(extras.css ? { css: extras.css } : {}),
     ...(extras.stage ? { stage: extras.stage } : {}),
@@ -113,12 +153,28 @@ export type StudioDocument = { html: string; csp: string; hash: string };
  * them is measured (the whole response stays below RESPONSE_BUDGET_BYTES); what it leaves out follows through the host.
  */
 export async function studioDocument(input: {
-  id: string; script: string; assets: Record<string, string> | ((room: number) => Promise<Record<string, string>>); brand: PresentationBrand;
-  host: { origin: string; rev: number; readonly: boolean; media: boolean; ai?: { connected: boolean; manage: boolean; site: string; download: boolean }; key?: string };
+  id: string;
+  script: string;
+  assets: Record<string, string> | ((room: number) => Promise<Record<string, string>>);
+  brand: PresentationBrand;
+  host: {
+    origin: string;
+    rev: number;
+    readonly: boolean;
+    media: boolean;
+    ai?: { connected: boolean; manage: boolean; site: string; download: boolean };
+    key?: string;
+  };
 }): Promise<StudioDocument> {
   const kit = studioKit();
   const brand = await presentationBrand(input.brand);
-  const compose = (assets: Record<string, string>) => composeStudio({ kit, brand, deck: input.script, data: { id: `presentation-${input.id}`, assets, host: input.host as { origin: string; rev: number } } });
+  const compose = (assets: Record<string, string>) =>
+    composeStudio({
+      kit,
+      brand,
+      deck: input.script,
+      data: { id: `presentation-${input.id}`, assets, host: input.host as { origin: string; rev: number } },
+    });
   let result = compose(typeof input.assets === "function" ? {} : input.assets);
   if (typeof input.assets === "function") {
     const assets = await input.assets(RESPONSE_BUDGET_BYTES - Buffer.byteLength(result.html));

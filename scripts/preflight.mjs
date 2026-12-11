@@ -1,14 +1,15 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import {scanCredentialFiles} from './lib/preflight-checks.mjs';
-import {launchPublicationIssues} from '../src/lib/launch-content.mjs';
-import {searchReadinessIssues} from '../src/lib/search-readiness.mjs';
+import { scanCredentialFiles } from './lib/preflight-checks.mjs';
+import { launchPublicationIssues } from '../src/lib/launch-content.mjs';
+import { searchReadinessIssues } from '../src/lib/search-readiness.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const published = process.argv.slice(2).includes('--published');
 const issues = [];
-let content, address = process.env.NEXT_PUBLIC_SITE_URL;
+let content,
+  address = process.env.NEXT_PUBLIC_SITE_URL;
 
 if (published) {
   try {
@@ -25,7 +26,9 @@ if (published) {
     }
     if (!content) throw new Error('Missing publication');
   } catch {
-    issues.push('Die gespeicherte Veröffentlichung konnte nicht gelesen werden. Prüfen Sie die Einrichtung des gewählten Projekts.');
+    issues.push(
+      'Die gespeicherte Veröffentlichung konnte nicht gelesen werden. Prüfen Sie die Einrichtung des gewählten Projekts.',
+    );
   }
 } else {
   content = JSON.parse(await readFile(path.join(root, 'src/data/content.json'), 'utf8'));
@@ -34,9 +37,12 @@ if (published) {
 issues.push(...launchPublicationIssues(content, address));
 if (!process.env.DATABASE_URL) issues.push('Eigene produktive Datenbank ist nicht konfiguriert.');
 if (!process.env.AUTH_SECRET || process.env.AUTH_SECRET.length < 32) issues.push('Eigener AUTH_SECRET fehlt.');
-issues.push(...await scanCredentialFiles(root));
+issues.push(...(await scanCredentialFiles(root)));
 console.log(published ? 'Prüfung der gespeicherten Veröffentlichung' : 'Prüfung der Startdatei');
-const searchNotes=searchReadinessIssues(content);
-if(searchNotes.length)console.warn('Hinweise zu SEO-Metadaten:\n'+searchNotes.map(issue=>'• '+issue).join('\n'));
-if (issues.length) { console.error(issues.map(issue => '• ' + issue).join('\n')); process.exitCode = 1; }
-else console.log('Formale Prüfung bestanden. Die Freigaben und echten Verbindungen werden am Kundenprojekt geprüft.');
+const searchNotes = searchReadinessIssues(content);
+if (searchNotes.length)
+  console.warn('Hinweise zu SEO-Metadaten:\n' + searchNotes.map(issue => '• ' + issue).join('\n'));
+if (issues.length) {
+  console.error(issues.map(issue => '• ' + issue).join('\n'));
+  process.exitCode = 1;
+} else console.log('Formale Prüfung bestanden. Die Freigaben und echten Verbindungen werden am Kundenprojekt geprüft.');

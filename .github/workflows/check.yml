@@ -17,17 +17,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # Playwright is not a project dependency (generated websites do not ship it); the editor check needs one browser.
+      - name: Install a browser for the editor check
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
       - name: Verify the production CMS workflow
         shell: bash
         run: |
@@ -48,3 +55,4 @@ jobs:
             exit 1
           fi
           node scripts/verify-local.mjs http://localhost:3000
+          node scripts/verify-editor.mjs http://localhost:3000

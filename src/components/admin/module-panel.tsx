@@ -7,9 +7,18 @@ import "@/lib/workspace/newsletter.css";
 import "@/lib/workspace/agents.css";
 
 const panels = {
-  analytics: { label: "Webanalyse", load: () => import("@/lib/workspace/analytics-panel").then(module => module.mountAnalyticsPanel) },
-  newsletter: { label: "Newsletter", load: () => import("@/lib/workspace/newsletter-panel").then(module => module.mountNewsletterPanel) },
-  agents: { label: "KI und Agenten", load: () => import("@/lib/workspace/agents-panel").then(module => module.mountAgentsPanel) },
+  analytics: {
+    label: "Webanalyse",
+    load: () => import("@/lib/workspace/analytics-panel").then(module => module.mountAnalyticsPanel),
+  },
+  newsletter: {
+    label: "Newsletter",
+    load: () => import("@/lib/workspace/newsletter-panel").then(module => module.mountNewsletterPanel),
+  },
+  agents: {
+    label: "KI und Agenten",
+    load: () => import("@/lib/workspace/agents-panel").then(module => module.mountAgentsPanel),
+  },
 } as const;
 
 export function ModulePanel({ kind }: { kind: keyof typeof panels }) {
@@ -29,15 +38,18 @@ export function ModulePanel({ kind }: { kind: keyof typeof panels }) {
     let disposed = false;
     setLoading(true);
     setFailed(false);
-    void panels[kind].load().then(mount => {
-      if (disposed || !root.current) return;
-      mounted.current = mount(root.current, copy.current);
-      setLoading(false);
-    }).catch(() => {
-      if (disposed) return;
-      setFailed(true);
-      setLoading(false);
-    });
+    void panels[kind]
+      .load()
+      .then(mount => {
+        if (disposed || !root.current) return;
+        mounted.current = mount(root.current, copy.current);
+        setLoading(false);
+      })
+      .catch(() => {
+        if (disposed) return;
+        setFailed(true);
+        setLoading(false);
+      });
     return () => {
       disposed = true;
       mounted.current?.dispose();
@@ -46,9 +58,19 @@ export function ModulePanel({ kind }: { kind: keyof typeof panels }) {
   }, [kind]);
 
   const label = t(panels[kind].label);
-  return <>
-    {loading && <p className="cm-initial-loading" role="status">{t("{panel} wird geladen …", { panel: label })}</p>}
-    {failed && <p className="cm-notice cm-error" role="alert">{t("Der Bereich konnte nicht geladen werden. Bitte die Seite neu laden.")}</p>}
-    <div ref={root} aria-label={label} />
-  </>;
+  return (
+    <>
+      {loading && (
+        <p className="cm-initial-loading" role="status">
+          {t("{panel} wird geladen …", { panel: label })}
+        </p>
+      )}
+      {failed && (
+        <p className="cm-notice cm-error" role="alert">
+          {t("Der Bereich konnte nicht geladen werden. Bitte die Seite neu laden.")}
+        </p>
+      )}
+      <div ref={root} aria-label={label} />
+    </>
+  );
 }

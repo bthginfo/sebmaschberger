@@ -1,0 +1,24 @@
+# Generated, vendored or binary-adjacent sources keep their shape.
+node_modules/
+.next/
+.data/
+.checks/
+.claude/worktrees/
+public/
+src/assets/
+src/data/
+src/lib/business/font-data.ts
+src/lib/presentation-studio/kit/
+examples/frontends/*/media/
+project/
+profiles/
+tests/fixtures/
+package-lock.json
+next-env.d.ts
+# Prose and data files are not reformatted.
+*.md
+*.json
+*.yml
+*.yaml
+*.html
+*.svg

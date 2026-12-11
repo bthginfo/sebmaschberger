@@ -71,15 +71,29 @@ const copy = {
 function validConfig(value: unknown): value is Config {
   if (!value || typeof value !== "object" || !("enabled" in value)) return false;
   if (value.enabled === false) return true;
-  return value.enabled === true
-    && "minDate" in value && typeof value.minDate === "string" && validReservationDate(value.minDate)
-    && "maxDate" in value && typeof value.maxDate === "string" && validReservationDate(value.maxDate)
-    && "maxParty" in value && Number.isInteger(value.maxParty)
-    && Number(value.maxParty) >= 1 && Number(value.maxParty) <= 24;
+  return (
+    value.enabled === true &&
+    "minDate" in value &&
+    typeof value.minDate === "string" &&
+    validReservationDate(value.minDate) &&
+    "maxDate" in value &&
+    typeof value.maxDate === "string" &&
+    validReservationDate(value.maxDate) &&
+    "maxParty" in value &&
+    Number.isInteger(value.maxParty) &&
+    Number(value.maxParty) >= 1 &&
+    Number(value.maxParty) <= 24
+  );
 }
 
-export function ReservationWidget({ layout, language, editable = false }: {
-  layout: ReservationLayout; language: SiteLanguage; editable?: boolean;
+export function ReservationWidget({
+  layout,
+  language,
+  editable = false,
+}: {
+  layout: ReservationLayout;
+  language: SiteLanguage;
+  editable?: boolean;
 }) {
   const labels = copy[language];
   const id = useId();
@@ -99,10 +113,11 @@ export function ReservationWidget({ layout, language, editable = false }: {
 
   const currentConfig = editable ? previewConfig : config;
   const configReady = currentConfig !== null && currentConfig !== "error" && currentConfig.enabled;
-  const validDate = configReady && date >= currentConfig.minDate && date <= currentConfig.maxDate && validReservationDate(date);
+  const validDate =
+    configReady && date >= currentConfig.minDate && date <= currentConfig.maxDate && validReservationDate(date);
   const queryKey = `${date}:${party}:${slotRetry}`;
   const currentTimes = availability?.key === queryKey ? availability : undefined;
-  const slots = editable ? previewTimes : currentTimes?.slots ?? [];
+  const slots = editable ? previewTimes : (currentTimes?.slots ?? []);
 
   useEffect(() => {
     if (editable) return;
@@ -116,7 +131,9 @@ export function ReservationWidget({ layout, language, editable = false }: {
         setConfig(payload);
         if (payload.enabled) setParty(current => Math.min(current, payload.maxParty));
       })
-      .catch(() => { if (!controller.signal.aborted) setConfig("error"); });
+      .catch(() => {
+        if (!controller.signal.aborted) setConfig("error");
+      });
     return () => controller.abort();
   }, [editable, configRetry]);
 
@@ -127,15 +144,20 @@ export function ReservationWidget({ layout, language, editable = false }: {
     fetch(`${endpoint}?${parameters}`, { cache: "no-store", signal: controller.signal })
       .then(async response => {
         if (!response.ok) throw new Error();
-        const payload = await response.json() as { slots?: unknown };
-        if (!Array.isArray(payload.slots) || !payload.slots.every(value => typeof value === "string")) throw new Error();
+        const payload = (await response.json()) as { slots?: unknown };
+        if (!Array.isArray(payload.slots) || !payload.slots.every(value => typeof value === "string"))
+          throw new Error();
         if (!controller.signal.aborted) setAvailability({ key: queryKey, slots: payload.slots });
       })
-      .catch(() => { if (!controller.signal.aborted) setAvailability({ key: queryKey, slots: [], error: true }); });
+      .catch(() => {
+        if (!controller.signal.aborted) setAvailability({ key: queryKey, slots: [], error: true });
+      });
     return () => controller.abort();
   }, [editable, validDate, date, party, queryKey, confirmation]);
 
-  useEffect(() => { if (confirmation) successHeading.current?.focus(); }, [confirmation]);
+  useEffect(() => {
+    if (confirmation) successHeading.current?.focus();
+  }, [confirmation]);
 
   function changeParty(next: number) {
     setParty(next);
@@ -154,7 +176,10 @@ export function ReservationWidget({ layout, language, editable = false }: {
     if (editable || !validDate || !slots.includes(time) || sendingRef.current) return;
     const fields = new FormData(event.currentTarget);
     const body = {
-      date, party, time, language,
+      date,
+      party,
+      time,
+      language,
       name: String(fields.get("name") ?? "").trim(),
       email: String(fields.get("email") ?? "").trim(),
       note: String(fields.get("note") ?? "").trim(),
@@ -177,9 +202,13 @@ export function ReservationWidget({ layout, language, editable = false }: {
         request.current = null;
         return;
       }
-      const data = await response.json().catch(() => null) as { status?: string; error?: string } | null;
+      const data = (await response.json().catch(() => null)) as { status?: string; error?: string } | null;
       if (!response.ok || data?.status !== "pending") {
-        setError(response.status >= 400 && response.status < 500 && language === "de" && data?.error ? data.error : labels.failed);
+        setError(
+          response.status >= 400 && response.status < 500 && language === "de" && data?.error
+            ? data.error
+            : labels.failed,
+        );
         return;
       }
       setConfirmation({ date, party, time });
@@ -202,85 +231,208 @@ export function ReservationWidget({ layout, language, editable = false }: {
     setConfig(null);
     setConfigRetry(value => value + 1);
   };
-  const labelDate = (value: string) => new Intl.DateTimeFormat(language === "en" ? "en-GB" : "de-DE", {
-    dateStyle: "long", timeZone: "UTC",
-  }).format(new Date(value + "T12:00:00Z"));
+  const labelDate = (value: string) =>
+    new Intl.DateTimeFormat(language === "en" ? "en-GB" : "de-DE", {
+      dateStyle: "long",
+      timeZone: "UTC",
+    }).format(new Date(value + "T12:00:00Z"));
   const partyLabel = (count: number) => count + " " + (count === 1 ? labels.person : labels.party);
 
-  if (currentConfig === null) return <div className={styles.widget} data-layout={layout}>
-    <p className={styles.status} role="status"><LoaderCircle className={styles.spinner} size={17} aria-hidden="true" />{labels.loading}</p>
-  </div>;
-  if (currentConfig === "error") return <div className={styles.widget} data-layout={layout}>
-    <p className={styles.status} role="alert">{labels.setupError}</p>
-    <button className={styles.retry} onClick={retryConfig} type="button">{labels.retry}</button>
-  </div>;
-  if (!currentConfig.enabled) return <div className={styles.widget} data-layout={layout}><p role="status">{labels.disabled}</p></div>;
-  if (confirmation) return <div className={styles.widget} data-layout={layout}>
-    <div className={styles.confirmation}>
-      <span className={styles.check}><Check size={20} aria-hidden="true" /></span>
-      <h3 ref={successHeading} tabIndex={-1}>{labels.success}</h3>
-      <p>{partyLabel(confirmation.party)} · {labelDate(confirmation.date)} · {confirmation.time}</p>
-      <p>{labels.pending}</p>
-      <button className={styles.retry} type="button" onClick={reset}>{labels.newRequest}</button>
-    </div>
-  </div>;
+  if (currentConfig === null)
+    return (
+      <div className={styles.widget} data-layout={layout}>
+        <p className={styles.status} role="status">
+          <LoaderCircle className={styles.spinner} size={17} aria-hidden="true" />
+          {labels.loading}
+        </p>
+      </div>
+    );
+  if (currentConfig === "error")
+    return (
+      <div className={styles.widget} data-layout={layout}>
+        <p className={styles.status} role="alert">
+          {labels.setupError}
+        </p>
+        <button className={styles.retry} onClick={retryConfig} type="button">
+          {labels.retry}
+        </button>
+      </div>
+    );
+  if (!currentConfig.enabled)
+    return (
+      <div className={styles.widget} data-layout={layout}>
+        <p role="status">{labels.disabled}</p>
+      </div>
+    );
+  if (confirmation)
+    return (
+      <div className={styles.widget} data-layout={layout}>
+        <div className={styles.confirmation}>
+          <span className={styles.check}>
+            <Check size={20} aria-hidden="true" />
+          </span>
+          <h3 ref={successHeading} tabIndex={-1}>
+            {labels.success}
+          </h3>
+          <p>
+            {partyLabel(confirmation.party)} · {labelDate(confirmation.date)} · {confirmation.time}
+          </p>
+          <p>{labels.pending}</p>
+          <button className={styles.retry} type="button" onClick={reset}>
+            {labels.newRequest}
+          </button>
+        </div>
+      </div>
+    );
 
-  return <form className={styles.widget} data-layout={layout} onSubmit={submit}>
-    <fieldset className={styles.form} disabled={editable || sending}>
-      <div className={styles.details}>
-        <label className={styles.field} htmlFor={id + "-party"}>
-          {labels.party}
-          <select id={id + "-party"} name="party" value={party} onChange={event => changeParty(Number(event.target.value))}>
-            {Array.from({ length: currentConfig.maxParty }, (_, index) => index + 1).map(count =>
-              <option key={count} value={count}>{partyLabel(count)}</option>)}
-          </select>
+  return (
+    <form className={styles.widget} data-layout={layout} onSubmit={submit}>
+      <fieldset className={styles.form} disabled={editable || sending}>
+        <div className={styles.details}>
+          <label className={styles.field} htmlFor={id + "-party"}>
+            {labels.party}
+            <select
+              id={id + "-party"}
+              name="party"
+              value={party}
+              onChange={event => changeParty(Number(event.target.value))}
+            >
+              {Array.from({ length: currentConfig.maxParty }, (_, index) => index + 1).map(count => (
+                <option key={count} value={count}>
+                  {partyLabel(count)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className={styles.field} htmlFor={id + "-date"}>
+            {labels.date}
+            <input
+              id={id + "-date"}
+              name="date"
+              type="date"
+              required
+              value={date}
+              min={currentConfig.minDate}
+              max={currentConfig.maxDate}
+              onChange={event => changeDate(event.target.value)}
+            />
+          </label>
+        </div>
+        <fieldset className={styles.timeField}>
+          <legend>
+            <CalendarDays size={16} aria-hidden="true" />
+            {labels.time}
+          </legend>
+          {slots.length > 0 && (
+            <div className={styles.slots}>
+              {slots.map(slot => (
+                <label className={styles.slot} key={slot}>
+                  <input
+                    type="radio"
+                    name={id + "-time"}
+                    value={slot}
+                    checked={time === slot}
+                    onChange={() => {
+                      setTime(slot);
+                      setError("");
+                    }}
+                    required
+                  />
+                  <span>{slot}</span>
+                </label>
+              ))}
+            </div>
+          )}
+          {!editable && !validDate && <p className={styles.status}>{labels.selectDate}</p>}
+          {!editable && validDate && !currentTimes && (
+            <p className={styles.status} role="status">
+              <LoaderCircle className={styles.spinner} size={16} aria-hidden="true" />
+              {labels.loading}
+            </p>
+          )}
+          {currentTimes?.error && (
+            <div>
+              <p className={styles.status} role="alert">
+                {labels.timesError}
+              </p>
+              <button type="button" className={styles.retry} onClick={() => setSlotRetry(value => value + 1)}>
+                {labels.retry}
+              </button>
+            </div>
+          )}
+          {validDate && currentTimes && !currentTimes.error && !slots.length && (
+            <p className={styles.status} role="status">
+              {labels.noTimes}
+            </p>
+          )}
+        </fieldset>
+        <div className={styles.details}>
+          <label className={styles.field}>
+            {labels.name}
+            <input name="name" autoComplete="name" required maxLength={100} />
+          </label>
+          <label className={styles.field}>
+            {labels.email}
+            <input name="email" type="email" autoComplete="email" required maxLength={254} />
+          </label>
+        </div>
+        <label className={styles.field}>
+          {labels.note}
+          <textarea name="note" rows={2} maxLength={700} />
         </label>
-        <label className={styles.field} htmlFor={id + "-date"}>
-          {labels.date}
-          <input id={id + "-date"} name="date" type="date" required value={date} min={currentConfig.minDate}
-            max={currentConfig.maxDate} onChange={event => changeDate(event.target.value)} />
-        </label>
-      </div>
-      <fieldset className={styles.timeField}>
-        <legend><CalendarDays size={16} aria-hidden="true" />{labels.time}</legend>
-        {slots.length > 0 && <div className={styles.slots}>
-          {slots.map(slot => <label className={styles.slot} key={slot}>
-            <input type="radio" name={id + "-time"} value={slot} checked={time === slot} onChange={() => { setTime(slot); setError(""); }} required />
-            <span>{slot}</span>
-          </label>)}
-        </div>}
-        {!editable && !validDate && <p className={styles.status}>{labels.selectDate}</p>}
-        {!editable && validDate && !currentTimes && <p className={styles.status} role="status"><LoaderCircle className={styles.spinner} size={16} aria-hidden="true" />{labels.loading}</p>}
-        {currentTimes?.error && <div>
-          <p className={styles.status} role="alert">{labels.timesError}</p>
-          <button type="button" className={styles.retry} onClick={() => setSlotRetry(value => value + 1)}>{labels.retry}</button>
-        </div>}
-        {validDate && currentTimes && !currentTimes.error && !slots.length && <p className={styles.status} role="status">{labels.noTimes}</p>}
+        <p className={styles.privacy}>
+          {labels.privacyText} <a href={language === "en" ? "/en/privacy" : "/datenschutz"}>{labels.privacy}</a>
+        </p>
+        <button
+          className={`ws-button ws-button-primary ${styles.submit}`}
+          type="submit"
+          disabled={!slots.includes(time)}
+          aria-busy={sending}
+        >
+          {sending ? labels.submitting : labels.submit}
+          {sending ? (
+            <LoaderCircle className={styles.spinner} size={17} aria-hidden="true" />
+          ) : (
+            <ArrowUpRight size={17} aria-hidden="true" />
+          )}
+        </button>
+        {error && (
+          <p className={styles.error} role="alert">
+            {error}
+          </p>
+        )}
       </fieldset>
-      <div className={styles.details}>
-        <label className={styles.field}>{labels.name}<input name="name" autoComplete="name" required maxLength={100} /></label>
-        <label className={styles.field}>{labels.email}<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-      </div>
-      <label className={styles.field}>{labels.note}<textarea name="note" rows={2} maxLength={700} /></label>
-      <p className={styles.privacy}>{labels.privacyText} <a href={language === "en" ? "/en/privacy" : "/datenschutz"}>{labels.privacy}</a></p>
-      <button className={`ws-button ws-button-primary ${styles.submit}`} type="submit" disabled={!slots.includes(time)} aria-busy={sending}>
-        {sending ? labels.submitting : labels.submit}
-        {sending ? <LoaderCircle className={styles.spinner} size={17} aria-hidden="true" /> : <ArrowUpRight size={17} aria-hidden="true" />}
-      </button>
-      {error && <p className={styles.error} role="alert">{error}</p>}
-    </fieldset>
-  </form>;
+    </form>
+  );
 }
 
 /** Section frame around the widget. Lives here so the reservation stylesheet loads with the widget. */
-export function ReservationPlacement({ layout, hasImage, intro, image, language, editable = false }: {
-  layout: ReservationLayout; hasImage: boolean; intro: ReactNode; image: (className: string) => ReactNode; language: SiteLanguage; editable?: boolean;
+export function ReservationPlacement({
+  layout,
+  hasImage,
+  intro,
+  image,
+  language,
+  editable = false,
+}: {
+  layout: ReservationLayout;
+  hasImage: boolean;
+  intro: ReactNode;
+  image: (className: string) => ReactNode;
+  language: SiteLanguage;
+  editable?: boolean;
 }) {
-  return <div className={`ws-reservation-placement ${styles.placement}`} data-layout={layout} data-has-image={hasImage ? "" : undefined}>
-    <div className={styles.placementIntro}>
-      {intro}
-      {hasImage && image(styles.placementImage)}
+  return (
+    <div
+      className={`ws-reservation-placement ${styles.placement}`}
+      data-layout={layout}
+      data-has-image={hasImage ? "" : undefined}
+    >
+      <div className={styles.placementIntro}>
+        {intro}
+        {hasImage && image(styles.placementImage)}
+      </div>
+      <ReservationWidget layout={layout} language={language} editable={editable} />
     </div>
-    <ReservationWidget layout={layout} language={language} editable={editable} />
-  </div>;
+  );
 }

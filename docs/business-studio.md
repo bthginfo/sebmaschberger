@@ -1,6 +1,6 @@
 # Vorlagen, Sortiment und Belege
 
-Stand: 4. November 2026. Die Module verwenden weiterhin die getrennten Ressourcen und Zugänge der jeweiligen Website.
+Stand: 11. Dezember 2026. Die Module verwenden weiterhin die getrennten Ressourcen und Zugänge der jeweiligen Website.
 
 ## Im CMS
 
@@ -10,6 +10,10 @@ Stand: 4. November 2026. Die Module verwenden weiterhin die getrennten Ressource
 - **Shop → Produkte:** Versandprodukte, private Downloads und Dienstleistungen erstellen. Ein Produkt auswählen statt alle Formulare gleichzeitig zu öffnen. Mit Produktgruppen wächst das Sortiment übersichtlich; Kommapreise sind möglich. Speichern und Veröffentlichen bleiben getrennt.
 - **Shop → Steuern:** benannte feste Umsatzsteuerregeln mit bis zu zwei Nachkommastellen. Shop-Preise sind Endpreise, die Umsatzsteuer ist enthalten. Sobald Regeln eingerichtet sind, braucht jedes aktive Produkt eine ausdrückliche Auswahl.
 - **Shop → Versand:** aktive Ländergebiete mit Pauschale und optionaler Freigrenze. Ein Land gehört höchstens zu einem aktiven Gebiet. Bei konfigurierten Gebieten wählt die Kundschaft das Land vor dem Checkout; Stripe wird auf genau dieses Land begrenzt. Digitale Produkte und Dienstleistungen erhalten keine Versandkosten.
+- **Shop → Bestellungen:** Jede Bestellung zeigt Zwischensumme, Versand, enthaltene Umsatzsteuer je Satz, Gesamtbetrag, die vollständige Bestellnummer, die Belegnummer und die Rechnungsanschrift. „Als ausgeliefert markieren“ lässt sich mit **Auslieferung zurücknehmen** korrigieren; der Lieferhinweis bleibt dabei stehen und die Bestellseite der Kundschaft zeigt wieder „noch nicht ausgeliefert“. Der Zahlungsstatus ändert sich dadurch nie.
+- **Betragsfelder:** Beträge lassen sich mit Komma, Punkt oder Tausenderpunkt eingeben (`1250`, `1250,5`, `1.250,50`). Gespeicherte Beträge erscheinen mit zwei Nachkommastellen. Eine unbrauchbare Eingabe wird am Feld markiert und nie stillschweigend gerundet oder begrenzt.
+- **Produkt entfernen:** „Aus Produktentwurf entfernen“ blendet bis zum Speichern **Rückgängig** ein.
+- **Anfragen → Projektfreigabe:** Die Anfrage zeigt Preis oder Termin, Beschreibung und Antwortfrist des Vorschlags. Der persönliche Link wird nur beim Erstellen angezeigt; ein neuer Link macht den bisherigen ungültig. Auf `/projektfreigabe` fragt die Seite vor dem Senden einer Annahme oder Ablehnung einmal nach, weil sich die Antwort dort nicht mehr ändern lässt.
 
 Die gewählten Steuerregeln ersetzen keine automatische internationale Steuerbestimmung, OSS-Logik oder steuerliche Einordnung. Für neue Shop-Rechnungen sind explizite Regeln erforderlich; ein Kleinunternehmerprofil akzeptiert keinen positiven Steuersatz.
 

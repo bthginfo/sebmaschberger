@@ -8,7 +8,7 @@ export function scroll3dStops(items: readonly ContentItem[]): number[] | undefin
     if (point === undefined) continue;
     if (point <= points[previous]!) return;
     for (let gap = previous + 1; gap < index; gap++) {
-      points[gap] = points[previous]! + (point - points[previous]!) * (gap - previous) / (index - previous);
+      points[gap] = points[previous]! + ((point - points[previous]!) * (gap - previous)) / (index - previous);
     }
     previous = index;
   }

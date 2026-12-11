@@ -1,4 +1,3 @@
-
 import { isolatedMediaUrl } from "./isolated-media";
 import type { ImageValue, SectionContent } from "./types";
 
@@ -27,8 +26,11 @@ export const motionStoryStudioPoster: ImageValue = {
 export const motionStoryStudioModel = "/assets/motion-story/models/joinery.glb";
 
 export function motionStoryModelUrl(value?: string) {
-  return value && value.length <= 160 && /^\/assets\/motion-story\/models\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.glb$/.test(value)
-    ? value : undefined;
+  return value &&
+    value.length <= 160 &&
+    /^\/assets\/motion-story\/models\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.glb$/.test(value)
+    ? value
+    : undefined;
 }
 
 export const motionStorySceneLimit = 2;

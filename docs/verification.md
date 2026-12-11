@@ -23,7 +23,8 @@ Für diesen Starter wurden keine produktiven Neon-, Blob- oder SMTP-Ressourcen a
 Für öffentliche Seiten gibt es neben `npm run review:visual` zwei vollständige Durchläufe. Beide nutzen eine vorhandene Playwright-Installation, lesen nur und finden die Seiten über `sitemap.xml`, sonst über die Navigation.
 
 - **`npm run review:mobile -- <adresse>`** scrollt jede Seite auf iPhone 14 (WebKit) und Pixel 7 (Chromium) in kleinen Schritten bis zum Ende und zurück, nimmt jeden Bildschirm auf und legt je Seite und Engine einen Kontaktbogen in `.checks/mobile/<zeitpunkt>/`. Automatische Befunde: durchsichtige Leisten über Inhalt, Überbreite, Elemente über dem Rand, nicht abgeschlossene Einblendungen, Seitenfehler. WebKit wird verwendet, wenn es installiert ist (`npx playwright install webkit`) oder über `--webkit-path` angegeben wird; sonst nennt der Bericht die fehlende iPhone-Prüfung.
-- **`npm run review:links -- <adresse>`** crawlt alle erreichbaren Seiten bei 1440 und 390 px und prüft Linkziele, Sprungmarken, Dateien, Telefon- und E-Mail-Links, verdeckte Links per `elementFromPoint`, gestreckte Kartenlinks an neun Messpunkten der Karte, Scheinlinks sowie doppelte Bilder je Seite und gleiche Einstiegsbilder über mehrere Seiten. Bericht in `.checks/links/<zeitpunkt>/`.
+- **`npm run review:visual -- <adresse>`** geht am Desktop zusätzlich den Tastaturweg der ersten 40 Stationen ab und meldet als Hinweis jeden Fokusrahmen, dessen Farbe weniger als 3:1 Kontrast zur Fläche dahinter hat (etwa `currentColor` an einem gefüllten Button). Stationen über einem Foto oder Verlauf werden nicht bewertet. Den ersten Bildschirm mit Einwilligungskarte misst sie am Desktop zweimal: bei 1440 × 900 und bei Laptop-Höhe (1366 × 700, `*-desktop-0-laptop.png`). Verdeckt die Karte H1 oder Hauptaktion, ist das ein Fehler; weitere Reiter, Schalter und Links unter der Karte nennt ein Hinweis.
+- **`npm run review:links -- <adresse>`** crawlt alle erreichbaren Seiten bei 1440 und 390 px und prüft Linkziele, Sprungmarken, Dateien, Telefon- und E-Mail-Links, verdeckte Links sowie verdeckte Buttons, Tabs und Auswahlfelder im Inhalt per `elementFromPoint`, gestreckte Kartenlinks an neun Messpunkten der Karte, Scheinlinks sowie doppelte Bilder je Seite und gleiche Einstiegsbilder über mehrere Seiten. Bericht in `.checks/links/<zeitpunkt>/`.
 
 Der Test `tests/generator.test.ts` stellt für alle Standardprofile sicher, dass kein Bild zweimal auf einer erzeugten Seite steht, kein Ausschnitt im selben Abschnitt wie sein Ausgangsmotiv und keine zwei Seiten mit demselben Bild beginnen.
 
@@ -249,3 +250,44 @@ Prüfung für 1.58.8 am 5. Dezember 2026 (Starter-Update: Konflikte lesen und l�
 | `/impressum` | 5 Dateien, 37,76 kB | 2 Dateien, 33,57 kB | 2 Dateien, 33,58 kB | 158,7 kB von 170,8 / 153,0 von 165,3 / unverändert |
 
 Der Starter selbst lädt seit 1.58.7 weniger CSS als in 1.58.6. Mehr wurde es nur in Websites, die unter `site-view.tsx` eigene Stylesheets importieren: `creator-public-site.tsx` importierte den Seiten-Renderer direkt nach den Creator-Stylesheets, Turbopack fasste die Nachbarn zu einem Chunk zusammen. Seit 1.58.8 bekommt der Creator-Einstieg den Renderer als Eigenschaft; `tests/public-bundle-boundaries.test.ts` hält das fest. Nicht geändert: globale Stylesheets für nachgeladene Teile (Blog-Liste, Personen und Themen, Lightbox, Bildabschnitte, Design-Rahmen; zusammen rund 13,6 kB übertragen) bleiben in `globals.css`, weil ein Verschieben ihre Reihenfolge gegenüber `project.css` und den Stilvorgaben ändert. Nicht geprüft: Messung an einer Live-Domain, ein Neuaufbau einer bestehenden Website mit dieser Version, Build mit webpack, Seiten mit Terminbuchung, Newsletter, Bildbühne oder Fotogeschichte im Browser, `--abort` bei Dateien mit CRLF-Zeilenenden.
+
+Prüfung für 1.59.0 am 11. Dezember 2026 (Bedienung, Formatierung, Prüfwerkzeuge), lokale Produktions-Builds mit `.data`, SMTP aus, Chromium:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `npm run format:check`, `npm run lint`, `npm run typecheck` | sauber; ESLint 0 Fehler, 19 Hinweise |
+| `npm test` | 908 von 908 |
+| `npm run build` | erfolgreich |
+| `npm run verify:local`, `npm run verify:editor` | bestanden; Editor auf 1440 × 900 und 390 × 844 |
+| Anmeldeseite, JS und CSS übertragen (CDP, leerer Cache) | 196,8 kB statt 361,7 kB |
+| Anmeldung bis Startansicht, ohne Vorausladen | 410 kB statt 759 kB |
+| `review:visual` auf erzeugten Websites | `material-studio`, `night-programme`, `field-notes`, `tax-office`, `--profile creator`, `services`, `portfolio`, `editorial`, `consulting`, Photo Atlas: 0 Fehler; Liquid Glass: 1 Fehler (siehe unten) |
+| Erzeugte Website (`--profile services`) | `prettier --check` sauber, ESLint 0 Fehler, Build erfolgreich |
+| Öffentliche Seiten | weiter vorgerendert (`x-nextjs-prerender: 1`), `theme-color` aus dem Hintergrund der Website |
+
+Im Browser bei 1280 und 390 px durchgegangen, mit Stichproben bei 320 px: alle Bereiche des CMS-Kerns, Shop bis zur Übergabe an den Zahlungsanbieter, Bestellungen in acht Zuständen, Angebotsfreigabe, Reservierungsformular mit Doppelbuchung des letzten Tischs, Terminbuchung mit Absage, Newsletter-Editor, Vereinsverwaltung und Mitgliederbereich, die drei Studios und der Beitragsplaner. Offen: Bei Liquid Glass liegt die Einwilligungskarte auf `/kontakt` am Smartphone über dem Telefonlink (das Glas-Panel schiebt die Kontaktliste rund 87 px tiefer als im Standard). Wer ein Präsentations-Studio mit ungespeichertem Folientext über die Seitenleiste verlässt, bekommt eine Warnung; bestätigt man sie, ist der Text verworfen. Ein gebuchter Termin lässt sich im CMS nicht absagen. Meta-Beschreibungen der erzeugten Unterseiten sind Platzhalter mit 41–54 Zeichen. Nicht geprüft: Safari und iOS (WebKit fehlt in der Prüfumgebung), echte HEIC-Dateien, der Postgres-Pfad des Zusammenführens, echte Zahlungen, Mail- und Newsletterversand, Kanal-Anbindungen des Social Studios, KI-Funktionen, Messung an einer Live-Domain.
+
+Prüfung für 1.59.1 am 11. Dezember 2026: Skript-Richtlinie von CMS und Mitgliederbereich (Nonce je Aufruf über `src/proxy.ts`), lokaler Produktions-Build mit Sandbox-Daten (`scripts/help-guides/sandbox.mjs`), Präsentations-Studio, Flyer-Studio, Vereinsverwaltung, Coach Studio, Termine und Speisekarte an, Chromium über Playwright bei 1440 × 900 und als Pixel 7:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Antwortkopf auf 26 Adressen unter `/admin` und `/members` (alle CMS-Ansichten, Studios, Newsletter, Statistik, Verein, Coach, Termine, Vorlagen, Sicherheit, KI-Zugänge, Anmeldung, Beitritt), beide Größen | überall `script-src 'self' 'nonce-…' 'strict-dynamic'; worker-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'`, Nonce je Aufruf neu |
+| Skript-Tags der Anmeldeseite | 15 von 15 tragen den Nonce der Antwort |
+| `securitypolicyviolation` und Konsole auf diesen Seiten | 0 Verstöße, 0 Konsolenfehler; jede Seite hydriert |
+| Anmeldung im Browser über das Formular | führt nach `/admin` |
+| Service Worker der CMS-App (`/workspace-sw.js`, Bereich `/admin`) | registriert |
+| Gegenprobe im Editor: `<img onerror>` per `innerHTML`, `new Function` | beide blockiert (`script-src-attr`, `script-src eval`) |
+| Startseite `/` | bisherige Richtlinie ohne Nonce, `s-maxage=31536000`, `x-nextjs-cache: HIT` |
+| `/admin/social`, `/admin/social/planner` | 404 mit der Richtlinie (Modul in der Sandbox aus), nicht geprüft |
+| `npm run verify:local -- http://localhost:3102` (`.data`, SMTP aus) | bestanden (Login, Herkunftsschutz, Entwurf, Konfliktschutz, Veröffentlichung/Cache, Kontaktpostfach, Export) |
+| `npm run typecheck`, `npm test` (794 Tests), `npm run build` | bestanden |
+
+Dieselbe Richtlinie zusammen mit dem Stand 1.59.0 (Bereiche und englische Texte des CMS werden erst bei Bedarf geladen), lokaler Produktions-Build mit `.data`, Chromium 1280 × 800 und 390 × 844:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| 20 erreichbare CMS-Ansichten nach Anmeldung über das Formular, deutsch (Desktop) und englisch (Smartphone, `ws_admin_language=en`) | überall Antwortkopf mit Nonce, 0 `securitypolicyviolation`, 0 Konsolenfehler, englische Überschriften geladen |
+| `/admin/presentations`, `/admin/flyers`, `/admin/social`, `/admin/club`, `/admin/coach` | 404 mit der Richtlinie (Module lokal aus), in diesem Lauf nicht geprüft |
+| `npm run verify:local -- http://localhost:3111`, `npm run verify:editor -- http://localhost:3111` | bestanden (Desktop und Smartphone) |
+| `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test` (923 Tests), `npm run build` | bestanden, ESLint ohne Fehler (19 Hinweise) |
+| Anmeldung in zwei Schritten (TOTP, Notfallcodes) | nur über `tests/second-factor.test.ts` und `tests/admin-login-limits.test.ts`; Einrichtung und Anmeldung mit Code in diesem Lauf nicht im Browser geprüft |

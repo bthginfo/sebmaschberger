@@ -1,23 +1,38 @@
 export const PITCH_WIDTH = 1000;
 export const PITCH_HEIGHT = 620;
 
-export const COACH_PITCHES = ['full', 'half', '22', 'whiteboard'] as const;
-export const COACH_CATEGORIES = ['attack', 'defence', 'set-piece', 'drill'] as const;
+export const COACH_PITCHES = ["full", "half", "22", "whiteboard"] as const;
+export const COACH_CATEGORIES = ["attack", "defence", "set-piece", "drill"] as const;
 export const COACH_KINDS = [
-  'attack', 'defence', 'ball', 'cone', 'zone', 'label', 'run', 'pass', 'kick', 'ruck', 'scrum', 'lineout',
-  'ring', 'line', 'gate', 'pad', 'flag',
+  "attack",
+  "defence",
+  "ball",
+  "cone",
+  "zone",
+  "label",
+  "run",
+  "pass",
+  "kick",
+  "ruck",
+  "scrum",
+  "lineout",
+  "ring",
+  "line",
+  "gate",
+  "pad",
+  "flag",
 ] as const;
-export const COACH_TONES = ['sky', 'coral', 'mint', 'amber', 'violet', 'white'] as const;
-export const COACH_TRANSITIONS = ['smooth', 'linear', 'quick'] as const;
-export const COACH_BALL_FLIGHTS = ['auto', 'ground', 'pass', 'kick'] as const;
+export const COACH_TONES = ["sky", "coral", "mint", "amber", "violet", "white"] as const;
+export const COACH_TRANSITIONS = ["smooth", "linear", "quick"] as const;
+export const COACH_BALL_FLIGHTS = ["auto", "ground", "pass", "kick"] as const;
 
-export type CoachLocale = 'de' | 'en';
-export type CoachPitch = typeof COACH_PITCHES[number];
-export type CoachCategory = typeof COACH_CATEGORIES[number];
-export type CoachKind = typeof COACH_KINDS[number];
-export type CoachTone = typeof COACH_TONES[number];
-export type CoachTransition = typeof COACH_TRANSITIONS[number];
-export type CoachBallFlight = typeof COACH_BALL_FLIGHTS[number];
+export type CoachLocale = "de" | "en";
+export type CoachPitch = (typeof COACH_PITCHES)[number];
+export type CoachCategory = (typeof COACH_CATEGORIES)[number];
+export type CoachKind = (typeof COACH_KINDS)[number];
+export type CoachTone = (typeof COACH_TONES)[number];
+export type CoachTransition = (typeof COACH_TRANSITIONS)[number];
+export type CoachBallFlight = (typeof COACH_BALL_FLIGHTS)[number];
 
 export interface CoachPiece {
   id: string;
@@ -73,21 +88,21 @@ export interface CoachRecord {
 
 export interface CoachLink {
   id: string;
-  role: 'view' | 'edit';
+  role: "view" | "edit";
   name: string;
   createdAt: string;
   expiresAt: string;
   revokedAt?: string;
 }
 
-export function makeCoachPlay(locale: CoachLocale = 'de'): CoachPlay {
+export function makeCoachPlay(locale: CoachLocale = "de"): CoachPlay {
   return {
-    title: locale === 'de' ? 'Neue Taktik' : 'New play',
-    description: '',
-    category: 'drill',
-    pitch: 'full',
+    title: locale === "de" ? "Neue Taktik" : "New play",
+    description: "",
+    category: "drill",
+    pitch: "full",
     locale,
-    frames: [{ id: 'setup', title: locale === 'de' ? 'Aufstellung' : 'Set-up', notes: '', seconds: 2, items: [] }],
+    frames: [{ id: "setup", title: locale === "de" ? "Aufstellung" : "Set-up", notes: "", seconds: 2, items: [] }],
   };
 }
 
@@ -106,10 +121,20 @@ export function playDuration(play: CoachPlay): number {
 }
 
 export function frameAt(play: CoachPlay, time: number): number {
-  return Math.max(0, frameTimes(play).findLastIndex(start => start <= time));
+  return Math.max(
+    0,
+    frameTimes(play).findLastIndex(start => start <= time),
+  );
 }
 
 export function movesBetweenPhases(kind: CoachKind): boolean {
-  return kind === 'attack' || kind === 'defence' || kind === 'ball' || kind === 'cone'
-    || kind === 'gate' || kind === 'pad' || kind === 'flag';
+  return (
+    kind === "attack" ||
+    kind === "defence" ||
+    kind === "ball" ||
+    kind === "cone" ||
+    kind === "gate" ||
+    kind === "pad" ||
+    kind === "flag"
+  );
 }

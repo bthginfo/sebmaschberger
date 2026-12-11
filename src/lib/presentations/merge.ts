@@ -1,4 +1,10 @@
-import { parseDeck, serializeDeck, serializeSlide, type Deck, type DeckSlide } from "../presentation-studio/deck-format.mjs";
+import {
+  parseDeck,
+  serializeDeck,
+  serializeSlide,
+  type Deck,
+  type DeckSlide,
+} from "../presentation-studio/deck-format.mjs";
 import type { ConflictChoice, MergeConflict } from "./model";
 
 // Slide-by-slide three-way merge of deck scripts. Every slide carries a stable `id` (the studio assigns one to new
@@ -58,27 +64,46 @@ export type MergeResult = { script: string; conflicts: MergeConflict[]; changed:
  * every conflict is decided: "mine" keeps the browser's slide, "theirs" the stored one, "both" keeps the stored slide
  * and adds the browser's version right after it as a new slide.
  */
-export function mergeScripts(baseScript: string, mineScript: string, theirsScript: string, choices: Record<string, ConflictChoice> = {}): MergeResult {
-  const base = side(baseScript), mine = side(mineScript), theirs = side(theirsScript);
+export function mergeScripts(
+  baseScript: string,
+  mineScript: string,
+  theirsScript: string,
+  choices: Record<string, ConflictChoice> = {},
+): MergeResult {
+  const base = side(baseScript),
+    mine = side(mineScript),
+    theirs = side(theirsScript);
   const conflicts: MergeConflict[] = [];
   // Head block: title, languages, deck CSS and JS.
   let meta = theirs.deck.meta;
   if (mine.meta !== base.meta && mine.meta !== theirs.meta) {
     if (theirs.meta === base.meta) meta = mine.deck.meta;
     else if (choices[HEAD] === "mine") meta = mine.deck.meta;
-    else if (choices[HEAD] !== "theirs") conflicts.push({ id: HEAD, index: 0, kind: "head", mine: JSON.stringify(mine.deck.meta), theirs: JSON.stringify(theirs.deck.meta), base: JSON.stringify(base.deck.meta) });
+    else if (choices[HEAD] !== "theirs")
+      conflicts.push({
+        id: HEAD,
+        index: 0,
+        kind: "head",
+        mine: JSON.stringify(mine.deck.meta),
+        theirs: JSON.stringify(theirs.deck.meta),
+        base: JSON.stringify(base.deck.meta),
+      });
   }
   const keep = new Map<string, DeckSlide>();
   const extra = new Map<string, DeckSlide>();
   const ids = [...new Set([...base.order, ...mine.order, ...theirs.order])];
   for (const id of ids) {
-    const b = base.text.get(id), m = mine.text.get(id), t = theirs.text.get(id);
-    const mineChanged = m !== b, theirsChanged = t !== b;
+    const b = base.text.get(id),
+      m = mine.text.get(id),
+      t = theirs.text.get(id);
+    const mineChanged = m !== b,
+      theirsChanged = t !== b;
     let pick: "mine" | "theirs";
     if (!mineChanged) pick = "theirs";
     else if (!theirsChanged || m === t) pick = "mine";
     else {
-      const kind: MergeConflict["kind"] = m === undefined ? "mine-deleted" : t === undefined ? "theirs-deleted" : "both";
+      const kind: MergeConflict["kind"] =
+        m === undefined ? "mine-deleted" : t === undefined ? "theirs-deleted" : "both";
       const choice = choices[id];
       if (!choice) {
         const index = Math.max(0, (theirs.order.includes(id) ? theirs.order : mine.order).indexOf(id));
@@ -106,7 +131,10 @@ export function mergeScripts(baseScript: string, mineScript: string, theirsScrip
       let at = 0;
       for (let back = position - 1; back >= 0; back -= 1) {
         const found = order.indexOf(source.order[back]);
-        if (found >= 0) { at = found + 1; break; }
+        if (found >= 0) {
+          at = found + 1;
+          break;
+        }
       }
       order.splice(at, 0, id);
     });
@@ -126,18 +154,35 @@ export function slideLabel(text: string | undefined): string {
   const deck = parseDeck(`---\n---\n${text}`);
   const slide = deck.slides[0];
   if (!slide) return "";
-  const title = ["title", "headline", "quote", "eyebrow", "text"].map(key => slide[key]).find(value => typeof value === "string" && value.trim());
+  const title = ["title", "headline", "quote", "eyebrow", "text"]
+    .map(key => slide[key])
+    .find(value => typeof value === "string" && value.trim());
   return `${slide.layout}${title ? ` · ${String(title).replace(/\s+/g, " ").slice(0, 90)}` : ""}`;
 }
 
 /** Title, language and slide count of a script, for lists and summaries. */
-export function deckFacts(script: string): { title: string; lang: string; slides: number; outline: { id: string; layout: string; title: string }[] } {
+export function deckFacts(script: string): {
+  title: string;
+  lang: string;
+  slides: number;
+  outline: { id: string; layout: string; title: string }[];
+} {
   const deck = parseDeck(script);
   const title = typeof deck.meta.title === "string" ? deck.meta.title.trim() : "";
-  const lang = typeof deck.meta.lang === "string" && /^[a-z]{2}$/.test(deck.meta.lang.trim()) ? deck.meta.lang.trim() : "de";
+  const lang =
+    typeof deck.meta.lang === "string" && /^[a-z]{2}$/.test(deck.meta.lang.trim()) ? deck.meta.lang.trim() : "de";
   return {
-    title, lang, slides: deck.slides.length,
-    outline: deck.slides.map(slide => ({ id: String(slide.id ?? ""), layout: slide.layout, title: String(slide.title ?? slide.headline ?? slide.quote ?? slide.eyebrow ?? "").replace(/\s+/g, " ").trim().slice(0, 140) })),
+    title,
+    lang,
+    slides: deck.slides.length,
+    outline: deck.slides.map(slide => ({
+      id: String(slide.id ?? ""),
+      layout: slide.layout,
+      title: String(slide.title ?? slide.headline ?? slide.quote ?? slide.eyebrow ?? "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 140),
+    })),
   };
 }
 

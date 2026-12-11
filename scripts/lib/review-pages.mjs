@@ -7,14 +7,23 @@ const require = createRequire(import.meta.url);
 
 /** Loads a package from the project or from NODE_PATH (a global Playwright installation). */
 export function loadOptional(name) {
-  try { return require(name); } catch { /* try NODE_PATH */ }
+  try {
+    return require(name);
+  } catch {
+    /* try NODE_PATH */
+  }
   for (const dir of (process.env.NODE_PATH || '').split(path.delimiter).filter(Boolean)) {
-    try { return createRequire(path.join(dir, 'noop.js'))(name); } catch { /* next */ }
+    try {
+      return createRequire(path.join(dir, 'noop.js'))(name);
+    } catch {
+      /* next */
+    }
   }
   return null;
 }
 
-export const playwrightHint = 'Playwright fehlt. Einmalig einrichten: npm i -D playwright && npx playwright install chromium webkit (oder eine vorhandene Installation über NODE_PATH bereitstellen).';
+export const playwrightHint =
+  'Playwright fehlt. Einmalig einrichten: npm i -D playwright && npx playwright install chromium webkit (oder eine vorhandene Installation über NODE_PATH bereitstellen).';
 
 /**
  * Reads `--name value` and `--flag` switches; returns the remaining positional arguments.
@@ -23,17 +32,22 @@ export const playwrightHint = 'Playwright fehlt. Einmalig einrichten: npm i -D p
  * @returns {{ options: Record<string, string | true>, positional: string[] }}
  */
 export function readArguments(argv, { values = [], flags = [] } = {}) {
-  /** @type {string[]} */ const rest = [...argv]; /** @type {Record<string, string | true>} */ const options = {};
+  /** @type {string[]} */ const rest = [...argv];
+  /** @type {Record<string, string | true>} */ const options = {};
   for (const name of values) {
     const index = rest.indexOf('--' + name);
     if (index === -1) continue;
     const value = rest[index + 1];
     if (value === undefined || value.startsWith('--')) throw new Error(`Wert für --${name} fehlt.`);
-    options[name] = value; rest.splice(index, 2);
+    options[name] = value;
+    rest.splice(index, 2);
   }
   for (const name of flags) {
     const index = rest.indexOf('--' + name);
-    if (index !== -1) { options[name] = true; rest.splice(index, 1); }
+    if (index !== -1) {
+      options[name] = true;
+      rest.splice(index, 1);
+    }
   }
   const unknown = rest.find(entry => entry.startsWith('--'));
   if (unknown) throw new Error(`Unbekannte Option: ${unknown}`);
@@ -41,7 +55,8 @@ export function readArguments(argv, { values = [], flags = [] } = {}) {
 }
 
 const legal = /impressum|datenschutz|privacy|imprint|agb|widerruf|cookie/i;
-const skipped = /^\/(api|_next|admin|login|members|coach|checkout|og|icon|apple|manifest|robots|sitemap|llms|feed|workspace)/;
+const skipped =
+  /^\/(api|_next|admin|login|members|coach|checkout|og|icon|apple|manifest|robots|sitemap|llms|feed|workspace)/;
 
 /** True for a public page address of this site (no API route, admin area or file). */
 export function isPagePath(pathname) {
@@ -56,7 +71,9 @@ export function sitemapPaths(xml) {
       const url = new URL(loc.replace(/&amp;/g, '&'));
       const pathname = url.pathname.replace(/\/$/, '') || '/';
       if (isPagePath(pathname) && !paths.includes(pathname)) paths.push(pathname);
-    } catch { /* not a URL */ }
+    } catch {
+      /* not a URL */
+    }
   }
   return paths;
 }
@@ -77,12 +94,22 @@ export async function discoverPaths(browser, base, { limit = Infinity, design } 
       const paths = sitemapPaths(await response.text());
       if (paths.length) return { source: 'sitemap.xml', paths: orderPaths(paths, limit) };
     }
-  } catch { /* fall back to the navigation */ }
+  } catch {
+    /* fall back to the navigation */
+  }
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
   await page.goto(withDesign(base, '/', design).href, { waitUntil: 'load', timeout: 90000 }).catch(() => {});
-  const found = await page.evaluate(origin => [...document.querySelectorAll('header a[href], nav a[href], footer a[href]')]
-    .map(a => new URL(a.getAttribute('href'), location.href)).filter(url => url.origin === origin).map(url => url.pathname), base.origin).catch(() => []);
+  const found = await page
+    .evaluate(
+      origin =>
+        [...document.querySelectorAll('header a[href], nav a[href], footer a[href]')]
+          .map(a => new URL(a.getAttribute('href'), location.href))
+          .filter(url => url.origin === origin)
+          .map(url => url.pathname),
+      base.origin,
+    )
+    .catch(() => []);
   await context.close();
   return { source: 'Navigation', paths: orderPaths(['/', ...found.filter(isPagePath)], limit) };
 }
@@ -93,15 +120,28 @@ export function withDesign(base, pathname, design) {
   return url;
 }
 
-export const pageSlug = pathname => (pathname.replace(/^\/|\/$/g, '').replace(/[^a-z0-9]+/gi, '-') || 'start').slice(0, 60);
+export const pageSlug = pathname =>
+  (pathname.replace(/^\/|\/$/g, '').replace(/[^a-z0-9]+/gi, '-') || 'start').slice(0, 60);
 
 /** Closes the consent dialog with the most restrictive choice. It appears after hydration, so wait up to `timeout` ms. */
 export async function dismissConsent(page, { timeout = 3000 } = {}) {
   const deadline = Date.now() + timeout;
   do {
-    for (const label of [/^nur notwendige$/i, /^essential only$/i, /^only necessary$/i, /^ablehnen$/i, /^decline$/i, /notwendige/i, /necessary|essential/i]) {
+    for (const label of [
+      /^nur notwendige$/i,
+      /^essential only$/i,
+      /^only necessary$/i,
+      /^ablehnen$/i,
+      /^decline$/i,
+      /notwendige/i,
+      /necessary|essential/i,
+    ]) {
       const button = page.getByRole('button', { name: label }).first();
-      if (await button.isVisible().catch(() => false)) { await button.click().catch(() => {}); await page.waitForTimeout(300); return true; }
+      if (await button.isVisible().catch(() => false)) {
+        await button.click().catch(() => {});
+        await page.waitForTimeout(300);
+        return true;
+      }
     }
     await page.waitForTimeout(250);
   } while (Date.now() < deadline);
@@ -119,7 +159,9 @@ export function imageKey(source) {
     const inner = url.searchParams.get('url');
     const target = inner ? new URL(inner, 'http://local.invalid') : url;
     return decodeURIComponent(target.pathname);
-  } catch { return String(source); }
+  } catch {
+    return String(source);
+  }
 }
 
 /**
@@ -129,7 +171,9 @@ export function imageKey(source) {
  * transparent bar. review:mobile runs this function inside the page as well (see probeScreen).
  */
 export function colorAlpha(color) {
-  const value = String(color ?? '').trim().toLowerCase();
+  const value = String(color ?? '')
+    .trim()
+    .toLowerCase();
   if (!value || value === 'transparent') return 0;
   const match = /^(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\((.*)\)$/.exec(value);
   if (!match) return 1;
@@ -159,17 +203,38 @@ export function barVerdict({ alpha, blur }) {
 /** Contact sheet: every screen of one page side by side, in rows of `perRow`. */
 export async function contactSheet(sharp, files, target, { tileWidth = 250, perRow = 8, label = '' } = {}) {
   if (!sharp || !files.length) return null;
-  const tiles = await Promise.all(files.map(file => sharp(file).resize({ width: tileWidth }).toBuffer({ resolveWithObject: true })));
+  const tiles = await Promise.all(
+    files.map(file => sharp(file).resize({ width: tileWidth }).toBuffer({ resolveWithObject: true })),
+  );
   const tileHeight = Math.max(...tiles.map(tile => tile.info.height));
-  const header = label ? 34 : 0; const gap = 10;
-  const columns = Math.min(perRow, tiles.length); const rows = Math.ceil(tiles.length / perRow);
-  const width = columns * (tileWidth + gap) + gap; const height = header + rows * (tileHeight + gap + 18) + gap;
-  const escape = text => text.replace(/[<>&"]/g, char => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[char]));
-  const numbers = files.map((file, index) => `<text x="${gap + (index % perRow) * (tileWidth + gap)}" y="${header + Math.floor(index / perRow) * (tileHeight + gap + 18) + tileHeight + gap + 14}">${escape(path.basename(file, '.png').split('-').pop())}</text>`).join('');
-  const overlay = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><style>text{font:600 13px sans-serif;fill:#19324d}</style>${label ? `<text x="${gap}" y="22">${escape(label)}</text>` : ''}${numbers}</svg>`);
+  const header = label ? 34 : 0;
+  const gap = 10;
+  const columns = Math.min(perRow, tiles.length);
+  const rows = Math.ceil(tiles.length / perRow);
+  const width = columns * (tileWidth + gap) + gap;
+  const height = header + rows * (tileHeight + gap + 18) + gap;
+  const escape = text =>
+    text.replace(/[<>&"]/g, char => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[char]);
+  const numbers = files
+    .map(
+      (file, index) =>
+        `<text x="${gap + (index % perRow) * (tileWidth + gap)}" y="${header + Math.floor(index / perRow) * (tileHeight + gap + 18) + tileHeight + gap + 14}">${escape(path.basename(file, '.png').split('-').pop())}</text>`,
+    )
+    .join('');
+  const overlay = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><style>text{font:600 13px sans-serif;fill:#19324d}</style>${label ? `<text x="${gap}" y="22">${escape(label)}</text>` : ''}${numbers}</svg>`,
+  );
   await sharp({ create: { width, height, channels: 3, background: '#d8dee6' } })
-    .composite([...tiles.map((tile, index) => ({ input: tile.data, left: gap + (index % perRow) * (tileWidth + gap), top: header + Math.floor(index / perRow) * (tileHeight + gap + 18) + gap })), { input: overlay, left: 0, top: 0 }])
-    .png().toFile(target);
+    .composite([
+      ...tiles.map((tile, index) => ({
+        input: tile.data,
+        left: gap + (index % perRow) * (tileWidth + gap),
+        top: header + Math.floor(index / perRow) * (tileHeight + gap + 18) + gap,
+      })),
+      { input: overlay, left: 0, top: 0 },
+    ])
+    .png()
+    .toFile(target);
   return target;
 }
 
@@ -177,6 +242,15 @@ export async function contactSheet(sharp, files, target, { tileWidth = 250, perR
 export function findingLines(findings) {
   if (!findings.length) return ['Keine.'];
   const groups = new Map();
-  for (const finding of findings) { const list = groups.get(finding.kind) ?? []; list.push(finding); groups.set(finding.kind, list); }
-  return [...groups].flatMap(([kind, list]) => [`### ${kind} (${list.length})`, '', ...list.map(entry => `- **${entry.where}** — ${entry.detail}`), '']);
+  for (const finding of findings) {
+    const list = groups.get(finding.kind) ?? [];
+    list.push(finding);
+    groups.set(finding.kind, list);
+  }
+  return [...groups].flatMap(([kind, list]) => [
+    `### ${kind} (${list.length})`,
+    '',
+    ...list.map(entry => `- **${entry.where}** — ${entry.detail}`),
+    '',
+  ]);
 }

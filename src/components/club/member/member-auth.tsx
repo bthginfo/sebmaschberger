@@ -39,7 +39,7 @@ export function MemberAuth({ mode, brandName }: { mode: AuthMode; brandName: str
   const { language } = useAdminLanguage();
   const english = language === "en";
   const joining = mode === "join";
-  const text = (de: string, en: string) => english ? en : de;
+  const text = (de: string, en: string) => (english ? en : de);
   const [token, setToken] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [pending, setPending] = useState(false);
@@ -63,14 +63,20 @@ export function MemberAuth({ mode, brandName }: { mode: AuthMode; brandName: str
     setPending(true);
     setIssue(null);
     try {
-      await memberWrite(joining ? "/join" : "/login", "POST", joining ? { token, password } : {
-        email: String(form.get("email") ?? "").trim(),
-        password,
-      });
+      await memberWrite(
+        joining ? "/join" : "/login",
+        "POST",
+        joining
+          ? { token, password }
+          : {
+              email: String(form.get("email") ?? "").trim(),
+              password,
+            },
+      );
       window.location.replace("/members");
     } catch (error) {
       const status = error instanceof MemberRequestError ? error.status : 0;
-      setIssue(status === 429 ? "limit" : status >= 400 && status < 500 ? joining ? "invite" : "invalid" : "network");
+      setIssue(status === 429 ? "limit" : status >= 400 && status < 500 ? (joining ? "invite" : "invalid") : "network");
       writing.current = false;
       setPending(false);
     }
@@ -78,50 +84,145 @@ export function MemberAuth({ mode, brandName }: { mode: AuthMode; brandName: str
 
   const memberArea = text("Mitgliederbereich", "Member area");
   const missingInvite = joining && token === "";
-  return <div className="club-member club-member-auth" lang={language}>
-    <div className="club-member-auth-art">
-      <MemberBrand href="/" brandName={brandName} subtitle={memberArea} />
-      <div className="club-member-auth-art-copy">
-        <span>{text("Dein Verein.", "Your club.")}<br />{text("Dein Spieltag.", "Your match day.")}</span>
-        <p>{text("Trainings, Spielpläne und Neuigkeiten deiner Mannschaften.", "Training, fixtures and updates for your teams.")}</p>
-      </div>
-    </div>
-    <main className="club-member-auth-main">
-      <div className="club-member-auth-top"><MemberLanguageToggle /></div>
-      <div className="club-member-auth-form-wrap">
-        <div className="club-member-auth-symbol" aria-hidden="true">{joining ? <KeyRound size={24} /> : <LockKeyhole size={23} />}</div>
-        <h1>{joining ? text("Einladung annehmen", "Accept your invitation") : text("Anmelden", "Sign in to your club")}</h1>
-        <p className="club-member-auth-intro">{joining
-          ? text("Lege ein Passwort fest, um deinen Vereinszugang zu aktivieren.", "Set a password to activate your club account.")
-          : text("Melde dich mit der E-Mail-Adresse an, an die deine Vereinseinladung ging.", "Sign in with the email address that received your club invitation.")}</p>
-        {missingInvite ? <div className="club-member-alert" role="status">{text("Öffne den vollständigen Einladungslink, den du vom Verein erhalten hast.", "Open the full invitation link sent by your club.")}</div> :
-          joining && token === null ? <p role="status" className="club-member-muted">{text("Einladung wird geöffnet …", "Opening invitation…")}</p> :
-          <form onSubmit={submit} className="club-member-auth-form">
-            {!joining && <label>{text("E-Mail-Adresse", "Email address")}
-              <input name="email" type="email" autoComplete="username" required maxLength={254} disabled={pending} placeholder={text("name@beispiel.de", "name@example.com")} />
-            </label>}
-            <div className="club-member-password-field">
-              <label htmlFor="club-member-password">{text("Passwort", "Password")}</label>
-              <div className="club-member-password">
-                <input id="club-member-password" name="password" type={showPassword ? "text" : "password"} autoComplete={joining ? "new-password" : "current-password"}
-                  required minLength={joining ? 12 : 1} maxLength={200} disabled={pending} aria-describedby={joining ? "club-member-password-hint" : undefined} />
-                <button type="button" className="club-member-icon-button" aria-pressed={showPassword}
-                  aria-label={showPassword ? text("Passwort verbergen", "Hide password") : text("Passwort anzeigen", "Show password")}
-                  onClick={() => setShowPassword(value => !value)}>{showPassword ? <EyeOff size={19} /> : <Eye size={19} />}</button>
-              </div>
-            </div>
-            {joining && <small id="club-member-password-hint" className="club-member-muted">{text("Mindestens 12 Zeichen.", "At least 12 characters.")}</small>}
-            {issue && <p className="club-member-alert" role="alert">{authFeedback[language][issue]}</p>}
-            <button type="submit" className="club-member-button club-member-button-primary" disabled={pending}>
-              {pending ? text("Wird geladen …", "Working…") : joining ? text("Zugang aktivieren", "Activate account") : text("Anmelden", "Sign in")}<ArrowRight size={18} aria-hidden="true" />
-            </button>
-          </form>}
-        <div className="club-member-auth-foot">
-          {joining ? <Link href="/members/login"><ArrowLeft size={16} aria-hidden="true" />{text("Zur Anmeldung", "Back to sign in")}</Link> :
-            <><span>{text("Neu im Verein? Dein Zugang startet mit einer Einladung.", "New to the club? Your account starts with an invitation.")}</span>
-              <Link href="/"><ArrowLeft size={16} aria-hidden="true" />{text("Zur Vereinswebsite", "Back to club website")}</Link></>}
+  return (
+    <div className="club-member club-member-auth" lang={language}>
+      <div className="club-member-auth-art">
+        <MemberBrand href="/" brandName={brandName} subtitle={memberArea} />
+        <div className="club-member-auth-art-copy">
+          <span>
+            {text("Dein Verein.", "Your club.")}
+            <br />
+            {text("Dein Spieltag.", "Your match day.")}
+          </span>
+          <p>
+            {text(
+              "Trainings, Spielpläne und Neuigkeiten deiner Mannschaften.",
+              "Training, fixtures and updates for your teams.",
+            )}
+          </p>
         </div>
       </div>
-    </main>
-  </div>;
+      <main className="club-member-auth-main">
+        <div className="club-member-auth-top">
+          <MemberLanguageToggle />
+        </div>
+        <div className="club-member-auth-form-wrap">
+          <div className="club-member-auth-symbol" aria-hidden="true">
+            {joining ? <KeyRound size={24} /> : <LockKeyhole size={23} />}
+          </div>
+          <h1>
+            {joining ? text("Einladung annehmen", "Accept your invitation") : text("Anmelden", "Sign in to your club")}
+          </h1>
+          <p className="club-member-auth-intro">
+            {joining
+              ? text(
+                  "Lege ein Passwort fest, um deinen Vereinszugang zu aktivieren.",
+                  "Set a password to activate your club account.",
+                )
+              : text(
+                  "Melde dich mit der E-Mail-Adresse an, an die deine Vereinseinladung ging.",
+                  "Sign in with the email address that received your club invitation.",
+                )}
+          </p>
+          {missingInvite ? (
+            <div className="club-member-alert" role="status">
+              {text(
+                "Öffne den vollständigen Einladungslink, den du vom Verein erhalten hast.",
+                "Open the full invitation link sent by your club.",
+              )}
+            </div>
+          ) : joining && token === null ? (
+            <p role="status" className="club-member-muted">
+              {text("Einladung wird geöffnet …", "Opening invitation…")}
+            </p>
+          ) : (
+            <form onSubmit={submit} className="club-member-auth-form">
+              {!joining && (
+                <label>
+                  {text("E-Mail-Adresse", "Email address")}
+                  <input
+                    name="email"
+                    type="email"
+                    autoComplete="username"
+                    required
+                    maxLength={254}
+                    disabled={pending}
+                    placeholder={text("name@beispiel.de", "name@example.com")}
+                  />
+                </label>
+              )}
+              <div className="club-member-password-field">
+                <label htmlFor="club-member-password">{text("Passwort", "Password")}</label>
+                <div className="club-member-password">
+                  <input
+                    id="club-member-password"
+                    name="password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete={joining ? "new-password" : "current-password"}
+                    required
+                    minLength={joining ? 12 : 1}
+                    maxLength={200}
+                    disabled={pending}
+                    aria-describedby={joining ? "club-member-password-hint" : undefined}
+                  />
+                  <button
+                    type="button"
+                    className="club-member-icon-button"
+                    aria-pressed={showPassword}
+                    aria-label={
+                      showPassword
+                        ? text("Passwort verbergen", "Hide password")
+                        : text("Passwort anzeigen", "Show password")
+                    }
+                    onClick={() => setShowPassword(value => !value)}
+                  >
+                    {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                  </button>
+                </div>
+              </div>
+              {joining && (
+                <small id="club-member-password-hint" className="club-member-muted">
+                  {text("Mindestens 12 Zeichen.", "At least 12 characters.")}
+                </small>
+              )}
+              {issue && (
+                <p className="club-member-alert" role="alert">
+                  {authFeedback[language][issue]}
+                </p>
+              )}
+              <button type="submit" className="club-member-button club-member-button-primary" disabled={pending}>
+                {pending
+                  ? text("Wird geladen …", "Working…")
+                  : joining
+                    ? text("Zugang aktivieren", "Activate account")
+                    : text("Anmelden", "Sign in")}
+                <ArrowRight size={18} aria-hidden="true" />
+              </button>
+            </form>
+          )}
+          <div className="club-member-auth-foot">
+            {joining ? (
+              <Link href="/members/login">
+                <ArrowLeft size={16} aria-hidden="true" />
+                {text("Zur Anmeldung", "Back to sign in")}
+              </Link>
+            ) : (
+              <>
+                <span>
+                  {text(
+                    "Neu im Verein? Dein Zugang startet mit einer Einladung.",
+                    "New to the club? Your account starts with an invitation.",
+                  )}
+                </span>
+                <Link href="/">
+                  <ArrowLeft size={16} aria-hidden="true" />
+                  {text("Zur Vereinswebsite", "Back to club website")}
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
+      </main>
+    </div>
+  );
 }

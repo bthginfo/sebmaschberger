@@ -9,7 +9,10 @@ export const KIT_DIR = path.join(/* turbopackIgnore: true */ MODULE_DIR, 'kit');
 export const NEUTRAL_BRAND_DIR = path.join(/* turbopackIgnore: true */ MODULE_DIR, 'brands', 'neutral');
 
 const read = file => readFileSync(/* turbopackIgnore: true */ file, 'utf8');
-const sorted = (dir, ext) => readdirSync(/* turbopackIgnore: true */ dir).filter(name => name.endsWith(ext)).sort();
+const sorted = (dir, ext) =>
+  readdirSync(/* turbopackIgnore: true */ dir)
+    .filter(name => name.endsWith(ext))
+    .sort();
 
 /** Engine, styles, library, symbols and guide of the kit, plus the two shared modules. */
 export function readKit(kitDir = KIT_DIR) {
@@ -18,21 +21,47 @@ export function readKit(kitDir = KIT_DIR) {
   const libraryDir = path.join(/* turbopackIgnore: true */ kitDir, 'library');
   const guideDir = path.join(/* turbopackIgnore: true */ kitDir, 'guide');
   return {
-    engine: sorted(engineDir, '.js').map(name => ({ name, source: read(path.join(/* turbopackIgnore: true */ engineDir, name)) })),
-    styles: sorted(styleDir, '.css').map(name => ({ name, source: read(path.join(/* turbopackIgnore: true */ styleDir, name)) })),
-    library: sorted(libraryDir, '.json').map(name => JSON.parse(read(path.join(/* turbopackIgnore: true */ libraryDir, name)))),
+    engine: sorted(engineDir, '.js').map(name => ({
+      name,
+      source: read(path.join(/* turbopackIgnore: true */ engineDir, name)),
+    })),
+    styles: sorted(styleDir, '.css').map(name => ({
+      name,
+      source: read(path.join(/* turbopackIgnore: true */ styleDir, name)),
+    })),
+    library: sorted(libraryDir, '.json').map(name =>
+      JSON.parse(read(path.join(/* turbopackIgnore: true */ libraryDir, name))),
+    ),
     icons: JSON.parse(read(path.join(/* turbopackIgnore: true */ kitDir, 'icons.json'))),
     guide: {
-      parts: sorted(guideDir, '.md').filter(name => /^\d\d-/.test(name)).map(name => read(path.join(/* turbopackIgnore: true */ guideDir, name))),
+      parts: sorted(guideDir, '.md')
+        .filter(name => /^\d\d-/.test(name))
+        .map(name => read(path.join(/* turbopackIgnore: true */ guideDir, name))),
       shortDe: read(path.join(/* turbopackIgnore: true */ guideDir, 'short.de.md')),
       shortEn: read(path.join(/* turbopackIgnore: true */ guideDir, 'short.en.md')),
     },
-    deckFormat: read(path.join(/* turbopackIgnore: true */ path.dirname(/* turbopackIgnore: true */ kitDir), 'deck-format.mjs')),
-    catalogue: read(path.join(/* turbopackIgnore: true */ path.dirname(/* turbopackIgnore: true */ kitDir), 'catalogue.mjs')),
+    deckFormat: read(
+      path.join(/* turbopackIgnore: true */ path.dirname(/* turbopackIgnore: true */ kitDir), 'deck-format.mjs'),
+    ),
+    catalogue: read(
+      path.join(/* turbopackIgnore: true */ path.dirname(/* turbopackIgnore: true */ kitDir), 'catalogue.mjs'),
+    ),
   };
 }
 
-const MIME = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.otf': 'font/otf' };
+const MIME = {
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.gif': 'image/gif',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.ttf': 'font/ttf',
+  '.otf': 'font/otf',
+};
 
 /** A file of the package as data URL (SVG as UTF-8 text, everything else base64). */
 export function dataUrl(file) {
@@ -70,7 +99,8 @@ export function readBrand(brandDir = NEUTRAL_BRAND_DIR) {
   const brand = JSON.parse(read(file));
   const at = rel => {
     const full = path.resolve(/* turbopackIgnore: true */ brandDir, rel);
-    if (!full.startsWith(path.resolve(/* turbopackIgnore: true */ brandDir) + path.sep)) throw new Error(`${rel}: liegt außerhalb des Markenpakets`);
+    if (!full.startsWith(path.resolve(/* turbopackIgnore: true */ brandDir) + path.sep))
+      throw new Error(`${rel}: liegt außerhalb des Markenpakets`);
     if (!existsSync(/* turbopackIgnore: true */ full)) throw new Error(`${rel}: Datei fehlt im Markenpaket`);
     return full;
   };
@@ -86,11 +116,25 @@ export function readBrand(brandDir = NEUTRAL_BRAND_DIR) {
   for (const [role, font] of Object.entries(brand.fonts || {})) {
     const faces = Object.entries(font.files || {}).map(([weight, rel]) => {
       const full = at(rel);
-      return { weight: Number(weight), style: 'normal', src: dataUrl(full), format: { '.woff': 'woff', '.woff2': 'woff2', '.ttf': 'truetype', '.otf': 'opentype' }[path.extname(/* turbopackIgnore: true */ full).toLowerCase()] };
+      return {
+        weight: Number(weight),
+        style: 'normal',
+        src: dataUrl(full),
+        format: { '.woff': 'woff', '.woff2': 'woff2', '.ttf': 'truetype', '.otf': 'opentype' }[
+          path.extname(/* turbopackIgnore: true */ full).toLowerCase()
+        ],
+      };
     });
     const allMetrics = font.metrics ? JSON.parse(read(at(font.metrics))) : null;
     const metrics = allMetrics ? allMetrics[font.family] || allMetrics : null;
-    fonts[role] = { family: font.family, faces, pptx: font.pptx || null, metrics, fallback: font.fallback || null, lineMetrics: font.lineMetrics || null };
+    fonts[role] = {
+      family: font.family,
+      faces,
+      pptx: font.pptx || null,
+      metrics,
+      fallback: font.fallback || null,
+      lineMetrics: font.lineMetrics || null,
+    };
   }
   const assets = Object.fromEntries(Object.entries(brand.assets || {}).map(([name, rel]) => [name, dataUrl(at(rel))]));
   return {
@@ -100,7 +144,12 @@ export function readBrand(brandDir = NEUTRAL_BRAND_DIR) {
     fonts,
     assets,
     // url(./file) in the brand CSS becomes a data URL (the studio loads nothing from outside the file).
-    css: brand.css ? read(at(brand.css)).replace(/url\(\s*(['"]?)\.\/([^'")]+)\1\s*\)/g, (match, quote, rel) => `url("${dataUrl(at(rel))}")`) : '',
+    css: brand.css
+      ? read(at(brand.css)).replace(
+          /url\(\s*(['"]?)\.\/([^'")]+)\1\s*\)/g,
+          (match, quote, rel) => `url("${dataUrl(at(rel))}")`,
+        )
+      : '',
     deck: brand.deck ? read(at(brand.deck)) : '',
   };
 }
@@ -123,10 +172,31 @@ export function withSiteFonts(brand, fontDir = SITE_FONT_DIR) {
     const faces = readdirSync(/* turbopackIgnore: true */ fontDir)
       .map(name => [name, name.match(pattern)])
       .filter(([, match]) => match)
-      .map(([name, match]) => ({ weight: Number(match[1]), style: 'normal', src: dataUrl(path.join(/* turbopackIgnore: true */ fontDir, name)), format: 'truetype' }))
+      .map(([name, match]) => ({
+        weight: Number(match[1]),
+        style: 'normal',
+        src: dataUrl(path.join(/* turbopackIgnore: true */ fontDir, name)),
+        format: 'truetype',
+      }))
       .sort((a, b) => a.weight - b.weight);
     if (!faces.length) throw new Error(`Schrift ${font.typeface}: keine Dateien in ${fontDir}`);
-    fonts[role] = { family: font.family, faces, pptx: null, metrics: null, lineMetrics: role === 'sans' ? lineMetricsOf(readFileSync(/* turbopackIgnore: true */ path.join(/* turbopackIgnore: true */ fontDir, `${font.typeface}-${faces[0].weight}-normal.ttf`))) : null };
+    fonts[role] = {
+      family: font.family,
+      faces,
+      pptx: null,
+      metrics: null,
+      lineMetrics:
+        role === 'sans'
+          ? lineMetricsOf(
+              readFileSync(
+                /* turbopackIgnore: true */ path.join(
+                  /* turbopackIgnore: true */ fontDir,
+                  `${font.typeface}-${faces[0].weight}-normal.ttf`,
+                ),
+              ),
+            )
+          : null,
+    };
   }
   return { ...brand, fonts };
 }
@@ -137,7 +207,8 @@ export function withSiteFonts(brand, fontDir = SITE_FONT_DIR) {
  */
 export function lineMetricsOf(sfnt) {
   const tables = new Map();
-  for (let i = 0; i < sfnt.readUInt16BE(4); i += 1) tables.set(sfnt.toString('latin1', 12 + i * 16, 16 + i * 16), sfnt.readUInt32BE(20 + i * 16));
+  for (let i = 0; i < sfnt.readUInt16BE(4); i += 1)
+    tables.set(sfnt.toString('latin1', 12 + i * 16, 16 + i * 16), sfnt.readUInt32BE(20 + i * 16));
   const head = tables.get('head');
   const hhea = tables.get('hhea');
   if (head === undefined || hhea === undefined) return null;

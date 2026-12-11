@@ -5,10 +5,20 @@ import { cmsAppearanceSchema } from "../src/lib/cms-appearance-schema";
 import { advanceMotionProgress } from "../src/lib/motion-progress";
 
 test("authored section and item colors use local typefaces and cannot escape their canvas", () => {
-  const saved = cmsAppearanceSchema.parse({ headingTypeface: "playfair-display", buttonBackground: "#0b294a", bodyScale: 1.1 });
-  const css = cmsAppearanceCss('test"><style>', [{ id: "main", design: saved, content: {
-    items: [{ id: "first", appearance: { buttonBackground: "#663399" } }, { id: "second" }],
-  } }]);
+  const saved = cmsAppearanceSchema.parse({
+    headingTypeface: "playfair-display",
+    buttonBackground: "#0b294a",
+    bodyScale: 1.1,
+  });
+  const css = cmsAppearanceCss('test"><style>', [
+    {
+      id: "main",
+      design: saved,
+      content: {
+        items: [{ id: "first", appearance: { buttonBackground: "#663399" } }, { id: "second" }],
+      },
+    },
+  ]);
   assert.match(css, /font-family:"CMS Playfair Display", serif!important/);
   assert.match(css, /\[data-item-id="first"\].+background-color:#663399/);
   assert(!css.includes("<style>"));

@@ -17,7 +17,8 @@ export function CoachAccess() {
   useEffect(() => {
     if (token.current !== null) return;
     token.current = window.location.hash.slice(1);
-    if (window.location.hash) window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    if (window.location.hash)
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
     setLocale(navigator.language.toLowerCase().startsWith("de") ? "de" : "en");
     setReady(true);
   }, []);
@@ -36,17 +37,37 @@ export function CoachAccess() {
     }
   }
 
-  return <div className={styles.studio} lang={locale}>
-    <StudioHeader />
-    <main className={styles.accessMain}>
-      <div className={styles.accessCard}>
-        <span className={styles.accessMark}><KeyRound size={28} aria-hidden="true" /></span>
-        <h1>{t("Freigegebene Taktik", "Shared play")}</h1>
-        <p>{ready && !token.current ? t("Bitte öffne den vollständigen Freigabelink erneut.", "Please reopen the complete share link.") : t("Öffne den Spielzug im Coach Studio.", "Open the play in Coach Studio.")}</p>
-        {error && <p className={styles.error} role="alert">{error}</p>}
-        {ready && token.current && <Action variant="primary" icon={ArrowRight} disabled={pending} onClick={open}>{pending ? t("Wird geöffnet …", "Opening …") : t("Taktik öffnen", "Open play")}</Action>}
-        {ready && !token.current && <a className={styles.textLink} href="/">{t("Zur Website", "Back to the website")}</a>}
-      </div>
-    </main>
-  </div>;
+  return (
+    <div className={styles.studio} lang={locale}>
+      <StudioHeader />
+      <main className={styles.accessMain}>
+        <div className={styles.accessCard}>
+          <span className={styles.accessMark}>
+            <KeyRound size={28} aria-hidden="true" />
+          </span>
+          <h1>{t("Freigegebene Taktik", "Shared play")}</h1>
+          <p>
+            {ready && !token.current
+              ? t("Bitte öffne den vollständigen Freigabelink erneut.", "Please reopen the complete share link.")
+              : t("Öffne den Spielzug im Coach Studio.", "Open the play in Coach Studio.")}
+          </p>
+          {error && (
+            <p className={styles.error} role="alert">
+              {error}
+            </p>
+          )}
+          {ready && token.current && (
+            <Action variant="primary" icon={ArrowRight} disabled={pending} onClick={open}>
+              {pending ? t("Wird geöffnet …", "Opening …") : t("Taktik öffnen", "Open play")}
+            </Action>
+          )}
+          {ready && !token.current && (
+            <a className={styles.textLink} href="/">
+              {t("Zur Website", "Back to the website")}
+            </a>
+          )}
+        </div>
+      </main>
+    </div>
+  );
 }

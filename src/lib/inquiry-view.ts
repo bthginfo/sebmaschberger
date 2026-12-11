@@ -1,9 +1,14 @@
-import type { Inquiry } from './types';
-import { proposalView, type StoredProposal } from './proposals/model';
+import type { Inquiry } from "./types";
+import { proposalView, type StoredProposal } from "./proposals/model";
 
 type StoredInquiry = Inquiry & { proposal?: StoredProposal; receiptLease?: unknown; submissionHash?: string };
 
-export function adminInquiry({ receiptLease: _lease, submissionHash: _submission, proposal, ...data }: StoredInquiry): Inquiry {
+export function adminInquiry({
+  receiptLease: _lease,
+  submissionHash: _submission,
+  proposal,
+  ...data
+}: StoredInquiry): Inquiry {
   return { ...data, ...(proposal ? { proposal: proposalView(proposal) } : {}) };
 }
 
@@ -12,5 +17,7 @@ export function adminInquiry({ receiptLease: _lease, submissionHash: _submission
 export const inquiryPreviewLength = 2000;
 export const inquiryOverviewLimit = 1000;
 export function inquiryPreview(inquiry: Inquiry): Inquiry {
-  return inquiry.message.length > inquiryPreviewLength ? { ...inquiry, message: inquiry.message.slice(0, inquiryPreviewLength), messageLength: inquiry.message.length } : inquiry;
+  return inquiry.message.length > inquiryPreviewLength
+    ? { ...inquiry, message: inquiry.message.slice(0, inquiryPreviewLength), messageLength: inquiry.message.length }
+    : inquiry;
 }

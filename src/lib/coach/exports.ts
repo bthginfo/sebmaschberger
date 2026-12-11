@@ -1,7 +1,7 @@
-import { frameTimes, playDuration, type CoachPlay } from './model';
-import { coachMotionProgress, coachTracks, sampleCoachTrack } from './motion';
-import { bindCoachTracks, describeCoachTrack, paintCoachTracks } from './motion-dom';
-import { escapeCoachText, renderCoachBoard } from './scene';
+import { frameTimes, playDuration, type CoachPlay } from "./model";
+import { coachMotionProgress, coachTracks, sampleCoachTrack } from "./motion";
+import { bindCoachTracks, describeCoachTrack, paintCoachTracks } from "./motion-dom";
+import { escapeCoachText, renderCoachBoard } from "./scene";
 
 const htmlStyles = `
   :root{color-scheme:light;font:16px/1.5 system-ui,sans-serif;background:#eef2ee;color:#182a25}
@@ -109,37 +109,62 @@ const htmlPlayer = `
 function planEntries(play: CoachPlay): [string, string][] {
   const plan = play.plan;
   if (!plan) return [];
-  const en = play.locale === 'en';
+  const en = play.locale === "en";
   const entries: [string, string | undefined][] = [
-    [en ? 'Objective' : 'Lernziel', plan.objective],
-    [en ? 'Players' : 'Spielerzahl', plan.players],
-    [en ? 'Space' : 'Feldgröße', plan.area],
-    [en ? 'Equipment' : 'Material', plan.equipment],
-    [en ? 'Duration' : 'Trainingsdauer', plan.minutes ? String(plan.minutes) + ' min' : undefined],
-    [en ? 'Progression' : 'Steigerung', plan.progression],
+    [en ? "Objective" : "Lernziel", plan.objective],
+    [en ? "Players" : "Spielerzahl", plan.players],
+    [en ? "Space" : "Feldgröße", plan.area],
+    [en ? "Equipment" : "Material", plan.equipment],
+    [en ? "Duration" : "Trainingsdauer", plan.minutes ? String(plan.minutes) + " min" : undefined],
+    [en ? "Progression" : "Steigerung", plan.progression],
   ];
-  return entries.flatMap(([label, value]) => value?.trim() ? [[label, value.trim()]] : []);
+  return entries.flatMap(([label, value]) => (value?.trim() ? [[label, value.trim()]] : []));
 }
 
 export function makeCoachHtml(play: CoachPlay): string {
-  const english = play.locale === 'en';
+  const english = play.locale === "en";
   const copy = english
-    ? { play: 'Play', pause: 'Pause', previous: 'Previous phase', next: 'Next phase', speed: 'Playback speed', position: 'Playback position', fallback: 'Phase', loop: 'Loop', plan: 'Session plan', chapters: 'Phases' }
-    : { play: 'Abspielen', pause: 'Pause', previous: 'Vorige Phase', next: 'Nächste Phase', speed: 'Wiedergabetempo', position: 'Wiedergabeposition', fallback: 'Phase', loop: 'Schleife', plan: 'Trainingsplan', chapters: 'Phasen' };
+    ? {
+        play: "Play",
+        pause: "Pause",
+        previous: "Previous phase",
+        next: "Next phase",
+        speed: "Playback speed",
+        position: "Playback position",
+        fallback: "Phase",
+        loop: "Loop",
+        plan: "Session plan",
+        chapters: "Phases",
+      }
+    : {
+        play: "Abspielen",
+        pause: "Pause",
+        previous: "Vorige Phase",
+        next: "Nächste Phase",
+        speed: "Wiedergabetempo",
+        position: "Wiedergabeposition",
+        fallback: "Phase",
+        loop: "Schleife",
+        plan: "Trainingsplan",
+        chapters: "Phasen",
+      };
   const duration = playDuration(play);
   const frames = play.frames.map((frame, frameIndex) => ({
-    title: frame.title || copy.fallback + ' ' + (frameIndex + 1),
+    title: frame.title || copy.fallback + " " + (frameIndex + 1),
     notes: frame.notes,
     seconds: frame.seconds,
     hold: frame.hold ?? 0,
-    svg: renderCoachBoard(play, 0, { frameIndex, variant: 'play' }),
+    svg: renderCoachBoard(play, 0, { frameIndex, variant: "play" }),
     tracks: coachTracks(play, frameIndex),
   }));
   const data = JSON.stringify({
-    locale: play.locale, labels: { play: copy.play, pause: copy.pause },
-    duration, times: frameTimes(play), frames,
-  }).replaceAll('<', '\\u003c');
-  const disabled = duration === 0 ? ' disabled' : '';
+    locale: play.locale,
+    labels: { play: copy.play, pause: copy.pause },
+    duration,
+    times: frameTimes(play),
+    frames,
+  }).replaceAll("<", "\\u003c");
+  const disabled = duration === 0 ? " disabled" : "";
   const plan = planEntries(play);
   const runtime = `
 const sample = (${sampleCoachTrack.toString()});
@@ -153,8 +178,8 @@ ${htmlPlayer}`;
 <html lang="${play.locale}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
 <title>${escapeCoachText(play.title)}</title><style>${htmlStyles}</style>
-<main><header><h1>${escapeCoachText(play.title)}</h1>${play.description ? `<p>${escapeCoachText(play.description)}</p>` : ''}</header>
-<div class="stage"><div id="pitch">${frames[0]?.svg ?? ''}</div>
+<main><header><h1>${escapeCoachText(play.title)}</h1>${play.description ? `<p>${escapeCoachText(play.description)}</p>` : ""}</header>
+<div class="stage"><div id="pitch">${frames[0]?.svg ?? ""}</div>
 <div class="transport">
   <button id="previous" aria-label="${copy.previous}" title="${copy.previous}">←</button>
   <button id="play" aria-pressed="false"${disabled}>${copy.play}</button>
@@ -164,18 +189,22 @@ ${htmlPlayer}`;
   <select id="speed" aria-label="${copy.speed}"${disabled}><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option selected value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
   <button id="loop" aria-pressed="false"${disabled}>${copy.loop}</button>
 </div></div>
-<nav class="chapters" aria-label="${copy.chapters}">${frames.map((frame, index) => `<button type="button" data-phase="${index}" aria-pressed="${index === 0}">${escapeCoachText(frame.title)}</button>`).join('')}</nav>
-<section class="phase"><h2 id="phase">${escapeCoachText(frames[0]?.title ?? '')}</h2><p id="notes">${escapeCoachText(frames[0]?.notes ?? '')}</p></section>
-${plan.length ? `<details><summary>${copy.plan}</summary><dl>${plan.map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeCoachText(value)}</dd></div>`).join('')}</dl></details>` : ''}
+<nav class="chapters" aria-label="${copy.chapters}">${frames.map((frame, index) => `<button type="button" data-phase="${index}" aria-pressed="${index === 0}">${escapeCoachText(frame.title)}</button>`).join("")}</nav>
+<section class="phase"><h2 id="phase">${escapeCoachText(frames[0]?.title ?? "")}</h2><p id="notes">${escapeCoachText(frames[0]?.notes ?? "")}</p></section>
+${plan.length ? `<details><summary>${copy.plan}</summary><dl>${plan.map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeCoachText(value)}</dd></div>`).join("")}</dl></details>` : ""}
 </main><script id="data" type="application/json">${data}</script><script>${runtime}</script></html>`;
 }
 
-function download(blob: Blob, title: string, extension: 'html' | 'pdf') {
-  const name = title.normalize('NFKD').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
+function download(blob: Blob, title: string, extension: "html" | "pdf") {
+  const name = title
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/gi, "-")
+    .replace(/^-|-$/g, "")
+    .toLowerCase();
   const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
+  const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = `${name || 'rugby-taktik'}.${extension}`;
+  anchor.download = `${name || "rugby-taktik"}.${extension}`;
   document.body.append(anchor);
   anchor.click();
   anchor.remove();
@@ -183,51 +212,51 @@ function download(blob: Blob, title: string, extension: 'html' | 'pdf') {
 }
 
 export function downloadCoachHtml(play: CoachPlay) {
-  download(new Blob([makeCoachHtml(play)], { type: 'text/html;charset=utf-8' }), play.title, 'html');
+  download(new Blob([makeCoachHtml(play)], { type: "text/html;charset=utf-8" }), play.title, "html");
 }
 
 async function rasterizeBoard(play: CoachPlay, frameIndex: number) {
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
   canvas.width = 1600;
   canvas.height = 992;
-  const context = canvas.getContext('2d');
-  if (!context) throw new Error('Das Spielfeld konnte nicht gezeichnet werden.');
-  const svg = renderCoachBoard(play, 0, { frameIndex }).replace('<svg ', '<svg width="1000" height="620" ');
-  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Das Spielfeld konnte nicht gezeichnet werden.");
+  const svg = renderCoachBoard(play, 0, { frameIndex }).replace("<svg ", '<svg width="1000" height="620" ');
+  const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
   try {
     const image = new Image();
     image.src = url;
     await image.decode();
     context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
-    if (!blob) throw new Error('Das Spielfeld konnte nicht exportiert werden.');
+    const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("Das Spielfeld konnte nicht exportiert werden.");
     return blob.arrayBuffer();
   } finally {
     URL.revokeObjectURL(url);
   }
 }
 
-type PdfFont = import('pdf-lib').PDFFont;
+type PdfFont = import("pdf-lib").PDFFont;
 
 function pdfLines(value: string, font: PdfFont, size: number, width: number): string[] {
   const supported = new Set(font.getCharacterSet());
-  const clean = Array.from(value.normalize('NFC').replace(/\s+/gu, ' ').trim(), char =>
-    supported.has(char.codePointAt(0)!) ? char : '?',
-  ).join('');
+  const clean = Array.from(value.normalize("NFC").replace(/\s+/gu, " ").trim(), char =>
+    supported.has(char.codePointAt(0)!) ? char : "?",
+  ).join("");
   const lines: string[] = [];
-  let line = '';
-  for (const word of clean.split(' ')) {
-    const joined = line ? line + ' ' + word : word;
+  let line = "";
+  for (const word of clean.split(" ")) {
+    const joined = line ? line + " " + word : word;
     if (font.widthOfTextAtSize(joined, size) <= width) {
       line = joined;
       continue;
     }
     if (line) lines.push(line);
-    line = '';
+    line = "";
     for (const char of word) {
       if (font.widthOfTextAtSize(line + char, size) > width) {
         lines.push(line);
-        line = '';
+        line = "";
       }
       line += char;
     }
@@ -240,51 +269,74 @@ function fitPdfText(value: string, font: PdfFont, width: number, height: number,
   let size = maxSize;
   let lines = pdfLines(value, font, size, width);
   while (lines.length * (size + 3) > height && size > 6) {
-    size -= .5;
+    size -= 0.5;
     lines = pdfLines(value, font, size, width);
   }
   return { size, lines, leading: size + 3 };
 }
 
 export async function downloadCoachPdf(play: CoachPlay) {
-  const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib');
+  const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
   const document = await PDFDocument.create();
   const regular = await document.embedFont(StandardFonts.Helvetica);
   const bold = await document.embedFont(StandardFonts.HelveticaBold);
-  const english = play.locale === 'en';
-  const ink = rgb(.08, .18, .14);
-  const quiet = rgb(.25, .37, .32);
+  const english = play.locale === "en";
+  const ink = rgb(0.08, 0.18, 0.14);
+  const quiet = rgb(0.25, 0.37, 0.32);
   const frameStarts = frameTimes(play);
   const format = new Intl.NumberFormat(play.locale, { maximumFractionDigits: 1 });
   document.setTitle(play.title);
   document.setSubject(play.description);
-  document.setCreator('Coach Studio');
+  document.setCreator("Coach Studio");
 
   const plan = planEntries(play);
   if (plan.length) {
     const page = document.addPage([842, 595]);
-    page.drawText(english ? 'Session plan' : 'Trainingsplan', { x: 36, y: 552, size: 12, font: bold, color: quiet });
+    page.drawText(english ? "Session plan" : "Trainingsplan", { x: 36, y: 552, size: 12, font: bold, color: quiet });
     const heading = fitPdfText(play.title, bold, 770, 63, 28);
-    heading.lines.forEach((line, row) => page.drawText(line, {
-      x: 36, y: 523 - row * heading.leading, size: heading.size, font: bold, color: ink,
-    }));
+    heading.lines.forEach((line, row) =>
+      page.drawText(line, {
+        x: 36,
+        y: 523 - row * heading.leading,
+        size: heading.size,
+        font: bold,
+        color: ink,
+      }),
+    );
     const summary = fitPdfText(play.description, regular, 770, 42, 11);
-    summary.lines.forEach((line, row) => page.drawText(line, {
-      x: 36, y: 451 - row * summary.leading, size: summary.size, font: regular, color: quiet,
-    }));
+    summary.lines.forEach((line, row) =>
+      page.drawText(line, {
+        x: 36,
+        y: 451 - row * summary.leading,
+        size: summary.size,
+        font: regular,
+        color: quiet,
+      }),
+    );
     let size = 11;
     let rows = plan.map(([label, value]) => ({ label, lines: pdfLines(value, regular, size, 608) }));
     while (rows.reduce((total, row) => total + row.lines.length * (size + 3) + 14, 0) > 340 && size > 7) {
-      size -= .5;
+      size -= 0.5;
       rows = plan.map(([label, value]) => ({ label, lines: pdfLines(value, regular, size, 608) }));
     }
     let top = 386;
     for (const { label, lines } of rows) {
-      page.drawLine({ start: { x: 36, y: top + 11 }, end: { x: 806, y: top + 11 }, color: rgb(.82, .88, .84), thickness: 1 });
+      page.drawLine({
+        start: { x: 36, y: top + 11 },
+        end: { x: 806, y: top + 11 },
+        color: rgb(0.82, 0.88, 0.84),
+        thickness: 1,
+      });
       page.drawText(label, { x: 36, y: top - 4, size: 10.5, font: bold, color: ink });
-      lines.forEach((line, row) => page.drawText(line, {
-        x: 188, y: top - 4 - row * (size + 3), size, font: regular, color: quiet,
-      }));
+      lines.forEach((line, row) =>
+        page.drawText(line, {
+          x: 188,
+          y: top - 4 - row * (size + 3),
+          size,
+          font: regular,
+          color: quiet,
+        }),
+      );
       top -= lines.length * (size + 3) + 14;
     }
   }
@@ -293,21 +345,42 @@ export async function downloadCoachPdf(play: CoachPlay) {
     const page = document.addPage([842, 595]);
     const board = await document.embedPng(await rasterizeBoard(play, index));
     const title = fitPdfText(play.title, bold, 770, 64, 29);
-    title.lines.forEach((line, row) => page.drawText(line, { x: 36, y: 541 - row * title.leading, size: title.size, font: bold, color: ink }));
-    const hold = frame.hold ? `   ·   ${format.format(frame.hold)} s ${english ? 'hold' : 'Standzeit'}` : '';
-    page.drawText(`Phase ${index + 1} / ${play.frames.length}   ·   ${format.format(frameStarts[index])} s${hold}`, { x: 36, y: 470, size: 11, font: regular, color: quiet });
+    title.lines.forEach((line, row) =>
+      page.drawText(line, { x: 36, y: 541 - row * title.leading, size: title.size, font: bold, color: ink }),
+    );
+    const hold = frame.hold ? `   ·   ${format.format(frame.hold)} s ${english ? "hold" : "Standzeit"}` : "";
+    page.drawText(`Phase ${index + 1} / ${play.frames.length}   ·   ${format.format(frameStarts[index])} s${hold}`, {
+      x: 36,
+      y: 470,
+      size: 11,
+      font: regular,
+      color: quiet,
+    });
     page.drawImage(board, { x: 36, y: 110, width: 542, height: 336.04 });
-    const phaseTitle = fitPdfText(frame.title || (english ? 'Set-up' : 'Aufstellung'), bold, 207, 96, 17);
-    phaseTitle.lines.forEach((line, row) => page.drawText(line, { x: 600, y: 429 - row * phaseTitle.leading, size: phaseTitle.size, font: bold, color: ink }));
+    const phaseTitle = fitPdfText(frame.title || (english ? "Set-up" : "Aufstellung"), bold, 207, 96, 17);
+    phaseTitle.lines.forEach((line, row) =>
+      page.drawText(line, { x: 600, y: 429 - row * phaseTitle.leading, size: phaseTitle.size, font: bold, color: ink }),
+    );
     const notesStart = 418 - phaseTitle.lines.length * phaseTitle.leading;
     const notes = fitPdfText(frame.notes || play.description, regular, 207, notesStart - 91, 10.5);
-    notes.lines.forEach((line, row) => page.drawText(line, { x: 600, y: notesStart - row * notes.leading, size: notes.size, font: regular, color: quiet }));
-    page.drawLine({ start: { x: 36, y: 76 }, end: { x: 806, y: 76 }, color: rgb(.78, .85, .81), thickness: 1 });
-    page.drawText(english ? 'Circle: attack  ·  Square: defence  ·  Solid: run  ·  Dashed: pass  ·  Dotted: kick'
-      : 'Kreis: Angriff  ·  Quadrat: Verteidigung  ·  Durchgezogen: Lauf  ·  Gestrichelt: Pass  ·  Gepunktet: Kick',
-    { x: 36, y: 49, size: 10, font: regular, color: quiet });
+    notes.lines.forEach((line, row) =>
+      page.drawText(line, {
+        x: 600,
+        y: notesStart - row * notes.leading,
+        size: notes.size,
+        font: regular,
+        color: quiet,
+      }),
+    );
+    page.drawLine({ start: { x: 36, y: 76 }, end: { x: 806, y: 76 }, color: rgb(0.78, 0.85, 0.81), thickness: 1 });
+    page.drawText(
+      english
+        ? "Circle: attack  ·  Square: defence  ·  Solid: run  ·  Dashed: pass  ·  Dotted: kick"
+        : "Kreis: Angriff  ·  Quadrat: Verteidigung  ·  Durchgezogen: Lauf  ·  Gestrichelt: Pass  ·  Gepunktet: Kick",
+      { x: 36, y: 49, size: 10, font: regular, color: quiet },
+    );
   }
 
   const bytes = await document.save();
-  download(new Blob([new Uint8Array(bytes)], { type: 'application/pdf' }), play.title, 'pdf');
+  download(new Blob([new Uint8Array(bytes)], { type: "application/pdf" }), play.title, "pdf");
 }

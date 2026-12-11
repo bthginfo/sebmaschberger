@@ -124,11 +124,23 @@ export function useCanvasTextDraft(
   useEffect(() => {
     if (!enabled) return;
     function shortcut(event: KeyboardEvent) {
-      if ((!event.metaKey && !event.ctrlKey) || event.altKey || event.shiftKey ||
-          event.key.toLowerCase() !== "s" || event.isComposing || event.keyCode === 229 || event.defaultPrevented) return;
+      if (
+        (!event.metaKey && !event.ctrlKey) ||
+        event.altKey ||
+        event.shiftKey ||
+        event.key.toLowerCase() !== "s" ||
+        event.isComposing ||
+        event.keyCode === 229 ||
+        event.defaultPrevented
+      )
+        return;
       const target = event.target;
-      if (!(target instanceof Element) || target.closest('dialog[open]') ||
-          !stage.current?.closest(".cms-editor")?.contains(target)) return;
+      if (
+        !(target instanceof Element) ||
+        target.closest("dialog[open]") ||
+        !stage.current?.closest(".cms-editor")?.contains(target)
+      )
+        return;
       event.preventDefault();
       if (!event.repeat && !busy && (pendingText || dirty)) void saveDraft();
     }

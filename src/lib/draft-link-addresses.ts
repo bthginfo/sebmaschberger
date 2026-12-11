@@ -10,15 +10,23 @@ const linkField = /^(?:href|url|link|target|ctaTarget|(?:primary|secondary|cta|b
  * Fragment-only links belong to the page where they occur. A bare path is
  * changed only when it matches the previous route exactly.
  */
-export function updateDraftAddresses<T>(draft: T, previous: LinkedPage, next: LinkedPage,
-  renaming?: { sectionId: string; nextSectionId: string; owner?: object }): T {
-  const before = pathFor(previous.slug), after = pathFor(next.slug);
+export function updateDraftAddresses<T>(
+  draft: T,
+  previous: LinkedPage,
+  next: LinkedPage,
+  renaming?: { sectionId: string; nextSectionId: string; owner?: object },
+): T {
+  const before = pathFor(previous.slug),
+    after = pathFor(next.slug);
   const slugChanged = before !== after;
   const anchors = new Map<string, string>();
   for (const section of previous.sections) {
-    const updated = next.sections.find(entry => entry.id === (renaming?.sectionId === section.id ? renaming.nextSectionId : section.id));
+    const updated = next.sections.find(
+      entry => entry.id === (renaming?.sectionId === section.id ? renaming.nextSectionId : section.id),
+    );
     if (!updated) continue;
-    const from = anchorFor(section), to = anchorFor(updated);
+    const from = anchorFor(section),
+      to = anchorFor(updated);
     if (from !== to) anchors.set(from, to);
   }
   if (!slugChanged && !anchors.size) return draft;
@@ -32,7 +40,7 @@ export function updateDraftAddresses<T>(draft: T, previous: LinkedPage, next: Li
     const match = /^([^?#]*)(\?[^#]*)?(#(.*))?$/.exec(value);
     if (!match || pathFor(match[1]) !== before) return value;
     const changed = match[4] ? anchors.get(match[4]) : undefined;
-    return (slugChanged ? after : match[1]) + (match[2] ?? "") + (changed ? "#" + changed : match[3] ?? "");
+    return (slugChanged ? after : match[1]) + (match[2] ?? "") + (changed ? "#" + changed : (match[3] ?? ""));
   }
   function visit(value: unknown, local: boolean, key = ""): unknown {
     if (typeof value === "string") return linkField.test(key) ? replace(value, local) : value;

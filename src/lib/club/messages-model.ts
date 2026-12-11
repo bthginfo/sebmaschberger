@@ -1,6 +1,7 @@
-import type { ClubRole } from './model';
+import type { ClubRole } from "./model";
 
-export type ClubAudience = { kind: 'person' | 'team'; id: string } | { kind: 'role'; role: ClubRole } | { kind: 'club' };
+export type ClubAudience =
+  { kind: "person" | "team"; id: string } | { kind: "role"; role: ClubRole } | { kind: "club" };
 export type ClubMessage = {
   id: string;
   senderId: string;

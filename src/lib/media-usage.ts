@@ -16,10 +16,17 @@ export function mediaUsage(url: string, draft: WebsiteContent, published?: Websi
   if (!url) return [];
   const places: string[] = [];
   const seen = new Set<string>();
-  const add = (label: string) => { if (!seen.has(label)) { seen.add(label); places.push(label); } };
+  const add = (label: string) => {
+    if (!seen.has(label)) {
+      seen.add(label);
+      places.push(label);
+    }
+  };
   const scan = (content: WebsiteContent, suffix: string) => {
     for (const page of content.pages) {
-      for (const section of page.sections) if (contains(section, url)) add(`${page.title} · ${section.name || section.content.heading || section.type}${suffix}`);
+      for (const section of page.sections)
+        if (contains(section, url))
+          add(`${page.title} · ${section.name || section.content.heading || section.type}${suffix}`);
       if (contains(page.seo, url)) add(`${page.title} · Vorschaubild${suffix}`);
     }
     for (const post of content.posts ?? []) if (contains(post, url)) add(`Beitrag: ${post.title}${suffix}`);

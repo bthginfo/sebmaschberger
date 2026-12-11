@@ -10,12 +10,33 @@ import type { Rect } from "./geometry";
 export type Axis = "x" | "y";
 export type GuideKind = "page" | "center" | "margin" | "fold" | "element";
 /** Something to snap to: a vertical line at `value` (axis x) or a horizontal one (axis y). */
-export interface SnapLine { value: number; kind: GuideKind; rect?: Rect }
+export interface SnapLine {
+  value: number;
+  kind: GuideKind;
+  rect?: Rect;
+}
 /** A guide to draw. Axis x: a vertical line at x = `at` from y = `from` to y = `to`; axis y: a horizontal one. */
-export interface GuideSegment { axis: Axis; at: number; from: number; to: number; kind: GuideKind }
+export interface GuideSegment {
+  axis: Axis;
+  at: number;
+  from: number;
+  to: number;
+  kind: GuideKind;
+}
 /** An equal gap. Axis x: a horizontal measure from x = `from` to x = `to` at y = `at`; axis y: a vertical one. */
-export interface GapMark { axis: Axis; from: number; to: number; at: number; size: number }
-export interface SnapFeedback { dx: number; dy: number; guides: GuideSegment[]; gaps: GapMark[] }
+export interface GapMark {
+  axis: Axis;
+  from: number;
+  to: number;
+  at: number;
+  size: number;
+}
+export interface SnapFeedback {
+  dx: number;
+  dy: number;
+  guides: GuideSegment[];
+  gaps: GapMark[];
+}
 
 export interface SnapScene {
   page: { w: number; h: number };
@@ -26,8 +47,20 @@ export interface SnapScene {
   others: Rect[];
 }
 /** Neighbours in a row (axis x) or column (axis y) and the gap between them, precomputed for a drag. */
-interface Gap { a: Rect; b: Rect; size: number; from: number; to: number }
-export interface SnapIndex { page: { w: number; h: number }; x: SnapLine[]; y: SnapLine[]; others: Rect[]; gaps: Record<Axis, Gap[]> }
+interface Gap {
+  a: Rect;
+  b: Rect;
+  size: number;
+  from: number;
+  to: number;
+}
+export interface SnapIndex {
+  page: { w: number; h: number };
+  x: SnapLine[];
+  y: SnapLine[];
+  others: Rect[];
+  gaps: Record<Axis, Gap[]>;
+}
 
 /** Two positions closer than this count as lined up (the document keeps 1/100 mm). */
 export const GUIDE_EPSILON = 0.03;
@@ -43,23 +76,38 @@ const hi = (rect: Rect, axis: Axis) => lo(rect, axis) + size(rect, axis);
 const across = (axis: Axis): Axis => (axis === "x" ? "y" : "x");
 const pageSize = (page: { w: number; h: number }, axis: Axis) => (axis === "x" ? page.w : page.h);
 /** Whether two boxes share a stretch along `axis` (for axis y: they sit side by side in a row). */
-const overlap = (a: Rect, b: Rect, axis: Axis) => lo(a, axis) < hi(b, axis) - GUIDE_EPSILON && lo(b, axis) < hi(a, axis) - GUIDE_EPSILON;
+const overlap = (a: Rect, b: Rect, axis: Axis) =>
+  lo(a, axis) < hi(b, axis) - GUIDE_EPSILON && lo(b, axis) < hi(a, axis) - GUIDE_EPSILON;
 const close = (a: number, b: number) => Math.abs(a - b) <= GUIDE_EPSILON;
 
 /** Everything a drag snaps to, computed once when it starts. */
 export function prepareSnapping(scene: SnapScene): SnapIndex {
   const { page, margin, folds = {}, others } = scene;
   const x: SnapLine[] = [
-    { value: 0, kind: folds.left ? "fold" : "page" }, { value: page.w / 2, kind: "center" }, { value: page.w, kind: folds.right ? "fold" : "page" },
-    { value: margin, kind: "margin" }, { value: page.w - margin, kind: "margin" },
+    { value: 0, kind: folds.left ? "fold" : "page" },
+    { value: page.w / 2, kind: "center" },
+    { value: page.w, kind: folds.right ? "fold" : "page" },
+    { value: margin, kind: "margin" },
+    { value: page.w - margin, kind: "margin" },
   ];
   const y: SnapLine[] = [
-    { value: 0, kind: "page" }, { value: page.h / 2, kind: "center" }, { value: page.h, kind: "page" },
-    { value: margin, kind: "margin" }, { value: page.h - margin, kind: "margin" },
+    { value: 0, kind: "page" },
+    { value: page.h / 2, kind: "center" },
+    { value: page.h, kind: "page" },
+    { value: margin, kind: "margin" },
+    { value: page.h - margin, kind: "margin" },
   ];
   for (const rect of others) {
-    x.push({ value: rect.x, kind: "element", rect }, { value: rect.x + rect.w / 2, kind: "element", rect }, { value: rect.x + rect.w, kind: "element", rect });
-    y.push({ value: rect.y, kind: "element", rect }, { value: rect.y + rect.h / 2, kind: "element", rect }, { value: rect.y + rect.h, kind: "element", rect });
+    x.push(
+      { value: rect.x, kind: "element", rect },
+      { value: rect.x + rect.w / 2, kind: "element", rect },
+      { value: rect.x + rect.w, kind: "element", rect },
+    );
+    y.push(
+      { value: rect.y, kind: "element", rect },
+      { value: rect.y + rect.h / 2, kind: "element", rect },
+      { value: rect.y + rect.h, kind: "element", rect },
+    );
   }
   return { page, x, y, others, gaps: { x: neighbourGaps(others, "x"), y: neighbourGaps(others, "y") } };
 }
@@ -69,7 +117,8 @@ export function prepareSnapping(scene: SnapScene): SnapIndex {
  * neighbour that touches it means there is no gap.
  */
 function neighbourGaps(rects: Rect[], axis: Axis): Gap[] {
-  const gaps: Gap[] = []; const side = across(axis);
+  const gaps: Gap[] = [];
+  const side = across(axis);
   for (const a of rects) {
     let best: Rect | null = null;
     for (const b of rects) {
@@ -77,7 +126,14 @@ function neighbourGaps(rects: Rect[], axis: Axis): Gap[] {
       if (!best || lo(b, axis) < lo(best, axis)) best = b;
     }
     const gap = best ? lo(best, axis) - hi(a, axis) : 0;
-    if (best && gap >= MIN_GAP) gaps.push({ a, b: best, size: gap, from: Math.max(lo(a, side), lo(best, side)), to: Math.min(hi(a, side), hi(best, side)) });
+    if (best && gap >= MIN_GAP)
+      gaps.push({
+        a,
+        b: best,
+        size: gap,
+        from: Math.max(lo(a, side), lo(best, side)),
+        to: Math.min(hi(a, side), hi(best, side)),
+      });
   }
   return gaps;
 }
@@ -85,10 +141,11 @@ function neighbourGaps(rects: Rect[], axis: Axis): Gap[] {
 /** Smallest correction that brings one of `values` within `threshold` of a line. */
 function nearest(values: number[], lines: SnapLine[], threshold: number): number | null {
   let best: number | null = null;
-  for (const value of values) for (const line of lines) {
-    const delta = line.value - value;
-    if (Math.abs(delta) <= threshold && (best === null || Math.abs(delta) < Math.abs(best))) best = delta;
-  }
+  for (const value of values)
+    for (const line of lines) {
+      const delta = line.value - value;
+      if (Math.abs(delta) <= threshold && (best === null || Math.abs(delta) < Math.abs(best))) best = delta;
+    }
   return best;
 }
 
@@ -97,10 +154,13 @@ function nearest(values: number[], lines: SnapLine[], threshold: number): number
  * is a gap between them (a touching neighbour hides the ones behind it).
  */
 function neighbours(index: SnapIndex, box: Rect, axis: Axis): { before?: Rect; after?: Rect } {
-  const side = across(axis); let before: Rect | undefined; let after: Rect | undefined;
+  const side = across(axis);
+  let before: Rect | undefined;
+  let after: Rect | undefined;
   for (const rect of index.others) {
     if (!overlap(rect, box, side)) continue;
-    if (hi(rect, axis) <= lo(box, axis) + GUIDE_EPSILON && (!before || hi(rect, axis) > hi(before, axis))) before = rect;
+    if (hi(rect, axis) <= lo(box, axis) + GUIDE_EPSILON && (!before || hi(rect, axis) > hi(before, axis)))
+      before = rect;
     if (lo(rect, axis) >= hi(box, axis) - GUIDE_EPSILON && (!after || lo(rect, axis) < lo(after, axis))) after = rect;
   }
   return {
@@ -115,8 +175,17 @@ function neighbours(index: SnapIndex, box: Rect, axis: Axis): { before?: Rect; a
  */
 function rowGaps(index: SnapIndex, box: Rect, axis: Axis): Gap[] {
   const side = across(axis);
-  return index.gaps[axis].filter(gap => gap.from < hi(box, side) - GUIDE_EPSILON && lo(box, side) < gap.to - GUIDE_EPSILON
-    && !(lo(box, axis) <= lo(gap.b, axis) + GUIDE_EPSILON && hi(box, axis) >= hi(gap.a, axis) - GUIDE_EPSILON && overlap(box, gap.a, side) && overlap(box, gap.b, side)));
+  return index.gaps[axis].filter(
+    gap =>
+      gap.from < hi(box, side) - GUIDE_EPSILON &&
+      lo(box, side) < gap.to - GUIDE_EPSILON &&
+      !(
+        lo(box, axis) <= lo(gap.b, axis) + GUIDE_EPSILON &&
+        hi(box, axis) >= hi(gap.a, axis) - GUIDE_EPSILON &&
+        overlap(box, gap.a, side) &&
+        overlap(box, gap.b, side)
+      ),
+  );
 }
 
 /** Corrections that make the gap to a neighbour equal to an existing gap, or centre `box` between its neighbours. */
@@ -127,7 +196,10 @@ function spacingDelta(index: SnapIndex, box: Rect, axis: Axis, threshold: number
   const targets: number[] = [];
   if (before) for (const gap of sizes) targets.push(hi(before, axis) + gap);
   if (after) for (const gap of sizes) targets.push(lo(after, axis) - gap - size(box, axis));
-  if (before && after) { const start = (hi(before, axis) + lo(after, axis) - size(box, axis)) / 2; if (start - hi(before, axis) >= MIN_GAP) targets.push(start); }
+  if (before && after) {
+    const start = (hi(before, axis) + lo(after, axis) - size(box, axis)) / 2;
+    if (start - hi(before, axis) >= MIN_GAP) targets.push(start);
+  }
   let best: number | null = null;
   for (const target of targets) {
     const delta = target - lo(box, axis);
@@ -144,14 +216,20 @@ const edges = (box: Rect, axis: Axis) => [lo(box, axis), lo(box, axis) + size(bo
  * within `threshold`; equal spacing competes on the same terms, lines win a tie. Returns the correction and the
  * guides of the snapped position.
  */
-export function snapMove(index: SnapIndex, box: Rect, threshold: number, axes: { x?: boolean; y?: boolean } = {}): SnapFeedback {
+export function snapMove(
+  index: SnapIndex,
+  box: Rect,
+  threshold: number,
+  axes: { x?: boolean; y?: boolean } = {},
+): SnapFeedback {
   const correction = (axis: Axis) => {
     const line = nearest(edges(box, axis), index[axis], threshold);
     const spacing = spacingDelta(index, box, axis, threshold);
     if (line === null) return spacing ?? 0;
     return spacing !== null && Math.abs(spacing) < Math.abs(line) - 1e-9 ? spacing : line;
   };
-  const dx = axes.x === false ? 0 : correction("x"); const dy = axes.y === false ? 0 : correction("y");
+  const dx = axes.x === false ? 0 : correction("x");
+  const dy = axes.y === false ? 0 : correction("y");
   return { dx, dy, ...moveGuides(index, shift(box, dx, dy)) };
 }
 
@@ -168,16 +246,26 @@ export function moveGuides(index: SnapIndex, box: Rect): { guides: GuideSegment[
  * folds) span the page; lines to elements run from the box to the farthest element on that line.
  */
 export function alignedGuides(index: SnapIndex, box: Rect, axis: Axis, values: number[]): GuideSegment[] {
-  const side = across(axis); const result: GuideSegment[] = []; const seen: number[] = [];
+  const side = across(axis);
+  const result: GuideSegment[] = [];
+  const seen: number[] = [];
   for (const value of values) {
     if (seen.some(entry => close(entry, value))) continue;
     seen.push(value);
     const matches = index[axis].filter(line => close(line.value, value));
     if (!matches.length) continue;
     const page = matches.find(line => line.kind !== "element");
-    if (page) { result.push({ axis, at: page.value, from: 0, to: pageSize(index.page, side), kind: page.kind }); continue; }
-    let from = lo(box, side); let to = hi(box, side);
-    for (const line of matches) if (line.rect) { from = Math.min(from, lo(line.rect, side)); to = Math.max(to, hi(line.rect, side)); }
+    if (page) {
+      result.push({ axis, at: page.value, from: 0, to: pageSize(index.page, side), kind: page.kind });
+      continue;
+    }
+    let from = lo(box, side);
+    let to = hi(box, side);
+    for (const line of matches)
+      if (line.rect) {
+        from = Math.min(from, lo(line.rect, side));
+        to = Math.max(to, hi(line.rect, side));
+      }
     result.push({ axis, at: matches[0].value, from, to, kind: "element" });
   }
   return result;
@@ -185,22 +273,32 @@ export function alignedGuides(index: SnapIndex, box: Rect, axis: Axis, values: n
 
 /** Measures for the gaps that `box` shares with its neighbours: equal on both sides, or equal to a gap nearby. */
 export function equalGaps(index: SnapIndex, box: Rect, axis: Axis): GapMark[] {
-  const side = across(axis); const marks: GapMark[] = [];
+  const side = across(axis);
+  const marks: GapMark[] = [];
   const mark = (a: Rect, b: Rect, gap: number) => {
     const at = (Math.max(lo(a, side), lo(b, side)) + Math.min(hi(a, side), hi(b, side))) / 2;
-    const from = hi(a, axis); const to = lo(b, axis);
-    if (!marks.some(entry => close(entry.from, from) && close(entry.to, to) && close(entry.at, at))) marks.push({ axis, from, to, at, size: gap });
+    const from = hi(a, axis);
+    const to = lo(b, axis);
+    if (!marks.some(entry => close(entry.from, from) && close(entry.to, to) && close(entry.at, at)))
+      marks.push({ axis, from, to, at, size: gap });
   };
   const { before, after } = neighbours(index, box, axis);
   const gapBefore = before ? lo(box, axis) - hi(before, axis) : null;
   const gapAfter = after ? lo(after, axis) - hi(box, axis) : null;
-  if (before && after && gapBefore !== null && gapAfter !== null && close(gapBefore, gapAfter)) { mark(before, box, gapBefore); mark(box, after, gapAfter); }
+  if (before && after && gapBefore !== null && gapAfter !== null && close(gapBefore, gapAfter)) {
+    mark(before, box, gapBefore);
+    mark(box, after, gapAfter);
+  }
   const gaps = rowGaps(index, box, axis);
-  for (const [neighbour, gap, first] of [[before, gapBefore, true], [after, gapAfter, false]] as const) {
+  for (const [neighbour, gap, first] of [
+    [before, gapBefore, true],
+    [after, gapAfter, false],
+  ] as const) {
     if (!neighbour || gap === null) continue;
     const same = gaps.filter(entry => close(entry.size, gap));
     if (!same.length) continue;
-    if (first) mark(neighbour, box, gap); else mark(box, neighbour, gap);
+    if (first) mark(neighbour, box, gap);
+    else mark(box, neighbour, gap);
     for (const entry of same) mark(entry.a, entry.b, entry.size);
   }
   return marks;
@@ -210,7 +308,11 @@ export function equalGaps(index: SnapIndex, box: Rect, axis: Axis): GapMark[] {
  * Snaps the edges a resize moves: `x` and `y` give the position of the moving left/right and top/bottom edge.
  * `null` means that edge found nothing within `threshold`.
  */
-export function snapEdges(index: SnapIndex, moving: { x?: number; y?: number }, threshold: number): { dx: number | null; dy: number | null } {
+export function snapEdges(
+  index: SnapIndex,
+  moving: { x?: number; y?: number },
+  threshold: number,
+): { dx: number | null; dy: number | null } {
   return {
     dx: moving.x === undefined ? null : nearest([moving.x], index.x, threshold),
     dy: moving.y === undefined ? null : nearest([moving.y], index.y, threshold),
@@ -219,5 +321,8 @@ export function snapEdges(index: SnapIndex, moving: { x?: number; y?: number }, 
 
 /** Guides through the moving edges of a resized box. */
 export function edgeGuides(index: SnapIndex, box: Rect, moving: { x?: number; y?: number }): GuideSegment[] {
-  return [...(moving.x === undefined ? [] : alignedGuides(index, box, "x", [moving.x])), ...(moving.y === undefined ? [] : alignedGuides(index, box, "y", [moving.y]))];
+  return [
+    ...(moving.x === undefined ? [] : alignedGuides(index, box, "x", [moving.x])),
+    ...(moving.y === undefined ? [] : alignedGuides(index, box, "y", [moving.y])),
+  ];
 }

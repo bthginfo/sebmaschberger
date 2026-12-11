@@ -16,8 +16,12 @@ let volatileConsent: Consent | null = null;
 
 function parseConsent(raw: string | null): Consent | null {
   const value = JSON.parse(raw ?? "null");
-  return value?.version === 1 && value.necessary === true
-    && typeof value.analytics === "boolean" && typeof value.external === "boolean" ? value : null;
+  return value?.version === 1 &&
+    value.necessary === true &&
+    typeof value.analytics === "boolean" &&
+    typeof value.external === "boolean"
+    ? value
+    : null;
 }
 
 export function readConsent(): Consent | null {
@@ -25,7 +29,9 @@ export function readConsent(): Consent | null {
   try {
     const fallback = parseConsent(sessionStorage.getItem(fallbackKey));
     if (fallback) return fallback;
-  } catch { /* The browser may disable session storage. */ }
+  } catch {
+    /* The browser may disable session storage. */
+  }
   try {
     return parseConsent(localStorage.getItem(storageKey));
   } catch {
@@ -39,9 +45,17 @@ export function storeConsent(consent: Consent) {
     localStorage.setItem(storageKey, value);
   } catch {
     volatileConsent = consent;
-    try { sessionStorage.setItem(fallbackKey, value); } catch { /* Keep the choice in this document. */ }
+    try {
+      sessionStorage.setItem(fallbackKey, value);
+    } catch {
+      /* Keep the choice in this document. */
+    }
     return;
   }
   volatileConsent = null;
-  try { sessionStorage.removeItem(fallbackKey); } catch { /* Local storage is authoritative on the next visit. */ }
+  try {
+    sessionStorage.removeItem(fallbackKey);
+  } catch {
+    /* Local storage is authoritative on the next visit. */
+  }
 }

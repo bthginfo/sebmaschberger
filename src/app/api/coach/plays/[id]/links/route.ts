@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import { requireAdmin } from '@/lib/auth';
-import { coachRoute } from '@/lib/coach/enabled';
-import { rateLimit } from '@/lib/db';
-import { ipKey, json, readJson, sameOrigin } from '@/lib/http';
-import { createCoachLink, listCoachLinks, revokeCoachLink } from '@/lib/coach/store';
-import { coachLinkSchema } from '@/lib/coach/validation';
+import { z } from "zod";
+import { requireAdmin } from "@/lib/auth";
+import { coachRoute } from "@/lib/coach/enabled";
+import { rateLimit } from "@/lib/db";
+import { ipKey, json, readJson, sameOrigin } from "@/lib/http";
+import { createCoachLink, listCoachLinks, revokeCoachLink } from "@/lib/coach/store";
+import { coachLinkSchema } from "@/lib/coach/validation";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -19,7 +19,7 @@ export async function POST(request: Request, context: Context) {
   return coachRoute(async req => {
     sameOrigin(req);
     await requireAdmin();
-    await rateLimit(ipKey(req, 'coach-link'), 60, 3600);
+    await rateLimit(ipKey(req, "coach-link"), 60, 3600);
     const { role, name, days } = coachLinkSchema.parse(await readJson(req, 4096));
     return json(await createCoachLink((await context.params).id, role, name, days), 201);
   })(request);

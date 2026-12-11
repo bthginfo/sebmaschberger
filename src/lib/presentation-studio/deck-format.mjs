@@ -4,51 +4,359 @@
 
 /* Deck script: a forgiving, Markdown/YAML-like text format that AI assistants write and people can read. */
 export const SLIDE_KEYS = new Set([
-  'layout', 'chapter', 'eyebrow', 'title', 'subtitle', 'lead', 'text', 'accent', 'source', 'chips', 'cta', 'visual', 'image', 'core', 'coreicon',
-  'items', 'left', 'right', 'leftitems', 'rightitems', 'number', 'side', 'frame', 'caption', 'name', 'role', 'quote', 'file', 'code', 'html', 'css',
-  'notes', 'build', 'builds', 'highlight', 'current', 'loop', 'record', 'unit', 'max', 'chrome', 'icon', 'contacts', 'fit', 'url', 'author', 'date',
-  'lang', 'id', 'footer', 'js', 'bleed', 'tweaks', 'archetype', 'labels', 'target', 'targetlabel', 'center', 'centerlabel', 'xaxis', 'yaxis',
-  'dots', 'today', 'todaylabel', 'body', 'kpis', 'recommendation', 'strengths', 'weaknesses', 'opportunities', 'threats', 'badge', 'columns',
-  'languages', 'langswitch', 'layer', 'anim', 'geo', 'duration', 'headline', 'dropcap', 'aside', 'asidetitle', 'numbered', 'rows', 'align', 'terms',
-  'greeting', 'signoff', 'band', 'bandtitle', 'result', 'resulttext', 'resulticon', 'decision', 'screen', 'status', 'next', 'nexttitle', 'float', 'hidden', 'sound', 'controls', 'mode',
+  'layout',
+  'chapter',
+  'eyebrow',
+  'title',
+  'subtitle',
+  'lead',
+  'text',
+  'accent',
+  'source',
+  'chips',
+  'cta',
+  'visual',
+  'image',
+  'core',
+  'coreicon',
+  'items',
+  'left',
+  'right',
+  'leftitems',
+  'rightitems',
+  'number',
+  'side',
+  'frame',
+  'caption',
+  'name',
+  'role',
+  'quote',
+  'file',
+  'code',
+  'html',
+  'css',
+  'notes',
+  'build',
+  'builds',
+  'highlight',
+  'current',
+  'loop',
+  'record',
+  'unit',
+  'max',
+  'chrome',
+  'icon',
+  'contacts',
+  'fit',
+  'url',
+  'author',
+  'date',
+  'lang',
+  'id',
+  'footer',
+  'js',
+  'bleed',
+  'tweaks',
+  'archetype',
+  'labels',
+  'target',
+  'targetlabel',
+  'center',
+  'centerlabel',
+  'xaxis',
+  'yaxis',
+  'dots',
+  'today',
+  'todaylabel',
+  'body',
+  'kpis',
+  'recommendation',
+  'strengths',
+  'weaknesses',
+  'opportunities',
+  'threats',
+  'badge',
+  'columns',
+  'languages',
+  'langswitch',
+  'layer',
+  'anim',
+  'geo',
+  'duration',
+  'headline',
+  'dropcap',
+  'aside',
+  'asidetitle',
+  'numbered',
+  'rows',
+  'align',
+  'terms',
+  'greeting',
+  'signoff',
+  'band',
+  'bandtitle',
+  'result',
+  'resulttext',
+  'resulticon',
+  'decision',
+  'screen',
+  'status',
+  'next',
+  'nexttitle',
+  'float',
+  'hidden',
+  'sound',
+  'controls',
+  'mode',
 ]);
 export const ITEM_KEYS = new Set([
-  'title', 'text', 'icon', 'value', 'label', 'tag', 'date', 'image', 'name', 'role', 'caption', 'unit', 'state', 'tone', 'values', 'stage', 'score',
-  'lane', 'from', 'to', 'delta', 'trend', 'note', 'features', 'x', 'y', 'visual', 'device',
+  'title',
+  'text',
+  'icon',
+  'value',
+  'label',
+  'tag',
+  'date',
+  'image',
+  'name',
+  'role',
+  'caption',
+  'unit',
+  'state',
+  'tone',
+  'values',
+  'stage',
+  'score',
+  'lane',
+  'from',
+  'to',
+  'delta',
+  'trend',
+  'note',
+  'features',
+  'x',
+  'y',
+  'visual',
+  'device',
 ]);
-export const LIST_KEYS = new Set(['items', 'leftitems', 'rightitems', 'contacts', 'dots', 'kpis', 'strengths', 'weaknesses', 'opportunities', 'threats', 'band']);
+export const LIST_KEYS = new Set([
+  'items',
+  'leftitems',
+  'rightitems',
+  'contacts',
+  'dots',
+  'kpis',
+  'strengths',
+  'weaknesses',
+  'opportunities',
+  'threats',
+  'band',
+]);
 export const BLOCK_KEYS = new Set(['html', 'css', 'js', 'code', 'notes', 'tweaks', 'layer', 'anim', 'geo']);
-const KEY_ORDER = ['layout', 'archetype', 'hidden', 'mode', 'chapter', 'eyebrow', 'title', 'subtitle', 'lead', 'text', 'accent', 'quote', 'name', 'role', 'source'];
-const TAIL_KEYS = ['greeting', 'body', 'signoff', 'asidetitle', 'aside', 'items', 'bandtitle', 'band', 'left', 'leftitems', 'right', 'rightitems', 'contacts', 'dots', 'kpis', 'strengths', 'weaknesses', 'opportunities', 'threats', 'code', 'html', 'layer', 'css', 'js', 'tweaks', 'anim', 'geo', 'notes'];
+const KEY_ORDER = [
+  'layout',
+  'archetype',
+  'hidden',
+  'mode',
+  'chapter',
+  'eyebrow',
+  'title',
+  'subtitle',
+  'lead',
+  'text',
+  'accent',
+  'quote',
+  'name',
+  'role',
+  'source',
+];
+const TAIL_KEYS = [
+  'greeting',
+  'body',
+  'signoff',
+  'asidetitle',
+  'aside',
+  'items',
+  'bandtitle',
+  'band',
+  'left',
+  'leftitems',
+  'right',
+  'rightitems',
+  'contacts',
+  'dots',
+  'kpis',
+  'strengths',
+  'weaknesses',
+  'opportunities',
+  'threats',
+  'code',
+  'html',
+  'layer',
+  'css',
+  'js',
+  'tweaks',
+  'anim',
+  'geo',
+  'notes',
+];
 export const LAYOUT_ALIASES = {
-  hero: 'title', cover: 'title', section: 'chapter', divider: 'chapter', list: 'bullets', points: 'bullets', grid: 'cards', features: 'cards',
-  steps: 'process', flow: 'process', numbers: 'stats', versus: 'compare', beforeafter: 'compare', image: 'media', split: 'media', photo: 'fullbleed',
-  background: 'fullbleed', testimonial: 'quote', bars: 'chart', diagram: 'orbit', prompt: 'code', team: 'people', thanks: 'closing', end: 'closing',
-  contact: 'closing', free: 'custom', html: 'custom', barchart: 'columns', columnchart: 'columns', linechart: 'line', pie: 'donut', piechart: 'donut',
-  quadrant: 'matrix', '2x2': 'matrix', gantt: 'roadmap', comparison: 'table', article: 'text', executivesummary: 'summary', execsummary: 'summary',
-  dashboard: 'kpi', kpis: 'kpi', pricing: 'options', choices: 'options',
+  hero: 'title',
+  cover: 'title',
+  section: 'chapter',
+  divider: 'chapter',
+  list: 'bullets',
+  points: 'bullets',
+  grid: 'cards',
+  features: 'cards',
+  steps: 'process',
+  flow: 'process',
+  numbers: 'stats',
+  versus: 'compare',
+  beforeafter: 'compare',
+  image: 'media',
+  split: 'media',
+  photo: 'fullbleed',
+  background: 'fullbleed',
+  testimonial: 'quote',
+  bars: 'chart',
+  diagram: 'orbit',
+  prompt: 'code',
+  team: 'people',
+  thanks: 'closing',
+  end: 'closing',
+  contact: 'closing',
+  free: 'custom',
+  html: 'custom',
+  barchart: 'columns',
+  columnchart: 'columns',
+  linechart: 'line',
+  pie: 'donut',
+  piechart: 'donut',
+  quadrant: 'matrix',
+  '2x2': 'matrix',
+  gantt: 'roadmap',
+  comparison: 'table',
+  article: 'text',
+  executivesummary: 'summary',
+  execsummary: 'summary',
+  dashboard: 'kpi',
+  kpis: 'kpi',
+  pricing: 'options',
+  choices: 'options',
   // Names weaker assistants (and people) use – German and plain English.
-  titleslide: 'title', titlepage: 'title', titel: 'title', titelfolie: 'title', titelseite: 'title', deckblatt: 'title', opening: 'title', intro: 'title',
-  kapitel: 'chapter', abschnitt: 'chapter', trenner: 'chapter', zwischentitel: 'chapter', sectionheader: 'chapter',
-  aussage: 'statement', kernaussage: 'statement', these: 'statement', keymessage: 'statement',
-  aufzaehlung: 'bullets', aufzählung: 'bullets', punkte: 'bullets', stichpunkte: 'bullets', bulletpoints: 'bullets', bulletlist: 'bullets',
-  karten: 'cards', kacheln: 'cards', prozess: 'process', schritte: 'process', vorgehen: 'process',
-  zeitstrahl: 'timeline', zeitleiste: 'timeline', meilensteine: 'timeline', milestones: 'timeline',
-  zahlen: 'stats', kennzahlen: 'stats', statistik: 'stats', statistics: 'stats', stat: 'stats', bignumbers: 'stats',
-  vergleich: 'compare', vorhernachher: 'compare', gegenueberstellung: 'compare', gegenüberstellung: 'compare',
-  bild: 'media', bildtext: 'media', bildundtext: 'media', imagetext: 'media', vollbild: 'fullbleed', zitat: 'quote',
-  balken: 'chart', balkendiagramm: 'chart', diagramm: 'chart', saeulen: 'columns', säulen: 'columns', saeulendiagramm: 'columns', säulendiagramm: 'columns',
-  kreisdiagramm: 'donut', torte: 'donut', tortendiagramm: 'donut', liniendiagramm: 'line', verlauf: 'line', trichter: 'funnel',
-  tabelle: 'table', vergleichstabelle: 'table', zusammenfassung: 'summary', managementsummary: 'summary',
-  abschluss: 'closing', danke: 'closing', kontakt: 'closing', faq: 'qa', fragen: 'qa', fragenundantworten: 'qa', glossar: 'qa',
-  zweispaltig: 'textcols', twocolumn: 'textcols', twocolumns: 'textcols', spalten: 'textcols', fliesstext: 'prose', fließtext: 'prose',
-  personen: 'people', checkliste: 'checklist', aufgaben: 'checklist', todo: 'checklist', kreislauf: 'cycle', zyklus: 'cycle',
-  pyramide: 'pyramid', treppe: 'stairs', reifegrad: 'stairs', phasen: 'phases', optionen: 'options', varianten: 'options',
-  fahrplan: 'roadmap', swotanalyse: 'swot', organigramm: 'tree', raster: 'icongrid', logos: 'icongrid', wasserfall: 'waterfall',
-  fortschritt: 'progress', ampel: 'progress', ringe: 'rings', inhalt: 'agenda', inhaltsverzeichnis: 'agenda', tagesordnung: 'agenda', ueberblick: 'agenda', überblick: 'agenda', overview: 'agenda',
+  titleslide: 'title',
+  titlepage: 'title',
+  titel: 'title',
+  titelfolie: 'title',
+  titelseite: 'title',
+  deckblatt: 'title',
+  opening: 'title',
+  intro: 'title',
+  kapitel: 'chapter',
+  abschnitt: 'chapter',
+  trenner: 'chapter',
+  zwischentitel: 'chapter',
+  sectionheader: 'chapter',
+  aussage: 'statement',
+  kernaussage: 'statement',
+  these: 'statement',
+  keymessage: 'statement',
+  aufzaehlung: 'bullets',
+  aufzählung: 'bullets',
+  punkte: 'bullets',
+  stichpunkte: 'bullets',
+  bulletpoints: 'bullets',
+  bulletlist: 'bullets',
+  karten: 'cards',
+  kacheln: 'cards',
+  prozess: 'process',
+  schritte: 'process',
+  vorgehen: 'process',
+  zeitstrahl: 'timeline',
+  zeitleiste: 'timeline',
+  meilensteine: 'timeline',
+  milestones: 'timeline',
+  zahlen: 'stats',
+  kennzahlen: 'stats',
+  statistik: 'stats',
+  statistics: 'stats',
+  stat: 'stats',
+  bignumbers: 'stats',
+  vergleich: 'compare',
+  vorhernachher: 'compare',
+  gegenueberstellung: 'compare',
+  gegenüberstellung: 'compare',
+  bild: 'media',
+  bildtext: 'media',
+  bildundtext: 'media',
+  imagetext: 'media',
+  vollbild: 'fullbleed',
+  zitat: 'quote',
+  balken: 'chart',
+  balkendiagramm: 'chart',
+  diagramm: 'chart',
+  saeulen: 'columns',
+  säulen: 'columns',
+  saeulendiagramm: 'columns',
+  säulendiagramm: 'columns',
+  kreisdiagramm: 'donut',
+  torte: 'donut',
+  tortendiagramm: 'donut',
+  liniendiagramm: 'line',
+  verlauf: 'line',
+  trichter: 'funnel',
+  tabelle: 'table',
+  vergleichstabelle: 'table',
+  zusammenfassung: 'summary',
+  managementsummary: 'summary',
+  abschluss: 'closing',
+  danke: 'closing',
+  kontakt: 'closing',
+  faq: 'qa',
+  fragen: 'qa',
+  fragenundantworten: 'qa',
+  glossar: 'qa',
+  zweispaltig: 'textcols',
+  twocolumn: 'textcols',
+  twocolumns: 'textcols',
+  spalten: 'textcols',
+  fliesstext: 'prose',
+  fließtext: 'prose',
+  personen: 'people',
+  checkliste: 'checklist',
+  aufgaben: 'checklist',
+  todo: 'checklist',
+  kreislauf: 'cycle',
+  zyklus: 'cycle',
+  pyramide: 'pyramid',
+  treppe: 'stairs',
+  reifegrad: 'stairs',
+  phasen: 'phases',
+  optionen: 'options',
+  varianten: 'options',
+  fahrplan: 'roadmap',
+  swotanalyse: 'swot',
+  organigramm: 'tree',
+  raster: 'icongrid',
+  logos: 'icongrid',
+  wasserfall: 'waterfall',
+  fortschritt: 'progress',
+  ampel: 'progress',
+  ringe: 'rings',
+  inhalt: 'agenda',
+  inhaltsverzeichnis: 'agenda',
+  tagesordnung: 'agenda',
+  ueberblick: 'agenda',
+  überblick: 'agenda',
+  overview: 'agenda',
 };
 
-const normKey = key => key.trim().toLowerCase().replace(/[-_\s]/g, '');
+const normKey = key =>
+  key
+    .trim()
+    .toLowerCase()
+    .replace(/[-_\s]/g, '');
 // "title@en" is the English version of "title"; structure keys never carry a language.
 const baseOf = key => String(key || '').split('@')[0];
 const isSlideKey = key => Boolean(key) && SLIDE_KEYS.has(baseOf(key));
@@ -65,32 +373,83 @@ function topKey(line) {
 function dedent(lines) {
   const body = lines.filter(line => line.trim());
   const min = body.length ? Math.min(...body.map(indentOf)) : 0;
-  return lines.map(line => line.replace(/\t/g, '  ').slice(min)).join('\n').replace(/^\n+|\s+$/g, '');
+  return lines
+    .map(line => line.replace(/\t/g, '  ').slice(min))
+    .join('\n')
+    .replace(/^\n+|\s+$/g, '');
 }
 
 /* Weaker assistants get the format almost right: several code blocks, no "---" between slides, Markdown around keys,
  * German field names, numbered lists, notes without indentation, prose around the script. tidyScript() repairs that
  * before parsing; a well-formed script passes through unchanged. */
 const KEY_ALIASES = {
-  titel: 'title', ueberschrift: 'title', überschrift: 'title', heading: 'title',
-  untertitel: 'subtitle', unterzeile: 'subtitle', subheading: 'subtitle', subhead: 'subtitle',
-  dachzeile: 'eyebrow', ueberzeile: 'eyebrow', überzeile: 'eyebrow', kicker: 'eyebrow',
-  einleitung: 'lead', intro: 'lead', unterschrift: 'caption', bildunterschrift: 'caption',
-  notizen: 'notes', notiz: 'notes', note: 'notes', sprechernotizen: 'notes', sprechertext: 'notes', speakernotes: 'notes', speakernote: 'notes', redetext: 'notes',
-  punkte: 'items', eintraege: 'items', einträge: 'items', aufzaehlung: 'items', aufzählung: 'items', liste: 'items', bullets: 'items', points: 'items', bulletpoints: 'items',
-  bild: 'image', zitat: 'quote', quelle: 'source', kapitel: 'chapter', sprache: 'lang', language: 'lang', sprachen: 'languages',
-  vorlage: 'layout', folientyp: 'layout', typ: 'layout',
+  titel: 'title',
+  ueberschrift: 'title',
+  überschrift: 'title',
+  heading: 'title',
+  untertitel: 'subtitle',
+  unterzeile: 'subtitle',
+  subheading: 'subtitle',
+  subhead: 'subtitle',
+  dachzeile: 'eyebrow',
+  ueberzeile: 'eyebrow',
+  überzeile: 'eyebrow',
+  kicker: 'eyebrow',
+  einleitung: 'lead',
+  intro: 'lead',
+  unterschrift: 'caption',
+  bildunterschrift: 'caption',
+  notizen: 'notes',
+  notiz: 'notes',
+  note: 'notes',
+  sprechernotizen: 'notes',
+  sprechertext: 'notes',
+  speakernotes: 'notes',
+  speakernote: 'notes',
+  redetext: 'notes',
+  punkte: 'items',
+  eintraege: 'items',
+  einträge: 'items',
+  aufzaehlung: 'items',
+  aufzählung: 'items',
+  liste: 'items',
+  bullets: 'items',
+  points: 'items',
+  bulletpoints: 'items',
+  bild: 'image',
+  zitat: 'quote',
+  quelle: 'source',
+  kapitel: 'chapter',
+  sprache: 'lang',
+  language: 'lang',
+  sprachen: 'languages',
+  vorlage: 'layout',
+  folientyp: 'layout',
+  typ: 'layout',
 };
 const ITEM_ALIASES = {
-  titel: 'title', ueberschrift: 'title', überschrift: 'title', beschreibung: 'text', description: 'text', desc: 'text',
-  wert: 'value', zahl: 'value', bezeichnung: 'label', datum: 'date', symbol: 'icon', rolle: 'role', bild: 'image', zustand: 'state',
+  titel: 'title',
+  ueberschrift: 'title',
+  überschrift: 'title',
+  beschreibung: 'text',
+  description: 'text',
+  desc: 'text',
+  wert: 'value',
+  zahl: 'value',
+  bezeichnung: 'label',
+  datum: 'date',
+  symbol: 'icon',
+  rolle: 'role',
+  bild: 'image',
+  zustand: 'state',
 };
 const FENCE_RE = /^[ \t]*(```|~~~)[^\n]*\n([\s\S]*?)^[ \t]*\1[ \t]*$/gm;
 const SEPARATOR_RE = /^\s*-{3,}\s*$/;
 const RULE_RE = /^(?:\*{3,}|_{3,}|(?:[*_-][ \t]+){2,}[*_-]|[–—]+[–—-]*)[ \t]*$/;
 const LABEL_RE = /^(?:#{1,6}[ \t]*)?\**[ \t]*(?:folie|slide)[ \t]+\d+\b/i;
 const HEADING_RE = /^#{1,6}(?:[ \t]|$)/;
-const BOLD_KEY_RE = /^(\s*(?:[-*•–]\s+)?)(\*\*|__|\*|_|`)([A-Za-zÄÖÜäöüß][\wÄÖÜäöüß-]*(?:@[A-Za-z]{2})?)\s*(:?)\s*\2[ \t]*(:?)/;
+const BOLD_KEY_RE =
+  /^(\s*(?:[-*•–]\s+)?)(\*\*|__|\*|_|`)([A-Za-zÄÖÜäöüß][\wÄÖÜäöüß-]*(?:@[A-Za-z]{2})?)\s*(:?)\s*\2[ \t]*(:?)/;
 const KEY_LINE_RE = /^([A-Za-zÄÖÜäöüß][\wÄÖÜäöüß-]*)(@[A-Za-z]{2})?\s*:(.*)$/;
 const LIST_MARK_RE = /^(\s*)(?:[-*•–—]|\d{1,2}[.)])\s+(.*)$/;
 const LAYOUT_HINT = /^[\s*_`>-]*layout[*_`\s]*:/im;
@@ -98,7 +457,10 @@ const PIPE_RE = /^\s*(\|-?|>)\s*$/;
 
 const knownKey = key => SLIDE_KEYS.has(key) || ITEM_KEYS.has(key) || Boolean(KEY_ALIASES[key] || ITEM_ALIASES[key]);
 /** "**title:** …", "- **Titel**: …" → plain keys; Markdown around other words (accents) stays. */
-const unbold = line => line.replace(BOLD_KEY_RE, (match, pre, mark, key, before, after) => ((before || after) && knownKey(normKey(baseOf(key))) ? `${pre}${key}:` : match));
+const unbold = line =>
+  line.replace(BOLD_KEY_RE, (match, pre, mark, key, before, after) =>
+    (before || after) && knownKey(normKey(baseOf(key))) ? `${pre}${key}:` : match,
+  );
 const keyOf = line => normKey((line.match(KEY_LINE_RE) || [])[1] || '');
 /** "Titel: …" → "title: …" when the key is not already a known one. */
 function aliasKey(line, aliases, known) {
@@ -110,7 +472,27 @@ function aliasKey(line, aliases, known) {
   return alias ? `${indent}${alias}${pair[2] || ''}:${pair[3]}` : line;
 }
 // Entry fields an assistant may write at column 0 below "- title: …" instead of indenting them.
-const FLAT_ITEM_KEYS = new Set(['title', 'text', 'icon', 'value', 'label', 'date', 'role', 'tag', 'state', 'tone', 'values', 'lane', 'from', 'to', 'delta', 'trend', 'stage', 'score', 'features']);
+const FLAT_ITEM_KEYS = new Set([
+  'title',
+  'text',
+  'icon',
+  'value',
+  'label',
+  'date',
+  'role',
+  'tag',
+  'state',
+  'tone',
+  'values',
+  'lane',
+  'from',
+  'to',
+  'delta',
+  'trend',
+  'stage',
+  'score',
+  'features',
+]);
 
 export function tidyScript(source) {
   const out = [];
@@ -136,7 +518,12 @@ export function tidyScript(source) {
     if (indentOf(line) > 0) return false;
     const trimmed = line.trim();
     const key = keyOf(unbold(trimmed));
-    return RULE_RE.test(trimmed) || LABEL_RE.test(trimmed) || SLIDE_KEYS.has(key) || (blockKey !== 'notes' && Boolean(KEY_ALIASES[key]));
+    return (
+      RULE_RE.test(trimmed) ||
+      LABEL_RE.test(trimmed) ||
+      SLIDE_KEYS.has(key) ||
+      (blockKey !== 'notes' && Boolean(KEY_ALIASES[key]))
+    );
   };
   const openBlock = (value, at, key) => {
     if (PIPE_RE.test(value)) [mode, col, seen, blockKey] = ['block', at, false, key];
@@ -183,7 +570,12 @@ export function tidyScript(source) {
       // "- layout: cards", "- title: …" – fields written as bullets; inside a list only fields an entry cannot have.
       const bullet = text.match(/^[-*•–]\s+(.*)$/);
       const inner = bullet ? keyOf(bullet[1]) : '';
-      if (bullet && (SLIDE_KEYS.has(inner) || KEY_ALIASES[inner]) && (!list || (!ITEM_KEYS.has(inner) && !ITEM_ALIASES[inner]))) text = bullet[1];
+      if (
+        bullet &&
+        (SLIDE_KEYS.has(inner) || KEY_ALIASES[inner]) &&
+        (!list || (!ITEM_KEYS.has(inner) && !ITEM_ALIASES[inner]))
+      )
+        text = bullet[1];
     }
     const key = indent === 0 ? keyOf(text) : '';
     const top = Boolean(key) && (SLIDE_KEYS.has(key) || Boolean(KEY_ALIASES[key]));
@@ -241,13 +633,19 @@ export function tidyScript(source) {
     out.push(text);
   }
   if (mode && col === 0 && blockKey === 'notes' && notesEnd < 0) notesEnd = out.length;
-  if (notesEnd >= 0 && out.slice(notesEnd).every(line => !line.trim() || (indentOf(line) === 0 && !SEPARATOR_RE.test(line)))) out.length = notesEnd;
+  if (
+    notesEnd >= 0 &&
+    out.slice(notesEnd).every(line => !line.trim() || (indentOf(line) === 0 && !SEPARATOR_RE.test(line)))
+  )
+    out.length = notesEnd;
   return out.join('\n');
 }
 
 /** Pulls the script out of a pasted answer: every fenced block with slides (or all of the text), tidied up. */
 export function extractScript(text) {
-  const source = String(text || '').replace(/\r\n?/g, '\n').replace(/^\uFEFF/, '');
+  const source = String(text || '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/^\uFEFF/, '');
   const fences = [...source.matchAll(FENCE_RE)].map(match => match[2]);
   const first = fences.findIndex(body => LAYOUT_HINT.test(body));
   if (first < 0) return tidyScript(source);
@@ -352,12 +750,14 @@ export function parseBlock(lines) {
       const block = value ? [value] : [];
       while (i < lines.length && !isSlideKey(topKey(lines[i]))) block.push(lines[i++]);
       const firstLine = block.find(entry => entry.trim());
-      if (!BLOCK_KEYS.has(baseOf(key)) && (LIST_KEYS.has(baseOf(key)) || (firstLine && /^\s*[-*•]\s/.test(firstLine)))) out[key] = parseList(block);
+      if (!BLOCK_KEYS.has(baseOf(key)) && (LIST_KEYS.has(baseOf(key)) || (firstLine && /^\s*[-*•]\s/.test(firstLine))))
+        out[key] = parseList(block);
       else out[key] = dedent(block);
       continue;
     }
     let text = value;
-    while (i < lines.length && /^\s+\S/.test(lines[i]) && !/^\s*[-*•]\s/.test(lines[i])) text += ' ' + lines[i++].trim();
+    while (i < lines.length && /^\s+\S/.test(lines[i]) && !/^\s*[-*•]\s/.test(lines[i]))
+      text += ' ' + lines[i++].trim();
     out[key] = text;
   }
   for (const key of Object.keys(out).filter(name => baseOf(name) === 'chips')) {
@@ -369,16 +769,72 @@ export function parseBlock(lines) {
 
 /** The 58 layouts of the engine (kept equal to its defineLayout() calls by tests/presentation-kit.test.ts). */
 export const LAYOUT_NAMES = Object.freeze([
-  'title', 'chapter', 'statement', 'bullets', 'cards', 'process', 'timeline', 'stats', 'compare', 'media', 'fullbleed', 'quote', 'chart', 'orbit',
-  'code', 'people', 'agenda', 'closing', 'custom', 'columns', 'line', 'donut', 'matrix', 'funnel', 'journey', 'roadmap', 'table', 'text', 'summary',
-  'swot', 'pyramid', 'kpi', 'options', 'rings', 'progress', 'cycle', 'venn', 'tree', 'icongrid', 'waterfall', 'versus', 'stairs', 'checklist', 'prose',
-  'textcols', 'bigtext', 'qa', 'letter', 'hub', 'phases', 'pipeline', 'insight', 'sequence', 'kit', 'areas', 'device', 'persona', 'mockup',
+  'title',
+  'chapter',
+  'statement',
+  'bullets',
+  'cards',
+  'process',
+  'timeline',
+  'stats',
+  'compare',
+  'media',
+  'fullbleed',
+  'quote',
+  'chart',
+  'orbit',
+  'code',
+  'people',
+  'agenda',
+  'closing',
+  'custom',
+  'columns',
+  'line',
+  'donut',
+  'matrix',
+  'funnel',
+  'journey',
+  'roadmap',
+  'table',
+  'text',
+  'summary',
+  'swot',
+  'pyramid',
+  'kpi',
+  'options',
+  'rings',
+  'progress',
+  'cycle',
+  'venn',
+  'tree',
+  'icongrid',
+  'waterfall',
+  'versus',
+  'stairs',
+  'checklist',
+  'prose',
+  'textcols',
+  'bigtext',
+  'qa',
+  'letter',
+  'hub',
+  'phases',
+  'pipeline',
+  'insight',
+  'sequence',
+  'kit',
+  'areas',
+  'device',
+  'persona',
+  'mockup',
 ]);
 const LAYOUT_SET = new Set(LAYOUT_NAMES);
 
 /** Layout name as written ("title", "Titelfolie", "`stats`", "cards (3 Karten)") → a known layout, or '' if there is none. */
 export function layoutOf(value) {
-  const text = String(value || '').trim().replace(/^[`"'„“”‚‘’*_]+|[`"'“”‘’*_.,;:]+$/g, '');
+  const text = String(value || '')
+    .trim()
+    .replace(/^[`"'„“”‚‘’*_]+|[`"'“”‘’*_.,;:]+$/g, '');
   for (const candidate of [text, (text.match(/[A-Za-zÄÖÜäöüß][\wÄÖÜäöüß-]*/) || [''])[0]]) {
     const key = normKey(candidate);
     if (LAYOUT_SET.has(key)) return key;
@@ -408,14 +864,17 @@ export function parseDeck(text, issues) {
     }
     const written = data.layout;
     data.layout = layoutOf(written) || (data.html ? 'custom' : 'bullets');
-    if (issues && written && !layoutOf(written)) issues.push({ slide: slides.length + 1, layout: String(written).trim(), used: data.layout });
+    if (issues && written && !layoutOf(written))
+      issues.push({ slide: slides.length + 1, layout: String(written).trim(), used: data.layout });
     slides.push(data);
   }
   return { meta, slides };
 }
 
 function lineValue(value) {
-  return String(value ?? '').replace(/\s*\n\s*/g, ' ').trim();
+  return String(value ?? '')
+    .replace(/\s*\n\s*/g, ' ')
+    .trim();
 }
 
 function blockLines(key, value) {
@@ -427,23 +886,41 @@ function blockLines(key, value) {
 /** Keys in script order: known order first, translations right after their base key. */
 function orderKeys(keys, head = [], tail = []) {
   const bases = [...new Set(keys.map(baseOf))];
-  const orderedBases = [...head.filter(key => bases.includes(key)), ...bases.filter(key => !head.includes(key) && !tail.includes(key)), ...tail.filter(key => bases.includes(key))];
-  return orderedBases.flatMap(base => keys.filter(key => baseOf(key) === base).sort((a, b) => (a === base ? -1 : b === base ? 1 : a.localeCompare(b))));
+  const orderedBases = [
+    ...head.filter(key => bases.includes(key)),
+    ...bases.filter(key => !head.includes(key) && !tail.includes(key)),
+    ...tail.filter(key => bases.includes(key)),
+  ];
+  return orderedBases.flatMap(base =>
+    keys.filter(key => baseOf(key) === base).sort((a, b) => (a === base ? -1 : b === base ? 1 : a.localeCompare(b))),
+  );
 }
 
 function itemLines(item) {
-  const entries = orderKeys(Object.keys(item)).map(key => [key, item[key]]).filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '');
+  const entries = orderKeys(Object.keys(item))
+    .map(key => [key, item[key]])
+    .filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '');
   if (!entries.length) return ['  - title: …'];
-  if (entries.length === 1 && entries[0][0] === 'title' && !/^[A-Za-z][\w-]*\s*:/.test(entries[0][1]) && !String(entries[0][1]).includes('\n')) return [`  - ${lineValue(entries[0][1])}`];
+  if (
+    entries.length === 1 &&
+    entries[0][0] === 'title' &&
+    !/^[A-Za-z][\w-]*\s*:/.test(entries[0][1]) &&
+    !String(entries[0][1]).includes('\n')
+  )
+    return [`  - ${lineValue(entries[0][1])}`];
   return entries.flatMap(([key, value], index) => {
     const prefix = index ? '    ' : '  - ';
     const text = String(value).replace(/\s+$/, '');
-    return text.includes('\n') ? [`${prefix}${key}: |`, ...text.split('\n').map(line => (line ? `      ${line}` : ''))] : [`${prefix}${key}: ${lineValue(value)}`];
+    return text.includes('\n')
+      ? [`${prefix}${key}: |`, ...text.split('\n').map(line => (line ? `      ${line}` : ''))]
+      : [`${prefix}${key}: ${lineValue(value)}`];
   });
 }
 
 export function serializeSlide(slide) {
-  const keys = Object.keys(slide).filter(key => !key.startsWith('_') && slide[key] !== undefined && slide[key] !== null && slide[key] !== '');
+  const keys = Object.keys(slide).filter(
+    key => !key.startsWith('_') && slide[key] !== undefined && slide[key] !== null && slide[key] !== '',
+  );
   const ordered = orderKeys(keys, KEY_ORDER, TAIL_KEYS);
   const lines = [];
   for (const key of ordered) {
@@ -452,7 +929,12 @@ export function serializeSlide(slide) {
       if (baseOf(key) === 'chips') lines.push(`${key}: ${value.map(lineValue).join(' | ')}`);
       else if (value.length) lines.push(`${key}:`, ...value.flatMap(item => itemLines(toItem(item))));
     } else if (BLOCK_KEYS.has(baseOf(key)) && baseOf(key) !== 'notes') {
-      lines.push(`${key}: |`, ...String(value).split('\n').map(line => (line ? `  ${line}` : '')));
+      lines.push(
+        `${key}: |`,
+        ...String(value)
+          .split('\n')
+          .map(line => (line ? `  ${line}` : '')),
+      );
     } else {
       lines.push(...blockLines(key, value));
     }
@@ -465,4 +947,3 @@ export function serializeDeck(deck) {
   const head = ['---', ...metaKeys.flatMap(key => blockLines(key, deck.meta[key])), '---'].join('\n');
   return `${head}\n${deck.slides.map(serializeSlide).join('\n\n---\n')}\n`;
 }
-
